@@ -136,7 +136,19 @@ CONVERSION_QUOTAS = {  # of 600: every with_comments_clean fixture the corpus ha
 }
 DEFAULT_SEED = 20261003
 DEFAULT_N = 600
-DEFAULT_JOBS = 4
+# Scorer processes: on an M5 Pro (18 cores, 20-core GPU) measure.py --device
+# mps scored 100 items in 194 s at 4 jobs, 129 s at 8 and 107 s at 12, then
+# levelled off (108 s at 16 and 18) with identical scores. 12, or every core
+# on a smaller machine.
+SCORER_JOBS_CEILING = 12
+
+
+def default_jobs(cpus: int | None = None) -> int:
+    """The scorer jobs for this machine: every core, at most 12."""
+    return max(1, min(SCORER_JOBS_CEILING, cpus if cpus is not None else (os.cpu_count() or 4)))
+
+
+DEFAULT_JOBS = default_jobs()
 DEFAULT_CONVERT_WORKERS = 3
 SOFFICE_WORK = Path('results/soffice_26.8.0.3_work')
 SCORE_ONLY_TOOL = 'candidates'  # reports written before the soffice step passed --tool soffice
