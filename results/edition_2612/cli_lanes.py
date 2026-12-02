@@ -62,8 +62,12 @@ def main() -> None:
         with tempfile.TemporaryDirectory(prefix='cli-lane-') as tmp:
             part = Path(tmp) / out.name  # written aside, moved in whole
             def fill(a: str) -> str:
-                return (a.replace('{out}', str(part)).replace('{base}', values.get('base', ''))
-                        .replace('{next}', values.get('next', '')).replace('{input}', values.get('input', '')))
+                # {out} or @OUT@ (and so on): zsh takes a bare {word} right before a redirection as a
+                # file-descriptor variable and drops it, so shell callers use the @...@ spelling
+                for k, v in (('out', str(part)), ('base', values.get('base', '')),
+                             ('next', values.get('next', '')), ('input', values.get('input', ''))):
+                    a = a.replace('{' + k + '}', v).replace('@' + k.upper() + '@', v)
+                return a
 
             if opts.script_json:
                 script = Path(tmp) / 'script.json'
