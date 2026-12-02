@@ -676,7 +676,22 @@ def tool_version(binary: Path | None) -> str | None:
         text = (proc.stdout or "").strip()
         if text:
             return text.splitlines()[0]
-    return _version_from_cargo_install_list(binary_name)
+    return _version_from_cargo_root(Path(binary)) or _version_from_cargo_install_list(binary_name)
+
+
+def _version_from_cargo_root(binary: Path) -> str | None:
+    """``<name> <version>`` from the ``.crates2.json`` of the cargo install root the binary sits in
+    (``cargo install --root R`` puts it in ``R/bin``); ``cargo install --list`` sees only the default root."""
+    record = binary.parent.parent / ".crates2.json"
+    try:
+        installs = json.loads(record.read_text()).get("installs", {})
+    except (OSError, ValueError, AttributeError):
+        return None
+    for key, info in installs.items():
+        if binary.name in (info or {}).get("bins", []):
+            parts = key.split()
+            return " ".join(parts[:2]) if len(parts) >= 2 else None
+    return None
 
 
 def _docxodus_export_version(node_modules: Path) -> str | None:
