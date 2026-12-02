@@ -17,6 +17,10 @@ for d in $(tail -n +2 results/sets/convert_1000.csv | cut -d, -f3); do F+=(--fil
 common=(--origin list ${F[@]} --json results/docx_to_pdf_${lane}_set-convert_1000.json
         --work-dir $E/work/convert/$lane --jobs 6 --convert-workers 6)
 log=$E/logs/convert_$lane.log
+# one run per lane: a lane started by hand is skipped by the queue while it runs (and scored after)
+mkdir -p $E/work/convert
+mkdir $E/work/convert/$lane.lock 2>/dev/null || { echo "$lane is running elsewhere; skipped"; exit 0; }
+trap "rmdir $E/work/convert/$lane.lock" EXIT
 echo "$lane start $(date -u +%FT%TZ)" | tee -a $log
 builtin=(jubarte-0.21.0 docxide-pdf-0.23.0 rdocx-0.17.0 dxpdf-0.8.1 doxx-0.1.4 office2pdf-0.11.1
          libreoffice_convert_rust-0.1.0 pdfitdown-4.2.0 docxodus-17.1.0 pymupdf-pro-1.28.2)
