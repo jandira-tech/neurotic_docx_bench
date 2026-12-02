@@ -109,6 +109,12 @@ import csv,shutil,pathlib
 d=pathlib.Path('$R/$lane/docx'); g={r['key']:r for r in csv.DictReader(open('$R/gen_pairs.csv'))}
 for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile('corpus/word/'+g[r['key']]['docx'], d/f'{r[\"key\"]}_$lane.docx')
 " >>$log 2>&1 ;;
+  python-redlines-3.0.0-docxodus)  # PyPI python-redlines[docxodus] 3.0.0 (Docxodus 17.0.0 bundled), one process per pair
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 6 --timeout 300 -- $E/bin/python-redlines-3.0.0/bin/python -P \
+      $E/python_redlines_one.py docxodus @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
+  python-redlines-3.0.0-ooxmlpowertools)  # PyPI python-redlines[ooxmlpowertools] 3.0.0: Open-XML-PowerTools' WmlComparer
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 6 --timeout 300 -- $E/bin/python-redlines-3.0.0/bin/python -P \
+      $E/python_redlines_one.py ooxmlpowertools @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?

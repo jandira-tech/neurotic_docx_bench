@@ -70,6 +70,7 @@ call, strict and `onUnverified: "emit"`).
 | Wordcraft | 0.19.1 | GitHub release |
 | docx-redline-js | 0.11.3 | npm `@ansonlai/docx-redline-js` |
 | react-docxodus-viewer | 0.8.0 | npm |
+| python-redlines (JSv4) | 3.0.0 (Docxodus 17.0.0 bundled; also Open-XML-PowerTools' WmlComparer) | PyPI `python-redlines[all]` |
 | Apryse SDK | 12.3.0 | pypi.apryse.com; needs `APRYSE_API_KEY` (a demo key watermarks; not on this machine) |
 
 ## Lanes
