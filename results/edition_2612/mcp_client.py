@@ -41,18 +41,21 @@ class Server:
         self.proc = subprocess.Popen(self.argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=open(os.devnull, 'w') if not os.environ.get('MCP_STDERR') else None,
                                      text=True, bufsize=1, cwd=self.cwd)
+        # each server process gets its own queue: a reader thread of a server that was replaced
+        # must not drop its end-of-stream marker into the new one's
         self.lines: queue.Queue[str | None] = queue.Queue()
-        threading.Thread(target=self._pump, daemon=True).start()
+        threading.Thread(target=self._pump, args=(self.proc, self.lines), daemon=True).start()
         init = self.request('initialize', {
             'protocolVersion': PROTOCOL, 'capabilities': {},
             'clientInfo': {'name': 'neurotic-docx-bench', 'version': '1'}}, timeout=120)
         self.info = init.get('result', {}).get('serverInfo', {})
         self.notify('notifications/initialized')
 
-    def _pump(self) -> None:
-        for line in self.proc.stdout:  # type: ignore[union-attr]
-            self.lines.put(line)
-        self.lines.put(None)
+    @staticmethod
+    def _pump(proc: subprocess.Popen, lines: queue.Queue) -> None:
+        for line in proc.stdout:  # type: ignore[union-attr]
+            lines.put(line)
+        lines.put(None)
 
     def notify(self, method: str, params: dict | None = None) -> None:
         self._send({'jsonrpc': '2.0', 'method': method, **({'params': params} if params else {})})

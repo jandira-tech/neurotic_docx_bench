@@ -14,13 +14,36 @@ R=results/redlines_0929_full
 touch $E/word_queue.txt $E/word_done.txt
 while true; do
   [[ -e $E/word_queue.stop ]] && { echo "$(date -u +%FT%TZ) stop file seen"; exit 0; }
-  lane=$(grep -v -x -F -f $E/word_done.txt $E/word_queue.txt | grep -v '^\s*$' | head -1)
+  # the first queued lane that is ready: its generation finished (the generate log ends in an exit
+  # line); a track (accept:/reject:) once its lane has been exported
+  lane=""
+  for c in $(grep -v -x -F -f $E/word_done.txt $E/word_queue.txt | grep -v '^\s*$'); do
+    case $c in
+      accept:*|reject:*) grep -q -x -F "${c#*:}" $E/word_done.txt && { lane=$c; break; } ;;
+      *) tail -1 $E/logs/$c.generate.log 2>/dev/null | grep -q " exit 0 " && { lane=$c; break; } ;;
+    esac
+  done
   if [[ -z $lane ]]; then sleep 60; continue; fi
   # a real Apple event (`version` is answered locally by osascript): wait until Word takes one
   until timeout 20 osascript -e 'tell application "Microsoft Word" to count documents' >/dev/null 2>&1; do
     echo "$(date -u +%FT%TZ) Word does not answer Apple events (an Automation prompt pending?); waiting"
     sleep 300
   done
+  case $lane in
+    accept:*|reject:*)  # a track: Word accepts / rejects every change of the lane's staged redlines (tracks.py)
+      t=${lane%%:*}; l=${lane#*:}; [[ $t == accept ]] && track=accepted || track=rejected
+      [[ $t == accept ]] && mode=(--accept-all --accept-suffix _${track}_$l) || mode=(--reject-all --reject-suffix _${track}_$l)
+      uv run python $E/tracks.py stage $l 2>&1 | grep -v Warning
+      for pass in 1 2; do
+        echo "$(date -u +%FT%TZ) $lane: batch pass $pass"
+        uv run --script scripts/word_pdf.py --src $R/$l/$track/src --out $R/$l/$track/by_word ${mode[@]} \
+          --timeout 300 --crash-limit 1 --nudge-after 5 --nudge-wait 1 --empty-limit 10 --label ${t}-$l \
+          --no-check-preset --log $E/logs/$l.$track.word_pdf.$pass.log > $E/logs/$l.$track.word_pdf.$pass.out 2>&1
+        echo "$(date -u +%FT%TZ) $lane: pass $pass exit $?"
+      done
+      echo $lane >> $E/word_done.txt
+      continue ;;
+  esac
   echo "$(date -u +%FT%TZ) lane $lane: prep"
   uv run python $E/prep_word.py $lane 2>&1 | grep -v Warning
   src=$E/work/$lane/word_src

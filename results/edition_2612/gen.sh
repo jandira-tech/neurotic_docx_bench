@@ -96,6 +96,18 @@ print('merged', len(list((out/'docx').glob('*.docx'))), 'redlines,', len(fails),
       node --import tsx scripts/generate-native-redlines.ts --method superdoc-ts $M $O >>$log 2>&1 ;;
   docx-redline-js-0.11.3)  # npm @ansonlai/docx-redline-js 0.11.3, the bench's former adapter (text reconciliation)
     node $E/docx_redline_js.mjs $lane >>$log 2>&1 ;;
+  null-baseline)  # calibration: the base document unchanged, the floor a redline tool must beat
+    .venv/bin/python -c "
+import csv,shutil,pathlib
+d=pathlib.Path('$R/$lane/docx')
+for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(f'corpus/word/{r[\"base\"]}.docx', d/f'{r[\"key\"]}_$lane.docx')
+" >>$log 2>&1 ;;
+  word-identity)  # calibration: Word's own compare DOCX of the pair's first key through the same Word export (about 100)
+    .venv/bin/python -c "
+import csv,shutil,pathlib
+d=pathlib.Path('$R/$lane/docx'); g={r['key']:r for r in csv.DictReader(open('$R/gen_pairs.csv'))}
+for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile('corpus/word/'+g[r['key']]['docx'], d/f'{r[\"key\"]}_$lane.docx')
+" >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?
