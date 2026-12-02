@@ -5,7 +5,7 @@
 #   screen -ls                                                  (ndb-word, ndb-gen, ndb-convert)
 set -u
 E=results/edition_2612
-groups=("$@"); (( ${#groups[@]} )) || groups=(word gen convert)
+groups=("$@"); (( ${#groups[@]} )) || groups=(word gen convert score)
 # the redline lanes still generating, all at once (each is one process, or six shards)
 GEN=(${=GEN_LANES:-safe-docx-0.26.1 safe-docx-0.26.1-mcp folio-0.89.0 jubarte-js-0.2.0-lossless jubarte-js-0.2.0-mcp
      jubarte-0.21.0-inproc jubarte-0.21.0-mcp-rust superdoc-2.34.0 superdoc-node-2.34.0})
@@ -20,6 +20,7 @@ for g in $groups; do
     word)    rm -f $E/word_queue.stop; screen -dmS ndb-word zsh -c "$E/word_queue.sh >> $E/logs/word_queue.log 2>&1" ;;
     gen)     print -l -- $GEN > $E/work/gen_group.txt
              screen -dmS ndb-gen zsh $E/gen_group.sh ;;
+    score)   rm -f $E/score_queue.stop; screen -dmS ndb-score zsh -c "$E/score_queue.sh >> $E/logs/score_queue.log 2>&1" ;;
     convert) print -l -- $CONV > $E/work/convert_group.txt
              screen -dmS ndb-convert zsh -c "$E/convert_group.sh >> $E/logs/convert_queue.log 2>&1" ;;
   esac
