@@ -294,6 +294,46 @@ tools:
     affiliated: true
     converter_tools: [jubarte-js-0.2.0-mcp]
     url: https://github.com/arthrod/jubarte-first
+  - id: superdoc-editor-2.37.0
+    vendor: superdoc
+    display: "SuperDoc editor 2.37.0 (browser, markup shown)"
+    role: editor
+    engine: superdoc
+    configuration: npm-superdoc-2.37.0-markup
+    converter_tools: [superdoc-editor-2.37.0]
+    url: https://github.com/Harbour-Enterprises/SuperDoc
+  - id: superdoc-editor-2.37.0-default
+    vendor: superdoc
+    display: "SuperDoc editor 2.37.0 (browser, default view)"
+    role: editor
+    engine: superdoc
+    configuration: npm-superdoc-2.37.0-default
+    converter_tools: [superdoc-editor-2.37.0-default]
+    url: https://github.com/Harbour-Enterprises/SuperDoc
+  - id: folio-react-0.42.8
+    vendor: folio
+    display: "folio-react 0.42.8 (browser)"
+    role: editor
+    engine: "@stll/folio-react"
+    configuration: npm-folio-react-0.42.8
+    converter_tools: [folio-react-0.42.8]
+    url: https://github.com/stella/folio
+  - id: docxodus-viewer-0.8.0
+    vendor: docxodus
+    display: "react-docxodus-viewer 0.8.0 (browser, markup shown)"
+    role: editor
+    engine: react-docxodus-viewer
+    configuration: npm-0.8.0-docxodus-17.1.0-markup
+    converter_tools: [docxodus-viewer-0.8.0]
+    url: https://github.com/JSv4/react-docxodus-viewer
+  - id: docxodus-viewer-0.8.0-default
+    vendor: docxodus
+    display: "react-docxodus-viewer 0.8.0 (browser, default view)"
+    role: editor
+    engine: react-docxodus-viewer
+    configuration: npm-0.8.0-docxodus-17.1.0-default
+    converter_tools: [docxodus-viewer-0.8.0-default]
+    url: https://github.com/JSv4/react-docxodus-viewer
   # ---- redline generators (author-affiliated) ----
   - id: jubarte-lossless
     vendor: jubarte

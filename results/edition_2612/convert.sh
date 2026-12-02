@@ -71,6 +71,10 @@ if (( ${external:-0} )); then
         -- $B/jubarte-mcp-0.21.0/jubarte mcp --root $PWD --quiet >> $log 2>&1 ;;
     jubarte-0.21.0-mcp-python)  ver="jubarte-docx[mcp] 0.21.0 (jubarte-mcp, docx_render pdf)"
       .venv/bin/python $E/mcp_python_pdf.py $lane >> $log 2>&1 ;;
+    superdoc-editor-2.37.0|superdoc-editor-2.37.0-default|folio-react-0.42.8|docxodus-viewer-0.8.0|docxodus-viewer-0.8.0-default)
+      # a web editor in Chromium printing its laid-out pages (editors/README.md); the runner resumes
+      ver="$lane (browser editor, editors/README.md)"
+      [[ $lane == *-default ]] || uv run python $E/editors/run_editor_lane.py $lane >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \
