@@ -94,6 +94,8 @@ print('merged', len(list((out/'docx').glob('*.docx'))), 'redlines,', len(fails),
   superdoc-node-2.34.0)  # npm @superdoc/sdk 2.34.0 (the Node SDK, lockstep with the PyPI one): the same diff flow
     SUPERDOC_SDK_DIR=$PWD/$E/bin/superdoc-node-2.34.0/node_modules/@superdoc/sdk \
       node --import tsx scripts/generate-native-redlines.ts --method superdoc-ts $M $O >>$log 2>&1 ;;
+  docx-redline-js-0.11.3)  # npm @ansonlai/docx-redline-js 0.11.3, the bench's former adapter (text reconciliation)
+    node $E/docx_redline_js.mjs $lane >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?
