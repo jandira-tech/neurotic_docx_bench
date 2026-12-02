@@ -106,7 +106,10 @@ def score(lane: str, tracks: list[str]) -> None:
                    'exact_100': sum(v >= 100 for v in scored), 'at_least_90': sum(v >= 90 for v in scored),
                    'below_50': sum(v < 50 for v in scored)}
         out = R / f'scores_{track}_{lane}_set-redline_1000.json'
-        out.write_text(json.dumps({'lane': lane, 'track': track, 'summary': summary, 'scores': scores}, indent=1))
+        scalars = {k: {f: v for f, v in res.items() if isinstance(v, (int, float, str, bool)) or v is None}
+                   for k, res in rows.items()}
+        out.write_text(json.dumps({'lane': lane, 'track': track, 'summary': summary, 'scores': scores,
+                                   'rows': scalars, 'keys': [r['id'] for r in sel]}, indent=1))
         print(f'{lane} {track}: {summary}')
 
 
