@@ -38,7 +38,7 @@ while true; do
         echo "$(date -u +%FT%TZ) $lane: batch pass $pass"
         uv run --script scripts/word_pdf.py --src $R/$l/$track/src --out $R/$l/$track/by_word ${mode[@]} \
           --timeout 300 --crash-limit 1 --nudge-after 5 --nudge-wait 1 --empty-limit 10 --label ${t}-$l \
-          --no-check-preset --log $E/logs/$l.$track.word_pdf.$pass.log > $E/logs/$l.$track.word_pdf.$pass.out 2>&1
+          --no-check-preset --lock-wait 86400 --log $E/logs/$l.$track.word_pdf.$pass.log > $E/logs/$l.$track.word_pdf.$pass.out 2>&1
         echo "$(date -u +%FT%TZ) $lane: pass $pass exit $?"
       done
       echo $lane >> $E/word_done.txt
@@ -48,7 +48,7 @@ while true; do
   uv run python $E/prep_word.py $lane 2>&1 | grep -v Warning
   src=$E/work/$lane/word_src
   flags=(--out $R/$lane/pdf_by_word --timeout 300 --crash-limit 1 --nudge-after 5 --nudge-wait 1
-         --empty-limit 10 --label $lane --no-check-preset)
+         --empty-limit 10 --label $lane --no-check-preset --lock-wait 86400)
   echo "$(date -u +%FT%TZ) lane $lane: batch ($(ls $src | wc -l | tr -d ' ') staged)"
   uv run --script scripts/word_pdf.py --src $src ${flags[@]} --log $E/logs/$lane.word_pdf.log \
     > $E/logs/$lane.word_pdf.out 2>&1

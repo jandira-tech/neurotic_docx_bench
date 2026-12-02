@@ -15,7 +15,7 @@ F=()
 for d in $(tail -n +2 results/sets/convert_1000.csv | cut -d, -f3); do F+=(--files-list $d); done
 (( ${#F[@]} == 2000 )) || { echo "convert_1000 should give 1000 fixtures, got $(( ${#F[@]} / 2 ))"; exit 2; }
 common=(--origin list ${F[@]} --json results/docx_to_pdf_${lane}_set-convert_1000.json
-        --work-dir $E/work/convert/$lane --jobs 12 --convert-workers 8)
+        --work-dir $E/work/convert/$lane --jobs 6 --convert-workers 6)
 log=$E/logs/convert_$lane.log
 echo "$lane start $(date -u +%FT%TZ)" | tee -a $log
 builtin=(jubarte-0.21.0 docxide-pdf-0.23.0 rdocx-0.17.0 dxpdf-0.8.1 doxx-0.1.4 office2pdf-0.11.1
@@ -75,7 +75,7 @@ if (( ${external:-0} )); then
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \
     --origin list ${F[@]} --json results/docx_to_pdf_${lane}_set-convert_1000.json \
-    --work-dir $E/work/convert/$lane/score --jobs 12 2>&1 | grep -v -E "DeprecationWarning|swigvarlink|Swig" >> $log
+    --work-dir $E/work/convert/$lane/score --jobs 6 2>&1 | grep -v -E "DeprecationWarning|swigvarlink|Swig" >> $log
   rc=${pipestatus[1]}
 fi
 echo "$lane exit $rc $(date -u +%FT%TZ)" | tee -a $log
