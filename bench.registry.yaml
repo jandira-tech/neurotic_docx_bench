@@ -205,6 +205,95 @@ tools:
     converter_tools: [pymupdf-pro-1.28.2]
     url: https://pymupdf.io/pro
     note: "Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set."
+  # ---- edition 2612 (results/edition_2612/RUN.md): conversion lanes scored with --score-only ----
+  - id: soffice-26.8.3
+    vendor: soffice
+    display: "LibreOffice 26.8.3"
+    role: converter
+    engine: LibreOffice
+    configuration: official-release-26.8.3
+    converter_tools: [soffice-26.8.3]
+    url: https://www.libreoffice.org/
+  - id: wordcraft-cli-0.19.1
+    vendor: wordcraft
+    display: "Wordcraft CLI 0.19.1"
+    role: converter
+    engine: wordcraft-cli
+    configuration: official-release-0.19.1
+    converter_tools: [wordcraft-cli-0.19.1]
+    url: https://github.com/storytold/wordcraft
+  - id: jubarte-0.21.0-python
+    vendor: jubarte
+    display: "jubarte 0.21.0 (Python)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: pypi-jubarte-docx-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-python]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-wasm-node
+    vendor: jubarte
+    display: "jubarte 0.21.0 (WASM, Node)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: npm-jubarte-wasm-0.21.0-node
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-wasm-node]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-wasm-browser
+    vendor: jubarte
+    display: "jubarte 0.21.0 (WASM, browser)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: npm-jubarte-wasm-0.21.0-web-chromium
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-wasm-browser]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-mcp-python
+    vendor: jubarte
+    display: "jubarte 0.21.0 (MCP, Python)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: pypi-jubarte-docx-mcp-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-mcp-python]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-mcp-rust
+    vendor: jubarte
+    display: "jubarte 0.21.0 (MCP, Rust)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: cli-mcp-feature-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-mcp-rust]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-js-0.2.0
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (Node)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-node
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0]
+    url: https://github.com/arthrod/jubarte-first
+  - id: jubarte-js-0.2.0-browser
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (browser)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-browser-chromium
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0-browser]
+    url: https://github.com/arthrod/jubarte-first
+  - id: jubarte-js-0.2.0-mcp
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (MCP)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-mcp
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0-mcp]
+    url: https://github.com/arthrod/jubarte-first
   # ---- redline generators (author-affiliated) ----
   - id: jubarte-lossless
     vendor: jubarte

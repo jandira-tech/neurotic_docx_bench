@@ -862,6 +862,19 @@ def _write_empty_word_pdf_report(json_out: Path, track: str, warnings: list[str]
     return report
 
 
+def _registered_converter(name: str) -> bool:
+    """A --score-only label: the PDFs were made elsewhere, so the label only has to be a
+    converter spelling bench.registry.yaml maps (the store line is useless otherwise)."""
+    if name == "soffice":
+        return True
+    from neurotic_docx_bench.ledger.registry import load_registry
+
+    try:
+        return load_registry().resolve_converter(name) is not None
+    except (OSError, TypeError, ValueError):
+        return False
+
+
 @app.command(name="docx-to-pdf")
 def docx_to_pdf_eval(
     converter: Path = typer.Option(
@@ -970,7 +983,7 @@ def docx_to_pdf_eval(
             for name in tools
             if name not in WORD_PDF_TOOLS
             and name != "jubarte"
-            and not (score_only and name == "soffice")
+            and not (score_only and _registered_converter(name))
         ]
         if unknown:
             raise typer.BadParameter(f"unknown --tool: {', '.join(unknown)}")
@@ -1152,7 +1165,7 @@ def docxide_metrics_eval(
         for name in tools
         if name not in WORD_PDF_TOOLS
         and name != "jubarte"
-        and not (score_only and name == "soffice")
+        and not (score_only and _registered_converter(name))
     ]
     if unknown:
         raise typer.BadParameter(f"unknown --tool: {', '.join(unknown)}")

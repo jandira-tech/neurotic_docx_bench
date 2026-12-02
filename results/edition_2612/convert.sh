@@ -18,6 +18,9 @@ common=(--origin list ${F[@]} --json results/docx_to_pdf_${lane}_set-convert_100
         --work-dir $E/work/convert/$lane --jobs 12 --convert-workers 8)
 log=$E/logs/convert_$lane.log
 echo "$lane start $(date -u +%FT%TZ)" | tee -a $log
+builtin=(jubarte-0.21.0 docxide-pdf-0.23.0 rdocx-0.17.0 dxpdf-0.8.1 doxx-0.1.4 office2pdf-0.11.1
+         libreoffice_convert_rust-0.1.0 pdfitdown-4.2.0 docxodus-17.1.0 pymupdf-pro-1.28.2)
+(( ${builtin[(Ie)$lane]} )) || external=1
 case $lane in
   jubarte-0.21.0)          uv run bench docx-to-pdf --converter $B/jubarte-0.21.0/jubarte ${common[@]} ;;
   docxide-pdf-0.23.0)      uv run bench docx-to-pdf --tool docxide-pdf --converter $C/docxide-pdf-0.23.0/bin/docxide-pdf ${common[@]} ;;
@@ -30,8 +33,44 @@ case $lane in
   pdfitdown-4.2.0)         PATH=$C/office2pdf-cli-0.11.1/bin:$PATH uv run bench docx-to-pdf --tool pdfitdown --converter $B/pdfitdown-4.2.0/bin/pdfitdown ${common[@]} ;;
   docxodus-17.1.0)         uv run bench docx-to-pdf --tool docxodus --converter $B/docxodus-export-17.1.0/node_modules/.bin/docxodus ${common[@]} ;;
   pymupdf-pro-1.28.2)      uv run bench docx-to-pdf --tool pymupdf-pro ${common[@]} ;;
-  *) echo "unknown lane $lane" >&2; exit 2 ;;
+  *) ;;
 esac 2>&1 | grep -v -E "DeprecationWarning|swigvarlink|Swig" >> $log
 rc=${pipestatus[1]}
+if (( ${external:-0} )); then
+  # Lanes the bench cannot invoke itself: make the PDFs through the lane's own interface into
+  # work/convert/<lane>/pdf (generate_failures.json / generate_timings.json beside it), then
+  # score them with `bench docx-to-pdf --score-only` under the lane's registry label (a missing
+  # PDF is a failure, 0 in the ITT figures).
+  P=$E/work/convert/$lane/pdf
+  WC=$B/wordcraft-0.19.1/wordcraft-cli-0.19.1-macos-universal/wordcraft-cli
+  case $lane in
+    soffice-26.8.3)  ver="LibreOffice 26.8.3"
+      # scripts/convert_candidates.py, the bench's LibreOffice converter (render/soffice.py), into <out>/candidate
+      mkdir -p $E/work/convert/$lane; tail -n +2 results/sets/convert_1000.csv | cut -d, -f3 > $E/work/convert/$lane/files.txt
+      uv run python scripts/convert_candidates.py --engine soffice --out $E/work/convert/$lane --jobs 8 \
+        --files-list $E/work/convert/$lane/files.txt >> $log 2>&1
+      P=$E/work/convert/$lane/candidate ;;
+    wordcraft-cli-0.19.1)  ver="wordcraft-cli 0.19.1"
+      uv run python $E/cli_lanes.py convert $lane --jobs 8 -- $WC convert {input} {out} --markup >> $log 2>&1 ;;
+    jubarte-js-0.2.0)  ver="jubarte-js 0.2.0 (1b3a4614), Node library docxToPdf"
+      node $E/jubarte_js.mjs convert pdf $lane >> $log 2>&1 ;;
+    jubarte-js-0.2.0-browser)  ver="jubarte-js 0.2.0 (1b3a4614), browser build in Chromium"
+      node $E/browser/run.mjs jubarte-js convert $lane engine=pdf >> $log 2>&1 ;;
+    jubarte-js-0.2.0-mcp)  ver="jubarte-js 0.2.0 (1b3a4614), MCP docx_to_pdf"
+      uv run python $E/mcp_client.py convert --lane $lane --tool docx_to_pdf --args '{"path":"{input}","output":"{out}"}' \
+        -- node ../jubarte-first/bin/jubarte-js-mcp.js --root $PWD >> $log 2>&1 ;;
+    jubarte-0.21.0-wasm-browser)  ver="jubarte-wasm 0.21.0 (npm), web target in Chromium"
+      node $E/browser/run.mjs jubarte-wasm convert $lane >> $log 2>&1 ;;
+    jubarte-0.21.0-wasm-node)  ver="jubarte-wasm 0.21.0 (npm), node target"
+      node $E/jubarte_wasm_pdf.mjs $lane >> $log 2>&1 ;;
+    jubarte-0.21.0-python)  ver="jubarte-docx 0.21.0 (PyPI), jubarte.docx_to_pdf"
+      $B/jubarte-py-0.21.0/bin/python -P $E/jubarte_py_pdf.py $lane >> $log 2>&1 ;;
+    *) echo "unknown lane $lane" >&2; exit 2 ;;
+  esac
+  uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \
+    --origin list ${F[@]} --json results/docx_to_pdf_${lane}_set-convert_1000.json \
+    --work-dir $E/work/convert/$lane/score --jobs 12 2>&1 | grep -v -E "DeprecationWarning|swigvarlink|Swig" >> $log
+  rc=${pipestatus[1]}
+fi
 echo "$lane exit $rc $(date -u +%FT%TZ)" | tee -a $log
 exit $rc

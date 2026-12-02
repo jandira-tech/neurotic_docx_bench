@@ -1,0 +1,87 @@
+"""Run a command-line tool once per pair (redline) or per document (convert), in parallel.
+
+    uv run python results/edition_2612/cli_lanes.py redline <lane> --jobs 8 -- <argv with {base} {next} {out}>
+    uv run python results/edition_2612/cli_lanes.py convert <lane> --jobs 8 -- <argv with {input} {out}>
+
+One process per item, as the tool's own CLI is used; ``--timeout`` seconds each (default 300).
+A non-zero exit, a timeout or no output is a generate failure, recorded like the other
+generators' (``generate_failures.json``, ``generate_timings.json`` beside ``docx/`` or ``pdf/``).
+Outputs: ``results/redlines_0929_full/<lane>/docx/<first key>_<lane>.docx`` or
+``results/edition_2612/work/convert/<lane>/pdf/<state>__<stem>.pdf``. Existing outputs are kept.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+
+def main() -> None:
+    argv = sys.argv[1:]
+    split = argv.index('--')
+    ap = argparse.ArgumentParser()
+    ap.add_argument('mode', choices=['redline', 'convert'])
+    ap.add_argument('lane')
+    ap.add_argument('--jobs', type=int, default=8)
+    ap.add_argument('--timeout', type=float, default=300)
+    ap.add_argument('--out-suffix', default=None, help='output extension (default .docx / .pdf)')
+    opts = ap.parse_args(argv[:split])
+    template = argv[split + 1:]
+    root = Path.cwd()
+    if opts.mode == 'redline':
+        out_dir = root / 'results/redlines_0929_full' / opts.lane / 'docx'
+        rows = list(csv.DictReader(open('results/redlines_0929_full/set-redline_1000_pairs.csv')))
+        items = [(r['key'], {'base': str(root / 'corpus/word' / f'{r["base"]}.docx'),
+                             'next': str(root / 'corpus/word' / f'{r["next"]}.docx')},
+                  out_dir / f'{r["key"]}_{opts.lane}{opts.out_suffix or ".docx"}') for r in rows]
+    else:
+        out_dir = root / 'results/edition_2612/work/convert' / opts.lane / 'pdf'
+        rows = list(csv.DictReader(open('results/sets/convert_1000.csv')))
+        items = [(r['stem'], {'input': str(root / r['docx'])}, out_dir / f'{r["stem"]}{opts.out_suffix or ".pdf"}')
+                 for r in rows]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    failures: list[dict] = []
+    timings: dict[str, float] = {}
+
+    def one(item: tuple[str, dict, Path]) -> None:
+        doc, values, out = item
+        if out.is_file() and out.stat().st_size > 0:
+            return
+        with tempfile.TemporaryDirectory(prefix='cli-lane-') as tmp:
+            part = Path(tmp) / out.name  # written aside, moved in whole
+            cmd = [a.replace('{out}', str(part)).replace('{base}', values.get('base', ''))
+                    .replace('{next}', values.get('next', '')).replace('{input}', values.get('input', ''))
+                   for a in template]
+            t0 = time.perf_counter()
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=opts.timeout)
+            except subprocess.TimeoutExpired:
+                failures.append({'doc': doc, 'stage': 'generate', 'error': f'timeout after {opts.timeout:.0f} s'})
+                return
+            seconds = time.perf_counter() - t0
+            if proc.returncode != 0 or not part.is_file() or part.stat().st_size == 0:
+                msg = (proc.stderr or proc.stdout or '').strip().splitlines()
+                failures.append({'doc': doc, 'stage': 'generate',
+                                 'error': f'exit {proc.returncode}: {" ".join(msg[-3:])[:600] or "no output"}'})
+                return
+            part.replace(out)
+            timings[doc] = seconds
+
+    with ThreadPoolExecutor(opts.jobs) as pool:
+        for i, _ in enumerate(pool.map(one, items), 1):
+            if i % 100 == 0:
+                print(f'{i}/{len(items)}, {len(failures)} failed', flush=True)
+    (out_dir.parent / 'generate_failures.json').write_text(json.dumps(failures, indent=2))
+    (out_dir.parent / 'generate_timings.json').write_text(json.dumps(timings))
+    print(f'[{opts.lane}] {len(items) - len(failures)} of {len(items)} written, {len(failures)} failed')
+
+
+if __name__ == '__main__':
+    main()

@@ -59,6 +59,11 @@ case $lane in
     uv run python $E/mcp_client.py redline --lane $lane --tool compare_documents \
       --args '{"original_file_path":"{base}","revised_file_path":"{next}","save_to_local_path":"{out}","author":"safe-docx"}' \
       -- $E/bin/safe-docx-mcp-0.26.1/node_modules/.bin/safe-docx >>$log 2>&1 ;;
+  wordcraft-0.19.1)  # GitHub release wordcraft-cli 0.19.1 (SHA256SUMS checked): review.compare, the 2026-10-14 cohort's call
+    WC=$E/bin/wordcraft-0.19.1/wordcraft-cli-0.19.1-macos-universal/wordcraft-cli
+    uv run python $E/cli_lanes.py redline $lane --jobs 8 -- $WC run --file {base} \
+      --cmd 'review.compare={"path":"{next}","author":"Redline","showIn":"original","level":"word","formatting":true,"caseChanges":true,"whiteSpace":true}' \
+      --save {out} >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?
