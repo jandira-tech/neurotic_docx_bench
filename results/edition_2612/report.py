@@ -12,6 +12,7 @@ exists so far and say so. Intent-to-treat (ITT) figures count every missing item
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import statistics
@@ -43,6 +44,21 @@ def fmt(x, nd=2):
     return '' if x is None else (f'{x:.{nd}f}' if isinstance(x, float) else str(x))
 
 
+def subset_itt(score: dict | None) -> tuple:
+    """ITT means on the redline_600 subset and on the 400 compares the edition added."""
+    if not score:
+        return None, None
+    from neurotic_docx_bench import pipeline
+
+    s600 = {r['key'] for r in csv.DictReader(open('results/sets/redline_600.csv'))}
+    keys = [r['key'] for r in csv.DictReader(open(R / 'set-redline_1000.csv'))]
+    rows = score.get('rows', {})
+    ov = [(k in s600, pipeline.overall_from_result(rows[k]) if rows.get(k) else 0.0) for k in keys]
+    a = [v for in600, v in ov if in600]
+    b = [v for in600, v in ov if not in600]
+    return (statistics.mean(a) if a else None), (statistics.mean(b) if b else None)
+
+
 def gen_done(lane: str) -> bool:
     log = E / 'logs' / f'{lane}.generate.log'
     try:
@@ -63,6 +79,7 @@ def redline_rows(word_done: set[str]) -> list[dict]:
         score = jload(R / f'scores_{lane}_set-redline_1000.json')
         s = (score or {}).get('summary', {})
         o, oi = s.get('overall', {}), s.get('overall_itt', {})
+        itt600, itt400 = subset_itt(score)
         rows.append({
             'lane': lane, 'calibration': lane in CAL, 'redlines': len(docx), 'generate_failures': len(fails),
             'word_pdfs': pdfs, 'reused_pdfs': reused, 'word_done': lane in word_done,
@@ -70,6 +87,7 @@ def redline_rows(word_done: set[str]) -> list[dict]:
             'mean': o.get('mean'), 'median': o.get('median'), 'exact_100': o.get('exact_100'),
             'at_least_90': o.get('at_least_90'), 'below_50': oi.get('below_50'),
             'ink_jaccard': (s.get('ink_jaccard') or {}).get('median'),
+            'itt600': itt600, 'itt400': itt400,
             # the TS and SuperDoc generators record nanoseconds, the edition's own scripts seconds
             'gen_median_s': (lambda m: m / 1e9 if m > 1e4 else m)(statistics.median(timings.values())) if timings else None,
             'status': 'scored' if score else ('Word done, scoring' if lane in word_done else
@@ -135,15 +153,18 @@ def main() -> None:
     L = [f'# Edition 2026-12: every tool, its newest release, every interface ({now})', '',
          'Sets: redline_1000 (Word for Mac compares; Word renders both sides) and convert_1000 (Word\'s own PDFs).',
          'Method, versions and rules: [RUN.md](RUN.md). ITT counts every missing redline, Word export or PDF as 0;',
-         '"scored" figures are over what was scored. Calibration rows are not tools.', '',
+         '"scored" figures are over what was scored. Calibration rows are not tools.',
+         'redline_1000 is redline_600 plus 400 compares drawn from the rest of the pool; the 600 hold the 234',
+         'curated jubarte.pro cases and score higher for every tool, so both subsets are shown.', '',
          '## Redlines vs Word\'s compare (redline_1000)', '',
-         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | ITT mean | ITT median | mean | median | =100 | >=90 | <50 (ITT) | ink Jaccard med. | gen. s (median) |',
-         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | ITT mean | ITT median | mean | median | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in sorted(red, key=lambda r: (r['calibration'], -(r['itt_mean'] or -1))):
         L.append(f'| {r["lane"]}{" (calibration)" if r["calibration"] else ""} | {r["status"]} | {r["redlines"]} | '
                  f'{r["generate_failures"]} | {r["word_pdfs"]} ({r["reused_pdfs"]}) | {fmt(r["scored"])} | '
                  f'{fmt(r["itt_mean"])} | {fmt(r["itt_median"])} | {fmt(r["mean"])} | {fmt(r["median"])} | '
                  f'{fmt(r["exact_100"])} | {fmt(r["at_least_90"])} | {fmt(r["below_50"])} | {fmt(r["ink_jaccard"], 3)} | '
+                 f'{fmt(r["itt600"])} | {fmt(r["itt400"])} | '
                  f'{fmt(r["gen_median_s"], 3)} |')
     L += ['', '## Accepted / rejected tracks (Word accepts / rejects every change of the lane\'s redline)', '',
           'Against Word\'s own compare accepted (107 compares) / rejected (105) by Word.', '',
