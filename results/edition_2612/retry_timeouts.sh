@@ -12,7 +12,7 @@ import json,sys,re
 try: f=json.load(open('$R/$1/generate_failures.json'))
 except Exception: f=[]
 print(len(f), sum(1 for x in f if re.search(r'timeout|timed out|watchdog|no answer', x.get('error',''), re.I)))"; }
-for l in ${@:-folio-0.89.0 jubarte-0.21.0-inproc jubarte-js-0.2.0-mcp python-redlines-3.0.0-ooxmlpowertools safe-docx-0.26.1 superdoc-2.34.0 superdoc-node-2.34.0}; do
+for l in ${=@:-folio-0.89.0 jubarte-0.21.0-inproc jubarte-js-0.2.0-mcp python-redlines-3.0.0-ooxmlpowertools safe-docx-0.26.1 superdoc-2.34.0 superdoc-node-2.34.0}; do
   if [[ $l == folio-0.89.0 ]]; then
     .venv/bin/python - <<'PY'
 import json, pathlib
