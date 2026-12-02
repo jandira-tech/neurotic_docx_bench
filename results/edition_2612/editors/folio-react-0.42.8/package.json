@@ -1,0 +1,1 @@
+{"name":"folio-react-harness","private":true,"type":"module","dependencies":{"@stll/folio-core":"0.89.0","@stll/folio-react":"0.42.8","react":"19.3.1","react-dom":"19.3.1"},"devDependencies":{"vite":"8.4.1"}}

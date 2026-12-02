@@ -1,0 +1,1 @@
+{"name":"docxodus-viewer-harness","private":true,"type":"module","dependencies":{"docxodus":"17.1.0","react":"19.3.1","react-docxodus-viewer":"0.8.0","react-dom":"19.3.1"},"devDependencies":{"vite":"8.4.1"}}
