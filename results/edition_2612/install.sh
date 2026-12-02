@@ -29,13 +29,14 @@ one() {
     safe-docx)    npm_pin $B/safe-docx-0.26.1 @usejunior/docx-compare@0.26.1 ;;
     safe-docx-mcp) npm_pin $B/safe-docx-mcp-0.26.1 @usejunior/safe-docx@0.26.1 ;;
     jubarte-wasm) npm_pin $B/jubarte-wasm-0.21.0 jubarte-wasm@0.21.0 ;;
-    superdoc-node) npm_pin $B/superdoc-node-2.33.0 @superdoc/sdk@2.33.0 ;;
-    superdoc-editor) npm_pin $B/superdoc-editor-2.36.0 superdoc@2.36.0 ;;
-    superdoc-mcp) npm_pin $B/superdoc-mcp-1.20.0 @superdoc/mcp@1.20.0 ;;
+    superdoc-node) npm_pin $B/superdoc-node-2.34.0 @superdoc/sdk@2.34.0 ;;
+    superdoc-editor) npm_pin $B/superdoc-editor-2.37.0 superdoc@2.37.0 ;;
+    superdoc-mcp) npm_pin $B/superdoc-mcp-1.21.0 @superdoc/mcp@1.21.0 ;;
     docxodus-viewer) npm_pin $B/docxodus-viewer-0.8.0 react-docxodus-viewer@0.8.0 docxodus@17.1.0 react react-dom --legacy-peer-deps ;;
     folio-react)  npm_pin $B/folio-react-0.42.8 @stll/folio-react@0.42.8 @stll/folio-core@0.89.0 ;;
     docxodus-export) npm_pin $B/docxodus-export-17.1.0 @docxodus/export@17.1.0 docxodus@17.1.0 ;;
-    superdoc-py)  venv_pin $B/superdoc-py-2.33.0 superdoc-sdk==2.33.0 ;;
+    superdoc-cli) npm_pin $B/superdoc-cli-0.57.0 @superdoc/cli@0.57.0 ;;
+    superdoc-py)  venv_pin $B/superdoc-py-2.34.0 superdoc-sdk==2.34.0 ;;
     jubarte-py)   venv_pin $B/jubarte-py-0.21.0 'jubarte-docx[mcp]==0.21.0' ;;
     redlines)     venv_pin $B/redlines-0.6.2 redlines==0.6.2 python-docx ;;
     pdfitdown)    venv_pin $B/pdfitdown-4.2.0 pdfitdown==4.2.0 ;;

@@ -26,8 +26,6 @@ case $lane in
     node --import tsx scripts/generate-native-redlines.ts --method stemma --dist $E/bin/stemma-0.9.0 $M $O >>$log 2>&1 ;;
   safe-docx-0.26.1)  # npm @usejunior/docx-compare 0.26.1 (the published tarball)
     node --import tsx scripts/generate-native-redlines.ts --method safe-docx --dist $E/bin/safe-docx-0.26.1 $M $O >>$log 2>&1 ;;
-  superdoc-2.33.0)  # PyPI superdoc-sdk 2.33.0
-    $E/bin/superdoc-py-2.33.0/bin/python -P src/neurotic_docx_bench/superdoc_gen.py --out $R/$lane/docx --tool $lane $M >>$log 2>&1 ;;
   redlines-0.6.2)  # PyPI redlines 0.6.2 + nupunkt 0.8.0
     $E/bin/redlines-0.6.2/bin/python -P src/neurotic_docx_bench/redlines_gen.py --out $R/$lane/docx --tool $lane $M >>$log 2>&1 ;;
   folio-0.89.0)  # npm @stll/folio-core 0.89.0, compareDocx strict and emit (lanes folio-0.89.0, folio-0.89.0-emit)
@@ -59,11 +57,43 @@ case $lane in
     uv run python $E/mcp_client.py redline --lane $lane --tool compare_documents \
       --args '{"original_file_path":"{base}","revised_file_path":"{next}","save_to_local_path":"{out}","author":"safe-docx"}' \
       -- $E/bin/safe-docx-mcp-0.26.1/node_modules/.bin/safe-docx >>$log 2>&1 ;;
-  wordcraft-0.19.1)  # GitHub release wordcraft-cli 0.19.1 (SHA256SUMS checked): review.compare, the 2026-10-14 cohort's call
+  wordcraft-0.19.1)  # GitHub release wordcraft-cli 0.19.1 (SHA256SUMS checked): review.compare, the 2026-10-14 cohort's
+    # parameters, given as a `run --script FILE` (the --cmd form does nothing when stdin is at EOF, as in any batch job)
     WC=$E/bin/wordcraft-0.19.1/wordcraft-cli-0.19.1-macos-universal/wordcraft-cli
-    uv run python $E/cli_lanes.py redline $lane --jobs 8 -- $WC run --file {base} \
-      --cmd 'review.compare={"path":"{next}","author":"Redline","showIn":"original","level":"word","formatting":true,"caseChanges":true,"whiteSpace":true}' \
-      --save {out} >>$log 2>&1 ;;
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 8 \
+      --script-json '{"file":"{base}","commands":[{"command":"review.compare","params":{"path":"{next}","author":"Redline","showIn":"original","level":"word","formatting":true,"caseChanges":true,"whiteSpace":true}}],"save":["{out}"]}' \
+      -- $WC run --script @SCRIPT@ >>$log 2>&1 ;;
+  jubarte-0.21.0-inproc)  # the long-lived worker (jubarte-rust-inproc at tag v0.21.0), the speed lanes' engine
+    node --import tsx scripts/generate-native-redlines.ts --method jubarte-rust-inproc --dist $E/bin/jubarte-inproc-0.21.0 $M $O >>$log 2>&1 ;;
+  jubarte-0.21.0-mcp-rust)  # `jubarte mcp` (the CLI at tag v0.21.0 built with --features mcp), docx_compare, the CLI lane's date
+    .venv/bin/python $E/mcp_client.py redline --lane $lane --tool docx_compare --relative \
+      --args '{"original":"{base}","revised":"{next}","out":"{out}","datetime":"1970-01-01T00:00:00Z"}' \
+      -- $E/bin/jubarte-mcp-0.21.0/jubarte mcp --root $PWD --quiet >>$log 2>&1 ;;
+  superdoc-2.34.0)  # PyPI superdoc-sdk 2.34.0 (newest on 2026-12-02): diff capture/compare/apply, tracked; 6 shards, each
+    # its own process and folder (the 0929 run sharded the same way), merged into the lane folder afterwards
+    W=$E/work/$lane; mkdir -p $W
+    .venv/bin/python -c "
+import csv; rows=list(csv.DictReader(open('$R/set-redline_1000_pairs.csv')))
+for i in range(6):
+    w=csv.DictWriter(open('$W/shard%d.csv'%i,'w',newline=''),fieldnames=['key','base','next'],lineterminator='\\n'); w.writeheader(); w.writerows(rows[i::6])"
+    for i in 0 1 2 3 4 5; do
+      $E/bin/superdoc-py-2.34.0/bin/python -P src/neurotic_docx_bench/superdoc_gen.py --out $W/shard$i/docx --tool $lane \
+        --manifest $W/shard$i.csv --source-dir corpus/word > $E/logs/$lane.shard$i.log 2>&1 &
+    done
+    wait
+    .venv/bin/python -c "
+import json,shutil,pathlib
+W=pathlib.Path('$W'); out=pathlib.Path('$R/$lane'); (out/'docx').mkdir(parents=True,exist_ok=True); fails=[]; times={}
+for i in range(6):
+    d=W/f'shard{i}'
+    for f in (d/'docx').glob('*.docx'): shutil.copy2(f, out/'docx'/f.name)
+    if (d/'generate_failures.json').is_file(): fails+=json.load(open(d/'generate_failures.json'))
+    if (d/'generate_timings.json').is_file(): times.update(json.load(open(d/'generate_timings.json')))
+(out/'generate_failures.json').write_text(json.dumps(fails,indent=2)); (out/'generate_timings.json').write_text(json.dumps(times))
+print('merged', len(list((out/'docx').glob('*.docx'))), 'redlines,', len(fails), 'failures')" >>$log 2>&1 ;;
+  superdoc-node-2.34.0)  # npm @superdoc/sdk 2.34.0 (the Node SDK, lockstep with the PyPI one): the same diff flow
+    SUPERDOC_SDK_DIR=$PWD/$E/bin/superdoc-node-2.34.0/node_modules/@superdoc/sdk \
+      node --import tsx scripts/generate-native-redlines.ts --method superdoc-ts $M $O >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?

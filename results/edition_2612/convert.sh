@@ -51,7 +51,7 @@ if (( ${external:-0} )); then
         --files-list $E/work/convert/$lane/files.txt >> $log 2>&1
       P=$E/work/convert/$lane/candidate ;;
     wordcraft-cli-0.19.1)  ver="wordcraft-cli 0.19.1"
-      uv run python $E/cli_lanes.py convert $lane --jobs 8 -- $WC convert {input} {out} --markup >> $log 2>&1 ;;
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 8 -- $WC convert {input} {out} --markup >> $log 2>&1 ;;
     jubarte-js-0.2.0)  ver="jubarte-js 0.2.0 (1b3a4614), Node library docxToPdf"
       node $E/jubarte_js.mjs convert pdf $lane >> $log 2>&1 ;;
     jubarte-js-0.2.0-browser)  ver="jubarte-js 0.2.0 (1b3a4614), browser build in Chromium"
@@ -65,6 +65,12 @@ if (( ${external:-0} )); then
       node $E/jubarte_wasm_pdf.mjs $lane >> $log 2>&1 ;;
     jubarte-0.21.0-python)  ver="jubarte-docx 0.21.0 (PyPI), jubarte.docx_to_pdf"
       $B/jubarte-py-0.21.0/bin/python -P $E/jubarte_py_pdf.py $lane >> $log 2>&1 ;;
+    jubarte-0.21.0-mcp-rust)  ver="jubarte 0.21.0 (jubarte mcp, docx_convert to pdf, revisions word)"
+      .venv/bin/python $E/mcp_client.py convert --lane $lane --tool docx_convert --relative \
+        --args '{"file":"{input}","out":"{out}","to":"pdf","revisions":"word"}' \
+        -- $B/jubarte-mcp-0.21.0/jubarte mcp --root $PWD --quiet >> $log 2>&1 ;;
+    jubarte-0.21.0-mcp-python)  ver="jubarte-docx[mcp] 0.21.0 (jubarte-mcp, docx_render pdf)"
+      .venv/bin/python $E/mcp_python_pdf.py $lane >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \

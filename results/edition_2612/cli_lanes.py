@@ -32,6 +32,9 @@ def main() -> None:
     ap.add_argument('--jobs', type=int, default=8)
     ap.add_argument('--timeout', type=float, default=300)
     ap.add_argument('--out-suffix', default=None, help='output extension (default .docx / .pdf)')
+    ap.add_argument('--limit', type=int, default=0, help='only the first N items (a smoke test)')
+    ap.add_argument('--script-json', default=None,
+                    help='a JSON template written per item to a temporary file whose path replaces @SCRIPT@ (or {script}) in argv')
     opts = ap.parse_args(argv[:split])
     template = argv[split + 1:]
     root = Path.cwd()
@@ -46,6 +49,8 @@ def main() -> None:
         rows = list(csv.DictReader(open('results/sets/convert_1000.csv')))
         items = [(r['stem'], {'input': str(root / r['docx'])}, out_dir / f'{r["stem"]}{opts.out_suffix or ".pdf"}')
                  for r in rows]
+    if opts.limit:
+        items = items[:opts.limit]
     out_dir.mkdir(parents=True, exist_ok=True)
     failures: list[dict] = []
     timings: dict[str, float] = {}
@@ -56,12 +61,21 @@ def main() -> None:
             return
         with tempfile.TemporaryDirectory(prefix='cli-lane-') as tmp:
             part = Path(tmp) / out.name  # written aside, moved in whole
-            cmd = [a.replace('{out}', str(part)).replace('{base}', values.get('base', ''))
-                    .replace('{next}', values.get('next', '')).replace('{input}', values.get('input', ''))
+            def fill(a: str) -> str:
+                return (a.replace('{out}', str(part)).replace('{base}', values.get('base', ''))
+                        .replace('{next}', values.get('next', '')).replace('{input}', values.get('input', '')))
+
+            if opts.script_json:
+                script = Path(tmp) / 'script.json'
+                script.write_text(fill(opts.script_json))
+                values = {**values, 'script': str(script)}
+            # @SCRIPT@: zsh drops a bare {script} word in some positions
+            cmd = [fill(a).replace('{script}', values.get('script', '')).replace('@SCRIPT@', values.get('script', ''))
                    for a in template]
             t0 = time.perf_counter()
             try:
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=opts.timeout)
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=opts.timeout,
+                                      stdin=subprocess.DEVNULL)
             except subprocess.TimeoutExpired:
                 failures.append({'doc': doc, 'stage': 'generate', 'error': f'timeout after {opts.timeout:.0f} s'})
                 return
@@ -69,7 +83,8 @@ def main() -> None:
             if proc.returncode != 0 or not part.is_file() or part.stat().st_size == 0:
                 msg = (proc.stderr or proc.stdout or '').strip().splitlines()
                 failures.append({'doc': doc, 'stage': 'generate',
-                                 'error': f'exit {proc.returncode}: {" ".join(msg[-3:])[:600] or "no output"}'})
+                                 'error': f'exit {proc.returncode}: {" ".join(msg[-3:])[:600] or "no output"}',
+                                 'cmd': [c.replace(str(root) + '/', '') for c in cmd]})
                 return
             part.replace(out)
             timings[doc] = seconds

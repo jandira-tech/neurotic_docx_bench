@@ -153,6 +153,8 @@ def main() -> None:
     ap.add_argument('--source-dir', default='corpus/word')
     ap.add_argument('--timeout', type=float, default=300)
     ap.add_argument('--cwd')
+    ap.add_argument('--relative', action='store_true',
+                    help='send paths relative to the bench root (servers that refuse absolute paths, e.g. jubarte mcp)')
     opts = ap.parse_args(argv[:split])
     server = Server(argv[split + 1:], cwd=opts.cwd)
     try:
@@ -161,6 +163,10 @@ def main() -> None:
             print(json.dumps({'server': server.info, 'tools': tools}, indent=1))
             return
         root = Path.cwd()
+
+        def p(path: Path) -> str:
+            return str(path.relative_to(root)) if opts.relative else str(path)
+
         if opts.mode == 'redline':
             out_dir = root / 'results/redlines_0929_full' / opts.lane / 'docx'
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -171,7 +177,7 @@ def main() -> None:
                 out = out_dir / f'{r["key"]}_{opts.lane}.docx'
                 base = root / opts.source_dir / f'{r["base"]}.docx'
                 nxt = root / opts.source_dir / f'{r["next"]}.docx'
-                jobs.append((r['key'], fill(opts.args, base=str(base), next=str(nxt), out=str(out)), out))
+                jobs.append((r['key'], fill(opts.args, base=p(base), next=p(nxt), out=p(out)), out))
         else:
             out_dir = root / 'results/edition_2612/work/convert' / opts.lane / 'pdf'
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,7 +186,7 @@ def main() -> None:
             jobs = []
             for r in rows:
                 out = out_dir / f'{r["state"]}__{Path(r["docx"]).stem}.pdf'
-                jobs.append((r['stem'], fill(opts.args, input=str(root / r['docx']), out=str(out)), out))
+                jobs.append((r['stem'], fill(opts.args, input=p(root / r['docx']), out=p(out)), out))
         run(server, jobs, opts.tool, out_dir, opts.timeout)
     finally:
         server.close()
