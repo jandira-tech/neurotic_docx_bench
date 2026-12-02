@@ -17,7 +17,9 @@ CONV=(${=CONV_LANES:-jubarte-0.21.0 docxide-pdf-0.23.0 rdocx-0.17.0 dxpdf-0.8.1 
 for g in $groups; do
   screen -S ndb-$g -X quit >/dev/null 2>&1
   case $g in
-    word)    rm -f $E/word_queue.stop; screen -dmS ndb-word zsh -c "$E/word_queue.sh >> $E/logs/word_queue.log 2>&1" ;;
+    word)    # never under a running export (its staged PDFs are collected only at the end of the run)
+             if pgrep -f "scripts/word_pdf.py" >/dev/null; then echo "a Word export is running; not restarting ndb-word"; continue; fi
+             pkill -f "results/edition_2612/word_queue.sh"; rm -f $E/word_queue.stop; screen -dmS ndb-word zsh -c "$E/word_queue.sh >> $E/logs/word_queue.log 2>&1" ;;
     gen)     print -l -- $GEN > $E/work/gen_group.txt
              screen -dmS ndb-gen zsh $E/gen_group.sh ;;
     score)   rm -f $E/score_queue.stop; screen -dmS ndb-score zsh -c "$E/score_queue.sh >> $E/logs/score_queue.log 2>&1" ;;

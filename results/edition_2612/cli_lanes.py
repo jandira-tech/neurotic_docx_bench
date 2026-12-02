@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -86,6 +87,11 @@ def main() -> None:
             seconds = time.perf_counter() - t0
             if proc.returncode != 0 or not part.is_file() or part.stat().st_size == 0:
                 msg = (proc.stderr or proc.stdout or '').strip().splitlines()
+                # the line that names the error, not a stack trace's tail (Node prints the
+                # throw site, the error, its fields, the stack, then its own version)
+                named = [m for m in msg if re.search(r'\b\w*(Error|Exception)\b.*:', m) and not m.lstrip().startswith('at ')]
+                if named:
+                    msg = named[:1] + [m for m in msg if m.strip().startswith(('checks', 'reason', 'code'))][:2]
                 failures.append({'doc': doc, 'stage': 'generate',
                                  'error': f'exit {proc.returncode}: {" ".join(msg[-3:])[:600] or "no output"}',
                                  'cmd': [c.replace(str(root) + '/', '') for c in cmd]})
