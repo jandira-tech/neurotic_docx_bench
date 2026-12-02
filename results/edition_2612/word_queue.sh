@@ -1,0 +1,38 @@
+#!/bin/zsh
+# The edition's one Word driver: export every queued lane's redlines to PDF, one lane at a time.
+#   nohup results/edition_2612/word_queue.sh >> results/edition_2612/logs/word_queue.log 2>&1 &
+# A lane is queued by appending its name to results/edition_2612/word_queue.txt; a finished lane
+# goes to word_done.txt. Per lane: prep_word.py (reuse the PDF of a byte-identical docx, stage the
+# rest), then scripts/word_pdf.py — the watchdog driver — in one batch, then one more pass with
+# one osascript per document for whatever the batch left. The same flags for every lane, jubarte
+# included: --crash-limit 1 (a document that crashes Word gets one pass), --nudge-after 5
+# --nudge-wait 1 --empty-limit 10 (#107), --timeout 300. Logs: logs/<lane>.word_pdf*.log.
+# Touch results/edition_2612/word_queue.stop to stop after the current lane.
+set -u
+E=results/edition_2612
+R=results/redlines_0929_full
+touch $E/word_queue.txt $E/word_done.txt
+while true; do
+  [[ -e $E/word_queue.stop ]] && { echo "$(date -u +%FT%TZ) stop file seen"; exit 0; }
+  lane=$(grep -v -x -F -f $E/word_done.txt $E/word_queue.txt | grep -v '^\s*$' | head -1)
+  if [[ -z $lane ]]; then sleep 60; continue; fi
+  # a real Apple event (`version` is answered locally by osascript): wait until Word takes one
+  until timeout 20 osascript -e 'tell application "Microsoft Word" to count documents' >/dev/null 2>&1; do
+    echo "$(date -u +%FT%TZ) Word does not answer Apple events (an Automation prompt pending?); waiting"
+    sleep 300
+  done
+  echo "$(date -u +%FT%TZ) lane $lane: prep"
+  uv run python $E/prep_word.py $lane 2>&1 | grep -v Warning
+  src=$E/work/$lane/word_src
+  flags=(--out $R/$lane/pdf_by_word --timeout 300 --crash-limit 1 --nudge-after 5 --nudge-wait 1
+         --empty-limit 10 --label $lane --no-check-preset)
+  echo "$(date -u +%FT%TZ) lane $lane: batch ($(ls $src | wc -l | tr -d ' ') staged)"
+  uv run --script scripts/word_pdf.py --src $src ${flags[@]} --log $E/logs/$lane.word_pdf.log \
+    > $E/logs/$lane.word_pdf.out 2>&1
+  echo "$(date -u +%FT%TZ) lane $lane: batch exit $?"
+  uv run --script scripts/word_pdf.py --src $src ${flags[@]} --no-one-osascript \
+    --log $E/logs/$lane.word_pdf.retry.log > $E/logs/$lane.word_pdf.retry.out 2>&1
+  echo "$(date -u +%FT%TZ) lane $lane: retry exit $?"
+  uv run python $E/prep_word.py $lane 2>&1 | grep -v Warning
+  echo $lane >> $E/word_done.txt
+done

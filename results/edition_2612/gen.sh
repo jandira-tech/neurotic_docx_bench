@@ -1,0 +1,66 @@
+#!/bin/zsh
+# Generate one edition lane's redlines of set redline_1000 (results/edition_2612/RUN.md).
+#   results/edition_2612/gen.sh <lane>       (from the bench root)
+# Every lane writes results/redlines_0929_full/<lane>/{docx,generate_failures.json,generate_timings.json};
+# its log is results/edition_2612/logs/<lane>.generate.log.
+set -u
+lane=$1
+R=results/redlines_0929_full
+E=results/edition_2612
+M=(--manifest $R/set-redline_1000_pairs.csv --source-dir corpus/word)
+O=(--out $R/$lane/docx --run-dir $R/$lane --tool $lane)
+mkdir -p $R/$lane/docx
+log=$E/logs/$lane.generate.log
+echo "$lane start $(date -u +%FT%TZ)" | tee -a $log
+case $lane in
+  jubarte-0.21.0-cli)
+    node --import tsx scripts/generate-native-redlines.ts --method jubarte-rust --dist $E/bin/jubarte-0.21.0 $M $O >>$log 2>&1 ;;
+  docxodus-17.1.0)  # npm/WASM, the root pin tree (package.json docxodus 17.1.0)
+    WORKER_REPLY_TIMEOUT_MS=120000 node --import tsx scripts/generate-native-redlines.ts --method docxodus $M $O >>$log 2>&1 ;;
+  jubarte-0.21.0-wasm-node)  # npm jubarte-wasm 0.21.0, its node target
+    node --import tsx scripts/generate-native-redlines.ts --method jubarte-wasm --dist $E/bin/jubarte-wasm-0.21.0/node_modules/jubarte-wasm/node $M $O >>$log 2>&1 ;;
+  jubarte-0.21.0-python)  # PyPI jubarte-docx 0.21.0 (module `jubarte`), the long-lived worker
+    node --import tsx scripts/generate-native-redlines.ts --method jubarte-python --dist $E/bin/jubarte-py-0.21.0 $M $O >>$log 2>&1 ;;
+  stemma-0.9.0)  # crates.io stemma-cli 0.9.0
+    mkdir -p $E/bin/stemma-0.9.0 && ln -sf $PWD/$E/bin/cargo/stemma-cli-0.9.0/bin/stemma $E/bin/stemma-0.9.0/stemma
+    node --import tsx scripts/generate-native-redlines.ts --method stemma --dist $E/bin/stemma-0.9.0 $M $O >>$log 2>&1 ;;
+  safe-docx-0.26.1)  # npm @usejunior/docx-compare 0.26.1 (the published tarball)
+    node --import tsx scripts/generate-native-redlines.ts --method safe-docx --dist $E/bin/safe-docx-0.26.1 $M $O >>$log 2>&1 ;;
+  superdoc-2.33.0)  # PyPI superdoc-sdk 2.33.0
+    $E/bin/superdoc-py-2.33.0/bin/python -P src/neurotic_docx_bench/superdoc_gen.py --out $R/$lane/docx --tool $lane $M >>$log 2>&1 ;;
+  redlines-0.6.2)  # PyPI redlines 0.6.2 + nupunkt 0.8.0
+    $E/bin/redlines-0.6.2/bin/python -P src/neurotic_docx_bench/redlines_gen.py --out $R/$lane/docx --tool $lane $M >>$log 2>&1 ;;
+  folio-0.89.0)  # npm @stll/folio-core 0.89.0, compareDocx strict and emit (lanes folio-0.89.0, folio-0.89.0-emit)
+    mkdir -p $R/folio-0.89.0-emit/docx
+    node --import tsx $E/folio_redlines.ts --folio-dir $E/bin/folio-0.89.0 --version 0.89.0 --jobs 8 --timeout 300 >>$log 2>&1 ;;
+  docxodus-csharp-17.1.0)  # NuGet Docxodus 17.1.0, the C# inproc worker (results/edition_2612/docxodus-csharp-17.1.0)
+    PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet WORKER_REPLY_TIMEOUT_MS=120000 node --import tsx scripts/generate-native-redlines.ts \
+      --method docxodus-csharp-inproc --dist $E/bin/docxodus-csharp-17.1.0 $M $O >>$log 2>&1 ;;
+  jubarte-js-0.2.0-lossless)  # ../jubarte-first at HEAD (0.2.0, 1b3a4614): the Node library, WmlComparer port
+    node $E/jubarte_js.mjs redline lossless $lane >>$log 2>&1 ;;
+  jubarte-js-0.2.0-ast)  # ../jubarte-first at HEAD: the Node library, AST comparer
+    node $E/jubarte_js.mjs redline ast $lane >>$log 2>&1 ;;
+  jubarte-js-0.2.0-mcp)  # ../jubarte-first at HEAD: its MCP server (bin/jubarte-js-mcp.js), compare_docx, default engine
+    uv run python $E/mcp_client.py redline --lane $lane --tool compare_docx \
+      --args '{"original":"{base}","modified":"{next}","output":"{out}"}' -- node ../jubarte-first/bin/jubarte-js-mcp.js --root $PWD >>$log 2>&1 ;;
+  jubarte-0.21.0-wasm-browser)  # npm jubarte-wasm 0.21.0, `web` target, in Chromium (browser/run.mjs)
+    node $E/browser/run.mjs jubarte-wasm redline $lane >>$log 2>&1 ;;
+  jubarte-js-0.2.0-lossless-browser)  # ../jubarte-first browser build in Chromium, WmlComparer port
+    node $E/browser/run.mjs jubarte-js redline $lane engine=lossless >>$log 2>&1 ;;
+  jubarte-js-0.2.0-ast-browser)  # ../jubarte-first browser build in Chromium, AST comparer
+    node $E/browser/run.mjs jubarte-js redline $lane engine=ast >>$log 2>&1 ;;
+  docxodus-17.1.0-browser)  # npm docxodus 17.1.0 (.NET in WebAssembly) in Chromium
+    node $E/browser/run.mjs docxodus redline $lane >>$log 2>&1 ;;
+  jubarte-0.21.0-mcp-python)  # PyPI jubarte-docx[mcp] 0.21.0: its MCP server (jubarte-mcp), docx_compare
+    uv run python $E/mcp_client.py redline --lane $lane --tool docx_compare \
+      --args '{"original":"{base}","modified":"{next}","out":"{out}","author":"Redline","date":"1970-01-01T00:00:00Z","overwrite":true}' \
+      -- $E/bin/jubarte-py-0.21.0/bin/jubarte-mcp --root $PWD >>$log 2>&1 ;;
+  safe-docx-0.26.1-mcp)  # npm @usejunior/safe-docx 0.26.1: its MCP server, compare_documents
+    uv run python $E/mcp_client.py redline --lane $lane --tool compare_documents \
+      --args '{"original_file_path":"{base}","revised_file_path":"{next}","save_to_local_path":"{out}","author":"safe-docx"}' \
+      -- $E/bin/safe-docx-mcp-0.26.1/node_modules/.bin/safe-docx >>$log 2>&1 ;;
+  *) echo "unknown lane $lane" >&2; exit 2 ;;
+esac
+rc=$?
+echo "$lane exit $rc $(date -u +%FT%TZ): $(ls $R/$lane/docx | wc -l | tr -d ' ') docx" | tee -a $log
+exit $rc
