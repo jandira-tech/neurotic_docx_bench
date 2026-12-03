@@ -89,6 +89,9 @@ if (( ${external:-0} )); then
       [[ $lane == *best-effort ]] && { ver="@docx-editor.dev/docx-to-pdf 2.42.1 (fidelityPolicy best-effort)"; be=(--best-effort); } \
         || { ver="@docx-editor.dev/docx-to-pdf 2.42.1 (defaults: strict)"; be=(); }
       node $E/lanes_docx_editor.mjs convert ${be[@]} >> $log 2>&1 ;;
+    ranuts-document-0.0.9)  # lanes_ranuts_document.md: its embed API's PDF export (OnlyOffice x2t in Chromium), image by digest
+      ver="ranuts/document 0.0.9 (ghcr image sha256:fd71a0a4; OnlyOffice 2.5.565.0)"
+      uv run python $E/lanes_ranuts_document.py convert >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \

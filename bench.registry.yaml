@@ -366,6 +366,14 @@ tools:
     configuration: npm-2.42.1-best-effort
     converter_tools: [docx-editor-2.42.1-best-effort]
     url: https://github.com/eigenpal/docx-editor
+  - id: ranuts-document-0.0.9
+    vendor: ranuts
+    display: "ranuts/document 0.0.9 (browser, OnlyOffice)"
+    role: editor
+    engine: "OnlyOffice x2t (WASM)"
+    configuration: ghcr-sha256-fd71a0a4
+    converter_tools: [ranuts-document-0.0.9]
+    url: https://github.com/ranuts/document
   # ---- redline generators (author-affiliated) ----
   - id: jubarte-lossless
     vendor: jubarte
