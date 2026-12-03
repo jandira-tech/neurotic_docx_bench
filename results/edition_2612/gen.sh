@@ -115,6 +115,8 @@ for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(
   python-redlines-3.0.0-ooxmlpowertools)  # PyPI python-redlines[ooxmlpowertools] 3.0.0: Open-XML-PowerTools' WmlComparer
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 6 --timeout 300 -- $E/bin/python-redlines-3.0.0/bin/python -P \
       $E/python_redlines_one.py ooxmlpowertools @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
+  superdoc-rust-2.34.0)  # crates.io superdoc-sdk 2.34.0 (lanes_superdoc_rust.md): the same diff flow, 2 long-lived clients
+    $E/bin/superdoc-rust-2.34.0/run.sh >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?

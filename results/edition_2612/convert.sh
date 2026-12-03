@@ -79,6 +79,11 @@ if (( ${external:-0} )); then
       # a web editor in Chromium printing its laid-out pages (editors/README.md); the runner resumes
       ver="$lane (browser editor, editors/README.md)"
       [[ $lane == *-default ]] || uv run python $E/editors/run_editor_lane.py $lane >> $log 2>&1 ;;
+    moalhaddar-docx-to-pdf-b532f3a|docx2pdf-converter-2.1.1)
+      # lanes_docx2pdf_tools.md: moalhaddar/docx-to-pdf (LibreOffice 7.4.7 in its pinned image), npm docx2pdf-converter
+      [[ $lane == moalhaddar* ]] && ver="moalhaddar/docx-to-pdf b532f3a (image sha256:279d0b47, LibreOffice 7.4.7)" \
+        || ver="docx2pdf-converter 2.1.1 (npm; macOS path: textutil)"
+      uv run python $E/lanes_docx2pdf_tools.py run $lane >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \

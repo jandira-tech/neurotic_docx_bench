@@ -37,6 +37,7 @@ LABELS = {
     'folio-0.89.0': 'folio-core 0.89.0 (strict; set redline_1000)',
     'folio-0.89.0-emit': 'folio-core 0.89.0 (onUnverified emit; set redline_1000)',
     'superdoc-2.34.0': 'superdoc-sdk 2.34.0 (PyPI; set redline_1000)',
+    'superdoc-rust-2.34.0': 'superdoc-sdk 2.34.0 (crates.io, Rust; set redline_1000)',
     'superdoc-node-2.34.0': '@superdoc/sdk 2.34.0 (npm; set redline_1000)',
     'stemma-0.9.0': 'stemma 0.9.0 (set redline_1000)',
     'safe-docx-0.26.1': 'safe-docx 0.26.1 (npm @usejunior/docx-compare; set redline_1000)',
