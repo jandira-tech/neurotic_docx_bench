@@ -212,8 +212,8 @@ importers:
         specifier: ^1.0.2
         version: 1.0.2
       docxodus:
-        specifier: 15.0.0
-        version: 15.0.0(react@19.3.1)
+        specifier: 17.1.0
+        version: 17.1.0(react@19.3.1)
       es-toolkit:
         specifier: ^1.52.0
         version: 1.52.0
@@ -329,7 +329,7 @@ importers:
         version: 2.1.0(esbuild@0.28.2)(rollup@4.64.12)(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       vitest:
         specifier: 5.0.5
-        version: 5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: 5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(happy-dom@21.0.4)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       wrangler:
         specifier: 4.151.3
         version: 4.151.3(@cloudflare/workers-types@5.20261022.1)(@types/node@26.6.5)
@@ -352,8 +352,8 @@ importers:
   src/neurotic_docx_bench/utils/docxodus:
     dependencies:
       docxodus:
-        specifier: 15.0.0
-        version: 15.0.0(react@19.3.1)
+        specifier: 17.1.0
+        version: 17.1.0(react@19.3.1)
 
   src/neurotic_docx_bench/utils/folio:
     dependencies:
@@ -3380,8 +3380,8 @@ packages:
   dingbat-to-unicode@1.0.2:
     resolution: {integrity: sha512-R0bRerYzy/EZP6QzD3Hkl6JjUDA1Mnn+pd928w0nWjPzihnbAR6dcjGJGiRyznj5E4S1duEKzWrTqw02DPcdzg==}
 
-  docxodus@15.0.0:
-    resolution: {integrity: sha512-EK89QkDGvFch5wFKgHG/P/dmDChwqcTATEbuNHOn8f9vipeYuB5lgW+fXb01Z3A/gdmly0swqY85nV7Y/cZ8RQ==}
+  docxodus@17.1.0:
+    resolution: {integrity: sha512-+XrDNcC/4mIpNw7oeebeGnzYVgwnNPmeHsyMx0LKQPKjh1Gn45AaFssvjlg8HFFbwXb/prQjrpL0k4884jczTg==}
     peerDependencies:
       react: '>=16.8.0'
     peerDependenciesMeta:
@@ -8643,7 +8643,7 @@ snapshots:
 
   dingbat-to-unicode@1.0.2: {}
 
-  docxodus@15.0.0(react@19.3.1):
+  docxodus@17.1.0(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
@@ -10871,29 +10871,6 @@ snapshots:
       '@types/node': 26.6.5
       '@vitest/coverage-v8': 5.0.5(vitest@5.0.5)
       happy-dom: 21.0.4
-      jsdom: 27.4.0(supports-color@7.2.0)
-    transitivePeerDependencies:
-      - msw
-
-  vitest@5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(jsdom@27.4.0(supports-color@7.2.0))(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)):
-    dependencies:
-      '@types/chai': 5.2.3
-      '@vitest/mocker': 5.0.5(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
-      chai: 6.3.0
-      es-module-lexer: 2.3.2
-      expect-type: 1.4.0
-      magic-string: 1.4.3
-      obug: 3.0.0
-      picomatch: 4.0.7
-      std-env: 4.3.0
-      tinybench: 6.2.2
-      tinyexec: 1.3.1
-      tinyglobby: 0.2.17
-      vite: 8.3.5(@types/node@26.6.5)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
-      why-is-node-running: 3.2.1
-    optionalDependencies:
-      '@types/node': 26.6.5
-      '@vitest/coverage-v8': 5.0.5(vitest@5.0.5)
       jsdom: 27.4.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - msw
