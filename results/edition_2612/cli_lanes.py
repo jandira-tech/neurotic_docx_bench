@@ -15,7 +15,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -78,12 +80,18 @@ def main() -> None:
             cmd = [fill(a).replace('{script}', values.get('script', '')).replace('@SCRIPT@', values.get('script', ''))
                    for a in template]
             t0 = time.perf_counter()
+            # its own process group, so a timeout kills what the tool spawned too (python-redlines
+            # runs a .NET binary that otherwise outlives its wrapper for hours)
+            child = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                     stdin=subprocess.DEVNULL, start_new_session=True)
             try:
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=opts.timeout,
-                                      stdin=subprocess.DEVNULL)
+                out, err = child.communicate(timeout=opts.timeout)
             except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.communicate()
                 failures.append({'doc': doc, 'stage': 'generate', 'error': f'timeout after {opts.timeout:.0f} s'})
                 return
+            proc = subprocess.CompletedProcess(cmd, child.returncode, out, err)
             seconds = time.perf_counter() - t0
             if proc.returncode != 0 or not part.is_file() or part.stat().st_size == 0:
                 msg = (proc.stderr or proc.stdout or '').strip().splitlines()
