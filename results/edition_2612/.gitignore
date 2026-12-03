@@ -5,3 +5,4 @@ editors/*/node_modules/
 editors/*/dist/
 editors/logs/
 editors/*/public/docxodus/
+canary/out/

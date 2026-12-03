@@ -29,6 +29,11 @@ while true; do
     echo "$(date -u +%FT%TZ) Word does not answer Apple events (an Automation prompt pending?); waiting"
     sleep 300
   done
+  # Word must draw revisions as it drew the oracle (inline, no balloons): checked before every lane
+  if ! $E/word_canary.sh >> $E/logs/word_queue.log 2>&1; then
+    echo "$(date -u +%FT%TZ) Word's revisions display is not the oracle's; queue stopped (see word_canary.sh)"
+    touch $E/word_queue.stop; exit 3
+  fi
   case $lane in
     accept:*|reject:*)  # a track: Word accepts / rejects every change of the lane's staged redlines (tracks.py)
       t=${lane%%:*}; l=${lane#*:}; [[ $t == accept ]] && track=accepted || track=rejected
