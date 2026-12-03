@@ -84,6 +84,11 @@ if (( ${external:-0} )); then
       [[ $lane == moalhaddar* ]] && ver="moalhaddar/docx-to-pdf b532f3a (image sha256:279d0b47, LibreOffice 7.4.7)" \
         || ver="docx2pdf-converter 2.1.1 (npm; macOS path: textutil)"
       uv run python $E/lanes_docx2pdf_tools.py run $lane >> $log 2>&1 ;;
+    docx-editor-2.42.1|docx-editor-2.42.1-best-effort)
+      # lanes_docx_editor.md: @docx-editor.dev/docx-to-pdf 2.42.1 exportPdf (defaults: strict; -best-effort unranked)
+      [[ $lane == *best-effort ]] && { ver="@docx-editor.dev/docx-to-pdf 2.42.1 (fidelityPolicy best-effort)"; be=(--best-effort); } \
+        || { ver="@docx-editor.dev/docx-to-pdf 2.42.1 (defaults: strict)"; be=(); }
+      node $E/lanes_docx_editor.mjs convert ${be[@]} >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \

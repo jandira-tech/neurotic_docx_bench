@@ -350,6 +350,22 @@ tools:
     configuration: npm-2.1.1
     converter_tools: [docx2pdf-converter-2.1.1]
     url: https://github.com/Bansnetsajak007/docx2pdf-converter
+  - id: docx-editor-2.42.1
+    vendor: docx-editor
+    display: "docx-editor 2.42.1 (exportPdf, strict default)"
+    role: converter
+    engine: "@docx-editor.dev/docx-to-pdf"
+    configuration: npm-2.42.1-strict
+    converter_tools: [docx-editor-2.42.1]
+    url: https://github.com/eigenpal/docx-editor
+  - id: docx-editor-2.42.1-best-effort
+    vendor: docx-editor
+    display: "docx-editor 2.42.1 (exportPdf, best-effort)"
+    role: converter
+    engine: "@docx-editor.dev/docx-to-pdf"
+    configuration: npm-2.42.1-best-effort
+    converter_tools: [docx-editor-2.42.1-best-effort]
+    url: https://github.com/eigenpal/docx-editor
   # ---- redline generators (author-affiliated) ----
   - id: jubarte-lossless
     vendor: jubarte
