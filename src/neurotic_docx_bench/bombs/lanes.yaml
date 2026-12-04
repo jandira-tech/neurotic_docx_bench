@@ -133,36 +133,106 @@
   tool: "Stirling-PDF"
   package: "Stirling-PDF 3.5.0 (Docker, fat; Stirling Office Convert 0.5.0)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "stirlingtools/stirling-pdf:3.5.0-fat"
+    env: {SECURITY_ENABLELOGIN: "false", PROCESSEXECUTOR_TIMEOUTMINUTES_OFFICECONVERTTIMEOUTMINUTES: "5"}
+    port: 8080
+    ready: ["/api/v1/info/status"]
+    request: |
+      code=$(curl -sS -o "$B" -w '%{http_code}' -F "fileInput=@$IN" "$U/api/v1/convert/file/pdf")
+      printf %s "$code" > "$S"
 - lane: "convertx-0.20.0"
   track: "convert"
   tool: "ConvertX"
   package: "ConvertX 0.20.0 (Docker)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "c4illin/convertx:v0.20.0"
+    env: {ALLOW_UNAUTHENTICATED: "true", HTTP_ALLOWED: "true"}
+    port: 3000
+    ready: ["/healthcheck"]
+    request: |
+      c=/tmp/cookies
+      curl -sS -c $c -b $c -o /dev/null "$U/"
+      job=$(awk '$6=="jobId"{print $7}' $c)
+      [ -n "$job" ] || { echo "convertx: no job cookie" >&2; exit 2; }
+      code=$(curl -sS -c $c -b $c -o "$B" -w '%{http_code}' -F "file=@$IN" "$U/upload")
+      case $code in 2??) ;; *) printf %s "$code" > "$S"; exit 0;; esac
+      code=$(curl -sS -c $c -b $c -o "$B" -w '%{http_code}' --data-urlencode "convert_to=pdf,libreoffice" \
+        --data-urlencode 'file_names=["document.docx"]' "$U/convert")
+      case $code in 302) ;; 2??) printf %s "$code" > "$S"; echo "convertx: /convert answered $code, not 302" >&2; exit 3;;
+        *) printf %s "$code" > "$S"; exit 0;; esac
+      while :; do
+        curl -sS -c $c -b $c -X POST "$U/progress/$job" > /tmp/p.html
+        grep -q '<td[^>]*>document.pdf</td>' /tmp/p.html && break
+        sleep 0.3
+      done
+      status=$(grep -o '<td>[^<]*</td>' /tmp/p.html | head -1 | sed 's/<[^>]*>//g')
+      if [ "$status" != Done ]; then
+        cp /tmp/p.html "$B"; printf 200 > "$S"; echo "convertx status: $status" >&2; exit 3
+      fi
+      href=$(grep -o 'href="[^"]*/download/[^"]*"' /tmp/p.html | head -1 | sed 's/^href="//; s/"$//')
+      code=$(curl -sS -c $c -b $c -o "$B" -w '%{http_code}' "$U$href")
+      printf %s "$code" > "$S"
 - lane: "carbone-5.18.0"
   track: "convert"
   tool: "Carbone"
   package: "Carbone 5.18.0 CE (Docker, LibreOffice)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "carbone/carbone-ee:full-5.18.0-L26.2-O9.0-C156"
+    env: {CARBONE_MAX_GENERATION_TIME: "300000"}
+    port: 4000
+    ready: ["/status"]
+    client_env: {CONV: "L"}
+    request: |
+      { printf '{"data":{},"convertTo":"pdf","converter":"%s","template":"data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,' "$CONV"
+        base64 -w0 "$IN"; printf '"}'; } > /out/.request.json
+      code=$(curl -sS -o "$B" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @/out/.request.json "$U/render/template?download=true")
+      printf %s "$code" > "$S"
+      case $code in 2??) tr -d ' ' < "$B" | head -c 4096 | grep -q '"success":false' && exit 3;; esac
+      exit 0
 - lane: "carbone-5.18.0-ice"
   track: "convert"
   tool: "Carbone"
   package: "Carbone 5.18.0 CE (Docker, Carbone ICE)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "carbone/carbone-ee:full-5.18.0-L26.2-O9.0-C156"
+    env: {CARBONE_MAX_GENERATION_TIME: "300000"}
+    port: 4000
+    ready: ["/status"]
+    client_env: {CONV: "I"}
+    request: |
+      { printf '{"data":{},"convertTo":"pdf","converter":"%s","template":"data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,' "$CONV"
+        base64 -w0 "$IN"; printf '"}'; } > /out/.request.json
+      code=$(curl -sS -o "$B" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @/out/.request.json "$U/render/template?download=true")
+      printf %s "$code" > "$S"
+      case $code in 2??) tr -d ' ' < "$B" | head -c 4096 | grep -q '"success":false' && exit 3;; esac
+      exit 0
 - lane: "carbone-5.18.0-onlyoffice"
   track: "convert"
   tool: "Carbone"
   package: "Carbone 5.18.0 CE (Docker, OnlyOffice 9.0)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "carbone/carbone-ee:full-5.18.0-L26.2-O9.0-C156"
+    env: {CARBONE_MAX_GENERATION_TIME: "300000"}
+    port: 4000
+    ready: ["/status"]
+    client_env: {CONV: "O"}
+    request: |
+      { printf '{"data":{},"convertTo":"pdf","converter":"%s","template":"data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,' "$CONV"
+        base64 -w0 "$IN"; printf '"}'; } > /out/.request.json
+      code=$(curl -sS -o "$B" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @/out/.request.json "$U/render/template?download=true")
+      printf %s "$code" > "$S"
+      case $code in 2??) tr -d ' ' < "$B" | head -c 4096 | grep -q '"success":false' && exit 3;; esac
+      exit 0
 - lane: "jodconverter-5.1.1"
   track: "convert"
   tool: "jodconverter"
@@ -177,7 +247,7 @@
   package: "HRConvert2 4.3.1 (Docker)"
   runtime: "docker"
   isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  unavailable: "Not approved by the owner for this track (the edition needs seccomp=unconfined and systempaths=unconfined for its bwrap sandbox)."
 - lane: "ibisoffice-0.8.10"
   track: "convert"
   tool: "ibisOffice"
@@ -219,15 +289,34 @@
   tool: "gotenberg"
   package: "gotenberg 9.11.1 (Docker)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "gotenberg/gotenberg:9.11.1"
+    command: ["gotenberg", "--api-timeout=300s"]
+    port: 3000
+    ready: ["/health"]
+    hardened: true
+    request: |
+      code=$(curl -sS -o "$B" -w '%{http_code}' -F "files=@$IN" "$U/forms/libreoffice/convert")
+      printf %s "$code" > "$S"
 - lane: "moalhaddar-docx-to-pdf-b532f3a"
   track: "convert"
   tool: "moalhaddar/docx-to-pdf"
   package: "docx-to-pdf b532f3a (Docker)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "moalhaddar/docx-to-pdf@sha256:279d0b47c4b3189c634e104907481b8dd57be067333404ffdbb793e8c8570ca9"
+    platform: "linux/amd64"
+    env: {pool.size: "4"}
+    port: 8080
+    ready: ["/health"]
+    hardened: true
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=2g,mode=1777"]
+    request: |
+      code=$(curl -sS -o "$B" -w '%{http_code}' -F "document=@$IN" "$U/pdf")
+      printf %s "$code" > "$S"
 - lane: "docx2pdf-converter-2.1.1-linux"
   track: "convert"
   tool: "docx2pdf-converter"
@@ -371,8 +460,9 @@
   tool: "ranuts/document"
   package: "ranuts/document 0.0.9 (browser, OnlyOffice x2t in WASM)"
   runtime: "browser"
-  isolation: "docker"
-  unavailable: "Edition adapter starts a shared browser service container."
+  isolation: "host"
+  argv: ["{python}","{local}/ranuts_one.py","{edition}/lanes_ranuts_document.py","{base}","{out}","/Users/arthrod/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"]
+  loopback: true
 - lane: "doc-ops-mcp-0.3.8"
   track: "convert"
   tool: "doc-ops-mcp"
@@ -797,19 +887,64 @@
   tool: "ONLYOFFICE Docs"
   package: "ONLYOFFICE Docs Community 10.0.0.1 (Docker, Conversion API)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "onlyoffice/documentserver:10.0.0.1"
+    env: {JWT_ENABLED: "false", ALLOW_PRIVATE_IP_ADDRESS: "true"}
+    port: 80
+    boot_s: 360
+    mount_input: true
+    exec_detached: [["python3", "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "/input"]]
+    ready: ["/healthcheck", "http://127.0.0.1:8765/document.docx"]
+    request: |
+      key=$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')
+      code=$(curl -sS -o "$B" -w '%{http_code}' -H 'Content-Type: application/json' -H 'Accept: application/json' \
+        --data-binary "{\"async\":false,\"filetype\":\"docx\",\"key\":\"$key\",\"outputtype\":\"pdf\",\"title\":\"document.docx\",\"url\":\"http://127.0.0.1:8765/document.docx\"}" \
+        "$U/converter")
+      printf %s "$code" > "$S"
+      case $code in 2??) ;; *) exit 0;; esac
+      reply=$(tr -d '\n' < "$B")
+      url=$(printf %s "$reply" | grep -o '"fileUrl" *: *"[^"]*"' | head -1 | sed 's/^"fileUrl" *: *"//; s/"$//')
+      if [ -z "$url" ] || ! printf %s "$reply" | grep -q '"endConvert" *: *true'; then exit 3; fi
+      code=$(curl -sS -o "$B" -w '%{http_code}' "$url")
+      printf %s "$code" > "$S"
 - lane: "euro-office-9.3.8"
   track: "convert"
   tool: "Euro-Office"
   package: "Euro-Office DocumentServer 9.3.8 (Docker, Conversion API; ONLYOFFICE fork)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "ghcr.io/euro-office/documentserver@sha256:0f19cb676d48f85b826e199ac9e773ea12130f7d32bfc9a45e86aea320441b8a"
+    env: {JWT_ENABLED: "false", ALLOW_PRIVATE_IP_ADDRESS: "true"}
+    port: 80
+    boot_s: 360
+    mount_input: true
+    exec_detached: [["python3", "-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "/input"]]
+    ready: ["/healthcheck", "http://127.0.0.1:8765/document.docx"]
+    request: |
+      key=$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')
+      code=$(curl -sS -o "$B" -w '%{http_code}' -H 'Content-Type: application/json' -H 'Accept: application/json' \
+        --data-binary "{\"async\":false,\"filetype\":\"docx\",\"key\":\"$key\",\"outputtype\":\"pdf\",\"title\":\"document.docx\",\"url\":\"http://127.0.0.1:8765/document.docx\"}" \
+        "$U/converter")
+      printf %s "$code" > "$S"
+      case $code in 2??) ;; *) exit 0;; esac
+      reply=$(tr -d '\n' < "$B")
+      url=$(printf %s "$reply" | grep -o '"fileUrl" *: *"[^"]*"' | head -1 | sed 's/^"fileUrl" *: *"//; s/"$//')
+      if [ -z "$url" ] || ! printf %s "$reply" | grep -q '"endConvert" *: *true'; then exit 3; fi
+      code=$(curl -sS -o "$B" -w '%{http_code}' "$url")
+      printf %s "$code" > "$S"
 - lane: "collabora-code-26.04.6.2"
   track: "convert"
   tool: "Collabora Online"
   package: "Collabora Online CODE 26.04.6.2 (Docker, convert-to API; LibreOffice-based)"
   runtime: "docker"
-  isolation: "docker"
-  unavailable: "Edition service uses a shared container. Disposable service adapter pending."
+  isolation: "service"
+  service:
+    image: "collabora/code@sha256:a2f5d4e88addd46033d8440f7a13b82f7e6fe444bf8c6b5a3eadc789f0b5342b"
+    env: {extra_params: "--o:ssl.enable=false"}
+    port: 9980
+    ready: ["/hosting/discovery"]
+    request: |
+      code=$(curl -sS -o "$B" -w '%{http_code}' -F "data=@$IN" "$U/cool/convert-to/pdf")
+      printf %s "$code" > "$S"

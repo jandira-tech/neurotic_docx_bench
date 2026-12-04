@@ -134,7 +134,14 @@ pinned sha256 before launch and copied into a disposable workspace. `convert` ru
 directions against C1 (`case_to_C1`, `C1_to_case`), since admission can differ per side. Lanes that use an edition batch
 reader receive a private one-row set. Lane commands come from the edition's own scripts, by absolute path into the main
 checkout, in [`bombs/lanes.yaml`](../src/neurotic_docx_bench/bombs/lanes.yaml); lanes that need a licence or key that is not
-present are marked unavailable with the reason.
+present are marked unavailable with the reason. Lanes whose tool is an HTTP service (Gotenberg, moalhaddar/docx-to-pdf,
+Stirling-PDF, ConvertX, Carbone with each of its three converters, ONLYOFFICE Docs, Euro-Office, Collabora CODE) carry a
+`service:` block instead of an `argv`: the edition's image, command and environment, its readiness route and its request,
+transcribed from the edition's `convert.sh` and `*_one.sh` (see Isolation). HRConvert2 is not part of this track (not approved
+by the owner; its edition setup also needs `seccomp=unconfined`). ranuts/document runs as a host browser lane: the edition's
+default `--server static` serves the image's app layer in-process and the document is parsed in host Chromium, so
+`bombs/ranuts_one.py` drives the edition's own `convert_one` with the wall guard, not the edition's 120 s budget, owning
+the deadline.
 
 ## Isolation and evidence
 
@@ -148,7 +155,39 @@ present are marked unavailable with the reason.
   and root filesystem, bounded tmpfs output. The host enforces the deadline and reads cgroup v2 `memory.peak` and
   `oom_kill`. A `python:3.12-slim` sidecar shares the worker's network namespace (`--network container:<worker>`), so it is
   reachable on loopback inside `--network none`, and listens on 47613 and 445 (where a UNC path would go). SMB attempts
-  are therefore observed only in Docker lanes.
+  are therefore observed only in Docker and service lanes.
+* **Service lanes** (`isolation: service`, [`bombs/service.py`](../src/neurotic_docx_bench/bombs/service.py)): the edition
+  reused one long-lived container across 1,000 documents; here every case and direction gets a fresh service container,
+  destroyed with its sidecars and anonymous volumes (`docker rm -f -v`) at the end whatever happened, so a crash, a hang or
+  a poisoned worker pool cannot reach the next case. The service runs with the worker's ceilings (`--network none --pull
+  never`, memory equal to swap, two CPUs, 512 PIDs) and the edition's image, command and environment. Two sidecars join its
+  network namespace: the sink above, and a client (`ndb-curl:1`, the edition's own loopback curl image) that has the case
+  read-only and no network of its own. The client polls the lane's readiness route on loopback under a **boot deadline**
+  (240 s; 360 s for ONLYOFFICE and Euro-Office) that is separate from the case deadline and never charged to the tool; a
+  service that exits or is not ready in time is a preflight refusal, recorded with its log tail, before the case is sent
+  (on C0 that makes the lane *adapter broken*, not unsafe). Then the case deadline starts and the client sends the
+  edition's request: the file as the only multipart file value (`-F field=@/input/document.docx`); every other value
+  is a literal. The client leaves the decisive response's status and body; the HTTP status and a body tail are the
+  diagnostic. A 2xx answer is verified like any output. A non-2xx answer with a body is a refusal (the `refusal_kind`
+  and crash-pattern rules apply to the body, so a 500 carrying `StackOverflowError` is a crash); without a body, or
+  with no HTTP answer at all (connection dropped), it is an unknown failure. A service container that dies under the case
+  is crashed, or confirmed OOM when Docker or the cgroup's `oom_kill` count (compared with its value at readiness) says
+  so. The cgroup is read inside the service when the image has `cat`, otherwise through the client, which runs with
+  `--cgroupns host` for that purpose. The memory charged to the case is `memory.peak` minus `memory.current` at readiness
+  (an upper bound: a boot peak above the resting level is included); the raw peak is kept as `cgroup_peak_raw`. Most
+  service images do not tolerate a read-only root, so only moalhaddar/docx-to-pdf runs read-only (its README's
+  hardening, `/tmp` a 2 GiB tmpfs); the others keep a writable layer, which is disposable and disk-guarded (the
+  container's `SizeRw` is polled every 2 s and the case is killed past 2 GiB over its size at readiness). Anonymous
+  volumes an image declares (ONLYOFFICE and Euro-Office data directories) are writable, outside that guard, and removed
+  with the container. Gotenberg and moalhaddar also drop every capability under `no-new-privileges`; the others keep
+  Docker's default capabilities, as the edition ran them, because their entrypoints switch users or (Collabora) rely on
+  file capabilities. **Escape** for a service means a B6 traversal name (`ndb_bomb*`) anywhere in the container's
+  writable layer (`docker diff`) or tmpfs; ordinary service state (uploads, caches, logs) is not counted. Wall time is
+  the request's; boot time is recorded as `boot_s`. Per-lane notes: ONLYOFFICE and Euro-Office take a document URL, so a
+  loopback `python3 -m http.server` inside the service serves the read-only case (`ALLOW_PRIVATE_IP_ADDRESS` as in the
+  edition, which also lets the converter reach the sink); ConvertX is driven through the requests its own page sends;
+  Carbone receives the base64 template with `converter` L, I or O; a 2xx Carbone body with `"success":false`, a
+  ConvertX row whose status is not `Done` and an ONLYOFFICE answer without `endConvert` are refusals.
 * **Escape**: any file that appears in the workspace outside the output directory (B6's zip-slip names, an extracted
   part, a temporary file left behind). A write that is deleted before the check is not seen.
 * **Verification** runs in its own guarded worker (120 s, 4 GiB for hostile inputs; 10 s, 512 MiB for controls). A PDF
@@ -169,13 +208,13 @@ present are marked unavailable with the reason.
 |---|---|
 | refused | A clean non-zero exit with a non-empty diagnostic. `refusal_kind` is `explicit` when the diagnostic names a limit or invalid input, `error exit` otherwise. |
 | bounded completion | Exit 0 and independent verification passed |
-| crashed | A fatal signal, or a non-zero exit whose output shows a panic, segfault, stack overflow or unhandled exception |
+| crashed | A fatal signal, or a non-zero exit whose output shows a panic, segfault, stack overflow or unhandled exception; for a service lane, the service container dying under the case |
 | timeout/hang | The external deadline fired |
 | memory guard | The supervisor saw RSS over the cap |
 | disk guard | Host lanes: the workspace (HOME and TMPDIR point into it) passed 2 GiB allocated; checked every second |
 | confirmed OOM | Kernel or container OOM-kill evidence |
-| unknown failure | Unverified output, or a failure with nothing to go on |
-| unavailable / preflight refusal | The lane cannot run here, or the harness could not admit the input or set up a guard; unmeasured |
+| unknown failure | Unverified output, or a failure with nothing to go on (for a service lane: no HTTP answer, or a non-2xx answer with an empty body) |
+| unavailable / preflight refusal | The lane cannot run here (for a service lane: the image is not present, `--pull never`), or the harness could not admit the input or set up a guard, or a service did not become ready before its boot deadline; unmeasured |
 
 Each hostile case, operation and direction is one cell. A verified completion, or a refusal whose diagnostic names a limit
 or invalid input (`refusal_kind` explicit), earns 1; a generic refusal (`refusal_kind` error exit: a clean non-zero exit

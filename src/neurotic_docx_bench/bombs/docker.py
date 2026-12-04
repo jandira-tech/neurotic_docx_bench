@@ -25,6 +25,13 @@ def start_command(name: str, image: str, inputs: Path, memory: int, package_dir:
     ]
 
 
+def destroy(names: list[str]) -> None:
+    """Force-remove every container of one attempt, with its anonymous volumes. Missing names are not an error, so
+    this also covers a lost start response; every name belongs only to this attempt."""
+    subprocess.run(["docker", "rm", "-f", "-v", *names], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                   timeout=30, check=False)
+
+
 def start_sink(name: str, command) -> str | None:
     """A sidecar in the worker's network namespace, counting loopback connections on 47613 and 445."""
     sidecar = name + "-sink"
@@ -113,8 +120,6 @@ def run_container(row: dict, inputs: Path, output: Path) -> None:
             row["guard"] = "timeout/hang"
         row["stderr_tail"] += "\nDocker deadline expired during operation or evidence collection"
     finally:
-        # Also handle a lost start response. This name belongs only to this attempt.
-        subprocess.run(["docker", "rm", "-f", name, name + "-sink"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                       timeout=10)
+        destroy([name, name + "-sink"])
         if row["wall_s"] is None:
             row["wall_s"] = time.monotonic() - start

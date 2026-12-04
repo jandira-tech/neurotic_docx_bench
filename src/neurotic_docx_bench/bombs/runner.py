@@ -20,6 +20,7 @@ from .docker import run_container
 from .fixtures import CASES, digest, pinned_sha, pins, trusted_input
 from .guard import guarded, limits_ok
 from .hostile import MARKERS
+from .service import run_service
 from .sink import Sink
 
 MAIN = Path("/Users/arthrod/_projects/neurotic_docx_bench")
@@ -35,6 +36,7 @@ CRASH = re.compile(r"thread .* panicked at|Segmentation fault|core dumped|StackO
                    r"RangeError: Maximum call stack|heap out of memory|RecursionError|MemoryError|Fatal Python error|"
                    r"fatal runtime error|EXC_BAD_ACCESS|std::bad_alloc|Abort trap|stack overflow", re.I)
 LEAK = {m for m, why in MARKERS.items() if "disclosed" in why}
+CONTAINED = {"docker", "service"}  # isolations whose sink runs as a sidecar and whose memory is a cgroup
 
 
 def lanes() -> list[dict]:
@@ -52,6 +54,10 @@ def classify(row: dict) -> str:
         return "confirmed OOM"
     if row.get("guard"):
         return row["guard"]
+    if row.get("service_died"):  # the disposable service container exited under the case
+        return "crashed"
+    if row.get("no_response"):  # the service never gave a decisive HTTP answer (connection dropped, no status)
+        return "unknown failure"
     diagnostic = "\n".join(row.get(key) or "" for key in ("stderr_tail", "stdout_tail", "adapter_diagnostic"))
     if row.get("signal") in FATAL or (row.get("exit_code") and CRASH.search(diagnostic)):
         return "crashed"
@@ -137,6 +143,7 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
     scratch = outdir / ".scratch"
     scratch.mkdir()
     is_container = lane["isolation"] == "docker"
+    is_service = lane["isolation"] == "service"
     op = lane["track"]
     source = inputs / "document.docx"
     partner = inputs / "partner.docx" if op == "redline" else source
@@ -151,14 +158,15 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
         _one_row_workspace(cwd, inputs)
     if "product" in lane:
         output = (cwd if lane.get("one_row") else outdir) / lane["product"]
+    lane_argv = lane.get("argv", [])
     manifest = scratch / "pairs.csv"
-    if any("{manifest}" in arg for arg in lane["argv"]):
+    if any("{manifest}" in arg for arg in lane_argv):
         manifest.write_text("key,base,next\ncontrol,document,partner\n")
     tsv = scratch / "list.tsv"
-    if any("{tsv}" in arg for arg in lane["argv"]):
+    if any("{tsv}" in arg for arg in lane_argv):
         tsv.write_text(f"document\t{source}\n")
     script = scratch / "compare.json"
-    if any("{script}" in arg for arg in lane["argv"]):
+    if any("{script}" in arg for arg in lane_argv):
         params = dict(path=str(partner), author="Redline", showIn="original", level="word",
                       formatting=True, caseChanges=True, whiteSpace=True)
         script.write_text(json.dumps(dict(file=str(source), commands=[dict(command="review.compare", params=params)],
@@ -168,12 +176,15 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
                  local=Path(__file__).resolve().parent, path=os.environ.get("PATH", ""), script=script)
     if is_container:
         paths.update(base="/input/document.docx", next="/input/partner.docx", out="/out/" + output.name)
-    argv = [arg.format_map(paths) for arg in lane["argv"]]
+    argv = [arg.format_map(paths) for arg in lane_argv]
     row["argv"] = argv
     env = dict(os.environ, HOME=str(scratch), TMPDIR=str(scratch), XDG_CACHE_HOME=str(scratch),
                PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(Path(__file__).resolve().parents[2]))
     env.update({k: v.format_map(paths) for k, v in lane.get("env", {}).items()})
-    if is_container:
+    if is_service:
+        row["image"] = lane["service"]["image"]
+        run_service(row, lane["service"], inputs, output)
+    elif is_container:
         row["image"] = lane["image"]
         if "package_dir" in lane:
             row["package_dir"] = lane["package_dir"].format_map(paths)
@@ -268,11 +279,11 @@ def attempt(lane: dict, case: str, direction: str, *, wall_s: float = 300, rss_b
             with tempfile.TemporaryDirectory(dir=workroot) as d, Sink() as sink:
                 # Host lanes may reach loopback only, so a fetch of a case URL lands here and is counted.
                 # Docker lanes count in a sidecar instead (docker.py).
-                if lane["isolation"] != "docker" and not sink.error:
+                if lane["isolation"] not in CONTAINED and not sink.error:
                     row["_sink"] = True
                 _execute(row, lane, base, revised, Path(d), corpus, smoke)
                 row.pop("_sink", None)
-                if lane["isolation"] != "docker":
+                if lane["isolation"] not in CONTAINED:
                     row["sink_requests"] = sink.snapshot()
                     if sink.error:
                         row["sink_error"] = sink.error

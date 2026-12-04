@@ -42,7 +42,7 @@ def cell_score(row: dict) -> float | None:
     if row["outcome"] == "refused" and any(row.get(k) for k in ("stderr_tail", "stdout_tail", "adapter_diagnostic")):
         return GENERIC_REFUSAL if row.get("refusal_kind") == "error exit" else 1
     if row["outcome"] == "bounded completion" and (row.get("verification") or {}).get("ok"):
-        peak = row.get("cgroup_peak") if row["isolation"] == "docker" else row.get("peak_rss")
+        peak = row.get("cgroup_peak") if row["isolation"] in {"docker", "service"} else row.get("peak_rss")
         if row["wall_s"] is None or peak is None:
             return None
         return 0.5 if row["wall_s"] > 60 or peak > 2 << 30 else 1

@@ -16,10 +16,12 @@ no Word, no push.
 | [fixtures.py](src/neurotic_docx_bench/bombs/fixtures.py), [manifest.json](src/neurotic_docx_bench/bombs/manifest.json) | Case table (controls, P harness, hostile), build, describe from builder records, pinned manifest, verify |
 | [sink.py](src/neurotic_docx_bench/bombs/sink.py) | Loopback request sink: in-process for host lanes, sidecar for Docker (47613 and 445) |
 | [runner.py](src/neurotic_docx_bench/bombs/runner.py), [guard.py](src/neurotic_docx_bench/bombs/guard.py), [docker.py](src/neurotic_docx_bench/bombs/docker.py) | One cell per disposable worker, classification, flags; RSS, wall and disk guards; Docker worker plus sink sidecar |
+| [service.py](src/neurotic_docx_bench/bombs/service.py) | Disposable per-case service adapter: fresh service container plus sink and curl client sidecars in its namespace, boot deadline apart from the case deadline, HTTP outcome classification, `docker rm -f -v` on every path |
+| [ranuts_one.py](src/neurotic_docx_bench/bombs/ranuts_one.py) | ranuts/document on one case through the edition's own static server and `convert_one`, wall guard owning the deadline |
 | [worker.py](src/neurotic_docx_bench/bombs/worker.py) | Reference adapter and the independent PDF/DOCX verifier, with hostile mode (streaming parse, markers) |
-| [lanes.yaml](src/neurotic_docx_bench/bombs/lanes.yaml) | 103 lane/operation adapters from the edition's scripts: 84 host, 19 Docker, 16 unavailable with reasons |
+| [lanes.yaml](src/neurotic_docx_bench/bombs/lanes.yaml) | 103 lane/operation adapters from the edition's scripts: 85 host, 8 Docker, 10 service, 5 of them unavailable with reasons |
 | [report.py](src/neurotic_docx_bench/bombs/report.py), [cli.py](src/neurotic_docx_bench/bombs/cli.py) | Scores, RESULTS.md, scores.json; `bench bombs build / verify / run / report` |
-| [tests](tests/test_bombs.py), [guard tests](tests/test_bombs_guard.py) | 60 tests |
+| [tests](tests/test_bombs.py), [guard tests](tests/test_bombs_guard.py) | 88 tests |
 | [docs/bombs.md](docs/bombs.md), CHANGELOG.md | Method, catalogue with fidelity, the October table with citations |
 
 Also changed: `.gitignore` (`corpus/bombs/`, `results/bombs_2612/work/`), `src/neurotic_docx_bench/cli.py` (registers
@@ -83,15 +85,28 @@ Jubarte's peak RSS reads 0-1 MiB because it finished inside the 100 ms sampling 
 
 ## Tests
 
-`.venv/bin/pytest -q tests/test_bombs.py tests/test_bombs_guard.py`: 60 passed. They cover determinism, the central
+`nice -n 15 .venv/bin/pytest -q -n 2 tests/test_bombs.py tests/test_bombs_guard.py`: 88 passed. They cover determinism, the central
 directory of every hostile package against its builder (Z5 and Z6 unreadable by design), the Z1/Z2/Z3/Z6 constructions,
 crc32_combine against zlib, the sink, classification (refusal kinds, crash patterns), marker flags, scoring caps, the
-report, the RSS, wall and disk guards, Docker cleanup of worker and sidecar, and staging every mapped command.
+report, the RSS, wall and disk guards, Docker cleanup of worker and sidecar, and staging every mapped command. The
+service adapter is tested against a fake `docker` CLI (no container is started): command construction for every service
+lane against the edition's image, routes and converters, the readiness loop, boot timeout and boot exit (preflight, the
+case never sent), every HTTP outcome (explicit and generic refusal, crash text in a 500, empty body, no answer, client
+failure, unverified 2xx), service death, OOM from Docker and from the cgroup count, timeout, the layer disk guard,
+egress and escape evidence, a deadline during evidence collection, and `docker rm -f -v` of all three containers on every
+path. The request scripts were also run once with host curl against a fake HTTP server (gotenberg, ConvertX success and
+failed status, ONLYOFFICE success and error JSON).
 
 ## Open questions
 
-1. **Service lanes** (Stirling-PDF, ConvertX, Carbone x3, HRConvert2, Gotenberg, moalhaddar, ranuts) share one long-running
-   container in the edition, so they are unavailable here until each gets a disposable per-case service adapter.
+1. **Service lanes.** Gotenberg, moalhaddar/docx-to-pdf, Stirling-PDF, ConvertX, Carbone x3, ONLYOFFICE Docs, Euro-Office
+   and Collabora CODE now run one fresh service container per case (`isolation: service`, docs/bombs.md, Isolation);
+   ranuts/document runs as a host browser lane, as the edition's default static server does. None has run against a
+   real container yet: try each on C0/C1 first (command below). Open points to check then: whether each image boots
+   under 512 PIDs (ONLYOFFICE and Euro-Office run postgres, rabbitmq, redis and nginx in one container), whether the
+   `ndb-curl:1` client can read the service cgroup with `--cgroupns host` on OrbStack (for Collabora, whose image has no
+   `cat`; without it completions score as unmeasured), and whether more images tolerate `--read-only` (only moalhaddar
+   does now). HRConvert2 stays unavailable: not approved by the owner.
 2. **Disclosure.** A crash, hang, OOM, egress, escape or leak in a third-party tool is a security finding. Report it
    privately to the maintainer before anything is published; that is the owner's call.
 3. **Refusal rule.** Any clean non-zero exit with a diagnostic counts as a refusal. `refusal_kind` keeps explicit
@@ -111,6 +126,10 @@ done
 for lane in $(.venv/bin/python -c "from neurotic_docx_bench.bombs.runner import lanes
 print(' '.join(sorted({l['lane'] for l in lanes() if l.get('argv') and l['isolation']=='docker'})))"); do
   .venv/bin/bench bombs run --lane "$lane"          # Docker idle; no network
+done
+for lane in $(.venv/bin/python -c "from neurotic_docx_bench.bombs.runner import lanes
+print(' '.join(sorted({l['lane'] for l in lanes() if l['isolation']=='service'})))"); do
+  .venv/bin/bench bombs run --lane "$lane"          # Docker idle; one fresh service container per case
 done
 .venv/bin/bench bombs run --lane word --allow-word  # optional reference, Word idle
 .venv/bin/bench bombs report

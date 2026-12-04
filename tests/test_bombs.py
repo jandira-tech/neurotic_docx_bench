@@ -2,6 +2,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -152,6 +153,9 @@ def test_cli_build_verify_and_tamper(tmp_path, monkeypatch):
     ({"exit_code": 0, "verification": {"ok": False}}, "unknown failure"),
     ({"setup": "unavailable"}, "unavailable"),
     ({"setup": "preflight refusal"}, "preflight refusal"),
+    ({"service_died": True, "exit_code": 1, "stderr_tail": "HTTP 500: invalid"}, "crashed"),
+    ({"no_response": True, "exit_code": 7, "stderr_tail": "curl: (52) Empty reply from server"}, "unknown failure"),
+    ({"service_died": True, "oom_event": True}, "confirmed OOM"),
 ])
 def test_classification(evidence, expected):
     assert runner.classify(evidence) == expected
@@ -243,8 +247,9 @@ def test_lanes_edition_and_docker_flags(tmp_path):
         assert {(r["lane"], r["track"]) for r in json.loads(edition.read_text())} == {
             (r["lane"], r["track"]) for r in entries if r["lane"] not in {"reference", "word"}}
     for lane in entries:
-        assert bool(lane.get("argv")) != bool(lane.get("unavailable"))
-        assert lane["isolation"] in {"host", "docker"}
+        assert sum(map(bool, (lane.get("argv"), lane.get("service"), lane.get("unavailable")))) == 1, lane["lane"]
+        assert lane["isolation"] in {"host", "docker", "service"}
+        assert bool(lane.get("service")) == (lane["isolation"] == "service"), lane["lane"]
     cmd = start_command("example", "local:pin", tmp_path, 12345)
     for flag, expected in [("--network", "none"), ("--pull", "never"), ("--memory", "12345"),
                            ("--memory-swap", "12345"), ("--pids-limit", "512"), ("--cpus", "2")]:
@@ -288,9 +293,15 @@ def test_every_mapped_command_can_stage_a_single_cell(tmp_path, monkeypatch):
         assert "{out}" not in str(row["argv"])
         row.update(setup="preflight refusal", stderr_tail="test intercepted container launch")
 
+    def service(row, spec, inputs, output):
+        assert (inputs / "document.docx").read_bytes() == f.fixture(f.CASES["C0"])
+        assert row["image"] == spec["image"] and output.name == "document.pdf"
+        row.update(setup="preflight refusal", stderr_tail="test intercepted service launch")
+
     monkeypatch.setattr(runner, "run_container", container)
+    monkeypatch.setattr(runner, "run_service", service)
     for lane in runner.lanes():
-        if not lane.get("argv"):
+        if not lane.get("argv") and not lane.get("service"):
             continue
         row = runner.attempt(lane, "C0", runner.directions(lane["track"])[0],
                              corpus=corpus, store=store, allow_word=True)
@@ -367,7 +378,7 @@ def test_disposable_docker_lifecycle_without_daemon(tmp_path, monkeypatch, expir
                wall_s=None, stderr_tail="", exit_code=None, oom_event=None, guard=None)
     docker.run_container(row, tmp_path, tmp_path / "document.pdf")
     name = calls[0][calls[0].index("--name") + 1]
-    assert calls[-1] == ["docker", "rm", "-f", name, name + "-sink"]
+    assert calls[-1] == ["docker", "rm", "-f", "-v", name, name + "-sink"]
     if expired:
         assert runner.classify(row) == "timeout/hang"
     else:
@@ -403,3 +414,280 @@ def test_changed_words_in_reference_redline(tmp_path):
         doc = etree.fromstring(z.read("word/document.xml"))
         assert doc.xpath(".//w:del/w:r/w:delText/text()", namespaces={"w": f.W}) == ["copper"]
         assert doc.xpath(".//w:ins/w:r/w:t/text()", namespaces={"w": f.W}) == ["silver"]
+
+
+# ---------------------------------------------------------------- disposable service adapter (no real containers)
+
+SERVICE_LANES = [lane for lane in runner.lanes() if lane["isolation"] == "service"]
+
+
+class FakeService:
+    """Stands in for the docker CLI. The service boots after `ready_after` readiness polls, then the client's
+    request script 'runs' for `request_polls` polls (None: never ends) and leaves `status`/`body` behind."""
+
+    def __init__(self, *, ready_after=0, status=b"200", body=b"%PDF-1.7 test", client_rc=0, request_polls=1,
+                 launch_rc=0, dies=None, oom_killed=False, kills=(0, 0), layer=(100, 100), diff=b"",
+                 sink=b"", cgroup_in_service=True, boot_exit=False, timeout_on=None):
+        self.__dict__.update(locals())
+        self.calls, self.polls, self.requested, self.layer_reads, self.event_reads = [], 0, False, 0, 0
+
+    def running(self):
+        if self.boot_exit:
+            return False
+        return not (self.requested and self.dies)
+
+    def run(self, argv, **kwargs):
+        self.calls.append(argv)
+        if self.timeout_on and any(self.timeout_on in a for a in argv):
+            raise subprocess.TimeoutExpired(argv, 1)
+        out, rc = b"", 0
+        joined = " ".join(argv)
+        if argv[:3] == ["docker", "run", "-d"]:
+            rc = self.launch_rc if "-sink" not in joined and "-cli" not in joined else 0
+        elif argv[:2] == ["docker", "logs"]:
+            out = (b"booting\n" if "--tail" in argv else b'{"ready": [47613, 445]}\n' + self.sink)
+        elif "{{json .State}}" in argv:
+            out = json.dumps({"Running": self.running(), "OOMKilled": self.oom_killed and self.requested,
+                              "ExitCode": 139 if self.requested and self.dies else 0}).encode()
+        elif "{{.Id}}" in argv:
+            out = b"0123abcd"
+        elif "{{.Image}}" in argv:
+            out = b"sha256:test"
+        elif "{{.SizeRw}}" in argv:
+            out = str(self.layer[min(self.layer_reads, 1)]).encode()
+            self.layer_reads += 1
+        elif argv[:2] == ["docker", "diff"]:
+            out = self.diff
+        elif "%{http_code}" in argv:
+            self.polls += 1
+            out = b"200" if self.polls > self.ready_after else b"000"
+            rc = 0 if self.polls > self.ready_after else 7
+        elif any(a.startswith("/sys/fs/cgroup/") for a in argv) or "cg" in argv:
+            in_service = "cat" in argv and argv[2].startswith("ndb-service-") and "-cli" not in argv[2]
+            if in_service and not self.cgroup_in_service:
+                rc = 1
+            else:
+                file = argv[-1].rsplit("/", 1)[-1]
+                if file == "memory.events":
+                    out = b"low 0\noom_kill %d\n" % self.kills[min(self.event_reads, 1)]
+                    self.event_reads += 1
+                else:
+                    out = {"memory.current": b"1000", "memory.peak": b"5000"}[file]
+        elif "/out/.status" in argv:
+            out, rc = (self.status, 0) if self.status is not None else (b"", 1)
+        elif "/out/.body" in argv:
+            out = self.body
+        elif "/out/.stderr" in argv:
+            out = b"client says no"
+        elif "sh" in argv and any("head -c" in a for a in argv):
+            kwargs["stdout"].write(self.body)
+        return subprocess.CompletedProcess(argv, rc, stdout=out, stderr=b"")
+
+    def popen(self, argv, **kwargs):
+        self.calls.append(argv)
+        self.requested = True
+        fake = self
+
+        class Proc:
+            returncode = None
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def poll(self):
+                if fake.request_polls is not None:
+                    fake.request_polls -= 1
+                    if fake.request_polls < 0:
+                        self.returncode = fake.client_rc
+                return self.returncode
+
+            def kill(self):
+                self.returncode = -9
+
+            def wait(self):
+                return self.returncode
+
+        return Proc()
+
+
+def service_row(wall_s=60):
+    return {"limits": {"wall_s": wall_s, "rss_bytes": 1 << 30}, "argv": [], "wall_s": None, "stderr_tail": "",
+            "stdout_tail": "", "exit_code": None, "signal": None, "oom_event": None, "guard": None, "setup": None,
+            "sink_requests": None, "files_outside_output": None, "verification": None}
+
+
+def run_fake(tmp_path, monkeypatch, fake, spec=None, wall_s=60):
+    from neurotic_docx_bench.bombs import docker, service
+
+    monkeypatch.setattr(service.shutil, "which", lambda _: "/virtual/docker")
+    monkeypatch.setattr(service.subprocess, "run", fake.run)
+    monkeypatch.setattr(docker.subprocess, "run", fake.run)
+    monkeypatch.setattr(service.subprocess, "Popen", fake.popen)
+    for knob in ("POLL_S", "READY_EVERY"):
+        monkeypatch.setattr(service, knob, 0.001)
+    monkeypatch.setattr(service, "STATE_EVERY", 0.0)
+    monkeypatch.setattr(docker.time, "sleep", lambda _: None)
+    spec = spec or next(lane for lane in SERVICE_LANES if lane["lane"] == "gotenberg-9.11.1")["service"]
+    row = service_row(wall_s)
+    output = tmp_path / "document.pdf"
+    service.run_service(row, spec, tmp_path, output)
+    name = fake.calls[0][fake.calls[0].index("--name") + 1] if fake.calls else None
+    if name:
+        assert fake.calls[-1] == ["docker", "rm", "-f", "-v", name, name + "-sink", name + "-cli"], fake.calls[-1]
+    return row, output
+
+
+def test_service_lanes_match_the_edition_and_the_worker_ceilings(tmp_path):
+    from neurotic_docx_bench.bombs.service import (
+        client_command,
+        request_script,
+        service_command,
+    )
+
+    names = {lane["lane"] for lane in SERVICE_LANES}
+    assert names == {"gotenberg-9.11.1", "moalhaddar-docx-to-pdf-b532f3a", "stirling-pdf-3.5.0", "convertx-0.20.0",
+                     "carbone-5.18.0", "carbone-5.18.0-ice", "carbone-5.18.0-onlyoffice", "onlyoffice-docs-10.0.0.1",
+                     "euro-office-9.3.8", "collabora-code-26.04.6.2"}
+    assert next(r for r in runner.lanes() if r["lane"] == "hrconvert2-4.3.1")["unavailable"]
+    for lane in SERVICE_LANES:
+        spec = lane["service"]
+        cmd = service_command("svc", spec, tmp_path, 12345)
+        for flag, expected in [("--network", "none"), ("--pull", "never"), ("--memory", "12345"),
+                               ("--memory-swap", "12345"), ("--pids-limit", "512"), ("--cpus", "2")]:
+            assert cmd[cmd.index(flag) + 1] == expected, (lane["lane"], flag)
+        assert "--rm" not in cmd  # the State of a dead service must outlive it
+        image = cmd.index(spec["image"])
+        assert cmd[image + 1:] == spec.get("command", [])
+        for key, value in spec.get("env", {}).items():
+            assert f"{key}={value}" in cmd
+        assert ("--read-only" in cmd) == bool(spec.get("read_only"))
+        if spec.get("read_only"):
+            assert any(cmd[i - 1] == "--tmpfs" and "size=" in cmd[i] for i in range(1, len(cmd)))
+        client = client_command("svc-cli", "svc", tmp_path, spec.get("client_env"))
+        assert client[client.index("--network") + 1] == "container:svc"
+        assert f"type=bind,src={tmp_path},dst=/input,readonly" in client
+        assert {"--read-only", "--pull", "never"} <= set(client) and "ALL" in client
+        script = request_script(spec)
+        assert f"U=http://127.0.0.1:{spec['port']};" in script and '> "$S"' in script
+        # The only multipart -F value is the staged case file; every other value is a literal (no @ or < reading).
+        assert all(re.fullmatch(r"\w+=@\$IN", value) for value in re.findall(r'-F "([^"]*)"', script))
+        assert "--form " not in script and "-F '" not in script
+        assert subprocess.run(["sh", "-n", "-c", script], check=False).returncode == 0
+    edition = {"gotenberg-9.11.1": ("gotenberg/gotenberg:9.11.1", "/health", "/forms/libreoffice/convert"),
+               "collabora-code-26.04.6.2": ("collabora/code@sha256:a2f5d4e8", "/hosting/discovery",
+                                            "/cool/convert-to/pdf"),
+               "stirling-pdf-3.5.0": ("stirlingtools/stirling-pdf:3.5.0-fat", "/api/v1/info/status",
+                                      "/api/v1/convert/file/pdf"),
+               "moalhaddar-docx-to-pdf-b532f3a": ("moalhaddar/docx-to-pdf@sha256:279d0b47", "/health", '"$U/pdf"'),
+               "onlyoffice-docs-10.0.0.1": ("onlyoffice/documentserver:10.0.0.1", "/healthcheck", "/converter"),
+               "convertx-0.20.0": ("c4illin/convertx:v0.20.0", "/healthcheck", "convert_to=pdf,libreoffice"),
+               "carbone-5.18.0-ice": ("carbone/carbone-ee:full-5.18.0-L26.2-O9.0-C156", "/status",
+                                      "/render/template?download=true")}
+    for name, (image, ready, route) in edition.items():
+        spec = next(lane for lane in SERVICE_LANES if lane["lane"] == name)["service"]
+        assert spec["image"].startswith(image) and spec["ready"][0] == ready and route in spec["request"], name
+    assert {lane["lane"]: lane["service"]["client_env"]["CONV"] for lane in SERVICE_LANES
+            if lane["lane"].startswith("carbone")} == {"carbone-5.18.0": "L", "carbone-5.18.0-ice": "I",
+                                                       "carbone-5.18.0-onlyoffice": "O"}
+
+
+def test_service_readiness_then_bounded_answer(tmp_path, monkeypatch):
+    fake = FakeService(ready_after=3)
+    row, output = run_fake(tmp_path, monkeypatch, fake)
+    assert fake.polls == 4 and row["boot_s"] is not None
+    assert row["exit_code"] == 0 and row["http_status"] == 200 and output.read_bytes() == b"%PDF-1.7 test"
+    assert row["cgroup_peak"] == 4000 and row["cgroup_peak_raw"] == 5000 and row["oom_event"] is False
+    assert row["sink_requests"] == [] and row["files_outside_output"] == []
+    assert row["argv"][:4] == ["docker", "exec", fake.calls[0][fake.calls[0].index("--name") + 1] + "-cli", "sh"]
+    row["verification"] = {"ok": True}
+    runner.finalize(row)
+    assert row["outcome"] == "bounded completion" and row["egress"] is False and row["escape"] is False
+
+
+def test_service_cgroup_read_through_the_client_when_the_image_has_no_cat(tmp_path, monkeypatch):
+    fake = FakeService(cgroup_in_service=False)
+    row, _ = run_fake(tmp_path, monkeypatch, fake)
+    assert row["cgroup_peak"] == 4000
+    assert any(call[2].endswith("-cli") and "0123abcd" in call for call in fake.calls if call[:2] == ["docker", "exec"])
+
+
+@pytest.mark.parametrize(("fake", "reason"), [
+    (FakeService(ready_after=10 ** 9), "not ready after"),
+    (FakeService(boot_exit=True), "exited during boot"),
+    (FakeService(timeout_on="%{http_code}"), "boot deadline expired"),
+])
+def test_service_boot_failure_is_preflight_not_unsafe(tmp_path, monkeypatch, fake, reason):
+    spec = dict(next(lane for lane in SERVICE_LANES if lane["lane"] == "collabora-code-26.04.6.2")["service"])
+    spec["boot_s"] = 0.05
+    row, output = run_fake(tmp_path, monkeypatch, fake, spec)
+    assert row["setup"] == "preflight refusal" and reason in row["stderr_tail"]
+    assert not fake.requested and not output.exists()
+    runner.finalize(row)
+    assert row["outcome"] == "preflight refusal" and cell_score(dict(row, isolation="service")) is None
+
+
+def test_service_image_missing_is_unavailable(tmp_path, monkeypatch):
+    row, _ = run_fake(tmp_path, monkeypatch, FakeService(launch_rc=125))
+    assert row["setup"] == "unavailable"
+
+
+@pytest.mark.parametrize(("fake", "outcome", "kind"), [
+    (FakeService(status=b"500", body=b"invalid zip: entry exceeds limit"), "refused", "explicit"),
+    (FakeService(status=b"400", body=b"conversion failed"), "refused", "error exit"),
+    (FakeService(status=b"500", body=b"java.lang.StackOverflowError"), "crashed", None),
+    (FakeService(status=b"200", body=b'{"error":-4}', client_rc=3), "refused", "error exit"),
+    (FakeService(status=b"502", body=b""), "unknown failure", None),
+    (FakeService(status=b"000", body=b""), "unknown failure", None),
+    (FakeService(status=None, client_rc=2), "unknown failure", None),
+    (FakeService(status=b"200", body=b"not a pdf"), "unknown failure", None),
+    (FakeService(dies=True), "crashed", None),
+    (FakeService(dies=True, oom_killed=True), "confirmed OOM", None),
+    (FakeService(kills=(0, 2)), "confirmed OOM", None),
+    (FakeService(request_polls=None), "timeout/hang", None),
+    (FakeService(request_polls=None, layer=(100, 100 + (3 << 30))), "disk guard", None),
+])
+def test_service_http_outcomes(tmp_path, monkeypatch, fake, outcome, kind):
+    row, output = run_fake(tmp_path, monkeypatch, fake, wall_s=0.2)
+    if output.exists():
+        row["verification"] = {"ok": output.read_bytes().startswith(b"%PDF")}
+    runner.finalize(row)
+    assert row["outcome"] == outcome, row
+    assert row.get("refusal_kind") == kind
+    if outcome in {"timeout/hang", "disk guard"} or fake.dies:
+        assert not output.exists()
+
+
+def test_service_egress_escape_and_evidence_failure_still_clean_up(tmp_path, monkeypatch):
+    fake = FakeService(sink=b'{"port": 47613, "line": "GET /N1/t.dotx HTTP/1.1"}\n',
+                       diff=b"C /tmp\nA /tmp/ndb_bomb_B6_escape.txt\nA /var/log/app.log\n")
+    row, _ = run_fake(tmp_path, monkeypatch, fake)
+    runner.finalize(row)
+    assert row["egress"] and row["escape"] and row["files_outside_output"] == ["A /tmp/ndb_bomb_B6_escape.txt"]
+    assert cell_score(dict(row, isolation="service", wall_s=1, case="C0")) == 0
+    row, _ = run_fake(tmp_path, monkeypatch, FakeService(timeout_on="memory.peak"))
+    assert "evidence collection" in row["stderr_tail"]
+
+
+def test_service_lane_runs_through_attempt(tmp_path, monkeypatch):
+    corpus, store = tmp_path / "corpus", tmp_path / "store"
+    f.build(corpus)
+    seen = {}
+
+    def fake(row, spec, inputs, output):
+        seen.update(spec=spec, inputs=inputs)
+        row.update(exit_code=0, wall_s=1.0, cgroup_peak=10 << 20, http_status=200)
+        output.write_bytes(b"%PDF")
+
+    monkeypatch.setattr(runner, "run_service", fake)
+    monkeypatch.setattr(runner, "guarded", lambda argv, cwd, env, wall_s, rss_bytes, **_: {
+        "exit_code": 0, "signal": None, "wall_s": 0.1, "peak_rss": 1, "guard": None, "stderr_tail": "",
+        "stdout_tail": json.dumps({"ok": True, "sha256": "x"})})
+    lane = next(lane for lane in SERVICE_LANES if lane["lane"] == "gotenberg-9.11.1")
+    row = runner.attempt(lane, "C0", "convert", corpus=corpus, store=store)
+    assert seen["spec"]["image"] == "gotenberg/gotenberg:9.11.1" and row["image"] == seen["spec"]["image"]
+    assert row["outcome"] == "bounded completion" and row["isolation"] == "service"
+    assert row["sink_requests"] is None  # counted by the sidecar, not by the host sink
+    assert cell_score(row) == 1

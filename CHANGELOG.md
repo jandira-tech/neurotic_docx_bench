@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   section and comment floods), one disposable guarded worker per case, operation and direction (host: RSS, wall and
   disk guards with sandbox-exec; Docker: no network, cgroup limits, a sink sidecar), independent verification, egress,
   escape and leak flags, and a per-lane resilience score in `results/bombs_2612/`. Method in `docs/bombs.md`.
+- `bench bombs` service lanes: Gotenberg, moalhaddar/docx-to-pdf, Stirling-PDF, ConvertX, Carbone (three converters),
+  ONLYOFFICE Docs, Euro-Office and Collabora CODE run one fresh service container per case with a sink and a curl
+  client sidecar, a boot deadline apart from the case deadline, and HTTP outcomes classified as refusal, crash, OOM,
+  timeout or verified completion; ranuts/document runs as a host browser lane.
 - bench-viewer case browsers (Arthur, 2026-11-03): an "all groups" choice in the group
   picker (every shard of the browser; a case is now identified by group and id, since one
   id sits in several groups); the bar breaks before overlay on both browsers; the
