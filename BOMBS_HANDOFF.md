@@ -17,7 +17,7 @@ no Word, no push.
 | [sink.py](src/neurotic_docx_bench/bombs/sink.py) | Loopback request sink: in-process for host lanes, sidecar for Docker (47613 and 445) |
 | [runner.py](src/neurotic_docx_bench/bombs/runner.py), [guard.py](src/neurotic_docx_bench/bombs/guard.py), [docker.py](src/neurotic_docx_bench/bombs/docker.py) | One cell per disposable worker, classification, flags; RSS, wall and disk guards; Docker worker plus sink sidecar |
 | [worker.py](src/neurotic_docx_bench/bombs/worker.py) | Reference adapter and the independent PDF/DOCX verifier, with hostile mode (streaming parse, markers) |
-| [lanes.yaml](src/neurotic_docx_bench/bombs/lanes.yaml) | 100 lane/operation adapters from the edition's scripts: 84 host, 16 Docker, 13 unavailable with reasons |
+| [lanes.yaml](src/neurotic_docx_bench/bombs/lanes.yaml) | 103 lane/operation adapters from the edition's scripts: 84 host, 19 Docker, 16 unavailable with reasons |
 | [report.py](src/neurotic_docx_bench/bombs/report.py), [cli.py](src/neurotic_docx_bench/bombs/cli.py) | Scores, RESULTS.md, scores.json; `bench bombs build / verify / run / report` |
 | [tests](tests/test_bombs.py), [guard tests](tests/test_bombs_guard.py) | 60 tests |
 | [docs/bombs.md](docs/bombs.md), CHANGELOG.md | Method, catalogue with fidelity, the October table with citations |
