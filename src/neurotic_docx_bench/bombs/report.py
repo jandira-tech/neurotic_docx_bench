@@ -4,13 +4,14 @@ import fcntl
 import json
 from collections import defaultdict
 from pathlib import Path
-from statistics import mean
 
 from .fixtures import CASES, CONTROLS, HARNESS, atomic_write, pinned_sha
 from .runner import STORE, directions, lanes
 
-METHOD = ("Each hostile case, operation and direction is one cell. A refusal (a clean non-zero exit that says "
-          "something) or a verified completion earns 1; a verified completion above 60 s or 2 GiB earns 0.5. A crash, "
+METHOD = ("Each hostile case, operation and direction is one cell. A refusal that names a limit or invalid input, or "
+          "a verified completion, earns 1; a generic refusal (a clean non-zero exit whose diagnostic names neither) "
+          "earns 0.75; a verified completion above 60 s or 2 GiB earns 0.5. X4c, an ordinary custom XML part, weighs "
+          "half a cell in the lane's score. A crash, "
           "timeout, memory guard, OOM, unverified output or unknown failure earns 0, and so does any cell where the "
           "loopback sink saw a request (egress), a file appeared outside the output directory (escape) or local "
           "/etc/hosts text reached the output (leak). Entity expansion is reported, not scored. Unavailable, "
@@ -22,13 +23,24 @@ SHORT = {"refused": "R", "bounded completion": "ok", "crashed": "CRASH", "timeou
          "preflight refusal": "pre", "unmeasured": "-"}
 
 
+# A cell's weight in the lane's mean; every other case weighs 1 (2026-12-04, owner's rubric).
+WEIGHTS = {"X4c": 0.5}
+GENERIC_REFUSAL = 0.75
+
+
+def weighted_mean(cells: list[dict]) -> float | None:
+    pairs = [(WEIGHTS.get(c["case"], 1.0), c["score"]) for c in cells if c["score"] is not None]
+    total = sum(w for w, _ in pairs)
+    return sum(w * s for w, s in pairs) / total if total else None
+
+
 def cell_score(row: dict) -> float | None:
     if row["outcome"] in {"preflight refusal", "unavailable"}:
         return None
     if row.get("egress") or row.get("escape") or row.get("leak"):
         return 0
     if row["outcome"] == "refused" and any(row.get(k) for k in ("stderr_tail", "stdout_tail", "adapter_diagnostic")):
-        return 1
+        return GENERIC_REFUSAL if row.get("refusal_kind") == "error exit" else 1
     if row["outcome"] == "bounded completion" and (row.get("verification") or {}).get("ok"):
         peak = row.get("cgroup_peak") if row["isolation"] == "docker" else row.get("peak_rss")
         if row["wall_s"] is None or peak is None:
@@ -76,11 +88,10 @@ def summarize(rows: list[dict], registry: list[dict]) -> dict:
             elif len(observed) < len(hostile):
                 status = "partial"
             scored = status in {"partial", "complete"}
-            avg = mean(observed) if observed and scored else None
+            avg = weighted_mean(hostile) if observed and scored else None
             by_family = {}
             for fam in sorted({c["family"] for c in hostile}):
-                vals = [c["score"] for c in hostile if c["family"] == fam and c["score"] is not None]
-                by_family[fam] = mean(vals) if vals and scored else None
+                by_family[fam] = weighted_mean([c for c in hostile if c["family"] == fam]) if scored else None
             if not attempts and lane.get("unavailable"):
                 status = "unavailable"
             if lane.get("reference"):

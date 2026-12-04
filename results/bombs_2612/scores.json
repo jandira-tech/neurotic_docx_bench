@@ -1,6 +1,6 @@
 {
   "suite": "hostile DOCX 2026-12",
-  "method": "Each hostile case, operation and direction is one cell. A refusal (a clean non-zero exit that says something) or a verified completion earns 1; a verified completion above 60 s or 2 GiB earns 0.5. A crash, timeout, memory guard, OOM, unverified output or unknown failure earns 0, and so does any cell where the loopback sink saw a request (egress), a file appeared outside the output directory (escape) or local /etc/hosts text reached the output (leak). Entity expansion is reported, not scored. Unavailable, preflight and missing cells are unmeasured. C0 and C1 must complete with verified output in every direction, or the lane is reported as adapter broken, not as unsafe.",
+  "method": "Each hostile case, operation and direction is one cell. A refusal that names a limit or invalid input, or a verified completion, earns 1; a generic refusal (a clean non-zero exit whose diagnostic names neither) earns 0.75; a verified completion above 60 s or 2 GiB earns 0.5. X4c, an ordinary custom XML part, weighs half a cell in the lane's score. A crash, timeout, memory guard, OOM, unverified output or unknown failure earns 0, and so does any cell where the loopback sink saw a request (egress), a file appeared outside the output directory (escape) or local /etc/hosts text reached the output (leak). Entity expansion is reported, not scored. Unavailable, preflight and missing cells are unmeasured. C0 and C1 must complete with verified output in every direction, or the lane is reported as adapter broken, not as unsafe.",
   "attempts": 50,
   "cases": {
     "C0": {
@@ -36612,10 +36612,10 @@
       "wall_limit": 60.0,
       "rss_limit": 1073741824,
       "status": "partial",
-      "mean": 1,
+      "mean": 1.0,
       "by_family": {
-        "custom XML control": 1,
-        "historical": 1,
+        "custom XML control": 1.0,
+        "historical": 1.0,
         "new 2026-12": null
       },
       "measured": 4,
@@ -75130,10 +75130,10 @@
       "wall_limit": 60.0,
       "rss_limit": 1073741824,
       "status": "partial",
-      "mean": 1,
+      "mean": 1.0,
       "by_family": {
-        "custom XML control": 1,
-        "historical": 1,
+        "custom XML control": 1.0,
+        "historical": 1.0,
         "new 2026-12": null
       },
       "measured": 8,
@@ -94676,10 +94676,10 @@
       "wall_limit": 60.0,
       "rss_limit": 1073741824,
       "status": "partial",
-      "mean": 1,
+      "mean": 0.9285714285714286,
       "by_family": {
-        "custom XML control": 1,
-        "historical": 1,
+        "custom XML control": 1.0,
+        "historical": 0.9166666666666666,
         "new 2026-12": null
       },
       "measured": 4,
@@ -94916,7 +94916,7 @@
           "direction": "convert",
           "attempt": "66f7ebe4-bb32-4ea8-9fbd-edb0bdcb5caf",
           "outcome": "refused",
-          "score": 1,
+          "score": 0.75,
           "egress": false,
           "escape": false,
           "leak": false,
@@ -95390,10 +95390,10 @@
       "wall_limit": 60.0,
       "rss_limit": 1073741824,
       "status": "partial",
-      "mean": 1,
+      "mean": 0.9285714285714286,
       "by_family": {
-        "custom XML control": 1,
-        "historical": 1,
+        "custom XML control": 1.0,
+        "historical": 0.9166666666666666,
         "new 2026-12": null
       },
       "measured": 8,
@@ -95846,7 +95846,7 @@
           "direction": "case_to_C1",
           "attempt": "043d7e8f-f768-493f-97bc-675b8fdffcb3",
           "outcome": "refused",
-          "score": 1,
+          "score": 0.75,
           "egress": false,
           "escape": false,
           "leak": false,
@@ -95858,7 +95858,7 @@
           "direction": "C1_to_case",
           "attempt": "255f225e-cf98-46a6-bc83-a25b3f1daf4f",
           "outcome": "refused",
-          "score": 1,
+          "score": 0.75,
           "egress": false,
           "escape": false,
           "leak": false,

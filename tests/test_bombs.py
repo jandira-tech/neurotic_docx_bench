@@ -208,6 +208,9 @@ def scored(case, **kw):
     ({"isolation": "docker", "cgroup_peak": 3 << 30}, 0.5), ({"peak_rss": None}, None),
     ({"escape": True}, 0), ({"egress": True}, 0), ({"leak": True}, 0), ({"expanded": True}, 1),
     ({"outcome": "refused", "stderr_tail": "INPUT_LIMIT"}, 1), ({"outcome": "refused"}, 0),
+    ({"outcome": "refused", "stderr_tail": "INPUT_LIMIT", "refusal_kind": "explicit"}, 1),
+    ({"outcome": "refused", "stderr_tail": "boom", "refusal_kind": "error exit"}, 0.75),
+    ({"outcome": "refused", "stderr_tail": "boom", "refusal_kind": "error exit", "egress": True}, 0),
     ({"outcome": "unavailable"}, None), ({"verification": {"ok": False}}, 0),
 ])
 def test_score(changes, value):
@@ -222,6 +225,9 @@ def test_report_requires_both_controls_and_comparable_limits():
     hostile = [c for c in f.CASES if f.CASES[c].family != f.HARNESS and c not in f.CONTROLS]
     assert result["lanes"][0]["measured"] == result["lanes"][0]["expected"] == len(hostile)
     assert set(result["lanes"][0]["by_family"]) == {f.CASES[c].family for c in hostile}
+    half = [scored(c) if c != "X4c" else scored(c, outcome="crashed") for c in f.CASES]
+    n = len(hostile)
+    assert summarize(half, registry)["lanes"][0]["mean"] == pytest.approx((n - 1) / (n - 0.5))
     rows.append(scored("C1", outcome="unknown failure"))
     assert summarize(rows, registry)["lanes"][0]["status"] == "adapter broken"
     assert summarize(rows, registry)["best_per_tool"] == []

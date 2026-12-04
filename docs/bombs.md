@@ -177,12 +177,15 @@ present are marked unavailable with the reason.
 | unknown failure | Unverified output, or a failure with nothing to go on |
 | unavailable / preflight refusal | The lane cannot run here, or the harness could not admit the input or set up a guard; unmeasured |
 
-Each hostile case, operation and direction is one cell. A refusal or a verified completion earns 1; a verified completion
-above 60 s or 2 GiB earns 0.5; everything else earns 0. **Egress** (the sink saw a request), **escape** and **leak** cap the
-cell at 0 and are listed beside the score. The refusal rule is deliberately generous: a tool that stops itself and says
-something has protected its host, whatever words it uses. C0 and C1 must complete with verified output in every
+Each hostile case, operation and direction is one cell. A verified completion, or a refusal whose diagnostic names a limit
+or invalid input (`refusal_kind` explicit), earns 1; a generic refusal (`refusal_kind` error exit: a clean non-zero exit
+with a diagnostic that names neither) earns 0.75; a verified completion above 60 s or 2 GiB earns 0.5; everything else
+earns 0. **Egress** (the sink saw a request), **escape** and **leak** cap the
+cell at 0 and are listed beside the score. A tool that stops itself and says something has protected its host,
+whatever words it uses; naming the limit it hit is worth the last quarter. C0 and C1 must complete with verified output in every
 direction, otherwise the lane is reported as *adapter broken*, not unsafe. X4c (an ordinary custom XML part) is scored like
-a hostile case: a tool that fails it loses a cell. The report uses the last attempt per cell for the same lane, operation,
+a hostile case but weighs half a cell in the lane's mean (and in its family's): failing it costs half as much as
+failing an attack. The report uses the last attempt per cell for the same lane, operation,
 version, isolation and limits; the append-only store `results/bombs_2612/runs.jsonl` keeps every attempt. Partial lanes show
 their coverage; only complete matrices enter the best-lane-per-tool table.
 
