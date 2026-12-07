@@ -57,6 +57,10 @@ def _assert_equal(a, b, path: str = "") -> None:
     """Recursively assert two score dicts are numerically identical."""
     if isinstance(a, dict):
         assert isinstance(b, dict), f"type mismatch at {path}: {type(a)} vs {type(b)}"
+        # The colour-free companion (``*_nocolor``, 2026-12) is new output the old compare never
+        # had; every key the old compare does have must still match exactly.
+        a = {k: v for k, v in a.items() if not k.endswith("_nocolor")}
+        b = {k: v for k, v in b.items() if not k.endswith("_nocolor")}
         assert a.keys() == b.keys(), f"key mismatch at {path}: {a.keys()} vs {b.keys()}"
         for k in a:
             _assert_equal(a[k], b[k], f"{path}.{k}")
@@ -214,3 +218,24 @@ def test_each_recorded_deviation_is_reached_and_matched(tmp_path, case):
 
     assert plain["overall_score"] != pytest.approx(deviated["overall_score"], abs=1e-6)
     _assert_equal(new_score.score_document(word_pages, cand_pages), deviated)
+
+
+def test_nocolor_companion_is_the_score_without_the_colour_term(two_pdf_page_sets):
+    """The colour-free companion: with the colour weight at 0 it equals the primary score, and its
+    document value is combined from its page values exactly as the primary is (0.7 avg + 0.3 min)."""
+    from neurotic_docx_bench.pipeline import overall_nocolor_from_result
+
+    word_pages, cand_pages = two_pdf_page_sets
+    no_colour = new_score.ScoreConfig(weights=new_score.ScoreWeights(color_sim=0.0))
+    flat = new_score.score_document(word_pages, cand_pages, no_colour)
+    for key in ("overall_score", "average_score", "min_score"):
+        assert flat[f"{key}_nocolor"] == pytest.approx(flat[key], abs=1e-9)
+    for page in flat["pages"]:
+        assert page["score_nocolor"] == pytest.approx(page["score"], abs=1e-9)
+
+    result = new_score.score_document(word_pages, cand_pages)
+    assert result["overall_score_nocolor"] == pytest.approx(
+        0.7 * result["average_score_nocolor"] + 0.3 * result["min_score_nocolor"], abs=1e-9)
+    assert all(0.0 <= p["score_nocolor"] <= 100.0 for p in result["pages"])
+    assert overall_nocolor_from_result(result) == result["overall_score_nocolor"]
+    assert overall_nocolor_from_result({"overall_score": 50.0}) is None

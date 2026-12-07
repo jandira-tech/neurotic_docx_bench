@@ -8,6 +8,9 @@ export interface Row {
     failed: number;
     note: string;
     ours?: boolean;
+    /** Mean and median over the scored documents only (failures left out); absent on older scores files. */
+    mean_scored?: number;
+    median_scored?: number;
 }
 export interface Table {
     id: string;

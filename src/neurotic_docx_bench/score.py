@@ -320,9 +320,16 @@ def _compute_metrics(word_rgb: np.ndarray, sd_rgb: np.ndarray, config: ScoreConf
         + weights.color_sim * color_sim
         + weights.blob_sim * blob_sim
     )
+    # Colour-blind companion (secondary, published next to the score): the same terms with
+    # colour's weight spread over the rest in proportion. Word colours revisions by author per
+    # session, so revision colour is not comparable between exports (edition 2612 RUN.md).
+    # The primary score above is untouched.
+    rest = 1.0 - weights.color_sim
+    score_nocolor = (score - weights.color_sim * color_sim) / rest if rest > 0 else score
 
     return {
         "score": float(score * 100.0),
+        "score_nocolor": float(score_nocolor * 100.0),
         "ssim_full": float(ssim_full),
         "ssim_small": float(ssim_small),
         "ink_f1": float(ink_f1),
@@ -380,10 +387,16 @@ def _score_page(word_rgb: np.ndarray, sd_rgb: np.ndarray, config: ScoreConfig) -
         combined_score = strict_metrics["score"] + boost
     else:
         combined_score = strict_metrics["score"]
+    # Colour-blind companion: every decision above (alignment, drift, single issue) stays the
+    # primary score's; only the boost is re-read on the colour-blind scale.
+    combined_nocolor = strict_metrics["score_nocolor"]
+    if single_issue:
+        combined_nocolor += max(0.0, min(config.single_issue_cap, drift_metrics["score_nocolor"] - combined_nocolor))
 
     return {
         "score": float(combined_score),
         "score_strict": float(strict_metrics["score"]),
+        "score_nocolor": float(combined_nocolor),
         "score_drift": float(drift_metrics["score"]),
         "single_issue_applied": bool(single_issue),
         "drift_applied": bool(drift_applied),
@@ -419,6 +432,7 @@ def score_document(word_pages: list[Path], jubarte_pages: list[Path], config: Sc
     weighted_sum = 0.0
     weighted_sum_strict = 0.0
     weighted_sum_drift = 0.0
+    weighted_sum_nocolor = 0.0
 
     for idx in range(page_count):
         word_img = _load_image(word_pages[idx])
@@ -431,6 +445,7 @@ def score_document(word_pages: list[Path], jubarte_pages: list[Path], config: Sc
         weighted_sum += metrics_page["score"] * weight
         weighted_sum_strict += metrics_page["score_strict"] * weight
         weighted_sum_drift += metrics_page["score_drift"] * weight
+        weighted_sum_nocolor += metrics_page["score_nocolor"] * weight
         total_weight += weight
 
     avg_score = weighted_sum / total_weight if total_weight else 0.0
@@ -442,6 +457,9 @@ def score_document(word_pages: list[Path], jubarte_pages: list[Path], config: Sc
     overall = 0.7 * avg_score + 0.3 * min_score
     overall_strict = 0.7 * avg_score_strict + 0.3 * min_score_strict
     overall_drift = 0.7 * avg_score_drift + 0.3 * min_score_drift
+    avg_score_nocolor = weighted_sum_nocolor / total_weight if total_weight else 0.0
+    min_score_nocolor = min(p["score_nocolor"] for p in pages)
+    overall_nocolor = 0.7 * avg_score_nocolor + 0.3 * min_score_nocolor
 
     return {
         "overall_score": float(overall),
@@ -454,6 +472,9 @@ def score_document(word_pages: list[Path], jubarte_pages: list[Path], config: Sc
         "min_score": float(min_score),
         "min_score_strict": float(min_score_strict),
         "min_score_drift": float(min_score_drift),
+        "overall_score_nocolor": float(overall_nocolor),
+        "average_score_nocolor": float(avg_score_nocolor),
+        "min_score_nocolor": float(min_score_nocolor),
         "pages": pages,
         "config": {**asdict(config), "weights": asdict(config.weights.normalized())},
     }

@@ -120,6 +120,20 @@ def main() -> None:
                       f"scored {line['scored']}/{line['pairs']}")
             line["timestamp"] = stamp
             fh.write(json.dumps(line) + "\n")
+            # A set lane's accepted / rejected tracks (results/edition_2612/tracks.py): Word accepts or
+            # rejects every change of the lane's redline, scored against Word's own compare accepted or
+            # rejected the same way, ITT over the track's compares (the file's `keys`).
+            if lane is not None:
+                for track, action in (("accepted", "accept_all"), ("rejected", "reject_all")):
+                    f = HERE / f"scores_{track}_{tool}_set-{lane[0]}.json"
+                    if not f.is_file():
+                        continue
+                    data = json.loads(f.read_text())
+                    if "rows" not in data or "keys" not in data:
+                        continue
+                    tline = {"track": HERE.name, "tool": tool, "action": action, "set": lane[0]} \
+                        | summarize(data["rows"], data["keys"]) | {"timestamp": stamp}
+                    fh.write(json.dumps(tline) + "\n")
 
 
 if __name__ == "__main__":
