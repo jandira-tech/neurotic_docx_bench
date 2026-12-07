@@ -3,7 +3,7 @@
 Accept every change of the lane's redline with the bench's own neutral machinery (never the tool's own accept):
 the text must equal the next document; reject every change: it must equal the base document. ITT over
 set-redline_1000: a missing redline or a machinery error is a fail. Pairs whose base and next carry identical
-text (formatting-only, "blind") are excluded, as the lens defines. Writes functional/<lane>.json and FUNCTIONAL.md.
+text (formatting-only, "blind") are excluded, as the lens defines. Writes functional/<lane>.json, FUNCTIONAL.md and functional_summary.json (read by report.py).
 Usage: .venv/bin/python results/edition_2612/functional_scores.py [--jobs 7] [lane ...]
 """
 import csv, json, sys, tempfile
@@ -53,7 +53,7 @@ def main():
              f'{len(blind_all)} formatting-only pairs (same text on both sides) are excluded; '
              f'n = {len(pairs) - len(blind_all)} pairs per lane. "strict" compares paragraph lists verbatim.', '',
              '| lane | accept ok % | reject ok % | both ok % | both strict % | missing | errors |', '|---|---|---|---|---|---|---|']
-    table = []
+    table, summary = [], {}
     for d, v, _ in rows:
         keys = [p['key'] for p in pairs if p['key'] not in blind_all]
         n = len(keys)
@@ -64,8 +64,12 @@ def main():
         err = sum(1 for k in keys if k in v and v[k]['error'])
         miss = sum(1 for k in keys if k not in v)
         table.append((100 * both / n, f"| {d['lane']} | {100*acc/n:.1f} | {100*rej/n:.1f} | {100*both/n:.1f} | {100*strict/n:.1f} | {miss} | {err} |"))
+        summary[d['lane']] = {'n': n, 'accept_ok': round(100 * acc / n, 2), 'reject_ok': round(100 * rej / n, 2),
+                              'both_ok': round(100 * both / n, 2), 'both_strict': round(100 * strict / n, 2),
+                              'missing': miss, 'errors': err}
     lines += [t for _, t in sorted(table, key=lambda t: -t[0])]
     (E / 'FUNCTIONAL.md').write_text('\n'.join(lines) + '\n')
+    (E / 'functional_summary.json').write_text(json.dumps({'excluded_blind': len(blind_all), 'lanes': summary}, indent=1, sort_keys=True) + '\n')
     print('\n'.join(lines))
 
 

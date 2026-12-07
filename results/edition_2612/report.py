@@ -179,6 +179,12 @@ def identity_pairs() -> list[tuple[str, str, int, int]]:
 def main() -> None:
     word_done = set((E / 'word_done.txt').read_text().split()) if (E / 'word_done.txt').is_file() else set()
     red, tracks, conv, ident = redline_rows(word_done), track_rows(), convert_rows(), identity_pairs()
+    # semantic score (functional lens): functional_scores.py's summary, attached to each redline lane
+    sem = jload(E / 'functional_summary.json') or {}
+    for r in red:
+        f = (sem.get('lanes') or {}).get(r['lane']) or {}
+        r['semantic_both_ok'], r['semantic_accept_ok'], r['semantic_reject_ok'] = (
+            f.get('both_ok'), f.get('accept_ok'), f.get('reject_ok'))
     now = datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')
     L = [f'# Edition 2026-12: every tool, its newest release, every interface ({now})', '',
          'Sets: redline_1000 (Word for Mac compares; Word renders both sides) and convert_1000 (Word\'s own PDFs).',
@@ -189,17 +195,21 @@ def main() -> None:
          'Primary scores are unchanged. The last redline column and the last tracks column are a secondary,',
          'colour-free score: the same scorer with the colour term (weight 0.15) taken out of every page score.',
          'Word colours revisions by author per session, so revision colour in a redline is partly a lottery;',
-         'see RUN.md, "Revision colour is a lottery in redline scores". Conversions carry no revisions and keep one score.', '',
+         'see RUN.md, "Revision colour is a lottery in redline scores". Conversions carry no revisions and keep one score.',
+         'Semantic: the bench accepts (rejects) every change of the redline with its own neutral machinery and checks the',
+         'text equals the next (base) document; "semantic ok" is the share of pairs where both hold (ITT, n = 989;',
+         'per-lane detail in [FUNCTIONAL.md](FUNCTIONAL.md)).', '',
          '## Redlines vs Word\'s compare (redline_1000)', '',
-         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | mean: scored (ITT) | median: scored (ITT) | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) | colour-free ITT mean (median) |',
-         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | mean: scored (ITT) | median: scored (ITT) | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) | colour-free ITT mean (median) | semantic ok % (accept / reject) |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in sorted(red, key=lambda r: (r['calibration'], -(r['itt_mean'] or -1))):
         L.append(f'| {r["lane"]}{" (calibration)" if r["calibration"] else ""} | {r["status"]} | {r["redlines"]} | '
                  f'{r["generate_failures"]} | {r["word_pdfs"]} ({r["reused_pdfs"]}) | {fmt(r["scored"])} | '
                  f'{fmt(r["mean"])} ({fmt(r["itt_mean"])}) | {fmt(r["median"])} ({fmt(r["itt_median"])}) | '
                  f'{fmt(r["exact_100"])} | {fmt(r["at_least_90"])} | {fmt(r["below_50"])} | {fmt(r["ink_jaccard"], 3)} | '
                  f'{fmt(r["itt600"])} | {fmt(r["itt400"])} | '
-                 f'{fmt(r["gen_median_s"], 3)} | {fmt(r["nocolor_itt_mean"])} ({fmt(r["nocolor_itt_median"])}) |')
+                 f'{fmt(r["gen_median_s"], 3)} | {fmt(r["nocolor_itt_mean"])} ({fmt(r["nocolor_itt_median"])}) | '
+                 f'{fmt(r["semantic_both_ok"], 1)} ({fmt(r["semantic_accept_ok"], 1)} / {fmt(r["semantic_reject_ok"], 1)}) |')
     L += ['', '## Accepted / rejected tracks (Word accepts / rejects every change of the lane\'s redline)', '',
           'Against Word\'s own compare accepted (107 compares) / rejected (105) by Word.', '',
           '| lane | accepted ITT mean | accepted ITT median | accepted scored | rejected ITT mean | rejected ITT median | rejected scored | colour-free ITT mean: accepted / rejected |',

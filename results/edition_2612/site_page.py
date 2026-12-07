@@ -107,10 +107,12 @@ def conversions_html(rep: dict) -> str:
 def redlines_html(rep: dict) -> str:
     rows = sorted(rep['redlines'], key=lambda r: -(r['itt_mean'] or 0))
     return table([('Lane', False), ('Redlines', True), ('Scored', True), ('ITT mean', True), ('ITT median', True),
-                  ('Mean (scored)', True), ('=100', True), ('≥90', True), ('<50', True), ('Colour-free ITT mean', True)],
+                  ('Mean (scored)', True), ('=100', True), ('≥90', True), ('<50', True), ('Colour-free ITT mean', True),
+                  ('Semantic ok %', True), ('Accept ok %', True), ('Reject ok %', True)],
                  [[f'<span class="mono">{esc(r["lane"])}</span>' + (' (calibration)' if r.get('calibration') else ''),
                    str(r['redlines']), str(r['scored']), num(r['itt_mean']), num(r['itt_median']), num(r['mean']),
-                   str(r['exact_100']), str(r['at_least_90']), str(r['below_50']), num(r.get('nocolor_itt_mean'))]
+                   str(r['exact_100']), str(r['at_least_90']), str(r['below_50']), num(r.get('nocolor_itt_mean')),
+                   num(r.get('semantic_both_ok'), 1), num(r.get('semantic_accept_ok'), 1), num(r.get('semantic_reject_ok'), 1)]
                   for r in rows], ['cal' if r.get('calibration') else '' for r in rows])
 
 
@@ -159,8 +161,8 @@ def main(site: Path) -> None:
         '<header class="mt-56">',
         f'<p class="bench-badge">neurotic_docx_bench 1.1.0 · edition 2026-12 · generated {esc(rep["generated"][:10])}</p>',
         '<h1 class="h1">Edition 2026-12: every tool, its newest release, every interface.</h1>',
-        ('<p class="lead">1000 documents converted to PDF and 1000 redline pairs, each scored pixel-wise against '
-         'Microsoft Word’s own output. CLIs, MCP servers, Node, browser, WASM, Python, Rust and .NET packages are '
+        ('<p class="lead">1000 documents converted to PDF and 1000 redline pairs, each scored against Microsoft '
+         'Word’s own output: visually, page by page, and semantically, by accepting and rejecting every tracked change. CLIs, MCP servers, Node, browser, WASM, Python, Rust and .NET packages are '
          'separate lanes; a tool is ranked by its best lane. The headline figure is the ITT mean: a document a tool '
          'failed counts as 0. A new hostile-input track runs 55 malformed or malicious packages against every tool in '
          'a disposable sandbox.</p>'),
@@ -181,7 +183,11 @@ def main(site: Path) -> None:
                 conversions_html(rep)),
         section('redline', 'Redlines vs Word’s compare (redline_1000)', 'The tool’s redline DOCX, printed by Word, '
                 'against Word’s own compare of the same pair. The colour-free column drops the revision-colour term, '
-                'since Word colours revisions per author and session.', redlines_html(rep)),
+                'since Word colours revisions per author and session. Semantic: the bench accepts (rejects) every change '
+                'with its own neutral machinery and checks the text equals the revised (original) document; '
+                '<em>semantic ok</em> is the share of the 989 text-changing pairs where both hold, a missing redline '
+                f'counting as a fail (<a href="{blob}/results/edition_2612/FUNCTIONAL.md">FUNCTIONAL.md</a>).',
+                redlines_html(rep)),
         section('tracks', 'Accept all / reject all', 'Word accepts or rejects every revision in the tool’s redline; '
                 'the result is scored against the document that should come out.', tracks_html(rep)),
         section('hostile', 'Hostile inputs', 'Each lane, 300 s and 6 GiB per case, no network but a loopback sink. '
@@ -192,8 +198,7 @@ def main(site: Path) -> None:
                 f'cases that name a network reference ({", ".join(json.loads(BOMBS.read_text())["embargo"]["cases"])}) '
                 f'are withheld for every lane alike until {json.loads(BOMBS.read_text())["embargo"]["until"]}, and the '
                 f'scores leave them out.', bombs_html(bombs)),
-        f'<footer class="mt-72"><p class="note">Benchmark home: <a href="../">leaderboard</a> · <a href="{REPO}">'
-        'repository</a> · corrections welcome as issues; we re-run the lane and credit you.</p></footer>',
+        f'<footer class="mt-72"><p class="note"><a href="{REPO}">Repository</a> · corrections welcome as issues; we re-run the lane and credit you.</p></footer>',
     ]
     page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -203,21 +208,17 @@ def main(site: Path) -> None:
             f'<style>{CSS}</style>\n</head>\n<body>\n<main class="wrap ed">\n' + '\n'.join(body) + '\n</main>\n</body>\n</html>\n')
     (out / 'index.html').write_text(page)
     print(f'wrote {out / "index.html"}')
-    link_from_root(site / 'index.html')
+    write_root(site / 'index.html')
 
 
-EDITION_LINK = ('<p class="lead" id="edition-2026-12-link"><strong>New: <a href="./edition-2026-12/">Edition 2026-12</a></strong>'
-                ' · every tool at its newest release, 1000 conversions, 1000 redlines, awards and hostile inputs.</p>\n')
-
-
-def link_from_root(root: Path) -> None:
-    """build-pages regenerates the root page, so the link to the edition is added here, once, after the lead."""
-    html = root.read_text()
-    if 'id="edition-2026-12-link"' in html:
-        return
-    head_end = html.index('</header>')
-    root.write_text(html[:head_end] + EDITION_LINK + html[head_end:])
-    print(f'linked the edition from {root}')
+def write_root(root: Path) -> None:
+    """The site's root shows the newest edition: it forwards to the edition page, which keeps a stable URL."""
+    root.write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+                    f'<title>neurotic_docx_bench</title>\n<link rel="canonical" href="./{SLUG}/">\n'
+                    f'<meta http-equiv="refresh" content="0; url=./{SLUG}/">\n</head>\n<body>\n'
+                    f'<p>The latest results: <a href="./{SLUG}/">edition {SLUG.removeprefix("edition-")}</a>.</p>\n'
+                    '</body>\n</html>\n')
+    print(f'wrote {root}')
 
 
 if __name__ == '__main__':
