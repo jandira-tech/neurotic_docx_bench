@@ -833,7 +833,7 @@ wheels = [
 
 [[package]]
 name = "neurotic-docx-bench"
-version = "1.0.0"
+version = "1.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiofiles" },
@@ -1664,11 +1664,11 @@ name = "superdoc-sdk"
 version = "2.25.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "superdoc-sdk-cli-darwin-arm64", marker = "(platform_machine == 'ARM64' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and sys_platform == 'darwin') or (platform_machine == 'arm64' and sys_platform == 'darwin')" },
-    { name = "superdoc-sdk-cli-darwin-x64", marker = "(platform_machine == 'AMD64' and sys_platform == 'darwin') or (platform_machine == 'amd64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin')" },
-    { name = "superdoc-sdk-cli-linux-arm64", marker = "(platform_machine == 'ARM64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux')" },
-    { name = "superdoc-sdk-cli-linux-x64", marker = "(platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'amd64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
-    { name = "superdoc-sdk-cli-windows-x64", marker = "(platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'amd64' and sys_platform == 'win32') or (platform_machine == 'x86_64' and sys_platform == 'win32')" },
+    { name = "superdoc-sdk-cli-darwin-arm64", marker = "(platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'arm64') and sys_platform == 'darwin'" },
+    { name = "superdoc-sdk-cli-darwin-x64", marker = "(platform_machine == 'AMD64' or platform_machine == 'amd64' or platform_machine == 'x86_64') and sys_platform == 'darwin'" },
+    { name = "superdoc-sdk-cli-linux-arm64", marker = "(platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'arm64') and sys_platform == 'linux'" },
+    { name = "superdoc-sdk-cli-linux-x64", marker = "(platform_machine == 'AMD64' or platform_machine == 'amd64' or platform_machine == 'x86_64') and sys_platform == 'linux'" },
+    { name = "superdoc-sdk-cli-windows-x64", marker = "(platform_machine == 'AMD64' or platform_machine == 'amd64' or platform_machine == 'x86_64') and sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/84/5c/f0b64b8ceda23d87998d9eaa6cad69bfb47db17a0791028b1e268020de7f/superdoc_sdk-2.25.0.tar.gz", hash = "sha256:e718b3beeae0d07aff7e1b04031c6b657b80b993c7b902ed57a196ce0ebea31c", size = 1186369, upload-time = "2026-10-30T16:07:40.126Z" }
 wheels = [

@@ -18,6 +18,7 @@ A call that outlasts ``--timeout`` restarts the server (counted in the failures)
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import json
 import os
@@ -82,7 +83,12 @@ class Server:
             line = line.strip()
             if not line.startswith('{'):
                 continue
-            msg = json.loads(line)
+            try:  # a server's own log line on stdout is not a message: the MCP SDK clients report it and read on
+                msg = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if not isinstance(msg, dict):
+                continue
             if msg.get('id') == rid and ('result' in msg or 'error' in msg):
                 return msg
 
@@ -115,14 +121,26 @@ def fill(template: str, **values: str) -> dict:
     return json.loads(text)
 
 
-def run(server: Server, jobs: list[tuple[str, dict, Path]], tool: str, out_dir: Path, timeout: float) -> None:
+def save_blob(result: dict, out: Path) -> None:
+    """Write the first embedded resource blob of a tool result (servers that return the file, e.g. weavon mcp)."""
+    for c in result.get('content', []):
+        blob = (c.get('resource') or {}).get('blob') if c.get('type') == 'resource' else None
+        if blob:
+            out.write_bytes(base64.b64decode(blob))
+            return
+
+
+def run(server: Server, jobs: list[tuple[str, dict, Path]], tool: str, out_dir: Path, timeout: float,
+        blob: bool = False) -> None:
     failures, timings = [], {}
     for i, (doc, args, out) in enumerate(jobs, 1):
         if out.is_file() and out.stat().st_size > 0:
             continue
         t0 = time.perf_counter()
         try:
-            server.call(tool, args, timeout)
+            result = server.call(tool, args, timeout)
+            if blob:
+                save_blob(result, out)
             if not out.is_file() or out.stat().st_size == 0:
                 raise RuntimeError(f'the server answered but wrote nothing at {out}')
             timings[doc] = time.perf_counter() - t0
@@ -158,6 +176,8 @@ def main() -> None:
     ap.add_argument('--cwd')
     ap.add_argument('--relative', action='store_true',
                     help='send paths relative to the bench root (servers that refuse absolute paths, e.g. jubarte mcp)')
+    ap.add_argument('--save-blob', action='store_true',
+                    help='the tool returns the file as an embedded resource blob instead of writing {out}: save it there')
     opts = ap.parse_args(argv[:split])
     server = Server(argv[split + 1:], cwd=opts.cwd)
     try:
@@ -190,7 +210,7 @@ def main() -> None:
             for r in rows:
                 out = out_dir / f'{r["state"]}__{Path(r["docx"]).stem}.pdf'
                 jobs.append((r['stem'], fill(opts.args, input=p(root / r['docx']), out=p(out)), out))
-        run(server, jobs, opts.tool, out_dir, opts.timeout)
+        run(server, jobs, opts.tool, out_dir, opts.timeout, opts.save_blob)
     finally:
         server.close()
 

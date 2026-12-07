@@ -22,6 +22,10 @@ from pathlib import Path
 E = Path('results/edition_2612')
 R = Path('results/redlines_0929_full')
 CAL = {'null-baseline', 'word-identity'}
+# Colour-free companion scores (secondary, 2026-12): measure.py / tracks.py files rescored with the
+# score_nocolor fields (netcup, torch-cpu, same fingerprint), copied here unchanged. A file in R that
+# already carries the fields (lanes scored after the change) is read from R.
+NC = E / 'nocolor'
 
 
 def jload(path: Path):
@@ -44,6 +48,10 @@ def fmt(x, nd=2):
     return '' if x is None else (f'{x:.{nd}f}' if isinstance(x, float) else str(x))
 
 
+def KEYS() -> list[str]:
+    return [r['key'] for r in csv.DictReader(open(R / 'set-redline_1000.csv'))]
+
+
 def subset_itt(score: dict | None) -> tuple:
     """ITT means on the redline_600 subset and on the 400 compares the edition added."""
     if not score:
@@ -57,6 +65,22 @@ def subset_itt(score: dict | None) -> tuple:
     a = [v for in600, v in ov if in600]
     b = [v for in600, v in ov if not in600]
     return (statistics.mean(a) if a else None), (statistics.mean(b) if b else None)
+
+
+def nocolor_itt(name: str, keys: list[str]) -> tuple:
+    """ITT mean and median of the colour-free score over ``keys`` (missing = 0), or (None, None)."""
+    from neurotic_docx_bench import pipeline
+
+    for path in (R / name, NC / name):
+        doc = jload(path)
+        if doc is not None and keys and not doc.get('rows'):  # scored, nothing to score: every item is 0
+            return 0.0, 0.0
+        rows = (doc or {}).get('rows') or {}
+        vals = {k: pipeline.overall_nocolor_from_result(v) for k, v in rows.items() if isinstance(v, dict)}
+        if vals and all(v is not None for v in vals.values()):
+            itt = [vals.get(k) or 0.0 for k in keys]
+            return statistics.mean(itt), statistics.median(itt)
+    return None, None
 
 
 def gen_done(lane: str) -> bool:
@@ -80,6 +104,7 @@ def redline_rows(word_done: set[str]) -> list[dict]:
         s = (score or {}).get('summary', {})
         o, oi = s.get('overall', {}), s.get('overall_itt', {})
         itt600, itt400 = subset_itt(score)
+        nc_mean, nc_median = nocolor_itt(f'scores_{lane}_set-redline_1000.json', KEYS())
         rows.append({
             'lane': lane, 'calibration': lane in CAL, 'redlines': len(docx), 'generate_failures': len(fails),
             'word_pdfs': pdfs, 'reused_pdfs': reused, 'word_done': lane in word_done,
@@ -87,7 +112,7 @@ def redline_rows(word_done: set[str]) -> list[dict]:
             'mean': o.get('mean'), 'median': o.get('median'), 'exact_100': o.get('exact_100'),
             'at_least_90': o.get('at_least_90'), 'below_50': oi.get('below_50'),
             'ink_jaccard': (s.get('ink_jaccard') or {}).get('median'),
-            'itt600': itt600, 'itt400': itt400,
+            'itt600': itt600, 'itt400': itt400, 'nocolor_itt_mean': nc_mean, 'nocolor_itt_median': nc_median,
             # the TS and SuperDoc generators record nanoseconds, the edition's own scripts seconds
             'gen_median_s': (lambda m: m / 1e9 if m > 1e4 else m)(statistics.median(timings.values())) if timings else None,
             'status': 'scored' if score else ('Word done, scoring' if lane in word_done else
@@ -103,6 +128,9 @@ def track_rows() -> list[dict]:
         for track in ('accepted', 'rejected'):
             s = (jload(R / f'scores_{track}_{lane}_set-redline_1000.json') or {}).get('summary', {})
             row[track] = s
+            name = f'scores_{track}_{lane}_set-redline_1000.json'
+            keys = (jload(R / name) or {}).get('keys') or (jload(NC / name) or {}).get('keys') or []
+            row[f'{track}_nocolor'] = dict(zip(('itt_mean', 'itt_median'), nocolor_itt(name, keys))) if keys else {}
         out.append(row)
     return out
 
@@ -116,6 +144,8 @@ def convert_rows() -> list[dict]:
             out.append({'lane': lane, 'label': name, 'version': t.get('version'), 'n': t.get('itt_n'),
                         'scored': t.get('n_scored'), 'failures': t.get('failures'), 'itt_mean': t.get('mean'),
                         'itt_median': t.get('median'), 'perfect': t.get('perfects'),
+                        'mean': (t.get('aggregate') or {}).get('mean'),
+                        'median': (t.get('aggregate') or {}).get('median'),
                         'backend': rep.get('scorer_backend')})
     return out
 
@@ -155,31 +185,40 @@ def main() -> None:
          'Method, versions and rules: [RUN.md](RUN.md). ITT counts every missing redline, Word export or PDF as 0;',
          '"scored" figures are over what was scored. Calibration rows are not tools.',
          'redline_1000 is redline_600 plus 400 compares drawn from the rest of the pool; the 600 hold the 234',
-         'curated jubarte.pro cases and score higher for every tool, so both subsets are shown.', '',
+         'curated jubarte.pro cases and score higher for every tool, so both subsets are shown.',
+         'Primary scores are unchanged. The last redline column and the last tracks column are a secondary,',
+         'colour-free score: the same scorer with the colour term (weight 0.15) taken out of every page score.',
+         'Word colours revisions by author per session, so revision colour in a redline is partly a lottery;',
+         'see RUN.md, "Revision colour is a lottery in redline scores". Conversions carry no revisions and keep one score.', '',
          '## Redlines vs Word\'s compare (redline_1000)', '',
-         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | ITT mean | ITT median | mean | median | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) |',
-         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+         '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | mean: scored (ITT) | median: scored (ITT) | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) | colour-free ITT mean (median) |',
+         '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in sorted(red, key=lambda r: (r['calibration'], -(r['itt_mean'] or -1))):
         L.append(f'| {r["lane"]}{" (calibration)" if r["calibration"] else ""} | {r["status"]} | {r["redlines"]} | '
                  f'{r["generate_failures"]} | {r["word_pdfs"]} ({r["reused_pdfs"]}) | {fmt(r["scored"])} | '
-                 f'{fmt(r["itt_mean"])} | {fmt(r["itt_median"])} | {fmt(r["mean"])} | {fmt(r["median"])} | '
+                 f'{fmt(r["mean"])} ({fmt(r["itt_mean"])}) | {fmt(r["median"])} ({fmt(r["itt_median"])}) | '
                  f'{fmt(r["exact_100"])} | {fmt(r["at_least_90"])} | {fmt(r["below_50"])} | {fmt(r["ink_jaccard"], 3)} | '
                  f'{fmt(r["itt600"])} | {fmt(r["itt400"])} | '
-                 f'{fmt(r["gen_median_s"], 3)} |')
+                 f'{fmt(r["gen_median_s"], 3)} | {fmt(r["nocolor_itt_mean"])} ({fmt(r["nocolor_itt_median"])}) |')
     L += ['', '## Accepted / rejected tracks (Word accepts / rejects every change of the lane\'s redline)', '',
           'Against Word\'s own compare accepted (107 compares) / rejected (105) by Word.', '',
-          '| lane | accepted ITT mean | accepted ITT median | accepted scored | rejected ITT mean | rejected ITT median | rejected scored |',
-          '|---|---|---|---|---|---|---|']
+          '| lane | accepted ITT mean | accepted ITT median | accepted scored | rejected ITT mean | rejected ITT median | rejected scored | colour-free ITT mean: accepted / rejected |',
+          '|---|---|---|---|---|---|---|---|']
     for t in tracks:
         a, rj = t['accepted'], t['rejected']
         if a or rj:
             L.append(f'| {t["lane"]} | {fmt(a.get("itt_mean"))} | {fmt(a.get("itt_median"))} | {fmt(a.get("n_scored"))}/{fmt(a.get("n"))} | '
-                     f'{fmt(rj.get("itt_mean"))} | {fmt(rj.get("itt_median"))} | {fmt(rj.get("n_scored"))}/{fmt(rj.get("n"))} |')
+                     f'{fmt(rj.get("itt_mean"))} | {fmt(rj.get("itt_median"))} | {fmt(rj.get("n_scored"))}/{fmt(rj.get("n"))} | '
+                     f'{fmt(t["accepted_nocolor"].get("itt_mean"))} / {fmt(t["rejected_nocolor"].get("itt_mean"))} |')
     L += ['', '## DOCX to PDF vs Word\'s PDF (convert_1000, ITT over 1000)', '',
-          '| lane | version | scored | failures | ITT mean | ITT median | =100 | scorer |', '|---|---|---|---|---|---|---|---|']
+          ('Mean and median read `scored (ITT)`: over the documents the lane converted, then (in brackets) over all '
+           '1000 with each failure counted as 0. Lanes are ranked by the ITT mean.'), '',
+          '| lane | version | scored | failures | mean: scored (ITT) | median: scored (ITT) | =100 | scorer |',
+          '|---|---|---|---|---|---|---|---|']
     for c in sorted(conv, key=lambda c: -(c['itt_mean'] or 0)):
-        L.append(f'| {c["lane"]} | {c["version"]} | {c["scored"]} | {c["failures"]} | {fmt(c["itt_mean"])} | '
-                 f'{fmt(c["itt_median"])} | {fmt(c["perfect"])} | {c["backend"]} |')
+        L.append(f'| {c["lane"]} | {c["version"]} | {c["scored"]} | {c["failures"]} | '
+                 f'{fmt(c["mean"])} ({fmt(c["itt_mean"])}) | {fmt(c["median"])} ({fmt(c["itt_median"])}) | '
+                 f'{fmt(c["perfect"])} | {c["backend"]} |')
     L += ['', '## Same engine, other interface: byte-identical redlines', '',
           '| lane | vs | identical | of common pairs |', '|---|---|---|---|']
     L += [f'| {a} | {b} | {n} | {m} |' for a, b, n, m in ident]

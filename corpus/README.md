@@ -44,6 +44,14 @@ configs:
   data_files:
   - split: train
     path: data/word_unindexed.parquet
+- config_name: edition_2612_convert
+  data_files:
+  - split: train
+    path: data/edition_2612_convert.parquet
+- config_name: edition_2612_redline
+  data_files:
+  - split: train
+    path: data/edition_2612_redline.parquet
 ---
 
 # neurotic_docx_bench fixtures
@@ -62,7 +70,7 @@ in `word/` or `word_unindexed/`; LibreOffice renders are kept apart in `libreoff
 
 | | |
 |---|---|
-| Files | 16,853 (2.72 GB), every one pinned in `MANIFEST.sha256.json` |
+| Files | 17,051 (2.77 GB), every one pinned in `MANIFEST.sha256.json` |
 | Documents (`word/`) | 2,925 DOCX, each with Word's PDF |
 | Word compares (`word/`) | 3,503 redline DOCX (base vs next), 3,502 with Word's PDF |
 | Accept All / Reject All | 800 DOCX + PDF (400 redlines × 2) |
@@ -112,8 +120,16 @@ word_unindexed/            Word-made DOCX/PDF gathered before the working folder
 mutation_probes/           one seed DOCX and 13 single-edit mutations (insert, delete, move, split, merge, format)
 canary_expected.json       canary hashes a bench run must reproduce
 holdout_combined.txt       the sealed holdout list
+editions/2026-12/          the sets of the 2026-12 edition: convert_1000.csv, redline_1000.csv, oracle_pdf/
 data/*.parquet             the tables above as viewer configs (derived; the CSVs are the originals)
 ```
+### Edition 2026-12 sets
+The 2026-12 edition of the bench scores every converter on **1,000 documents** (`editions/2026-12/convert_1000.csv`,
+config `edition_2612_convert`) and every redline engine on **1,000 Word compares**
+(`editions/2026-12/redline_1000.csv`, config `edition_2612_redline`). Each row carries `*_repo_path` columns into this
+repo and the sha256 of every file. The redline oracle is Word's PDF of Word's own redline; for 193 pairs it is a later
+Word print than the one under `word/`, kept in `editions/2026-12/oracle_pdf/` (`oracle_pdf_repo_path` points to the
+one the edition scored against).
 
 ### States
 
@@ -148,6 +164,8 @@ An **id** is the first 10 hex digits of the sha256 of the DOCX bytes.
 | `accept_reject` | 800 | Accept All / Reject All of a redline | `key`, `operation`, `status`, `docx_repo_path`, `pdf_repo_path`, `source_docx_repo_path` |
 | `libreoffice` | 1,183 | LibreOffice render | `libreoffice_pdf_repo_path`, `word_docx_repo_path`, `word_pdf_repo_path`, `set`, `used_as` |
 | `word_unindexed` | 1,082 | unindexed Word file | `repo_path`, `sha256`, `bytes`, `producer` |
+| `edition_2612_convert` | 1,000 | document of the 2026-12 convert set | `docx_repo_path`, `word_pdf_repo_path`, `docx_sha256`, `word_pdf_sha256`, `pages` |
+| `edition_2612_redline` | 1,000 | pair of the 2026-12 redline set | `base_repo_path`, `next_repo_path`, `docx_repo_path`, `oracle_pdf_repo_path`, `state` |
 
 `*_repo_path` columns are paths in this repo (pass them to `hf_hub_download`); the plain path columns are
 relative to the folder of their CSV, as in the original tables.

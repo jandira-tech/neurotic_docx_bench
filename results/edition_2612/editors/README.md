@@ -199,3 +199,13 @@ Failure reasons:
   122 documents with comments (the comment highlights from `viewing.comments: true`), 10
   `tracking_without_comments` and 3 `clean`. The `trackedChanges: "markup"` option therefore
   mostly restates the behaviour; `comments: true` is the visible change.
+
+## docx-preview 0.4.1 (added 2026-12-03)
+
+`docx-preview-0.4.1/` (lane `docx-preview-0.4.1`, page selector `section.docx`): npm `docx-preview` 0.4.1
+(github.com/VolodymyrBaydalka/docxjs, with `jszip` 3.10.2), `renderAsync(buf, host, null, {renderChanges: true,
+renderComments: true, ignoreLastRenderedPageBreak: false})`, every other option its default. The two render
+switches are its documented (experimental) markup options, as for the other editors; `ignoreLastRenderedPageBreak:
+false` is the README's own advice when page breaking matters: docx-preview does no layout-time pagination and
+breaks only at explicit breaks, section changes and Word's saved `lastRenderedPageBreak` marks. A page whose
+content overflows is laid out taller than the paper size, and printed so.

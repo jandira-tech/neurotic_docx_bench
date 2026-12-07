@@ -368,9 +368,11 @@ def convert_command(tool: str, src: Path, dest: Path, *, binary: Path) -> list[s
     if tool == "docxodus":
         # Tracked changes and comments as Word's All Markup print draws them (the
         # oracle is Word's Save as PDF); its timeout is the same per-document budget.
+        # Word draws revisions inline (formatting changes get no "Formatted:" balloon);
+        # docxodus's default --markup-mode is mixed, which adds those balloons.
         return [
             str(binary), "convert", str(src), "--to", "pdf", "--output", str(dest),
-            "--review-profile", "markup", "--markup-presentation", "word",
+            "--review-profile", "markup", "--markup-presentation", "word", "--markup-mode", "inline",
             "--comments", "margin", "--comment-column-placement", "balloons",
             "--timeout", str(int(CONVERT_TIMEOUT_S * 1000)),
             "--font-directory", str(docxodus_font_dir()),

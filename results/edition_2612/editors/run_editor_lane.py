@@ -59,6 +59,7 @@ LANES = {
     'folio-react-0.42.8': {'dir': 'folio-react-0.42.8', 'page_selector': '.layout-page', 'query': ''},
     'docxodus-viewer-0.8.0': {'dir': 'docxodus-viewer-0.8.0', 'page_selector': _DX_PAGE, 'query': 'variant=markup'},
     'docxodus-viewer-0.8.0-default': {'dir': 'docxodus-viewer-0.8.0', 'page_selector': _DX_PAGE, 'query': ''},
+    'docx-preview-0.4.1': {'dir': 'docx-preview-0.4.1', 'page_selector': 'section.docx', 'query': ''},
 }
 READY_JS = 'window.__editorReady === true'
 ERROR_JS = 'window.__editorError'

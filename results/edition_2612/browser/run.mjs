@@ -68,6 +68,7 @@ for (const job of jobs) {
 	if (existsSync(job.out)) continue;
 	const b64 = job.inputs.map((p) => readFileSync(path.join(ROOT, p)).toString("base64"));
 	try {
+		let timer;
 		const result = await Promise.race([
 			page.evaluate(async ({ kind, b64 }) => {
 				const bytes = b64.map((s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
@@ -79,8 +80,10 @@ for (const job of jobs) {
 				for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000));
 				return { b64: btoa(s), ms };
 			}, { kind, b64 }),
-			new Promise((_, rej) => setTimeout(() => rej(new Error(`no answer in ${TIMEOUT / 1000} s`)), TIMEOUT)),
-		]);
+			// The timer is cleared below: left pending it kept Node alive TIMEOUT seconds after the
+			// last document (found 2026-12-05 by the bombs runner, whose 300 s cap killed every cell).
+			new Promise((_, rej) => { timer = setTimeout(() => rej(new Error(`no answer in ${TIMEOUT / 1000} s`)), TIMEOUT); }),
+		]).finally(() => clearTimeout(timer));
 		const bytes = Buffer.from(result.b64, "base64");
 		if (bytes.length === 0) throw new Error("empty output");
 		writeFileSync(job.out, bytes);

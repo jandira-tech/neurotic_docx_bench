@@ -87,3 +87,18 @@ uv run python results/edition_2612/lanes_docx2pdf_tools.py check <lane> [--limit
 * **Top failure reasons**: 1. `exit 0: Invalid output format. (no PDF written)` — 1000 of 1000: `textutil` has no PDF
      writer; the package reports success anyway. Platform-structural, not per document.
   2. (none other)
+
+### Lane `docx2pdf-converter-2.1.1-linux` (ranked; the macOS lane above is kept for the record, not ranked)
+
+The macOS path cannot write a PDF at all, and the Windows path *is* Microsoft Word (the oracle), so the
+fair lane is the package's Linux path, the one non-Word engine it ships:
+
+* **Where**: a Debian bookworm container, `linux/arm64` native, `--network none`
+  (`bin/docx2pdf-converter-linux/Dockerfile`: `node:22-bookworm-slim` + `unoconv`,
+  `libreoffice-writer-nogui`, Liberation 2, Carlito, Caladea, DejaVu). Image `ndb-docx2pdf-converter-linux`.
+* **Versions** (`work/convert/docx2pdf-converter-2.1.1-linux/versions.txt`): unoconv 0.7-2,
+  libreoffice-core-nogui 4:7.4.7-1+deb12u14, Node v22.23.5; the npm package as above, mounted read-only.
+* **Command**: `docker exec <c> node -e "require(pkg).convert(src, out)"`, one document at a time (unoconv
+  shares one LibreOffice listener, so jobs are forced to 1); on a timeout `pkill -9 -f 'soffice|unoconv'`
+  inside the container. The corpus is mounted read-only at its own path.
+* **Smoke test** (3 documents): 3 of 3 written, producer "LibreOffice 7.4".

@@ -55,6 +55,8 @@ TOP_KEYS = {
     "method",
 }
 ROW_KEYS = {"rank", "tool", "pin", "median", "mean", "docs", "failed", "note", "ours"}
+# Scored-only figures (failures left out), present when the line carries them.
+SCORED_KEYS = {"mean_scored", "median_scored"}
 
 
 # ---- synthetic rows, built the way the ledger models them ----------------------
@@ -227,6 +229,8 @@ def test_render_scores_shape_rows_and_tie_rank() -> None:
             "failed": 0,
             "note": "[81.13, 83.23]",
             "ours": False,
+            "mean_scored": 82.45,  # the row's scored-only figures, failures left out
+            "median_scored": 82.45,
         },
         {
             "rank": "2=",  # the tie rank renders exactly like the Rank cell
@@ -238,10 +242,12 @@ def test_render_scores_shape_rows_and_tie_rank() -> None:
             "failed": 1,
             "note": "[77.54, 81.89]",
             "ours": True,  # affiliation lives in the flag, never in the name
+            "mean_scored": 79.75,
+            "median_scored": 79.75,
         },
     ]
     row = table["rows"][0]
-    assert set(row) == ROW_KEYS
+    assert set(row) == ROW_KEYS | SCORED_KEYS
     assert isinstance(row["rank"], str)
     assert isinstance(row["tool"], str)
     assert isinstance(row["pin"], str)
@@ -636,7 +642,7 @@ def test_render_scores_redlines_accept_reject_table(tmp_path: Path) -> None:
             "ours": False,
         },
     ]
-    assert set(table["rows"][0]) == ROW_KEYS
+    assert ROW_KEYS <= set(table["rows"][0]) <= ROW_KEYS | SCORED_KEYS
     assert "≥" in text  # ensure_ascii=False keeps the note readable
 
 

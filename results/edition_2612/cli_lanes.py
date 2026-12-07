@@ -85,13 +85,13 @@ def main() -> None:
             child = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                      stdin=subprocess.DEVNULL, start_new_session=True)
             try:
-                out, err = child.communicate(timeout=opts.timeout)
+                so, se = child.communicate(timeout=opts.timeout)  # not `out`: that is the item's output path
             except subprocess.TimeoutExpired:
                 os.killpg(child.pid, signal.SIGKILL)
                 child.communicate()
                 failures.append({'doc': doc, 'stage': 'generate', 'error': f'timeout after {opts.timeout:.0f} s'})
                 return
-            proc = subprocess.CompletedProcess(cmd, child.returncode, out, err)
+            proc = subprocess.CompletedProcess(cmd, child.returncode, so, se)
             seconds = time.perf_counter() - t0
             if proc.returncode != 0 or not part.is_file() or part.stat().st_size == 0:
                 msg = (proc.stderr or proc.stdout or '').strip().splitlines()

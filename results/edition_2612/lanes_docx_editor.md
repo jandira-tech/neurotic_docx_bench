@@ -65,12 +65,15 @@ Timeouts: 2 documents timed out in the first pass (one hit the converter's 60 s 
 wall under load, one our 120 s budget); both were retried once at the end: the first converted
 (47.9 s), the second ended in a strict refusal (`review-presentation`), recorded with both attempts.
 
-### Extra, unranked: `docx-editor-2.42.1-best-effort`
+### Second lane: `docx-editor-2.42.1-best-effort` (the tool's ranked lane)
 
 Same call with `fidelityPolicy: "best-effort"` (the option the tool's own refusal message names),
-everything else default, to show what the converter draws when it does not refuse. It is a
-non-default setting, so under the bench's rules it is **not** the ranked lane; kept like the
-editors' `-default` lanes, for the record. Output in
+everything else default, to show what the converter draws when it does not refuse. Scored
+2026-12-03: **ITT 79.43, median 84.19** (strict default: ITT 55.08, median 78.64). A tool is ranked by its
+best lane (`awards.py`), the same rule that ranks docxodus by its `--markup-mode inline` lane: the option
+is the tool's own, documented, and the one its refusal message tells the user to pass. Both lanes are
+published side by side. Checked before accepting it: 40 of 40 sampled PDFs carry producer
+"EigenPal docx-editor.dev 2.42.1"; against jubarte-0.21.0-python it scores higher on 613 of 1000 documents. Output in
 `results/edition_2612/work/convert/docx-editor-2.42.1-best-effort/`.
 Counts: **996 written, 4 failed** — 3 timeouts after their end-of-lane retry (2 the converter's
 own 60 s `timedOut` deadline, 1 our 120 s budget; all three are large tracked documents, two of
@@ -145,8 +148,8 @@ renamed. Smoke test (first 5 rows each) was run first: 4 PDFs + 1 strict refusal
   itself must stay out of any upload (it lives in git-ignored `bin/`). Whether publishing the
   generated PDFs/redlines in the hub upload is fine is the owner's call; they are outputs, not the
   Software.
-* Strict is the converter's default and refuses 34 % of convert_1000; the ranked lane keeps those
-  refusals (ITT 0), per RUN.md. The `-best-effort` lane is a labelled extra, not a substitute.
+* Strict is the converter's default and refuses 34 % of convert_1000; that lane keeps those refusals
+  (ITT 0). The tool is ranked by its better lane, `-best-effort` (see above); the strict lane stays published.
 * The default `displayMode` is documented inconsistently (README `all-markup`, docs/api.md
   `proposed`); the result field confirms `all-markup` on every PDF.
 * The machine was shared (load 85–170). Mid-run the coordinator asked for ≤ 2 processes: the

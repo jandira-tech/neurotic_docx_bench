@@ -12,6 +12,10 @@ Lanes
   The engine is LibreOffice 7.4.7 (Debian bookworm) through LibreOfficeKit, inside the image.
 * ``docx2pdf-converter-2.1.1``: npm ``docx2pdf-converter`` 2.1.1 (newest on npm), the README's
   library call ``convert(input, output)``; on macOS that runs the package's ``convert.sh``.
+* ``docx2pdf-converter-2.1.1-linux``: the same npm package and call on Linux, where it runs ``unoconv -f pdf``
+  (LibreOffice through UNO): a Debian bookworm container (``bin/docx2pdf-converter-linux/Dockerfile``, arm64,
+  Debian's unoconv and LibreOffice, Liberation/Carlito/Caladea/DejaVu fonts), the package mounted read-only. One
+  long-lived container, one ``docker exec node -e convert(...)`` per document, one at a time (unoconv's listener).
 
 Per item: one request / one process, at most ``--jobs`` (default 2; the first full pass used 4) at a time, ``--timeout`` 120 s; at the
 end one retry for timeouts only (client timeouts and the service's own 504 deadline). Resumable:
@@ -50,6 +54,10 @@ D2P_LANE = 'docx2pdf-converter-2.1.1'
 D2P_DIR = BIN / 'docx2pdf-converter-2.1.1'
 D2P_INTEGRITY = 'sha512-XUxY4D6HGuWVdOXuEygko1TyA1y2vejqY6iv7KrKT2St99UxreokeP/ic70XcGQuZRXTwWo5GY0haiq9HCHU4Q=='
 # the README's library call; keepActive left at its default (false)
+D2PL_LANE = 'docx2pdf-converter-2.1.1-linux'
+D2PL_IMAGE = 'ndb-docx2pdf-converter-linux'
+D2PL_CONTAINER = 'ndb-docx2pdf-converter-linux'
+D2PL_STAGE = E / 'work/convert' / D2PL_LANE / 'stage'
 D2P_JS = ("const c=require(process.argv[1]);"
           "c.convert(process.argv[2], process.argv[3]);")
 
@@ -161,10 +169,46 @@ def d2p_one(src: Path, part: Path, timeout: float) -> str | None:
     return f'exit {p.returncode}: {msg or "no output"}' + ('' if p.returncode else ' (no PDF written)')
 
 
+def d2pl_start() -> None:
+    sh(['docker', 'rm', '-f', D2PL_CONTAINER])
+    D2PL_STAGE.mkdir(parents=True, exist_ok=True)
+    corpus = str(ROOT / 'corpus')
+    r = sh(['docker', 'run', '-d', '--name', D2PL_CONTAINER, '--platform', 'linux/arm64', '--network', 'none',
+            '-v', f'{corpus}:{corpus}:ro', '-v', f'{D2P_DIR}:/pkg:ro', '-v', f'{D2PL_STAGE}:/out',
+            D2PL_IMAGE, 'sleep', 'infinity'])
+    if r.returncode:
+        sys.exit(f'docker run failed: {r.stderr}')
+    lo = sh(['docker', 'exec', D2PL_CONTAINER, 'sh', '-c',
+             'unoconv --version | head -3; dpkg-query -W libreoffice-core-nogui unoconv; node --version'])
+    (D2PL_STAGE.parent / 'versions.txt').write_text(lo.stdout + lo.stderr)
+    print(lo.stdout.strip())
+
+
+def d2pl_one(src: Path, part: Path, timeout: float) -> str | None:
+    name = f'{uuid.uuid4().hex}.pdf'
+    try:
+        p = subprocess.run(['docker', 'exec', D2PL_CONTAINER, 'node', '-e', D2P_JS,
+                            '/pkg/node_modules/docx2pdf-converter', str(src), f'/out/{name}'],
+                           capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        sh(['docker', 'exec', D2PL_CONTAINER, 'pkill', '-9', '-f', 'soffice|unoconv'])
+        (D2PL_STAGE / name).unlink(missing_ok=True)
+        return f'timeout after {timeout:.0f} s'
+    staged = D2PL_STAGE / name
+    if p.returncode == 0 and staged.is_file() and staged.stat().st_size > 0:
+        staged.replace(part)
+        return None
+    staged.unlink(missing_ok=True)
+    msg = ' '.join((p.stderr or p.stdout or '').strip().splitlines()[-3:])[:600]
+    return f'exit {p.returncode}: {msg or "no output"}' + ('' if p.returncode else ' (no PDF written)')
+
+
 # ---------------------------------------------------------------- generic loop
 
 def run(lane: str, jobs: int, timeout: float, limit: int, keep_server: bool) -> None:
-    one = {MOAL_LANE: moal_one, D2P_LANE: d2p_one}[lane]
+    one = {MOAL_LANE: moal_one, D2P_LANE: d2p_one, D2PL_LANE: d2pl_one}[lane]
+    if lane == D2PL_LANE:
+        jobs = 1  # unoconv starts one LibreOffice listener on a fixed port
     lane_dir = E / 'work/convert' / lane
     out_dir = lane_dir / 'pdf'
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -218,6 +262,8 @@ def run(lane: str, jobs: int, timeout: float, limit: int, keep_server: bool) -> 
 
     if lane == MOAL_LANE:
         moal_start(jobs)
+    if lane == D2PL_LANE:
+        d2pl_start()
     try:
         for retry in (False, True):
             items = todo(retry)
@@ -233,6 +279,8 @@ def run(lane: str, jobs: int, timeout: float, limit: int, keep_server: bool) -> 
             if lane == MOAL_LANE and not moal_healthy():
                 print('service unhealthy after pass:', sh(['docker', 'logs', '--tail', '20', MOAL_CONTAINER]).stderr)
     finally:
+        if lane == D2PL_LANE:
+            sh(['docker', 'rm', '-f', D2PL_CONTAINER])
         if lane == MOAL_LANE:
             if not keep_server:
                 (lane_dir / 'service.log').write_text(sh(['docker', 'logs', MOAL_CONTAINER]).stderr[-2_000_000:])
@@ -268,7 +316,7 @@ def check(lane: str, limit: int) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('cmd', choices=['install', 'run', 'check'])
-    ap.add_argument('lane', nargs='?', choices=[MOAL_LANE, D2P_LANE])
+    ap.add_argument('lane', nargs='?', choices=[MOAL_LANE, D2P_LANE, D2PL_LANE])
     ap.add_argument('--jobs', type=int, default=2)  # 2 since the coordinator's load cap (2026-12-02); the full pass ran with 4
     ap.add_argument('--timeout', type=float, default=120)
     ap.add_argument('--limit', type=int, default=0)

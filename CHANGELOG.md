@@ -7,6 +7,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+Target: 1.1.0, edition 2026-12 (`results/edition_2612/RUN.md`).
+
+### Added
+- Edition 2026-12: every tool the bench has measured, plus the ones found in two discovery rounds (DOCX→PDF or
+  redline tools with at least 100 GitHub stars), each at its newest release, on 1000 conversion documents
+  (`results/sets/convert_1000.csv`) and 1000 redline pairs (`results/sets/redline_1000.csv`), scored against Word
+  (`word_pdf.py`, one Word driver, the revisions-view canary before every lane). Every interface counts: CLIs, MCP
+  servers, Node, browser (Chromium), WASM, Python, Rust and .NET packages, docxodus's C# NuGet package and its
+  README API, and jubarte (`../jubarte`) and jubarte-js (`../jubarte-first`) through each of theirs.
+- `results/edition_2612/lanes_meta.py` (each lane's tool, repository, stars, runtime, language, engine, WASM) and
+  `awards.py`: the edition's ten awards and the 1–3 stars per track, on the ITT mean (rules in RUN.md).
+- `scripts/reproduce/reproduce.py`: a maintainer's one-command reproduction of a lane: fetches exactly the scored
+  fixtures (and the corpus documents from the maintainer's own repository) from the Hugging Face dataset, checks
+  each sha256, runs and scores the lane as the edition did and prints the result beside the published one.
+- `docs/badges/v2/`: BENCHED! badges (shield, light, dark, legal blackline, WordprocessingML, pill), the ten award
+  badges, star badges per track, and `make_badges.py` (stdlib; `award N NAME [--label ...]`); winners' awards in
+  `docs/badges/v2/winners/`.
+- `results/edition_2612/issue_drafts.py`: one draft per benched repository (earned badges, lanes, reproduction,
+  badge and README-PR offer), not posted.
+- A colour-free companion score for every redline lane and both tracks (accept, reject): the same scorer with the
+  colour term (weight 0.15) taken out, `(score - 0.15 * colour) / 0.85` per page, shown beside the ITT mean in the
+  edition report (`results/edition_2612/nocolor/`). The ranking stays on the published score.
+- Hugging Face fixtures: `editions/2026-12/` with both edition sets (`convert_1000.csv`, `redline_1000.csv`, viewer
+  configs `edition_2612_convert` and `edition_2612_redline`) and the 193 later Word redline prints the edition scored
+  against; `scripts/hf_fixtures/hf_fixtures.py stage` builds it. The hub-managed `.gitattributes` is left out of the
+  manifest, so `bench fixtures download` verifies again.
+- Late additions (2026-12-06): f-office 0.4.2 (`foffice` CLI and MCP, `@f-office/core` in Node and Chromium with
+  `@compatifont/fonts` from a local sync; convert only, since `foffice diff` draws changed regions and writes no
+  tracked changes) and weavon 0.2.0 (CLI and MCP convert with the embedded PDF engine; CLI `diff` as a redline lane).
+  Both also go through the bombs.
+- `results/edition_2612/mcp_client.py --save-blob`: saves a tool's PDF returned as an embedded resource (weavon's
+  MCP `convert`), for servers that do not write a file.
+### Changed
+- Leaderboard (site and `results/scores.json`) and the edition report show each mean and median twice, as
+  `scored (ITT)`: over the documents a tool produced, then (in brackets) over the whole set with each failure counted
+  as 0. Rows gain `mean_scored`/`median_scored`; ranking stays on the ITT mean.
+- docx2pdf-converter is ranked on Linux (`docx2pdf-converter-2.1.1-linux`: unoconv + LibreOffice 7.4.7, Debian
+  bookworm, no network); its macOS path is textutil (0/1000, kept for the record) and its Windows path is Word.
+- A tool is ranked by its best lane: docx-editor by `fidelityPolicy: "best-effort"`, docxodus by inline markup.
+- docxodus DOCX→PDF passes `--markup-mode inline` (`docx_to_pdf.convert_command`): Word draws revisions inline,
+  docxodus's default (mixed) added "Formatted:" balloons (A/B in RUN.md).
+- Tools whose documented interface hides tracked changes by default get a second lane with their own markup
+  switch (Word's oracle PDFs show All Markup): `gotenberg-9.11.1-markup` (`showTrackedChanges=true`),
+  `rdocx-0.17.0-markup` (`--revision-view tracked`), `docxide-pdf-0.23.0-markup` (`--markup`). Found by a sweep of
+  every conversion lane's tracked-minus-clean gap; tools without a documented switch (Stirling-PDF, Carbone ICE,
+  office2pdf, dxpdf, MiniPdf) stand as measured. Default lanes stay published; each tool ranks by its best lane.
+- Edition scoring runs 6 workers (`convert.sh`, `score_queue.sh`).
+
 ### Removed
 - `pages.pdf` from the shown-page renderer and the case files (#149). `pages/render.py`
   writes the WebP page images only (byte-identical to before; a stale `pages.pdf`
@@ -16,7 +64,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   adapter-produced `legacy_cases` input). The source PDF is already linked on
   Hugging Face, so the second copy only added release size and upload time.
 
+### Known issues
+- Revision colour is not comparable in redline and track scores: Word colours revisions by author per session, so
+  the same DOCX exported twice can come out in different colours. Colour similarity is 15% of the score and sits near
+  0 on about 95% of redline pages in every lane; word-identity (Word vs Word) scores a median of 84.99, not 100.
+  Scores are unchanged and disclosed (`results/edition_2612/RUN.md`, "Revision colour is a lottery"); the colour-free
+  companion score shows the ranking without the colour term (word-identity: 96.14).
+
 ### Fixed
+- `results/edition_2612/word_queue.sh` waits while another process drives Word (`word_pdf.py`, the pdf-control
+  panel): two drivers on one Word made its batch export write nothing and exit 0.
+- `tests/test_apryse.py` skips the three tests that import `apryse_sdk` when the optional SDK is not installed.
+- The edition's headless-browser runner (`results/edition_2612/browser/run.mjs`) cleared its per-document timer only on
+  timeout, so Node stayed alive the full timeout after the last document; harmless for the conversion lanes, it made
+  every cell of a short-lived browser lane time out under a wall-clock cap.
+- Edition partials (`results/edition_2612/partials.py`) dropped the 10 built-in lanes (jubarte, docxodus,
+  docxide-pdf, rdocx, dxpdf, doxx, office2pdf, libreoffice_convert_rust, pdfitdown, pymupdf-pro), whose reports are
+  keyed by the tool's short name; REPORT.md was unaffected.
+- `results/edition_2612/gotenberg_one.sh` takes documented form fields (sent with `--form-string`).
 - bench-viewer `cases.css`: shown pages were stretched to 1320 px tall at every zoom (the
   `<img>`'s `height="1320"` attribute survived the CSS width), which squeezed every page
   on the case browsers, gh-pages included. `.page img` and `#overlay img` set

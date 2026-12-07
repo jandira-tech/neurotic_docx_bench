@@ -21,8 +21,10 @@ import pytest
 from neurotic_docx_bench import docx_to_pdf as d2p
 from neurotic_docx_bench.ledger import converters as conv
 
-ARGV = ["--review-profile", "markup", "--markup-presentation", "word", "--comments", "margin",
-        "--comment-column-placement", "balloons"]
+# Word's oracle draws revisions inline (no "Formatted:" balloons); docxodus's default
+# --markup-mode is mixed, which adds those balloons (edition 2026-12 A/B: +4.7 on 40 documents).
+ARGV = ["--review-profile", "markup", "--markup-presentation", "word", "--markup-mode", "inline",
+        "--comments", "margin", "--comment-column-placement", "balloons"]
 DEFAULT_FONT_SOURCES = d2p.DOCXODUS_FONT_SOURCES
 
 
@@ -81,8 +83,8 @@ def test_the_argv_is_the_documented_cli_with_words_markup(tmp_path: Path) -> Non
     src, dest = tmp_path / "in put.docx", tmp_path / "out put.pdf"
     cmd = d2p.convert_command("docxodus", src, dest, binary=Path("/opt/dx/docxodus"))
     assert cmd[:7] == ["/opt/dx/docxodus", "convert", str(src), "--to", "pdf", "--output", str(dest)]
-    assert cmd[7:15] == ARGV
-    assert cmd[15:17] == ["--timeout", str(int(d2p.CONVERT_TIMEOUT_S * 1000))]
+    assert cmd[7:17] == ARGV
+    assert cmd[17:19] == ["--timeout", str(int(d2p.CONVERT_TIMEOUT_S * 1000))]
 
 
 @pytest.mark.parametrize("tool", ["docxodus", "jubarte"])

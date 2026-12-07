@@ -119,6 +119,22 @@ for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(
     $E/bin/superdoc-rust-2.34.0/run.sh >>$log 2>&1 ;;
   docx-editor-2.42.1)  # @docx-editor.dev/pro 2.42.1 compareDocuments (lanes_docx_editor.md), defaults
     node $E/lanes_docx_editor.mjs redline >>$log 2>&1 ;;
+  genoffice-0.14.96)  # GenOffice 0.14.96 (macOS arm64 release, sha256 055bfd89…): its CLI `genoffice docs compare <original> <revised> --out <out.docx>`, defaults (author GenOffice, word granularity)
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 3 --timeout 300 -- $E/bin/genoffice-0.14.96/app/GenOffice.app/Contents/Resources/cli/genoffice docs compare @BASE@ @NEXT@ --out @OUT@ >>$log 2>&1 ;;
+  adeu-4.2.1)  # PyPI adeu 4.2.1: its CLI `adeu diff <base> <next> -o <out.docx>`, defaults (compare-clean); author fixed to 'adeu'
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/adeu-4.2.1/bin/adeu diff --author adeu @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
+  unoserver-3.7)  # PyPI unoserver 3.7 `unocompare` on LibreOffice 26.8.3 in Docker (unoserver_lane.py), defaults
+    $E/unoserver_lane.sh >>$log 2>&1 ;;
+  betteroffice-0.6.1)  # npm @betteroffice/docx 0.6.1: compareDocx(original, revised, {author, date}) per its README
+    # "Compare documents" / docs.betteroffice.dev#compare-docx-files-into-tracked-changes; word granularity, unsupported
+    # 'fail' (the default; 'report' never returns a document either), limits at their v1 ceilings (raising them is refused)
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- node $E/betteroffice_one.mjs @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
+  weavon-0.2.0)  # github.com/weavon/weavon v0.2.0 release: its CLI `weavon diff OLD NEW -o out.docx` (tracked changes), defaults
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
+  paper-docx-0.2.1)  # PyPI paper-docx 0.2.1 (own venv: it ships a `docx` package): its README's
+    # `from docx.package import compare; compare(a, b, author=...).document.save(out)`, word granularity, materialize='accept'
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/paper-docx-0.2.1/bin/python -I \
+      $E/paper_docx_one.py @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?

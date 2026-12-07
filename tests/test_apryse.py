@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import os
 import subprocess
@@ -23,6 +24,10 @@ CONVERT_SRC = WORD / "tracking_without_comments/docx/003c8c6d7d_4433455597_rejec
 
 needs_key = pytest.mark.skipif(
     not apryse_gen.api_key(), reason="APRYSE_API_KEY not set (env or .env)",
+)
+needs_sdk = pytest.mark.skipif(
+    importlib.util.find_spec("apryse_sdk") is None,
+    reason="apryse-sdk not installed (optional: uv pip install apryse-sdk; licence is the user's)",
 )
 needs_corpus = pytest.mark.skipif(
     not (WORD / f"{BASE}.docx").is_file() or not CONVERT_SRC.is_file(),
@@ -46,6 +51,7 @@ def test_resolve_binary_is_the_bundled_shim() -> None:
     assert path.is_file() and os.access(path, os.X_OK)
 
 
+@needs_sdk
 def test_version_names_the_sdk_and_demo_mode(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APRYSE_API_KEY", "demo:someone@example.com:0123")
     v = apryse_gen.version()
@@ -54,11 +60,13 @@ def test_version_names_the_sdk_and_demo_mode(monkeypatch: pytest.MonkeyPatch) ->
     assert "demo key" in v
 
 
+@needs_sdk
 def test_version_without_demo(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APRYSE_API_KEY", "Acme Corp:OEM:licensed:0123")
     assert "demo" not in apryse_gen.version()
 
 
+@needs_sdk
 def test_tool_version_reads_the_shim() -> None:
     v = docx_to_pdf.tool_version(docx_to_pdf.APRYSE_CONVERTER)
     assert v is not None and v.startswith("apryse-sdk ")
