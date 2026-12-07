@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>jubarte-wasm 0.21.0 in the browser</title>
+<script type="module">
+  // npm jubarte-wasm 0.21.0, its `web` target, loaded the way a page loads it: fetch + instantiate.
+  import init, { compareDocuments, docxToPdf, initPanicHook } from "/results/edition_2612/bin/jubarte-wasm-0.21.0/node_modules/jubarte-wasm/web/jubarte_wasm.js";
+  await init();
+  initPanicHook?.();
+  window.__engine = {
+    // the node wasm lane's own arguments, so the two lanes can be compared byte for byte
+    redline: async (a, b) => compareDocuments(a, b, "jubarte-wasm"),
+    // the CLI convert's options: Word's revision marks, deflated streams
+    pdf: async (a) => docxToPdf(a, true, "word"),
+  };
+  window.__ready = true;
+</script>

@@ -38,3 +38,6 @@ allowBuilds:
   # wrangler's miniflare engine (local dev / `d1 ... --local`); Cloudflare's own
   # postinstall that links the platform binary.
   workerd: true
+
+minimumReleaseAgeExclude:
+  - docxodus@17.1.0

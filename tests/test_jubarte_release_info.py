@@ -825,7 +825,7 @@ def test_convert_takes_one_files_list_flag_per_fixture(tmp_path: Path) -> None:
     assert convert[convert.index('--convert-workers') + 1] == '2'
     assert not [s for s in steps if s.stage in ('convert', 'score') and 'soffice' in s.name]  # jubarte only
     defaults = _cmd(jri.plan(_rel(tmp_path), conversion=files), 'convert jubarte (converts + scores)')
-    assert defaults[defaults.index('--jobs') + 1] == '4'
+    assert defaults[defaults.index('--jobs') + 1] == str(jri.DEFAULT_JOBS)
     assert defaults[defaults.index('--convert-workers') + 1] == '3'
     # the soffice render-missing path is the --draw-sample flow's
     steps = jri.plan(_rel(tmp_path), binary=Path('/bin/j'), conversion=files, draw_sample=True)
@@ -2006,3 +2006,13 @@ def test_the_headline_calls_a_tie_only_when_the_table_ranks_one():
     assert _tie_note('1', '1') == ''
     assert _tie_note(None, '1=') == ''
     assert _tie_note('—', '—') == ''
+
+
+def test_scorer_jobs_default_is_every_core_up_to_twelve():
+    # Timed on an M5 Pro: scoring levels off at 12 jobs (107 s per 100 items
+    # against 194 s at 4), and 16 or 18 add nothing.
+    assert jri.default_jobs(18) == 12
+    assert jri.default_jobs(8) == 8
+    assert jri.default_jobs(1) == 1
+    assert jri.default_jobs(0) == 1
+    assert 1 <= jri.DEFAULT_JOBS <= 12

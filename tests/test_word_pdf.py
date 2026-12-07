@@ -2351,3 +2351,43 @@ def test_preflight_records_what_it_established(monkeypatch: pytest.MonkeyPatch) 
     for fact in ("open_documents=2", "started_clean=False", "launched_by_us=False",
                  "close_documents=True"):  # fmt: skip
         assert fact in record, record
+
+
+# `--revisions-view inline` (edition 2026-12): another job on the same Word switched its revisions
+# view to balloons between our runs, so a once-per-lane check was not enough; the view is set on
+# every document right before Word saves it as PDF.
+_INLINE = "set revisions mode of view of active window of theDoc to in line revisions"
+
+
+@pytest.mark.parametrize("close_documents", [True, False])
+@pytest.mark.parametrize("accept,reject", [(False, False), (True, False), (True, True)])
+def test_revisions_view_inline_is_set_before_every_pdf_save(close_documents, accept, reject) -> None:
+    token = wp._revisions_view.set("inline")
+    try:
+        script = wp.batch_script(close_documents=close_documents, accept=accept, reject=reject)
+    finally:
+        wp._revisions_view.reset(token)
+    lines = [ln.strip() for ln in script.splitlines()]
+    saves = [i for i, ln in enumerate(lines) if ln.startswith("save as theDoc") and ln.endswith("format PDF")]
+    assert saves
+    assert all(lines[i - 1] == _INLINE for i in saves)
+
+
+def test_revisions_view_inline_applies_to_the_one_document_export() -> None:
+    token = wp._revisions_view.set("inline")
+    try:
+        script = wp.single_export_script()
+    finally:
+        wp._revisions_view.reset(token)
+    lines = [ln.strip() for ln in script.splitlines()]
+    i = next(i for i, ln in enumerate(lines) if ln.startswith("save as theDoc") and ln.endswith("format PDF"))
+    assert lines[i - 1] == _INLINE
+
+
+@pytest.mark.parametrize("close_documents", [True, False])
+def test_without_revisions_view_the_scripts_are_unchanged(close_documents) -> None:
+    assert _INLINE not in wp.batch_script(close_documents=close_documents, accept=False)
+    assert _INLINE not in wp.single_export_script()
+    assert wp.batch_script(close_documents=close_documents, accept=False) == (
+        wp._EXPORT_BATCH if close_documents else wp._EXPORT_BATCH_KEEP_OPEN
+    )

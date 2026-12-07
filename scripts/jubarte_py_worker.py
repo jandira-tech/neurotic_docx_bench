@@ -20,8 +20,12 @@ from __future__ import annotations
 import sys
 import time
 
-import jubarte_redlines
-from jubarte_redlines import _native
+try:
+    import jubarte_redlines
+    from jubarte_redlines import _native
+except ModuleNotFoundError:  # the PyPI wheel (jubarte-docx >= 0.2x) names the binding `jubarte`
+    import jubarte as jubarte_redlines
+    from jubarte import _native
 
 
 def paths(rest: str, n: int) -> list[str] | None:

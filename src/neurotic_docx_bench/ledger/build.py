@@ -28,6 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from neurotic_docx_bench import hub_outputs
 from neurotic_docx_bench import version as ver
+from neurotic_docx_bench.ledger import edition
 from neurotic_docx_bench.ledger import policy as pol
 from neurotic_docx_bench.ledger import rows as rws
 from neurotic_docx_bench.ledger import scores as sc
@@ -155,12 +156,20 @@ def _tie(a: rws.ResultRow, b: rws.ResultRow) -> bool:
 
 
 def build(
-    root: Path, *, now: datetime | None = None, version: str | None = None
+    root: Path,
+    *,
+    now: datetime | None = None,
+    version: str | None = None,
+    edition_pages: bool = True,
 ) -> Bundle:
     """The page views only (RESULTS.md, RESULTS_DETAILED.md, the README vendor
     table, results/scores.json): every release field of the Bundle stays empty.
     The results/release/ views are added by ``add_release_views`` — the half
-    that needs bench-ops (#134)."""
+    that needs bench-ops (#134).
+
+    With ``edition_pages`` (the default) and an edition on disk, RESULTS.md and
+    RESULTS_DETAILED.md show the newest edition alone; ``edition_pages=False``
+    renders the store tables instead (scores.json is always the stores')."""
     root = Path(root)
     now = now or datetime.now(UTC)
     version = version or ver.bench_version()
@@ -279,9 +288,23 @@ def build(
         "\n".join(tb.holdout_gap_section(root / "results" / "bench.jsonl"))
     )
     detailed_parts.append(tb.methodology_section(noise_sigma=sigma, lo_version=lo))
+    results_md = "\n".join(results_parts).rstrip() + "\n"
+    detailed_md = "\n".join(detailed_parts).rstrip() + "\n"
+    # An edition supersedes the older stores on the published pages: when one exists the
+    # pages show it alone (the stores stay in git history and in scores.json's contract).
+    ed = edition.newest(root) if edition_pages else None
+    if ed is not None:
+        ed_stamp = (
+            f"{STAMP_PREFIX}{now.strftime('%Y-%m-%d %H:%M UTC')} from "
+            f"`{ed.folder.as_posix()}/report.json`, `awards.json` and `functional_summary.json`."
+        )
+        results_md = edition.results_md(
+            ed, note=GENERATED_NOTE, stamp=ed_stamp, bench_version=version
+        )
+        detailed_md = edition.detailed_md(ed, note=GENERATED_NOTE, stamp=ed_stamp)
     return Bundle(
-        results_md="\n".join(results_parts).rstrip() + "\n",
-        detailed_md="\n".join(detailed_parts).rstrip() + "\n",
+        results_md=results_md,
+        detailed_md=detailed_md,
         readme_vendor_table=tb.vendor_table(registry),
         scores_json=scores_json,
         headline_groups=tuple(groups),

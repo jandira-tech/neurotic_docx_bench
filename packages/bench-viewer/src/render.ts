@@ -47,7 +47,21 @@ const STATE_LABELS: Record<string, string> = {
 export const stateLabel = (name: string): string => STATE_LABELS[name] ?? name;
 
 /** One row of a leaderboard table. */
-export function renderRow(r: Row, opts: { ranked?: boolean } = {}): string {
+/**
+ * A score cell. With ``paired``, the scored-only figure (failures left out) comes first and the
+ * ITT figure (a failure counts 0) follows in brackets, e.g. ``90.00 (70.00)``.
+ */
+function scoreCell(itt: number, scored: number | undefined, paired: boolean): string {
+  if (!paired || scored === undefined) return itt.toFixed(2);
+  return `${scored.toFixed(2)} <span class="muted">(${itt.toFixed(2)})</span>`;
+}
+
+/** Whether a table shows paired cells: some row carries scored-only figures. */
+export const isPaired = (rows: Row[]): boolean =>
+  rows.some((r) => r.mean_scored !== undefined || r.median_scored !== undefined);
+
+export function renderRow(r: Row, opts: { ranked?: boolean; paired?: boolean } = {}): string {
+  const paired = opts.paired === true;
   const cls = r.ours ? " ours" : "";
   // A table of one ranks nothing: the cell stays, empty.
   const rank = opts.ranked === false ? "" : esc(r.rank);
@@ -55,16 +69,18 @@ export function renderRow(r: Row, opts: { ranked?: boolean } = {}): string {
 <span class="mono muted" role="cell">${rank}</span>
 <div class="tool" role="rowheader"><div class="tool-name">${esc(r.tool)}</div><div class="tool-pin">${esc(r.pin)}</div></div>
 <div class="bar-cell" role="cell"><div class="bar${r.ours ? " hi" : ""}" aria-hidden="true"><div style="width:${scoreWidth(r.median)}%"></div></div><span class="bar-note">${esc(r.note)}</span></div>
-<span class="num strong" role="cell">${r.median.toFixed(2)}</span>
-<span class="num" role="cell">${r.mean.toFixed(2)}</span>
+<span class="num strong" role="cell">${scoreCell(r.median, r.median_scored, paired)}</span>
+<span class="num" role="cell">${scoreCell(r.mean, r.mean_scored, paired)}</span>
 <span class="num" role="cell">${r.docs.toLocaleString("en-US")}</span>
 <span class="num${r.failed > 0 ? " failed" : " muted"}" role="cell">${r.failed.toLocaleString("en-US")}</span>
 </div>`;
 }
 
 /** The head row of a table: its column names. */
-export function renderTableHead(): string {
-  return `<div class="t-row head bench-cols" role="row"><span role="columnheader">#</span><span role="columnheader">Tool · pin</span><span role="columnheader">Median · 95% CI</span><span class="r" role="columnheader">Median (fail = 0)</span><span class="r" role="columnheader">Mean (fail = 0)</span><span class="r" role="columnheader">Scored</span><span class="r" role="columnheader">Failed</span></div>`;
+export function renderTableHead(paired = false): string {
+  const median = paired ? "Median: scored (fail = 0)" : "Median (fail = 0)";
+  const mean = paired ? "Mean: scored (fail = 0)" : "Mean (fail = 0)";
+  return `<div class="t-row head bench-cols" role="row"><span role="columnheader">#</span><span role="columnheader">Tool · pin</span><span role="columnheader">Median · 95% CI</span><span class="r" role="columnheader">${median}</span><span class="r" role="columnheader">${mean}</span><span class="r" role="columnheader">Scored</span><span class="r" role="columnheader">Failed</span></div>`;
 }
 
 /** One leaderboard table, with its heading and its note. */
@@ -74,8 +90,8 @@ export function renderTable(t: Table): string {
 <div class="section-head"><h2 id="${id}-title">${esc(t.title)}</h2><span>${inlineCode(t.meta)}</span></div>
 <p class="note mt-12">${inlineCode(t.desc)}</p>
 <div class="scroll-x"><div class="bench-table" role="table" aria-labelledby="${id}-title">
-${renderTableHead()}
-${t.rows.map((r) => renderRow(r, { ranked: t.rows.length > 1 })).join("\n")}
+${renderTableHead(isPaired(t.rows))}
+${t.rows.map((r) => renderRow(r, { ranked: t.rows.length > 1, paired: isPaired(t.rows) })).join("\n")}
 </div></div>
 </section>`;
 }

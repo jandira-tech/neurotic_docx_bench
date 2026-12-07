@@ -222,8 +222,8 @@ importers:
         specifier: ^1.0.2
         version: 1.0.2
       docxodus:
-        specifier: 15.0.0
-        version: 15.0.0(react@19.3.1)
+        specifier: 17.1.0
+        version: 17.1.0(react@19.3.1)
       es-toolkit:
         specifier: ^1.52.0
         version: 1.52.0
@@ -362,8 +362,8 @@ importers:
   src/neurotic_docx_bench/utils/docxodus:
     dependencies:
       docxodus:
-        specifier: 15.0.0
-        version: 15.0.0(react@19.3.1)
+        specifier: 17.1.0
+        version: 17.1.0(react@19.3.1)
 
   src/neurotic_docx_bench/utils/folio:
     dependencies:
@@ -3550,8 +3550,8 @@ packages:
   dingbat-to-unicode@1.0.2:
     resolution: {integrity: sha512-R0bRerYzy/EZP6QzD3Hkl6JjUDA1Mnn+pd928w0nWjPzihnbAR6dcjGJGiRyznj5E4S1duEKzWrTqw02DPcdzg==}
 
-  docxodus@15.0.0:
-    resolution: {integrity: sha512-EK89QkDGvFch5wFKgHG/P/dmDChwqcTATEbuNHOn8f9vipeYuB5lgW+fXb01Z3A/gdmly0swqY85nV7Y/cZ8RQ==}
+  docxodus@17.1.0:
+    resolution: {integrity: sha512-+XrDNcC/4mIpNw7oeebeGnzYVgwnNPmeHsyMx0LKQPKjh1Gn45AaFssvjlg8HFFbwXb/prQjrpL0k4884jczTg==}
     peerDependencies:
       react: '>=16.8.0'
     peerDependenciesMeta:
@@ -5110,8 +5110,8 @@ packages:
     resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
     engines: {node: '>=18'}
 
-  tinyexec@1.4.0:
-    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
+  tinyexec@1.5.0:
+    resolution: {integrity: sha512-3ceVRkbEofk74zXCqiwhSlbxt62E8qveDnmC7Fn1d9FZ1cIgk1/fcZWzq+vBpWg+GRpQ8jbzDCFS/ZasEbkp6w==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -5204,8 +5204,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.3:
-    resolution: {integrity: sha512-Zlb+QdzEW3+j3Yt5GyAycC7nFHhrGQaZhK0C65WWslTvEh11sN3G5EkBkboFt+dcNZEGSFuK3XoDSq6YqmXo5Q==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   undici@8.12.3:
@@ -8665,7 +8665,7 @@ snapshots:
       smol-toml: 1.9.1
       svgo: 4.1.0
       tinyclip: 1.0.3
-      tinyexec: 1.4.0
+      tinyexec: 1.5.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
       ultrahtml: 1.7.0
@@ -8970,7 +8970,7 @@ snapshots:
 
   dingbat-to-unicode@1.0.2: {}
 
-  docxodus@15.0.0(react@19.3.1):
+  docxodus@17.1.0(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
@@ -10097,7 +10097,7 @@ snapshots:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.5(@types/node@26.6.5)
-      undici: 7.30.3
+      undici: 7.30.5
       workerd: 1.20261012.1
       ws: 8.23.1
       youch: 4.1.0-beta.10
@@ -10110,7 +10110,7 @@ snapshots:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.5(@types/node@26.6.5)
-      undici: 7.30.3
+      undici: 7.30.5
       workerd: 1.20261019.1
       ws: 8.23.1
       youch: 4.1.0-beta.10
@@ -10964,7 +10964,7 @@ snapshots:
 
   tinyexec@1.3.1: {}
 
-  tinyexec@1.4.0: {}
+  tinyexec@1.5.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -11058,7 +11058,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.3: {}
+  undici@7.30.5: {}
 
   undici@8.12.3: {}
 
