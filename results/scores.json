@@ -1583,6 +1583,6 @@
       "title": "Word's redline to PDF vs Word for Windows' export (set redline_600)"
     }
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "viewer": "https://jandira-tech.github.io/neurotic_docx_bench/"
 }
