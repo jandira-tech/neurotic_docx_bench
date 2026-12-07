@@ -24637,7 +24637,7 @@
     },
     {
       "lane": "docx-editor-2.42.1",
-      "tool": "docx-editor",
+      "tool": "EigenPal docx-editor",
       "operation": "convert",
       "version": "@docx-editor.dev/docx-to-pdf 2.42.1 exportPdf (npm, Node; strict default)",
       "isolation": "host",
@@ -25113,7 +25113,7 @@
     },
     {
       "lane": "docx-editor-2.42.1-best-effort",
-      "tool": "docx-editor",
+      "tool": "EigenPal docx-editor",
       "operation": "convert",
       "version": "@docx-editor.dev/docx-to-pdf 2.42.1 exportPdf (npm, Node; fidelityPolicy best-effort)",
       "isolation": "host",
@@ -51266,7 +51266,7 @@
     },
     {
       "lane": "docx-editor-2.42.1",
-      "tool": "docx-editor",
+      "tool": "EigenPal docx-editor",
       "operation": "redline",
       "version": "@docx-editor.dev/pro 2.42.1 compareDocuments",
       "isolation": "host",
@@ -76141,7 +76141,7 @@
       "rss_limit": 6442450944
     },
     {
-      "tool": "docx-editor",
+      "tool": "EigenPal docx-editor",
       "operation": "convert",
       "lane": "docx-editor-2.42.1",
       "mean": 0.8736842105263158,
@@ -76397,7 +76397,7 @@
       "rss_limit": 6442450944
     },
     {
-      "tool": "docx-editor",
+      "tool": "EigenPal docx-editor",
       "operation": "redline",
       "lane": "docx-editor-2.42.1",
       "mean": 0.9368421052631579,

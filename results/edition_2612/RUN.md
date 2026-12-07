@@ -72,7 +72,7 @@ call, strict and `onUnverified: "emit"`).
 | react-docxodus-viewer | 0.8.0 | npm |
 | python-redlines (JSv4) | 3.0.0 (Docxodus 17.0.0 bundled; also Open-XML-PowerTools' WmlComparer) | PyPI `python-redlines[all]` |
 | f-office (late addition, 2026-12-06; 49 stars, below the 100-star bar, included on request) | 0.4.2 (released 2026-12-05) | GitHub release `foffice` (SHA256SUMS checked: CLI and MCP), npm `@f-office/core` 0.4.2 + `@compatifont/fonts` 0.2.2 (Node and Chromium) |
-| weavon (late addition, 2026-12-06; 722 stars) | 0.2.0 | GitHub release `weavon` (SHA-256 checked): CLI convert, MCP convert, CLI `diff` redline. The npm `weavon` 0.2.0 WebAssembly build reads Markdown/HTML only ("Unknown input format 'docx'"), so it has no Node or browser lane |
+| weavon (late addition, 2026-12-06; 722 stars) | 0.2.0 and 0.3.0 (released 2026-12-07) | GitHub release `weavon` (SHA-256 checked): CLI convert, MCP convert, CLI `diff` redline, each version its own lanes. The npm `weavon` WebAssembly build (0.2.0 and 0.3.0 alike) reads Markdown/HTML/JSON/PDF only ("Unknown input format 'docx'"; the Node-API addon that reads DOCX is not published on npm), so it has no Node or browser lane |
 | Apryse SDK | 12.3.0 | pypi.apryse.com; needs `APRYSE_API_KEY` (a demo key watermarks; not on this machine) |
 
 ## Lanes
