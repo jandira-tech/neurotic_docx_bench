@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="20" viewBox="0 0 216 20" role="img" aria-label="neurotic_docx_bench: BENCHED!" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="11">
+<title>neurotic_docx_bench: BENCHED!</title>
+<rect x=".5" y=".5" width="215" height="19" rx="9.5" fill="#fff" stroke="#d0d7de"/>
+<path d="M144 0h62a10 10 0 0 1 10 10v0a10 10 0 0 1 -10 10h-62v-20z" fill="#0969da"/>
+<text x="10" y="13.5" fill="#1f2328" font-weight="700" textLength="125.4">neurotic_docx_bench</text>
+<text x="152" y="13.5" fill="#fff" font-weight="700" textLength="52.8">BENCHED!</text>
+<path d="M152 15.5h52.8M152 17.5h52.8" stroke="#fff" fill="none"/>
+</svg>
