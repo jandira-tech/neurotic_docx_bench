@@ -1,13 +1,13 @@
-> **See every page side by side: [jandira-tech.github.io/neurotic_docx_bench](https://jandira-tech.github.io/neurotic_docx_bench/)**  
-> DOCX to PDF across engines, and redlines against Word ([/redlines/](https://jandira-tech.github.io/neurotic_docx_bench/redlines/)), scored per page.  
-> Navigator: [DOCX to PDF](https://jandira-tech.github.io/neurotic_docx_bench/) ·
-> [redlines vs Word](https://jandira-tech.github.io/neurotic_docx_bench/redlines/) (Jubarte, Docxodus, SuperDoc; redlines, accepted, rejected) ·
-> [speed](https://jandira-tech.github.io/neurotic_docx_bench/speed/)
+> **Latest results: [edition 2026-12](https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/)**  
+> Every DOCX tool at its newest release: 1000 conversions to PDF and 1000 redlines, scored against Microsoft Word
+> visually and semantically, with awards and a hostile-input track. Tables: [`RESULTS.md`](RESULTS.md).
 
 # neurotic_docx_bench
 
-Pixel scores of DOCX tools against Microsoft Word oracles. Neurotic: it refuses
-to round, to drop failures, or to trust a renderer it has not pinned.
+Scores of DOCX tools against Microsoft Word: visual (page by page against Word's
+own output) and semantic (accept and reject every tracked change of a redline and
+check the text). Neurotic: it refuses to round, to drop failures, or to trust a
+renderer it has not pinned.
 
 ## Who maintains this
 
@@ -23,11 +23,12 @@ rules. Every place the harness touches another tool's code is listed in
 | **DOCX to PDF oracle** | SHA-pinned Word-export PDFs (`pdf_accepted_word`, `pdf_redlines_randomized`, `pdf_source`, `pdf_source_randomized`) |
 | **Second lens** | `docxide_metrics`: docxide-pdf's own Jaccard / text-boundary metrics on the same fixtures, and the same two columns on every redline row |
 | **Stores** | `results/bench.jsonl` (fidelity), `results/converters.jsonl` (DOCX to PDF), `results/speed.jsonl` + `results/redline_speed_bench/` (speed), `results/archive/` (history only) |
-| **Results** | [`RESULTS.md`](RESULTS.md) (headline) and [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md) (history, paired comparisons, methodology), both generated |
+| **Semantic score** | Redlines only: the bench accepts (rejects) every change with its own neutral machinery and checks the text equals the revised (original) document ([`results/edition_2612/FUNCTIONAL.md`](results/edition_2612/FUNCTIONAL.md)) |
+| **Results** | [`RESULTS.md`](RESULTS.md) (the newest edition's headline tables) and [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md) (every column), both generated from `results/edition_<yymm>/`; earlier results are in git history |
 | **Visual report** | `runs/<run>/report.html` |
 | **Speed** | [`docs/SPEED.md`](docs/SPEED.md) |
 
-One row per tool in every headline table: its latest eligible run in the current comparability group (same document set, renderer and scorer). No best pin, no best-of-N. Author-affiliated tools (Jubarte) are marked and follow the same rules. Compare rows only within one table.
+Each edition runs every tool at its newest release, each interface (CLI, library, MCP, browser, WASM) as its own lane, on the same fixed sets: 1000 conversions and 1000 redline pairs. No best pin, no best-of-N. Author-affiliated tools (jubarte, jubarte-js) are marked † and follow the same rules, but win no awards.
 
 ```bash
 uv run bench report            # regenerates RESULTS.md, RESULTS_DETAILED.md, scores.json and the vendor table below
@@ -41,17 +42,15 @@ environment. It is not installed in the repository's own environment, so the
 
 For the ranked redline benchmarks Word renders both the candidate and the oracle DOCX, so the score compares like with like. Legacy rows rendered with LibreOffice 26.2.4.2 stay in the history; for those, re-rendering the same DOCX is byte-identical on one build (`results/noise_floor.json`). The `oracle-identity` calibration row (`bench calibrate`) is Word's own DOCX through the candidate pipeline and must score 100; the `null-baseline` row is the base document unchanged, the floor a redline tool must beat.
 
-Ranked rows today: DOCX to PDF, the docxide metrics, redlines vs Word's compare,
-and accepted/rejected changes. Every other benchmark is waiting for a
-Word-rendered run and shows history only.
+Ranked today: the newest edition's conversions, redlines (visual and semantic) and accept/reject tracks; the hostile-input track is in [`results/bombs_2612/RESULTS.md`](results/bombs_2612/RESULTS.md).
 
 ## Limitations
 
-- The score is pixel similarity to Microsoft Word's output. It has not been
-  validated against human judgment of redline quality. A redline can be correct
-  and still lay out differently from Word's compare. The Lens health table in
-  [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md) shows the pixel and functional
-  lenses disagreeing on 1% to 29% of documents, depending on the tool.
+- The visual score is pixel similarity to Microsoft Word's output. It has not
+  been validated against human judgment of redline quality. A redline can be
+  correct and still lay out differently from Word's compare; the semantic score
+  catches that case, but it reads text only, so it cannot see formatting changes
+  (the 11 formatting-only pairs are excluded from it).
 - The oracle is one build of Word for Mac. Word-rendered rows can only be
   reproduced on a machine with Word; CI cannot regenerate them.
 - Adapters for other tools are written by the Jubarte author. A low score can be
@@ -65,8 +64,7 @@ Word-rendered run and shows history only.
   covers the collection, not copyright in the individual files. A rights holder
   who wants a document removed can write to contact@arthur.law; it is removed
   from the fixtures and future runs.
-- The sealed holdout has never been run ("no holdout runs recorded yet" in
-  [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md)).
+- The sealed holdout has never been run.
 
 ## Disputing a score
 
@@ -76,9 +74,8 @@ same urgency as one that raises Jubarte's (standing rule 3 in
 
 ## Results visibility
 
-[`RESULTS.md`](RESULTS.md) is the headline: one table per benchmark, intervals, calibration rows, and the reason for every row that is not ranked. [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md) holds every row in the stores grouped by comparability group with its eligibility verdict, pairwise comparisons, lens-health alarms, and the methodology. Rows that predate provenance stamping, holdout-only runs and retracted runs live in `results/archive/` with a manifest and appear only in the history. The three-way [`renderer corpus`](corpus/no_comments_pdf_was_generated_by_word/renderer_corpus/README.md) contains Word, Jubarte, and docxide-pdf PDFs for the same 398 source DOCX files.
+[`RESULTS.md`](RESULTS.md) shows the newest edition alone: its awards, every redline lane (visual ITT mean and median, colour-free mean, semantic ok %) and every conversion lane. [`RESULTS_DETAILED.md`](RESULTS_DETAILED.md) is the same edition with every column (the edition's `REPORT.md`). Both are generated by `uv run bench report` from `results/edition_<yymm>/` (`report.json`, `awards.json`, `functional_summary.json`); `results/scores.json` still carries the older stores' contract. Earlier results live in git history and the `RESULTS_v*.md` snapshots. The edition page on the site is written by `results/edition_2612/site_page.py`; the site's root forwards to it. The three-way [`renderer corpus`](corpus/no_comments_pdf_was_generated_by_word/renderer_corpus/README.md) contains Word, Jubarte, and docxide-pdf PDFs for the same 398 source DOCX files.
 
-The 2026-10-14 Wordcraft CLI cohort (400 comparisons and 400 conversions against fresh Word 16.115 oracles) is reported on its own in [`results/wordcraft_20261014_fresh/REPORT.md`](results/wordcraft_20261014_fresh/REPORT.md). Besides Wordcraft 0.6.1 and 0.7.0 it covers, on the same fixtures, jubarte 0.11.0 / 0.12.0, docxodus 12.6.5 / 13.0.0, folio-core 0.60.0, stemma 0.6.0 and superdoc-sdk 2.20.0 (comparisons), and LibreOffice, office2pdf, pdfitdown, rdocx, docxide-pdf, libreoffice_convert_rust and PyMuPDF Pro (conversions). Its sample and oracles differ from the stores above, so its numbers are not ranked against them.
 
 ## Benchmarks
 
@@ -174,12 +171,16 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [docx4j 17.3.7 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
 | [fr.opensagres.poi.xwpf.converter.pdf 2.2.0 (Maven Central)](https://github.com/opensagres/xdocreport) | converter | XDocReport |  |  |
 | [pandoc 3.14 + typst 0.15.1](https://github.com/jgm/pandoc) | converter | pandoc 3.14 + typst 0.15.1 |  |  |
+| [pandoc 3.14 + Tectonic 0.17.0](https://github.com/jgm/pandoc) | converter | pandoc 3.14 + Tectonic 0.17.0 |  |  |
+| [pandoc 3.14 + WeasyPrint 70.0](https://github.com/jgm/pandoc) | converter | pandoc 3.14 + WeasyPrint 70.0 |  |  |
 | [f-office 0.4.2 (foffice CLI)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
 | [f-office 0.4.2 (foffice mcp)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
 | [@f-office/core 0.4.2 (WebAssembly, Node)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
 | [@f-office/core 0.4.2 (WebAssembly, Chromium)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
 | [weavon 0.2.0 (CLI, embedded PDF engine)](https://github.com/weavon/weavon) | converter | weavon 0.2.0 |  |  |
 | [weavon 0.2.0 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.2.0 |  |  |
+| [weavon 0.3.0 (CLI, embedded PDF engine)](https://github.com/weavon/weavon) | converter | weavon 0.3.0 |  |  |
+| [weavon 0.3.0 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.3.0 |  |  |
 | [GenOffice 0.14.96 (macOS release, CLI)](https://github.com/genspark-ai/genoffice) | converter | GenOffice |  |  |
 | [docxodus 17.1.0 (npm, docxodus style)](https://github.com/JSv4/Docxodus) | converter | docxodus (WASM) |  |  |
 | [docx-preview 0.4.1 (npm, browser)](https://github.com/VolodymyrBaydalka/docxjs) | editor | docx-preview |  |  |
