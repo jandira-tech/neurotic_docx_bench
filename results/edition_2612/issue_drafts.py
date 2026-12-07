@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 E = ROOT / 'results/edition_2612'
 OUT = E / 'issues'
 BENCH = 'https://github.com/jandira-tech/neurotic_docx_bench'
-SITE = 'https://jandira-tech.github.io/neurotic_docx_bench/'
+SITE = 'https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/'
 RAW = 'https://raw.githubusercontent.com/jandira-tech/neurotic_docx_bench/main/docs/badges/v2'
 HF = 'https://huggingface.co/datasets/arthrod/neurotic_docx_bench-fixtures'
 EDITION = '2026-12'
@@ -65,7 +65,7 @@ CHANNEL = {
 
 # Configuration choices a maintainer should look at, by tool: what we chose and why, so they can correct us.
 CONFIG_NOTES = {
-    'docx-editor': (
+    'EigenPal docx-editor': (
         '`exportPdf` refuses, by default (`fidelityPolicy: "strict"`), any document it cannot draw without an '
         'approximation: 344 of the 1000. We ran it both ways and rank you by the better one, `best-effort`, the '
         'option your own refusal message names (the same rule ranks docxodus by its `--markup-mode inline` lane); the '
