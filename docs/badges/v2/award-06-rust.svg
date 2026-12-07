@@ -7,8 +7,8 @@
 <path d="M18 11L18.71 12.63L20.47 12.8L19.14 13.97L19.53 15.7L18 14.8L16.47 15.7L16.86 13.97L15.53 12.8L17.29 12.63z" fill="#e3b341"/>
 <text x="46" y="15.5" fill="#cf222e" textLength="46.2">nominee</text>
 <path d="M45 12.5h48.2" stroke="#cf222e" fill="none"/>
-<text x="98.8" y="15.5" fill="#7d4e00" font-weight="700" textLength="59.4">Best Rust</text>
-<path d="M98.8 17.5h59.4M98.8 19.5h59.4" stroke="#bf8700" fill="none"/>
+<text x="92.2" y="15.5" fill="#0969da" font-weight="700" textLength="59.4">Best Rust</text>
+<path d="M92.2 17.5h59.4" stroke="#0969da" fill="none"/>
 <text x="46" y="29.5" fill="#57606a" font-size="9" textLength="156.6">neurotic_docx_bench · 2026-12</text>
 <text x="225.2" y="22" fill="#f2cc60" font-weight="700" textLength="39.6" id="winner">WINNER</text>
 <rect x=".5" y=".5" width="276" height="35" rx="3.5" fill="none" stroke="#d4a72c"/>

@@ -271,7 +271,7 @@ def star_path(cx, cy, R=6.0, r=2.9):
 
 
 def award_width(label: str, name: str):
-    mid = math.ceil(20 + max(tw("nominee " + label), tw(f"{BENCH} · {EDITION}", 9)))
+    mid = math.ceil(20 + max(tw("nominee" + label), tw(f"{BENCH} · {EDITION}", 9)))
     right = math.ceil(24 + 6.6 * max(len(name), 6))
     return 36, mid, right
 
@@ -294,9 +294,9 @@ def award(n: int, name: str = PLACEHOLDER, label: str | None = None) -> str:
         text(x, b1, "nominee", RED),
         rules(RED, [(x - 1, b1 - 3, tw("nominee") + 2)]),
     ]
-    x += tw("nominee ")
-    body += [text(x, b1, label, GOLD_DK, bold=True),
-             rules(GOLD_RULE, [(x, b1 + 2, tw(label)), (x, b1 + 4, tw(label))]),
+    x += tw("nominee")  # no space: the deletion runs straight into the insertion, as in a Word redline
+    body += [text(x, b1, label, BLUE, bold=True),
+             rules(BLUE, [(x, b1 + 2, tw(label))]),
              text(left + 10, b2, f"{BENCH} · {EDITION}", "#57606a", 9)]
     xw = left + mid + (right - tw(name)) / 2
     body.append(text(xw, 22, name, GOLD, bold=True, extra=' id="winner"'))
