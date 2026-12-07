@@ -58,6 +58,7 @@ from neurotic_docx_bench import (
     tool_updater,
 )
 from neurotic_docx_bench.benchmarks import BenchmarkName, BenchmarkOutcome
+from neurotic_docx_bench.bombs.cli import app as bombs_app
 from neurotic_docx_bench.config import (
     BenchConfig,
     RunConfig,
@@ -3554,6 +3555,7 @@ results_app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(fixtures_app)
+app.add_typer(bombs_app)
 app.add_typer(results_app)
 
 

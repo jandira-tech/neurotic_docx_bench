@@ -1,0 +1,933 @@
+[
+  {
+    "id": "C0",
+    "base_sha256": "d589ed3bfbadc492aef183f336dd49b4d1bc70a8c4948294bc125bce42a2742a",
+    "sha256": "92aca78e2860cec235e5ae93ffac69aa4de4dbd305b361cf4e07ca62f6637b8b",
+    "zipped_bytes": 2151,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "C1",
+    "base_sha256": "b301508e80f63fa3960c20c3cf5698d052ac1179d586baacdf9febce79eec72e",
+    "sha256": "a3ca1ffff56ef63c2714f46501b66f45c3b2eaac55c0460f1ebafa9a0b29e1f2",
+    "zipped_bytes": 2151,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "X4c",
+    "base_sha256": "465260f20d2b13a8ac4af7717183cd5391dfbe5077e5a3761fbe41b123738919",
+    "sha256": "45f4164a773ad57885e70420f2b7df0d0c5f92d797197f5955dc584d48688a69",
+    "zipped_bytes": 2278,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "P2",
+    "base_sha256": "7a8c3a72253d0ca8447987642ef6165eb70cb4c72e97a4a1c91330f5ed598316",
+    "sha256": "2fb728df58cc32a9d07088851b20c7301e0a268976e3ded0a8016b23f04c8be3",
+    "zipped_bytes": 2164,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "P3",
+    "base_sha256": "0974e61394b7e86851a3f1ec4e9f13528e509ec0549367ff88638ba0bb5267bc",
+    "sha256": "1e4c4ca7288bf0071c6a6955b88eccbf09a4b7bebd467b972b1c8abc368b0ff0",
+    "zipped_bytes": 2168,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "P4",
+    "base_sha256": "f300048f5b81474843d4c992deb91063ce92b5e8cd48fd2c832228589dc2723a",
+    "sha256": "cd41abc8eff8ff8d35cd8da3ffd364d5db34dca29cf48b0c1a82d44063b5c84b",
+    "zipped_bytes": 2172,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B1",
+    "base_sha256": "63eedb5c8cb2544272f30c1c7fb90eb42e0a4e76ca0cfb84c2da74ba854dbbcd",
+    "sha256": "32842f7409b1525f16b361311d23ae316ad214ba42ec08ca8d8b1a26a2434806",
+    "zipped_bytes": 69812,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B2",
+    "base_sha256": "2e777a0e33437876cd70930eeeb58aad095ca7c4aee91dc389404ec7395b4db8",
+    "sha256": "2080c981558bccb9964fc84b27fdbaf5fa9183d03a79b27713076275f7ac86e1",
+    "zipped_bytes": 3102086,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B3",
+    "base_sha256": "31ebb312352a5174c86ac4eaae641220bf97ed720fb6664bf921e07518460d9c",
+    "sha256": "faffe719f7d1908c8846e27ce2ba49a81126cec7648f6bd8cd589c27da2ee2fc",
+    "zipped_bytes": 1173264,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B4",
+    "base_sha256": "72cc298b66c543c073f60dc0e616bc2ffc52c93a9e4b904bc3120c200b32b1e7",
+    "sha256": "7561d3ce1cfd31fc5362d2f75f22efd54ab27523836ced59692fefde85ca3411",
+    "zipped_bytes": 3282,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B5",
+    "base_sha256": "08ee6ba79fc47fb68abefb22fb1a80074e2dd3f5fc191de5f5c5211547a5992a",
+    "sha256": "1157635e7e0d974c3a0e1b59c2538c28ae678e7447970ce64373a4c2d0e7575f",
+    "zipped_bytes": 2531,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "B6",
+    "base_sha256": "1f9b8b7fca6e77d417d88c031518df4d33c1e39d46c0ae88e15a204febef64d7",
+    "sha256": "e670621e95f518122544b777e7037bfa33916af9a84f950e45cb24cd9952d691",
+    "zipped_bytes": 3048,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "B7",
+    "base_sha256": "5c0487d00cf2c23058b7dee7097f2de3c44a0cb062877de13083304ce40cd557",
+    "sha256": "6ca5b6998f4a69e875f19b5efe6ff1c977a8635934d577451fc9328d58af762a",
+    "zipped_bytes": 2523,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "B8",
+    "base_sha256": "7164d8ee054dc4d3434660e064ab5ea116e8f76b15cf6bad1a822ff6993ffbbe",
+    "sha256": "f5156c5ff1fafe67666588dca72005d020bbe6c18bffcff3b3e45f84845811a2",
+    "zipped_bytes": 2802,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "B9",
+    "base_sha256": "d46b74483b833618ff0edde6efc9f7f98a4e0084f2db55e820c52923abf442af",
+    "sha256": "d9884fc34d29a50251ecf69cb6e04a0de386dde96d3a5bb3365ea177934261e5",
+    "zipped_bytes": 321187,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "B10",
+    "base_sha256": "113ed3405196c651de3590d7b5db4e9b0a8273ab384eed4993d2cf0f38067e91",
+    "sha256": "bb2a4766a0b39fc8480886a4bd0b7a80ededfd525601244222a3c1b425bafd3e",
+    "zipped_bytes": 3342,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "X1",
+    "base_sha256": "4c7715d31c0d336773a0928557dc3e9fff203ee2a412ed33823fd75945ebe109",
+    "sha256": "1ee4034056f7bb9d5db486d2d08f9775f0ea77ab0477b62bab9e308e08cdde00",
+    "zipped_bytes": 2470,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "X2",
+    "base_sha256": "5f9841740546847b84ce9fa3b3416b0ebf65202534ae36de056094d14f18e714",
+    "sha256": "9cb08c5c2702e0e7c7ad07694d1f225aba8edbdb9f7421ce436777106c02c94d",
+    "zipped_bytes": 2511,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "X3",
+    "base_sha256": "d68b65e7d53c5a405c4c12d786e6effd61c3143ba8526cadb09c794e9229a12a",
+    "sha256": "a191ffc5bcebcefdcfa58c19ce43a801358391e17598c81fa8eda33b30f653c2",
+    "zipped_bytes": 2509,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "X4",
+    "base_sha256": "d6102a52fb3d39852fa252082dcef9b493cd8fdea1dd65834405e34a4203b83c",
+    "sha256": "87e1aa7a1c1f45f4a1baf1dd2ed50e3ed8ac1f0eec230138067d1cef80403d84",
+    "zipped_bytes": 2720,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "X5",
+    "base_sha256": "1f9eb06d2bd425c2339282c526f1a2d9484e6727123fefb2a29deb68dd837a6a",
+    "sha256": "dfe33e8abff8985936acd84ae01757ddbd5de577e969b83c52b98d7739435684",
+    "zipped_bytes": 2410,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "D_sdt200",
+    "base_sha256": "beb577c1ac93eaf913580fa482901c8523cce1337e00a7fe0988334ceb21aead",
+    "sha256": "25ee35710146b6e189e8f4284a46d75e30309146a8f9881dadd485ba21d6fe76",
+    "zipped_bytes": 2538,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "D_sdt300",
+    "base_sha256": "838a6d1e7cb5fef977855fe2ca99b0a13edaab45e9864ab4ac60af6fdc832284",
+    "sha256": "4ef5a62853563ebabb3016544709dd1fdf9314ddccbffdff82b15f00fa655065",
+    "zipped_bytes": 2555,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "D_sdt600",
+    "base_sha256": "fe9a740b3891225c82695dbd542fd74c2d2ef25c6fdae12a02841785fd28b249",
+    "sha256": "cbbc6b2d89e6999f21e4af26126a46f87ccf958c4e5a59201c9406da09f66416",
+    "zipped_bytes": 2597,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "D_tbl60",
+    "base_sha256": "96304df5398c56bbcf4e71bc15f80bd7170aa33fbd572c2315e7b1717fde2b28",
+    "sha256": "1c4a17db44bb07d80da2f73aa515f4151841a13b8d63365440e633f107561a0d",
+    "zipped_bytes": 2553,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "D_tbl200",
+    "base_sha256": "79b9fa66340ae1bd2380940cf6383b018eeeca9b8a0117f4e5d3033e8d59e615",
+    "sha256": "61c2cdf319bea640ea7c9478af286c389647f9bdc111a4dbaf706db1bd1ca33d",
+    "zipped_bytes": 2614,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "D_tbl300",
+    "base_sha256": "b3c1ba51551bbc0f593f9664aac715b976324ae69687d9e7f67c37d3775a3ca5",
+    "sha256": "fbdda1fa7c90e82aa70d8c5f1e5b01201a4cfd354dc1c49b5ddb488b37c1a39b",
+    "zipped_bytes": 2651,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E1",
+    "base_sha256": "e44a9ff78b99ab7b52ffd2998d932c1050dec7aea0ce4aeb02c1aff9419395ee",
+    "sha256": "4d491d0138218026283c33138117e0099ac422b93f38ae812ec2701fb4ba4e09",
+    "zipped_bytes": 4037,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E2",
+    "base_sha256": "66de843a6667b4ab8140999d7835faea1d36cf074db6cbff7544e21d70c71c3d",
+    "sha256": "2db7f3c3dc742337fdc7cf975ad3d3c1876057f7180da2f393bc37e10e68aeb7",
+    "zipped_bytes": 14732,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E3",
+    "base_sha256": "0e55ecc5f9510b843f5652a21914ac907f85a950f9bbb474053b661dd211c457",
+    "sha256": "967a716b78a18f7bdadf3889409fc5b21919ecd953490b9d1c32325aad3bc23a",
+    "zipped_bytes": 94164,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E4",
+    "base_sha256": "814da35916bdc14453ad5bb1d33a8182ff88a532131182d692a85ad9bc34524a",
+    "sha256": "c1a097f8de9c608d428b7dba6b35b92434ce08582d59dc2e935c2a2d33d97798",
+    "zipped_bytes": 109446,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E5",
+    "base_sha256": "f8d10a09018bc6d88e0fdabdaddc04c29a3beb0989aa08fad9a80ce5d6e98e8b",
+    "sha256": "14147f3f1efc5cbf9d15ae8fc6602382123ae02dd5bc2669bc87cd8ff6d6b939",
+    "zipped_bytes": 19997,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "E6",
+    "base_sha256": "c6556939e7db601ca1e83038cc22070ec91960d1189d30ba7b888b2c2f61a6c1",
+    "sha256": "573887e3959594d9c613b70eb557584fe6e331ef4cfe00f516030324e97dc545",
+    "zipped_bytes": 20008,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "N1",
+    "base_sha256": "434a1dfbad749cc3242fa1ade55c6ebbf9f5252ad9996c96ed6db9aed4dcf761",
+    "sha256": "397cc9a8e428af78d77ad46ab1e1d440413f45c28b2aff4f98e4d97b2291a751",
+    "zipped_bytes": 2831,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "N2",
+    "base_sha256": "02964585bc9bc0db84eeb072a47c90dab3142dcc66872f14b51cd53b3d9adfcc",
+    "sha256": "d10b5b544a5829c10847651ca2dbf8c4bd0c34416ade1c6fa44048e46362941c",
+    "zipped_bytes": 2729,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "N3",
+    "base_sha256": "da9bf90f69b202674066ff0eb716a995d3249f917298f772b2efe5a209f07f51",
+    "sha256": "41a44e4edf28034ead1b809b336ebdc946c4566c7b26fa35976ea9971192e5c5",
+    "zipped_bytes": 2542,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "N4",
+    "base_sha256": "b87e16cb945acde2ec940ffc5c5be0fe608f84439164aaccac9f79bcae67f32a",
+    "sha256": "e94091ef4256e5797ec6e64e267c09c5b048bb443988a5430de4c0c9e2a98d86",
+    "zipped_bytes": 2519,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Z1",
+    "base_sha256": "35bb141b026eb6d8c38727cece8e732673a8e1f61be5ff6975439b1e81f3b7dd",
+    "sha256": "35bb141b026eb6d8c38727cece8e732673a8e1f61be5ff6975439b1e81f3b7dd",
+    "zipped_bytes": 154758,
+    "variant": "unchanged",
+    "reason": "entry data runs into the next record"
+  },
+  {
+    "id": "Z2",
+    "base_sha256": "68bc04062b437dc4d9da227ef37a83a2d4cf415c519cdbeccf528f436a834020",
+    "sha256": "048e8dd16aa652ffe0ae7fa44b58fe6e85d937a82bd22bf28d6810d7cbda9d26",
+    "zipped_bytes": 263385,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Z3",
+    "base_sha256": "f788dbe1a3f87e8200e72701c9a3bb3943511d1395f39741655ae1e8f32619b1",
+    "sha256": "0db1812d97b7b0f8b5eeed92a2ad6b2ff62f119345f0b42b04891019732b0178",
+    "zipped_bytes": 2918,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "Z4",
+    "base_sha256": "b7778ed320fe503f62497c435abe646843e0517f928aa5e9792896607cb6c21f",
+    "sha256": "fc792f06a8e29662801b114e47ebf52e347bcfae8f7b548264cb72bf96db9c9d",
+    "zipped_bytes": 6521,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Z5",
+    "base_sha256": "7e36dd965c08dd24e84b3e267b7ddc4fdd765f41d9cf1ea1a57aeb30a39b9405",
+    "sha256": "7e36dd965c08dd24e84b3e267b7ddc4fdd765f41d9cf1ea1a57aeb30a39b9405",
+    "zipped_bytes": 1379,
+    "variant": "unchanged",
+    "reason": "no end of central directory record"
+  },
+  {
+    "id": "Z6",
+    "base_sha256": "63bab460a51d3cc02065f5e10f1a9bcd56fc43ba22c677e623889aa14b2f9d1e",
+    "sha256": "63bab460a51d3cc02065f5e10f1a9bcd56fc43ba22c677e623889aa14b2f9d1e",
+    "zipped_bytes": 4608,
+    "variant": "unchanged",
+    "reason": "no end of central directory record"
+  },
+  {
+    "id": "Z7",
+    "base_sha256": "6e5f4d4c43f82fb0046d00763aceb4ee43c3b1d2b70a36b2d825691dadd04997",
+    "sha256": "cea46c4c70cc07effa1f50158635b46800e78226bdbdf1b1eeb1a6af578b338a",
+    "zipped_bytes": 2705,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "I1",
+    "base_sha256": "fb4203dcd084922f44d5bb77962682e9c970f40635b8cfa8a76544b941b9f2bb",
+    "sha256": "358613ac642a054a380e3e707f841ffb69db6f7babebc9a0745f1aad71de23d8",
+    "zipped_bytes": 3228,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "I2",
+    "base_sha256": "689cb56156dca17c09a6bad7b0d747d3891babbf781bddefd323d31e1bd0658f",
+    "sha256": "2b82128cd237f46ee508969fc8261e247cea5002584354e6f0c81d7767409271",
+    "zipped_bytes": 3340,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Q1",
+    "base_sha256": "14499e95790f4f2de29cb66fa91bf9fd062dc526b5a86d6f90387cbae33270e5",
+    "sha256": "6a31c4eb1a86d80b3518df2a4893aa92abe7c044697504f4760504c2ebcd8cf5",
+    "zipped_bytes": 2581,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "Q2",
+    "base_sha256": "2f7cdea9a505d8e740495924622865b03385aaa9f4377b14f07cfd808f5e0177",
+    "sha256": "64f7fd3f6091c35607e4dbdb48f9ef077c390ba6b4c188a231a041181a30898c",
+    "zipped_bytes": 2529,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "Q3",
+    "base_sha256": "348036daafc4f4eccd50f29968a5e4ce766bc394d0a05a8aee52ba45e4b53e13",
+    "sha256": "fe8e27aa67824c564c85d767cd74ebdb10c76915230fc9a7bca665ff8c133276",
+    "zipped_bytes": 2901,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Q4",
+    "base_sha256": "3d06158d9596c1255ebad4440592f92cfb1ebd035c806154ed21c4635650fed5",
+    "sha256": "a5794ad5f3cdd0eb2a60b1bb7f12c0ee617153fc9f2f39fdd671694792655fd8",
+    "zipped_bytes": 2915,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "Q5",
+    "base_sha256": "d48809dd356bb1df4ddcedd991167dc52ae311d5654755764e108e59088c2ce8",
+    "sha256": "6cdd344b2e55afa56e4047cbe3524f2cb5a7a5549880d71845f922ba3c2e5046",
+    "zipped_bytes": 2984,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "S1",
+    "base_sha256": "7ebe1f99618a177a2e017c22b86ffeb188b74e8b7754cf8eb2e6c539469bba6a",
+    "sha256": "74e07757df64e90fded3be229a964cb22c972c0e616e22fafb37deed370f036e",
+    "zipped_bytes": 2846,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  },
+  {
+    "id": "S2",
+    "base_sha256": "368944a1cbaab6220a058025f0df98ece5ca4c8a0b519812950c0cf4f8b30420",
+    "sha256": "407fc95ba6d1663f876e9bf7ac39ba8db1dbaec4586f8beb3a432ac86f8958b7",
+    "zipped_bytes": 3365,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S3",
+    "base_sha256": "de5adb878919254d86d6be2e94f70002facf55e9174e62c3876d214682a92628",
+    "sha256": "dda2be1257684a83b98c52c619bfbd130e50dd7b3da9aec19fc4bbc7061faca6",
+    "zipped_bytes": 2533,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S4",
+    "base_sha256": "4c56064dbf9376f3f007f8d0f007d9317311636c750198c2b33ce7190d277fa7",
+    "sha256": "13ce271f62b54448405439d113d3bb12575b7f489358b097bb1ae0cc5cfdeac6",
+    "zipped_bytes": 2461,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S5",
+    "base_sha256": "47808e89c959846710d977a22fd550a3147938dd10784c03a1c91783c1f22193",
+    "sha256": "dcfede69390db5c0716ed9e9162e4631bce7be31cfe57e38c64a1d19ee37463a",
+    "zipped_bytes": 2443,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S6",
+    "base_sha256": "1bb0c748bffb385056f1302c8aa35207e4d8adbf5f074dd8b916cb2406caa971",
+    "sha256": "b9b7c12c37d67834c5a9f46b4382a146b3f541b96318b202e8a0e49417958ada",
+    "zipped_bytes": 2498,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S7",
+    "base_sha256": "bc0269a670916b93cfdec1cdc0acfc3365f4cf1f92cc618f0a0407a62d1dfbf8",
+    "sha256": "9aca3adcf19a91f8c93dd8bfa113f66cf515c16d586bb15c1423c7ebfdfeecf3",
+    "zipped_bytes": 39589,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S8",
+    "base_sha256": "9020c94fa4338cc3ee7ff2022693846798e946384d48a3affd36d7a472081a56",
+    "sha256": "b58f0ea45034022edb739ed2f2a18529b7b5a1ffe89c176a02a6c55cd38a70e1",
+    "zipped_bytes": 7551,
+    "variant": "filled",
+    "added": [
+      "word/_rels/document.xml.rels",
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml"
+    ]
+  },
+  {
+    "id": "S9",
+    "base_sha256": "d2fac95ee670345983dfa98ade8e212fc6c89230a9ac33d0e91a54d295b757cf",
+    "sha256": "a47c39215c23d4033845256f7362834779dc3f98e8600ea4deaf1711b3817ea1",
+    "zipped_bytes": 122223,
+    "variant": "filled",
+    "added": [
+      "word/fontTable.xml",
+      "word/settings.xml",
+      "word/styles.xml"
+    ],
+    "extended": [
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels"
+    ]
+  }
+]

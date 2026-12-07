@@ -260,3 +260,6 @@ results/release/
 
 # private security drafts for maintainers: never committed
 results/edition_2612/advisories/
+# Generated document admission controls and disposable workers
+/corpus/bombs/
+/results/bombs_2612/work/

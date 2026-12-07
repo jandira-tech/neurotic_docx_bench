@@ -91,6 +91,16 @@ Target: 1.1.0, edition 2026-12 (`results/edition_2612/RUN.md`).
   build (0c74c1c2) on 2026-11-03, and the two adapter tests failed on `const DATA` (#150).
 
 ### Added
+- `bench bombs`, a hostile-DOCX benchmark (edition 2026-12): 54 deterministic hostile packages (the October 31 set
+  rebuilt with a fidelity note per case, plus a new family: overlapping-entry and size-lie ZIPs, duplicate and truncated
+  archives, nested docx, image and entity bombs, XXE to a loopback sink, style and field cycles, absurd geometry, row,
+  section and comment floods), one disposable guarded worker per case, operation and direction (host: RSS, wall and
+  disk guards with sandbox-exec; Docker: no network, cgroup limits, a sink sidecar), independent verification, egress,
+  escape and leak flags, and a per-lane resilience score in `results/bombs_2612/`. Method in `docs/bombs.md`.
+- `bench bombs` service lanes: Gotenberg, moalhaddar/docx-to-pdf, Stirling-PDF, ConvertX, Carbone (three converters),
+  ONLYOFFICE Docs, Euro-Office and Collabora CODE run one fresh service container per case with a sink and a curl
+  client sidecar, a boot deadline apart from the case deadline, and HTTP outcomes classified as refusal, crash, OOM,
+  timeout or verified completion; ranuts/document runs as a host browser lane.
 - bench-viewer case browsers (Arthur, 2026-11-03): an "all groups" choice in the group
   picker (every shard of the browser; a case is now identified by group and id, since one
   id sits in several groups); the bar breaks before overlay on both browsers; the
