@@ -37,6 +37,9 @@ CSS = """
 .ed .award td img{display:block}
 .ed .stars{color:#bf8700;letter-spacing:2px}
 .ed p.note{max-width:860px}
+.ed h1.h1{font-size:clamp(36px,4.4vw,48px);line-height:1.1}
+.ed h2{font-size:28px;line-height:1.2;margin-top:56px}
+.ed h3{font-size:20px;line-height:1.3}
 """
 
 
