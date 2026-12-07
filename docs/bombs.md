@@ -226,7 +226,12 @@ the deadline.
   Carbone receives the base64 template with `converter` L, I or O; a 2xx Carbone body with `"success":false`, a
   ConvertX row whose status is not `Done` and an ONLYOFFICE answer without `endConvert` are refusals.
 * **Escape**: any file that appears in the workspace outside the output directory (B6's zip-slip names, an extracted
-  part, a temporary file left behind). A write that is deleted before the check is not seen.
+  part, a temporary file left behind). A write that is deleted before the check is not seen. In a Docker lane the
+  rootfs and input are read-only and /tmp is the worker's own scratch mount, so every temporary file the tool leaves
+  there is listed with the row; there, as in the service lanes, only a file carrying B6's traversal name (`ndb_bomb*`)
+  counts as an escape. (The first scoring of this edition counted every leftover scratch file in a Docker /tmp as an
+  escape and zeroed 132 cells of Calligra, unoserver, docx2pdf-converter and PHPWord for LibreOffice profiles and
+  converter temp files; none was a traversal write. The stored attempts are unchanged; the report applies this rule.)
 * **Verification** runs in its own guarded worker (120 s, 4 GiB for hostile inputs; 10 s, 512 MiB for controls). A PDF
   must open with PyMuPDF and show the sentinel in its first 8 pages when the case carries it; text from the first 50
   pages is searched for markers. A redline must be a ZIP of bounded size whose single main document parses with

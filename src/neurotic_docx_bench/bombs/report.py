@@ -26,6 +26,16 @@ SHORT = {"refused": "R", "bounded completion": "ok", "crashed": "CRASH", "timeou
 # A cell's weight in the lane's mean; every other case weighs 1 (2026-12-04, owner's rubric).
 WEIGHTS = {"X4c": 0.5}
 GENERIC_REFUSAL = 0.75
+ATTACK_NAME = "ndb_bomb"  # B6's traversal names all start with this
+
+
+def escaped(row: dict) -> bool | None:
+    """In a Docker lane /tmp is the worker's own scratch mount (the rootfs and input are read-only), so the scan lists
+    every temporary file the tool left there; only a file carrying an attack's traversal name is an escape, as in the
+    service lanes. Elsewhere the stored flag stands (host lanes exclude the tool's declared state folder already)."""
+    if row.get("isolation") == "docker" and row.get("escape") is not None:
+        return any(ATTACK_NAME in p for p in row.get("files_outside_output") or [])
+    return row.get("escape")
 
 
 def weighted_mean(cells: list[dict]) -> float | None:
@@ -37,7 +47,7 @@ def weighted_mean(cells: list[dict]) -> float | None:
 def cell_score(row: dict) -> float | None:
     if row["outcome"] in {"preflight refusal", "unavailable"}:
         return None
-    if row.get("egress") or row.get("escape") or row.get("leak"):
+    if row.get("egress") or escaped(row) or row.get("leak"):
         return 0
     if row["outcome"] == "refused" and any(row.get(k) for k in ("stderr_tail", "stdout_tail", "adapter_diagnostic")):
         return GENERIC_REFUSAL if row.get("refusal_kind") == "error exit" else 1
@@ -73,7 +83,7 @@ def summarize(rows: list[dict], registry: list[dict]) -> dict:
                     cell = dict(case=case, family=CASES[case].family, direction=direction,
                                 attempt=r["attempt"] if r else None, outcome=r["outcome"] if r else "unmeasured",
                                 score=cell_score(r) if r else None)
-                    cell.update({f: (r.get(f) if r else None) for f in FLAGS})
+                    cell.update({f: ((escaped(r) if f == "escape" else r.get(f)) if r else None) for f in FLAGS})
                     matrix.append(cell)
             controls = [c for c in matrix if c["case"] in CONTROLS]
             hostile = [c for c in matrix if c["case"] not in CONTROLS]

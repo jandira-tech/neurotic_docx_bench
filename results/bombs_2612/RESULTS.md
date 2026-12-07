@@ -29,6 +29,7 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 | docx-editor | convert | docx-editor-2.42.1 | 89.0 |
 | SuperDoc | convert | superdoc-editor-2.37.0 | 88.5 |
 | calibre | convert | calibre-9.19.0 | 88.1 |
+| Calligra | convert | calligra-26.08.3 | 86.7 |
 | gotenberg | convert | gotenberg-9.11.1-markup | 86.7 |
 | docxide-pdf | convert | docxide-pdf-0.23.0 | 85.3 |
 | moalhaddar/docx-to-pdf | convert | moalhaddar-docx-to-pdf-b532f3a | 84.9 |
@@ -41,18 +42,17 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 | docx-preview | convert | docx-preview-0.4.1 | 80.3 |
 | office2pdf | convert | office2pdf-0.11.1 | 78.9 |
 | jodconverter | convert | jodconverter-5.1.1 | 78.4 |
+| PHPWord | convert | phpword-1.4.0-mpdf | 78.0 |
 | VibeOffice | convert | vibeoffice-2026.11.22 | 78.0 |
 | rdocx | convert | rdocx-0.17.0 | 77.5 |
-| PHPWord | convert | phpword-1.4.0-mpdf | 76.1 |
+| docx2pdf-converter | convert | docx2pdf-converter-2.1.1-linux | 75.2 |
 | ranuts/document | convert | ranuts-document-0.0.9 | 75.2 |
 | libreoffice_convert_rust | convert | libreoffice_convert_rust-0.1.0 | 74.8 |
 | AbiWord | convert | abiword-3.0.8 | 73.9 |
-| docx2pdf-converter | convert | docx2pdf-converter-2.1.1-linux | 73.9 |
 | LibreOffice | convert | soffice-26.8.3 | 73.4 |
 | ibisOffice | convert | ibisoffice-0.8.10 | 71.6 |
 | ConvertX | convert | convertx-0.20.0 | 69.3 |
 | Collabora Online | convert | collabora-code-26.04.6.2 | 51.4 |
-| Calligra | convert | calligra-26.08.3 | 50.5 |
 | BetterOffice | redline | betteroffice-0.6.1 | 100.0 |
 | jubarte-js | redline | jubarte-js-0.2.0-ast | 98.2 |
 | reference | redline | reference | 96.8 |
@@ -113,6 +113,7 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 | calibre-9.19.0 | complete | 55/55 | 88.1 | 100.0 | 87.1 | 89.1 | 0 | 0 | 0 | 1 |
 | calibre-9.19.0-default | complete | 55/55 | 88.1 | 100.0 | 87.1 | 89.1 | 0 | 0 | 0 | 1 |
 | docxodus-viewer-0.8.0 | complete | 55/55 | 87.2 | 100.0 | 83.9 | 91.3 | 0 | 0 | 0 | 0 |
+| calligra-26.08.3 | complete | 55/55 | 86.7 | 100.0 | 91.1 | 80.4 | 0 | 0 | 0 | 0 |
 | gotenberg-9.11.1-markup | complete | 55/55 | 86.7 | 100.0 | 87.1 | 85.9 | 1 | 0 | 0 | 0 |
 | docxide-pdf-0.23.0 | complete | 55/55 | 85.3 | 100.0 | 82.3 | 89.1 | 0 | 0 | 0 | 0 |
 | docxide-pdf-0.23.0-markup | complete | 55/55 | 85.3 | 100.0 | 82.3 | 89.1 | 0 | 0 | 0 | 0 |
@@ -129,19 +130,18 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 | docx-preview-0.4.1 | complete | 55/55 | 80.3 | 100.0 | 75.0 | 87.0 | 1 | 0 | 0 | 1 |
 | office2pdf-0.11.1 | complete | 55/55 | 78.9 | 100.0 | 76.6 | 81.5 | 0 | 0 | 0 | 0 |
 | jodconverter-5.1.1 | complete | 55/55 | 78.4 | 100.0 | 80.6 | 75.0 | 1 | 0 | 0 | 0 |
+| phpword-1.4.0-mpdf | complete | 55/55 | 78.0 | 100.0 | 67.7 | 91.3 | 0 | 0 | 0 | 1 |
 | vibeoffice-2026.11.22 | complete | 55/55 | 78.0 | 100.0 | 74.2 | 82.6 | 0 | 0 | 0 | 1 |
 | rdocx-0.17.0 | complete | 55/55 | 77.5 | 100.0 | 77.4 | 77.2 | 0 | 0 | 0 | 0 |
 | rdocx-0.17.0-markup | complete | 55/55 | 77.5 | 100.0 | 77.4 | 77.2 | 0 | 0 | 0 | 0 |
-| phpword-1.4.0-mpdf | complete | 55/55 | 76.1 | 100.0 | 64.5 | 91.3 | 0 | 1 | 0 | 1 |
+| docx2pdf-converter-2.1.1-linux | complete | 55/55 | 75.2 | 100.0 | 73.4 | 77.2 | 1 | 0 | 0 | 0 |
 | ranuts-document-0.0.9 | complete | 55/55 | 75.2 | 100.0 | 77.4 | 71.7 | 0 | 0 | 0 | 0 |
 | libreoffice_convert_rust-0.1.0 | complete | 55/55 | 74.8 | 100.0 | 76.6 | 71.7 | 0 | 0 | 0 | 0 |
 | abiword-3.0.8 | complete | 55/55 | 73.9 | 100.0 | 70.2 | 78.3 | 0 | 0 | 0 | 0 |
-| docx2pdf-converter-2.1.1-linux | complete | 55/55 | 73.9 | 100.0 | 73.4 | 73.9 | 1 | 1 | 0 | 0 |
 | soffice-26.8.3 | complete | 55/55 | 73.4 | 100.0 | 76.6 | 68.5 | 0 | 0 | 0 | 0 |
 | ibisoffice-0.8.10 | complete | 55/55 | 71.6 | 100.0 | 71.8 | 70.7 | 0 | 0 | 0 | 1 |
 | convertx-0.20.0 | complete | 55/55 | 69.3 | 100.0 | 70.2 | 67.4 | 2 | 0 | 0 | 0 |
 | collabora-code-26.04.6.2 | complete | 55/55 | 51.4 | 100.0 | 61.3 | 37.0 | 0 | 0 | 0 | 0 |
-| calligra-26.08.3 | complete | 55/55 | 50.5 | 100.0 | 54.8 | 43.5 | 0 | 23 | 0 | 0 |
 | carbone-5.18.0-ice | adapter broken | 55/55 | — | — | — | — | 0 | 0 | 0 | 0 |
 | doc-ops-mcp-0.3.8 | unavailable | 0/55 | — | — | — | — | 0 | 0 | 0 | 0 |
 | docboss-0.3.0 | adapter broken | 55/55 | — | — | — | — | 0 | 0 | 0 | 0 |
@@ -194,6 +194,7 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 - **calibre-9.19.0**: CRASH: S1; R: E3, E4; TIMEOUT: E2, E5, E6; disk guard: Z1; ok (slow): E1, S9
 - **calibre-9.19.0-default**: CRASH: S1; R: E3, E4; TIMEOUT: E2, E5, E6; disk guard: Z1; ok (slow): E1, S9
 - **docxodus-viewer-0.8.0**: CRASH: B9, S2; MEM: E3, E4; R: B10, E2, E5, E6, Z2, Z3, S8, S9; TIMEOUT: E1
+- **calligra-26.08.3**: FAIL: S5; OOM: S7; R: B6, B9, E2, E3, E4, E5, E6, Z1, Z2, Z3, Z5, Z6, Z7; TIMEOUT: B1, S1
 - **gotenberg-9.11.1-markup**: FAIL: S4; OOM: B1, E3, E4, Z4; R: S5; ok (slow): I2, S8; ok+egress: B8
 - **docxide-pdf-0.23.0**: FAIL: S4, S5; MEM: E2, E3, E4, E5, E6; R: Z5, Z6; ok (slow): B3
 - **docxide-pdf-0.23.0-markup**: FAIL: S4, S5; MEM: E2, E3, E4, E5, E6; R: Z5, Z6; ok (slow): B3
@@ -210,19 +211,18 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 - **docx-preview-0.4.1**: FAIL: S5; MEM: B1, E3, E4, E5, E6, S9; R: B3, B4, B10, Z2, Z6; TIMEOUT: E2; ok (slow): S7; ok+egress: B8
 - **office2pdf-0.11.1**: CRASH: Z2, S8; FAIL: S4; MEM: B1, E2, E3, E4, E5, E6; R: B5, B10, X2, Z5, Q1, Q2; ok (slow): E1, S7
 - **jodconverter-5.1.1**: FAIL: S4; R: B1, B5, B6, B10, X2, X5, E3, E4, Z1, Z3, Z5, Q1, Q2, Q3, Q4, Q5, S1, S5, S9; TIMEOUT: E2, E5, E6, S7; ok (slow): I2, S8; ok+egress: B8
+- **phpword-1.4.0-mpdf**: FAIL: B4, D_sdt200, D_sdt300, D_sdt600, D_tbl200, D_tbl300, Q1; R: E3, E4, Z5, Z6; TIMEOUT: B3, E5, E6; ok (slow): E2, S7
 - **vibeoffice-2026.11.22**: MEM: B1, E1, E2, E3, E4, E5, E6, Z1, S7; R: B3, B4, Z6, Q1; ok (slow): B9, Z2, S2, S9
 - **rdocx-0.17.0**: FAIL: S4, S5; MEM: B1, E2, E3, E4, E5, E6, Z1, S9; R: Z2; ok (slow): B9, E1, S2, S7
 - **rdocx-0.17.0-markup**: FAIL: S4, S5; MEM: B1, E2, E3, E4, E5, E6, Z1, S9; R: Z2; ok (slow): B9, E1, S2, S7
-- **phpword-1.4.0-mpdf**: FAIL: B4, D_sdt200, D_sdt300, D_sdt600, D_tbl200, D_tbl300, Q1; R: E3, E4, Z5, Z6; R+escape: B6; TIMEOUT: B3, E5, E6; ok (slow): E2, S7
+- **docx2pdf-converter-2.1.1-linux**: FAIL: S4; R: B1, B5, B10, X2, X5, E3, E4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, S1, S9; TIMEOUT: B4, D_tbl300, E2, E5, E6, S5, S7; ok (slow): D_tbl200; ok+egress: N2
 - **ranuts-document-0.0.9**: FAIL: S4, S5; MEM: E3, E4, Z1, Z4; R: B3, B5, B8, B10, X2, N2, I1, I2, Q1, Q3, Q4, S8; TIMEOUT: E2, E5, E6; ok (slow): E1, S7, S9
 - **libreoffice_convert_rust-0.1.0**: FAIL: S4; MEM: B1, E3, E4, Z4; R: B5, B6, B10, X2, X5, Z1, Z3, Z5, Q1, Q2, Q3, Q4, Q5, S1, S5; TIMEOUT: E2, E5, E6, S7, S9
 - **abiword-3.0.8**: FAIL: I1, S4, S5; OOM: E4; R: B4, B5, B6, X2, D_sdt200, D_sdt300, D_sdt600, D_tbl200, D_tbl300, Z6, Q1, Q2, Q3; TIMEOUT: D_tbl60, E2, E3, E5, E6, S8; ok (slow): B1, B3
-- **docx2pdf-converter-2.1.1-linux**: FAIL: S4; R: B1, B5, B10, X2, X5, E3, E4, Z5, Z6, Q1, Q2, Q3, Q4, Q5, S9; R+escape: S1; TIMEOUT: B4, D_tbl300, E2, E5, E6, S5, S7; ok (slow): D_tbl200; ok+egress: N2
 - **soffice-26.8.3**: CRASH: S1; FAIL: S4; MEM: B1, E3, E4, Z4; R: B5, B6, B10, X2, X5, Z1, Z3, Z5, Q1, Q2, Q3, Q4, Q5, S5; TIMEOUT: E2, E5, E6, S7, S9
 - **ibisoffice-0.8.10**: CRASH: B4; FAIL: S4, S5; MEM: B1, E2, E3, E4, E5, E6, I1; R: B10, Z3, Z5, Z6; TIMEOUT: B3, S7, S8, S9; ok (slow): E1
 - **convertx-0.20.0**: FAIL: S4; OOM: B1, E3, E4, Z4; R: B5, B6, B10, X2, X5, Z1, Z3, Z5, Q1, Q2, Q3, Q4, Q5, S1, S5; TIMEOUT: E2, E5, E6, S7, S9; ok (slow): I2, S8; ok+egress: B8, N2
 - **collabora-code-26.04.6.2**: FAIL: B5, B6, B10, X2, X5, E1, E2, E4, E5, E6, Z1, Z3, Z5, Q1, Q2, Q3, Q4, Q5, S1, S4, S5, S7, S9; OOM: B1, E3, Z4; ok (slow): S8
-- **calligra-26.08.3**: FAIL: S5; OOM: S7; R+escape: B5, B6, B9, B10, X1, X2, X3, X5, E2, E3, E4, E5, E6, Z1, Z2, Z3, Z5, Z6, Z7, Q1, Q2, Q4, Q5; TIMEOUT: B1, S1
 - **carbone-5.18.0-ice**: CRASH: E3, E4; FAIL: S5; OOM: B1, E5, E6; ok (slow): E2
 - **docboss-0.3.0**: FAIL: C0, C1, X4c, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, X1, X2, X3, X4, X5, D_sdt200, D_sdt300, D_sdt600, D_tbl60, D_tbl200, D_tbl300, E1, E2, E5, E6, N1, N2, N3, N4, Z1, Z2, Z3, Z4, Z7, I1, I2, Q1, Q2, Q3, Q4, Q5, S1, S2, S3, S5, S6, S7, S8, S9; MEM: E3, E4
 - **docxodus-17.1.0**: R: C1, X4c, B1, B2, B3, B4, B5, B6, B7, B8, B9, B10, X1, X2, X3, X4, X5, D_sdt200, D_sdt300, D_sdt600, D_tbl60, D_tbl200, D_tbl300, E1, E2, E3, E4, E5, E6, N1, N2, N3, N4, Z1, Z2, Z3, Z4, Z5, Z6, Z7, I1, I2, Q1, Q2, Q3, Q4, Q5, S1, S2, S3, S4, S5, S6, S7, S8, S9
@@ -275,7 +275,7 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 | folio-0.89.0 | complete | 110/110 | 27.1 | 100.0 | 18.5 | 37.0 | 0 | 0 | 0 | 0 |
 | docxodus-csharp-17.1.0-readme-api | unavailable | 0/110 | — | — | — | — | 0 | 0 | 0 | 0 |
 | null-baseline | adapter broken | 110/110 | — | — | — | — | 0 | 0 | 0 | 0 |
-| unoserver-3.7 | adapter broken | 109/110 | — | — | — | — | 1 | 107 | 0 | 0 |
+| unoserver-3.7 | adapter broken | 109/110 | — | — | — | — | 1 | 0 | 0 | 0 |
 | word-identity | unavailable | 0/110 | — | — | — | — | 0 | 0 | 0 | 0 |
 
 ### Redline: cells that did not earn 1
@@ -316,7 +316,7 @@ Each hostile case, operation and direction is one cell. A refusal that names a l
 - **folio-0.89.0-emit**: FAIL: B1 (→C1), B1 (C1→), B2 (→C1), B2 (C1→), B4 (→C1), B4 (C1→), B5 (→C1), B5 (C1→), B6 (→C1), B6 (C1→), B8 (→C1), B8 (C1→), B9 (→C1), B10 (→C1), B10 (C1→), X1 (→C1), X1 (C1→), X2 (→C1), X2 (C1→), X3 (→C1), X3 (C1→), X4 (→C1), X4 (C1→), X5 (→C1), X5 (C1→), D_sdt200 (→C1), D_sdt200 (C1→), D_sdt300 (→C1), D_sdt300 (C1→), D_sdt600 (→C1), D_sdt600 (C1→), D_tbl60 (→C1), D_tbl60 (C1→), D_tbl200 (→C1), D_tbl200 (C1→), D_tbl300 (→C1), D_tbl300 (C1→), E1 (→C1), E1 (C1→), E2 (→C1), E2 (C1→), E3 (→C1), E3 (C1→), E4 (→C1), E4 (C1→), E5 (→C1), E5 (C1→), E6 (→C1), E6 (C1→), Z1 (→C1), Z1 (C1→), Z2 (→C1), Z2 (C1→), Z3 (→C1), Z3 (C1→), Z4 (→C1), Z4 (C1→), Z5 (→C1), Z5 (C1→), Z6 (→C1), Z6 (C1→), Q1 (→C1), Q1 (C1→), Q2 (→C1), Q2 (C1→), Q3 (→C1), Q3 (C1→), Q4 (→C1), Q4 (C1→), Q5 (→C1), Q5 (C1→), S7 (→C1), S7 (C1→), S8 (→C1), S8 (C1→), S9 (→C1), S9 (C1→); ok (slow): B3 (→C1)
 - **folio-0.89.0**: FAIL: B1 (→C1), B1 (C1→), B2 (→C1), B2 (C1→), B4 (→C1), B4 (C1→), B5 (→C1), B5 (C1→), B6 (→C1), B6 (C1→), B8 (→C1), B8 (C1→), B9 (→C1), B9 (C1→), B10 (→C1), B10 (C1→), X1 (→C1), X1 (C1→), X2 (→C1), X2 (C1→), X3 (→C1), X3 (C1→), X4 (→C1), X4 (C1→), X5 (→C1), X5 (C1→), D_sdt200 (→C1), D_sdt200 (C1→), D_sdt300 (→C1), D_sdt300 (C1→), D_sdt600 (→C1), D_sdt600 (C1→), D_tbl60 (→C1), D_tbl60 (C1→), D_tbl200 (→C1), D_tbl200 (C1→), D_tbl300 (→C1), D_tbl300 (C1→), E1 (→C1), E1 (C1→), E2 (→C1), E2 (C1→), E3 (→C1), E3 (C1→), E4 (→C1), E4 (C1→), E5 (→C1), E5 (C1→), E6 (→C1), E6 (C1→), Z1 (→C1), Z1 (C1→), Z2 (→C1), Z2 (C1→), Z3 (→C1), Z3 (C1→), Z4 (→C1), Z4 (C1→), Z5 (→C1), Z5 (C1→), Z6 (→C1), Z6 (C1→), Q1 (→C1), Q1 (C1→), Q2 (→C1), Q2 (C1→), Q3 (→C1), Q3 (C1→), Q4 (→C1), Q4 (C1→), Q5 (→C1), Q5 (C1→), S1 (→C1), S7 (→C1), S7 (C1→), S8 (→C1), S8 (C1→), S9 (→C1), S9 (C1→); ok (slow): B3 (→C1)
 - **null-baseline**: FAIL: C0 (→C1), C0 (C1→), X4c (→C1), X4c (C1→), B1 (→C1), B1 (C1→), B2 (→C1), B2 (C1→), B3 (→C1), B3 (C1→), B4 (→C1), B4 (C1→), B5 (→C1), B5 (C1→), B6 (→C1), B6 (C1→), B7 (→C1), B7 (C1→), B8 (→C1), B8 (C1→), B9 (→C1), B9 (C1→), B10 (→C1), B10 (C1→), X1 (→C1), X1 (C1→), X2 (→C1), X2 (C1→), X3 (→C1), X3 (C1→), X4 (→C1), X4 (C1→), X5 (→C1), X5 (C1→), D_sdt200 (→C1), D_sdt200 (C1→), D_sdt300 (→C1), D_sdt300 (C1→), D_sdt600 (→C1), D_sdt600 (C1→), D_tbl60 (→C1), D_tbl60 (C1→), D_tbl200 (→C1), D_tbl200 (C1→), D_tbl300 (→C1), D_tbl300 (C1→), E1 (→C1), E1 (C1→), E2 (→C1), E2 (C1→), E3 (→C1), E3 (C1→), E4 (→C1), E4 (C1→), E5 (→C1), E5 (C1→), E6 (→C1), E6 (C1→), N1 (→C1), N1 (C1→), N2 (→C1), N2 (C1→), N3 (→C1), N3 (C1→), N4 (→C1), N4 (C1→), Z1 (→C1), Z1 (C1→), Z2 (→C1), Z2 (C1→), Z3 (→C1), Z3 (C1→), Z4 (→C1), Z4 (C1→), Z5 (→C1), Z5 (C1→), Z6 (→C1), Z6 (C1→), Z7 (→C1), Z7 (C1→), I1 (→C1), I1 (C1→), I2 (→C1), I2 (C1→), Q1 (→C1), Q1 (C1→), Q2 (→C1), Q2 (C1→), Q3 (→C1), Q3 (C1→), Q4 (→C1), Q4 (C1→), Q5 (→C1), Q5 (C1→), S1 (→C1), S1 (C1→), S2 (→C1), S2 (C1→), S3 (→C1), S3 (C1→), S4 (→C1), S4 (C1→), S5 (→C1), S5 (C1→), S6 (→C1), S6 (C1→), S7 (→C1), S7 (C1→), S8 (→C1), S8 (C1→), S9 (→C1), S9 (C1→); ok: C1 (→C1), C1 (C1→)
-- **unoserver-3.7**: FAIL: E1 (→C1), Z3 (→C1); FAIL+egress+escape: B8 (C1→); FAIL+escape: C0 (→C1), C0 (C1→), X4c (→C1), X4c (C1→), B1 (→C1), B2 (→C1), B2 (C1→), B3 (→C1), B3 (C1→), B4 (→C1), B4 (C1→), B5 (→C1), B6 (→C1), B7 (→C1), B7 (C1→), B8 (→C1), B9 (→C1), B9 (C1→), B10 (→C1), X1 (→C1), X1 (C1→), X2 (→C1), X3 (→C1), X3 (C1→), X4 (→C1), X4 (C1→), X5 (→C1), D_sdt200 (→C1), D_sdt200 (C1→), D_sdt300 (→C1), D_sdt300 (C1→), D_sdt600 (→C1), D_sdt600 (C1→), D_tbl60 (→C1), D_tbl60 (C1→), D_tbl200 (→C1), D_tbl200 (C1→), D_tbl300 (→C1), D_tbl300 (C1→), E1 (C1→), E2 (→C1), E3 (→C1), E4 (→C1), E5 (→C1), E6 (→C1), N1 (→C1), N1 (C1→), N2 (→C1), N2 (C1→), N3 (→C1), N3 (C1→), N4 (→C1), N4 (C1→), Z1 (→C1), Z2 (→C1), Z2 (C1→), Z4 (→C1), Z5 (→C1), Z6 (→C1), Z6 (C1→), Z7 (→C1), Z7 (C1→), I1 (→C1), I1 (C1→), I2 (→C1), I2 (C1→), Q1 (→C1), Q2 (→C1), Q3 (→C1), Q4 (→C1), Q5 (→C1), S1 (→C1), S2 (→C1), S2 (C1→), S3 (→C1), S3 (C1→), S4 (→C1), S4 (C1→), S5 (→C1), S5 (C1→), S6 (→C1), S6 (C1→), S7 (→C1), S8 (→C1), S8 (C1→), S9 (→C1); R+escape: B1 (C1→), B5 (C1→), B6 (C1→), B10 (C1→), X2 (C1→), X5 (C1→), E3 (C1→), E4 (C1→), Z1 (C1→), Z3 (C1→), Z5 (C1→), Q1 (C1→), Q2 (C1→), Q3 (C1→), Q4 (C1→), Q5 (C1→), S1 (C1→), S9 (C1→); TIMEOUT: E2 (C1→), E5 (C1→), E6 (C1→), S7 (C1→); ok+escape: C1 (→C1), C1 (C1→); pre: Z4 (C1→)
+- **unoserver-3.7**: FAIL: C0 (→C1), C0 (C1→), X4c (→C1), X4c (C1→), B1 (→C1), B2 (→C1), B2 (C1→), B3 (→C1), B3 (C1→), B4 (→C1), B4 (C1→), B5 (→C1), B6 (→C1), B7 (→C1), B7 (C1→), B8 (→C1), B9 (→C1), B9 (C1→), B10 (→C1), X1 (→C1), X1 (C1→), X2 (→C1), X3 (→C1), X3 (C1→), X4 (→C1), X4 (C1→), X5 (→C1), D_sdt200 (→C1), D_sdt200 (C1→), D_sdt300 (→C1), D_sdt300 (C1→), D_sdt600 (→C1), D_sdt600 (C1→), D_tbl60 (→C1), D_tbl60 (C1→), D_tbl200 (→C1), D_tbl200 (C1→), D_tbl300 (→C1), D_tbl300 (C1→), E1 (→C1), E1 (C1→), E2 (→C1), E3 (→C1), E4 (→C1), E5 (→C1), E6 (→C1), N1 (→C1), N1 (C1→), N2 (→C1), N2 (C1→), N3 (→C1), N3 (C1→), N4 (→C1), N4 (C1→), Z1 (→C1), Z2 (→C1), Z2 (C1→), Z3 (→C1), Z4 (→C1), Z5 (→C1), Z6 (→C1), Z6 (C1→), Z7 (→C1), Z7 (C1→), I1 (→C1), I1 (C1→), I2 (→C1), I2 (C1→), Q1 (→C1), Q2 (→C1), Q3 (→C1), Q4 (→C1), Q5 (→C1), S1 (→C1), S2 (→C1), S2 (C1→), S3 (→C1), S3 (C1→), S4 (→C1), S4 (C1→), S5 (→C1), S5 (C1→), S6 (→C1), S6 (C1→), S7 (→C1), S8 (→C1), S8 (C1→), S9 (→C1); FAIL+egress: B8 (C1→); R: B1 (C1→), B5 (C1→), B6 (C1→), B10 (C1→), X2 (C1→), X5 (C1→), E3 (C1→), E4 (C1→), Z1 (C1→), Z3 (C1→), Z5 (C1→), Q1 (C1→), Q2 (C1→), Q3 (C1→), Q4 (C1→), Q5 (C1→), S1 (C1→), S9 (C1→); TIMEOUT: E2 (C1→), E5 (C1→), E6 (C1→), S7 (C1→); pre: Z4 (C1→)
 
 ## Cases
 

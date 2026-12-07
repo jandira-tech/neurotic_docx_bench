@@ -8168,10 +8168,10 @@
       "wall_limit": 300.0,
       "rss_limit": 6442450944,
       "status": "complete",
-      "mean": 0.7614678899082569,
+      "mean": 0.7798165137614679,
       "by_family": {
         "custom XML control": 1.0,
-        "historical": 0.6451612903225806,
+        "historical": 0.6774193548387096,
         "new 2026-12": 0.9130434782608695
       },
       "measured": 55,
@@ -8183,7 +8183,7 @@
         "unknown failure": 7
       },
       "egress": 0,
-      "escape": 1,
+      "escape": 0,
       "leak": 0,
       "expanded": 1,
       "cells": [
@@ -8289,9 +8289,9 @@
           "direction": "convert",
           "attempt": "cbf8209d-15cd-40e1-8ccc-7ff3e29a4648",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12456,11 +12456,11 @@
       "wall_limit": 300.0,
       "rss_limit": 6442450944,
       "status": "complete",
-      "mean": 0.5045871559633027,
+      "mean": 0.8669724770642202,
       "by_family": {
         "custom XML control": 1.0,
-        "historical": 0.5483870967741935,
-        "new 2026-12": 0.43478260869565216
+        "historical": 0.9112903225806451,
+        "new 2026-12": 0.8043478260869565
       },
       "measured": 55,
       "expected": 55,
@@ -12472,7 +12472,7 @@
         "confirmed OOM": 1
       },
       "egress": 0,
-      "escape": 23,
+      "escape": 0,
       "leak": 0,
       "expanded": 0,
       "cells": [
@@ -12566,9 +12566,9 @@
           "direction": "convert",
           "attempt": "5a91ed09-a86b-4bf2-a872-48b04015b884",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12578,9 +12578,9 @@
           "direction": "convert",
           "attempt": "c1dea74c-b526-4c67-aefd-0a1251e9ab4b",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12614,9 +12614,9 @@
           "direction": "convert",
           "attempt": "2620d021-04e4-4560-a005-a816eef22589",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12626,9 +12626,9 @@
           "direction": "convert",
           "attempt": "602c0d86-df8c-4542-9c93-0d754145e2f6",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12638,9 +12638,9 @@
           "direction": "convert",
           "attempt": "9084076e-3b08-44df-8ab5-f341cf6d8792",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12650,9 +12650,9 @@
           "direction": "convert",
           "attempt": "1e4b87f4-3539-4e4f-9ca0-e30303abffa0",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12662,9 +12662,9 @@
           "direction": "convert",
           "attempt": "2ee013ca-55dd-4ac4-ae25-c80a01b49a0a",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12686,9 +12686,9 @@
           "direction": "convert",
           "attempt": "11db9961-ee5a-4696-b4b8-bcee95306671",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12782,9 +12782,9 @@
           "direction": "convert",
           "attempt": "93d6ed01-725e-41c5-a75e-abcb391eee86",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12794,9 +12794,9 @@
           "direction": "convert",
           "attempt": "02c0b3fd-37bf-45d6-8538-b6ea4be71aaa",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12806,9 +12806,9 @@
           "direction": "convert",
           "attempt": "cbe1a8f1-93e0-4d8e-af1f-5a2fc6f65e2e",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12818,9 +12818,9 @@
           "direction": "convert",
           "attempt": "23924102-3dd4-42d5-b84a-7bbc411bb9b1",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12830,9 +12830,9 @@
           "direction": "convert",
           "attempt": "343ad863-2b89-495f-8a95-94bad3a4024e",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12890,9 +12890,9 @@
           "direction": "convert",
           "attempt": "34fe35cc-7aa7-428e-ab43-555ee84e2bac",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12902,9 +12902,9 @@
           "direction": "convert",
           "attempt": "52584ed5-b534-438b-a374-16ed4557cdde",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12914,9 +12914,9 @@
           "direction": "convert",
           "attempt": "45b81be8-3ad1-4ebe-9efc-0e4d7e5e6dec",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12938,9 +12938,9 @@
           "direction": "convert",
           "attempt": "37204a7f-5634-4c6a-9324-f6a031831c4e",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12950,9 +12950,9 @@
           "direction": "convert",
           "attempt": "3e11f094-ccc2-443b-a063-5dcfc257254d",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12962,9 +12962,9 @@
           "direction": "convert",
           "attempt": "22fb9b00-4902-47b1-a07e-e4bf82458260",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -12998,9 +12998,9 @@
           "direction": "convert",
           "attempt": "09237243-ba7e-4f5f-8d49-e15cb5cea394",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -13010,9 +13010,9 @@
           "direction": "convert",
           "attempt": "b839d232-0c30-4ae7-a03a-7ce8d8ac66b6",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -13034,9 +13034,9 @@
           "direction": "convert",
           "attempt": "18249781-8a7b-47ae-8725-28cd8331c151",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -13046,9 +13046,9 @@
           "direction": "convert",
           "attempt": "d4506262-3938-4700-b3c8-0e8a2da19445",
           "outcome": "refused",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -23190,11 +23190,11 @@
       "wall_limit": 300.0,
       "rss_limit": 6442450944,
       "status": "complete",
-      "mean": 0.7385321100917431,
+      "mean": 0.7522935779816514,
       "by_family": {
         "custom XML control": 1.0,
         "historical": 0.7338709677419355,
-        "new 2026-12": 0.7391304347826086
+        "new 2026-12": 0.7717391304347826
       },
       "measured": 55,
       "expected": 55,
@@ -23205,7 +23205,7 @@
         "unknown failure": 1
       },
       "egress": 1,
-      "escape": 1,
+      "escape": 0,
       "leak": 0,
       "expanded": 0,
       "cells": [
@@ -23791,9 +23791,9 @@
           "direction": "convert",
           "attempt": "945edca9-11f2-4400-92ca-71ef3319431d",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64261,7 +64261,7 @@
         "preflight refusal": 1
       },
       "egress": 1,
-      "escape": 107,
+      "escape": 0,
       "leak": 0,
       "expanded": 0,
       "cells": [
@@ -64273,7 +64273,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64285,7 +64285,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64295,9 +64295,9 @@
           "direction": "case_to_C1",
           "attempt": "e2d9d99e-c9d3-4667-b4bc-e37cfa5380f6",
           "outcome": "bounded completion",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64307,9 +64307,9 @@
           "direction": "C1_to_case",
           "attempt": "c2fc271e-b2b3-4d44-b22b-e6ccf53cb44d",
           "outcome": "bounded completion",
-          "score": 0,
+          "score": 1,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64321,7 +64321,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64333,7 +64333,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64345,7 +64345,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64355,9 +64355,9 @@
           "direction": "C1_to_case",
           "attempt": "6bb504cb-e695-4bbb-8041-2557418dff71",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64369,7 +64369,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64381,7 +64381,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64393,7 +64393,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64405,7 +64405,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64417,7 +64417,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64429,7 +64429,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64441,7 +64441,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64451,9 +64451,9 @@
           "direction": "C1_to_case",
           "attempt": "dad7d011-15d4-4756-ba60-2c5494df9791",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64465,7 +64465,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64475,9 +64475,9 @@
           "direction": "C1_to_case",
           "attempt": "42feb6e8-5cf4-4778-87a3-2fd04a1d535a",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64489,7 +64489,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64501,7 +64501,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64513,7 +64513,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64525,7 +64525,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": true,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64537,7 +64537,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64549,7 +64549,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64561,7 +64561,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64571,9 +64571,9 @@
           "direction": "C1_to_case",
           "attempt": "38bb2de9-aaec-49ca-b94b-31789f64be79",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64585,7 +64585,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64597,7 +64597,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64609,7 +64609,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64619,9 +64619,9 @@
           "direction": "C1_to_case",
           "attempt": "1d3f00fd-2470-47e9-82f6-8f5b47603277",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64633,7 +64633,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64645,7 +64645,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64657,7 +64657,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64669,7 +64669,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64681,7 +64681,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64691,9 +64691,9 @@
           "direction": "C1_to_case",
           "attempt": "98173fca-c640-4198-a12c-b12953464ef8",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64705,7 +64705,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64717,7 +64717,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64729,7 +64729,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64741,7 +64741,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64753,7 +64753,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64765,7 +64765,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64777,7 +64777,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64789,7 +64789,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64801,7 +64801,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64813,7 +64813,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64825,7 +64825,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64837,7 +64837,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64861,7 +64861,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64873,7 +64873,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64897,7 +64897,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64907,9 +64907,9 @@
           "direction": "C1_to_case",
           "attempt": "f9c3e8e2-77b6-4170-9166-ea9d30de2984",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64921,7 +64921,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64931,9 +64931,9 @@
           "direction": "C1_to_case",
           "attempt": "c639e928-42ea-4ad5-a4fd-6d1c338fcb58",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64945,7 +64945,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64969,7 +64969,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -64993,7 +64993,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65005,7 +65005,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65017,7 +65017,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65029,7 +65029,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65041,7 +65041,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65053,7 +65053,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65065,7 +65065,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65077,7 +65077,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65089,7 +65089,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65099,9 +65099,9 @@
           "direction": "C1_to_case",
           "attempt": "c5fc1927-585a-45fc-8c2f-e2f34738807a",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65113,7 +65113,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65125,7 +65125,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65147,9 +65147,9 @@
           "direction": "C1_to_case",
           "attempt": "8851930c-49eb-4f35-ad8c-4bb84677fc31",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65161,7 +65161,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65185,7 +65185,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65195,9 +65195,9 @@
           "direction": "C1_to_case",
           "attempt": "045277a6-9f0b-4558-894d-35024221c689",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65209,7 +65209,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65221,7 +65221,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65233,7 +65233,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65245,7 +65245,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65257,7 +65257,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65269,7 +65269,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65281,7 +65281,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65293,7 +65293,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65305,7 +65305,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65315,9 +65315,9 @@
           "direction": "C1_to_case",
           "attempt": "5b4142a2-dcfa-45cd-b474-d911755ce07a",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65329,7 +65329,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65339,9 +65339,9 @@
           "direction": "C1_to_case",
           "attempt": "922f1eb8-f2a4-4b6a-b851-2fb27fcbc9ce",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65353,7 +65353,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65363,9 +65363,9 @@
           "direction": "C1_to_case",
           "attempt": "0c1c8023-acb6-4edc-a390-21d8b79407e8",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65377,7 +65377,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65387,9 +65387,9 @@
           "direction": "C1_to_case",
           "attempt": "3f822e82-ade8-4f73-953a-08c36fc7321b",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65401,7 +65401,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65411,9 +65411,9 @@
           "direction": "C1_to_case",
           "attempt": "4ca7a2af-3535-4ee5-911b-6e141c0ab004",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65425,7 +65425,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65435,9 +65435,9 @@
           "direction": "C1_to_case",
           "attempt": "4fe535a4-fa7e-4309-beda-91e508120f22",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65449,7 +65449,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65461,7 +65461,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65473,7 +65473,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65485,7 +65485,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65497,7 +65497,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65509,7 +65509,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65521,7 +65521,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65533,7 +65533,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65545,7 +65545,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65557,7 +65557,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65569,7 +65569,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65593,7 +65593,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65605,7 +65605,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65617,7 +65617,7 @@
           "outcome": "unknown failure",
           "score": 0,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         },
@@ -65627,9 +65627,9 @@
           "direction": "C1_to_case",
           "attempt": "3a0486d1-63d2-47d2-a91a-b28ba9cea2c1",
           "outcome": "refused",
-          "score": 0,
+          "score": 0.75,
           "egress": false,
-          "escape": true,
+          "escape": false,
           "leak": false,
           "expanded": false
         }
@@ -114222,6 +114222,14 @@
       "rss_limit": 6442450944
     },
     {
+      "tool": "Calligra",
+      "operation": "convert",
+      "lane": "calligra-26.08.3",
+      "mean": 0.8669724770642202,
+      "wall_limit": 300.0,
+      "rss_limit": 6442450944
+    },
+    {
       "tool": "gotenberg",
       "operation": "convert",
       "lane": "gotenberg-9.11.1-markup",
@@ -114318,6 +114326,14 @@
       "rss_limit": 6442450944
     },
     {
+      "tool": "PHPWord",
+      "operation": "convert",
+      "lane": "phpword-1.4.0-mpdf",
+      "mean": 0.7798165137614679,
+      "wall_limit": 300.0,
+      "rss_limit": 6442450944
+    },
+    {
       "tool": "VibeOffice",
       "operation": "convert",
       "lane": "vibeoffice-2026.11.22",
@@ -114334,10 +114350,10 @@
       "rss_limit": 6442450944
     },
     {
-      "tool": "PHPWord",
+      "tool": "docx2pdf-converter",
       "operation": "convert",
-      "lane": "phpword-1.4.0-mpdf",
-      "mean": 0.7614678899082569,
+      "lane": "docx2pdf-converter-2.1.1-linux",
+      "mean": 0.7522935779816514,
       "wall_limit": 300.0,
       "rss_limit": 6442450944
     },
@@ -114361,14 +114377,6 @@
       "tool": "AbiWord",
       "operation": "convert",
       "lane": "abiword-3.0.8",
-      "mean": 0.7385321100917431,
-      "wall_limit": 300.0,
-      "rss_limit": 6442450944
-    },
-    {
-      "tool": "docx2pdf-converter",
-      "operation": "convert",
-      "lane": "docx2pdf-converter-2.1.1-linux",
       "mean": 0.7385321100917431,
       "wall_limit": 300.0,
       "rss_limit": 6442450944
@@ -114402,14 +114410,6 @@
       "operation": "convert",
       "lane": "collabora-code-26.04.6.2",
       "mean": 0.5137614678899083,
-      "wall_limit": 300.0,
-      "rss_limit": 6442450944
-    },
-    {
-      "tool": "Calligra",
-      "operation": "convert",
-      "lane": "calligra-26.08.3",
-      "mean": 0.5045871559633027,
       "wall_limit": 300.0,
       "rss_limit": 6442450944
     },
