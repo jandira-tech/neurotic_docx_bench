@@ -87,16 +87,17 @@ import json
 import math
 import os
 import re
-from collections.abc import Callable
-from contextvars import ContextVar
 import shutil
 import signal
 import subprocess
 import tempfile
 import threading
 import time
+from collections.abc import Callable
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from enum import StrEnum
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Self
@@ -330,7 +331,7 @@ def trim_long_names(docs: list[Path], manifest: Path | None, limit: int = NAME_L
     """Rename on disk every document whose file name is longer than `limit`.
 
     Returns the same documents, in the same order, under their names on disk
-    afterwards. A rename that would land on an existing file is skipped (the
+    afterwards, each once. A rename that would land on an existing file is skipped (the
     long name stays, with a warning) rather than overwrite anything. Each
     rename is appended to `manifest` as a `renamed` line when one is given.
     """
@@ -363,7 +364,9 @@ def trim_long_names(docs: list[Path], manifest: Path | None, limit: int = NAME_L
         lines.append(manifest_line(doc, target, status="renamed", kind="rename", tool="driver"))
     if manifest is not None and lines:
         append_manifest(manifest, lines)
-    return renamed
+    # A folded copy and the trimmed file it folded into are one document on disk: listed
+    # once (the folder listing held both names), or the batch would export it twice.
+    return list(dict.fromkeys(renamed))
 
 
 def manifest_path_for(out_dir: Path | None, src: Path) -> Path:
@@ -623,6 +626,21 @@ _focus: ContextVar[bool] = ContextVar("word_focus", default=True)
 _nudge_after: ContextVar[float] = ContextVar("word_nudge_after", default=10.0)
 _nudge_wait: ContextVar[float] = ContextVar("word_nudge_wait", default=2.0)
 _empty_limit: ContextVar[int] = ContextVar("word_empty_limit", default=3)
+# `--revisions-view inline`: set the document's window to Word's inline revisions view
+# right before each save as PDF. The view is shared by every client of the same Word,
+# so another job can switch it to balloons between documents; unset, the scripts are
+# as before and Word keeps whatever view it has.
+_revisions_view: ContextVar[str | None] = ContextVar("word_revisions_view", default=None)
+
+
+class RevisionsView(StrEnum):
+    """`--revisions-view` values."""
+
+    inline = "inline"
+
+
+_INLINE_REVISIONS = "set revisions mode of view of active window of theDoc to in line revisions"
+_PDF_SAVE = re.compile(r"^(?P<indent>[ \t]*)save as theDoc file name \w+ file format format PDF$", re.MULTILINE)
 # Only one script drives Word's focus at a time: the watchdog's answer and the batch
 # progress nudge are separate threads and would otherwise fight over frontmost.
 _FOCUS_LOCK = threading.Lock()
@@ -1784,11 +1802,23 @@ class Stage:
 # ─── conversion ──────────────────────────────────────────────────────────────
 
 
+def _with_revisions_view(script: str) -> str:
+    """The script with `--revisions-view inline` set before every save as PDF."""
+    if _revisions_view.get() != "inline":
+        return script
+    return _PDF_SAVE.sub(lambda m: f"{m['indent']}{_INLINE_REVISIONS}\n{m.group(0)}", script)
+
+
+def single_export_script() -> str:
+    """The one-document export AppleScript for the current close policy and view."""
+    return _with_revisions_view(_EXPORT_PDF if _close_documents.get() else _EXPORT_PDF_KEEP_OPEN)
+
+
 def export_pdf(
     staged_docx: Path, staged_pdf: Path, *, timeout: float = 180.0
 ) -> tuple[bool, str]:
     """Open one staged DOCX and save it as PDF. Returns (ok, error)."""
-    script = _EXPORT_PDF if _close_documents.get() else _EXPORT_PDF_KEEP_OPEN
+    script = single_export_script()
     rc, _, err = osa(script, str(staged_docx), str(staged_pdf), timeout=timeout)
     produced = staged_pdf.exists() and staged_pdf.stat().st_size > 0
     if rc == 0 and produced:
@@ -2554,14 +2584,14 @@ def batch_script(*, close_documents: bool, accept: bool, reject: bool = False) -
     """
     script = _EXPORT_BATCH if close_documents else _EXPORT_BATCH_KEEP_OPEN
     if not accept:
-        return _with_empty_limit(script)
+        return _with_revisions_view(_with_empty_limit(script))
     for old, new in _ACCEPT_EDITS:
         if reject:
             new = new.replace("accept all revisions", "reject all revisions")
         if script.count(old) != 1:
             raise RuntimeError(f"accept-all edit does not apply to the batch script: {old!r}")
         script = script.replace(old, new)
-    return _with_empty_limit(script)
+    return _with_revisions_view(_with_empty_limit(script))
 
 
 def accepted_paths_for(docx: Path, out_dir: Path | None, suffix: str) -> tuple[Path, Path]:
@@ -3249,6 +3279,14 @@ def main(
             "is then quit and relaunched. A declined repair prompt is not counted.",
         ),
     ] = 3,
+    revisions_view: Annotated[
+        RevisionsView | None,
+        typer.Option(
+            "--revisions-view",
+            help="Set each document's revisions view before it is saved as PDF (inline: "
+            "Word's in line revisions, no balloons). Unset, Word keeps whatever view it has.",
+        ),
+    ] = None,
 ) -> None:
     """Export every .docx in a folder to PDF using Microsoft Word.
 
@@ -3263,6 +3301,7 @@ def main(
         (_nudge_after, _nudge_after.set(nudge_after)),
         (_nudge_wait, _nudge_wait.set(nudge_wait)),
         (_empty_limit, _empty_limit.set(empty_limit)),
+        (_revisions_view, _revisions_view.set(revisions_view.value if revisions_view else None)),
     )
     try:
         _main(

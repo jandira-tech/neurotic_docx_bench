@@ -123,6 +123,67 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [pdfitdown 4.2.0](https://github.com/AstraBert/PdfItDown) | converter | office2pdf (Typst) |  | Delegates Office formats to office2pdf; same engine, listed for completeness. |
 | [libreoffice_convert_rust 0.1.0](https://gitcode.com/dnrops/libreoffice_convert_rust) | converter | LibreOffice |  |  |
 | [PyMuPDF Pro 1.28.2](https://pymupdf.io/pro) | converter | pymupdf-pro |  | Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set. |
+| [LibreOffice 26.8.3](https://www.libreoffice.org/) | converter | LibreOffice |  |  |
+| [Wordcraft CLI 0.19.1](https://github.com/storytold/wordcraft) | converter | wordcraft-cli |  |  |
+| [jubarte 0.21.0 (Python)](https://github.com/jandira-tech/jubarte-redlines) | converter | jubarte-redlines | yes |  |
+| [jubarte 0.21.0 (WASM, Node)](https://github.com/jandira-tech/jubarte-redlines) | converter | jubarte-redlines | yes |  |
+| [jubarte 0.21.0 (WASM, browser)](https://github.com/jandira-tech/jubarte-redlines) | converter | jubarte-redlines | yes |  |
+| [jubarte 0.21.0 (MCP, Python)](https://github.com/jandira-tech/jubarte-redlines) | converter | jubarte-redlines | yes |  |
+| [jubarte 0.21.0 (MCP, Rust)](https://github.com/jandira-tech/jubarte-redlines) | converter | jubarte-redlines | yes |  |
+| [jubarte-js 0.2.0 (Node)](https://github.com/arthrod/jubarte-first) | converter | jubarte-js | yes |  |
+| [jubarte-js 0.2.0 (browser)](https://github.com/arthrod/jubarte-first) | converter | jubarte-js | yes |  |
+| [jubarte-js 0.2.0 (MCP)](https://github.com/arthrod/jubarte-first) | converter | jubarte-js | yes |  |
+| [SuperDoc editor 2.37.0 (browser, markup shown)](https://github.com/Harbour-Enterprises/SuperDoc) | editor | superdoc |  |  |
+| [SuperDoc editor 2.37.0 (browser, default view)](https://github.com/Harbour-Enterprises/SuperDoc) | editor | superdoc |  |  |
+| [folio-react 0.42.8 (browser)](https://github.com/stella/folio) | editor | @stll/folio-react |  |  |
+| [react-docxodus-viewer 0.8.0 (browser, markup shown)](https://github.com/JSv4/react-docxodus-viewer) | editor | react-docxodus-viewer |  |  |
+| [react-docxodus-viewer 0.8.0 (browser, default view)](https://github.com/JSv4/react-docxodus-viewer) | editor | react-docxodus-viewer |  |  |
+| [moalhaddar/docx-to-pdf b532f3a](https://github.com/moalhaddar/docx-to-pdf) | converter | LibreOffice 7.4.7 |  |  |
+| [docx2pdf-converter 2.1.1](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | textutil (macOS) |  |  |
+| [docx-editor 2.42.1 (exportPdf, strict default)](https://github.com/eigenpal/docx-editor) | converter | @docx-editor.dev/docx-to-pdf |  |  |
+| [docx-editor 2.42.1 (exportPdf, best-effort)](https://github.com/eigenpal/docx-editor) | converter | @docx-editor.dev/docx-to-pdf |  |  |
+| [ranuts/document 0.0.9 (browser, OnlyOffice)](https://github.com/ranuts/document) | editor | OnlyOffice x2t (WASM) |  |  |
+| [ibisOffice 0.8.10 (macOS release)](https://github.com/ibisjp/ibis-office) | converter | ibisOffice |  |  |
+| [calibre 9.19.0 (ebook-convert, macOS)](https://github.com/kovidgoyal/calibre) | converter | calibre (DOCX input -> Qt WebEngine PDF output) |  |  |
+| [calibre 9.19.0 (ebook-convert, macOS, defaults)](https://github.com/kovidgoyal/calibre) | converter | calibre (DOCX input -> Qt WebEngine PDF output) |  |  |
+| [PHPWord 1.4.0 (Docker, mPDF renderer)](https://github.com/PHPOffice/PHPWord) | converter | PHPWord HTML writer -> mPDF 8.3.2 |  |  |
+| [shiva 1.4.9 (Rust CLI)](https://github.com/igumnoff/shiva) | converter | shiva DOCX parser -> Typst 0.11 |  |  |
+| [EdenText 0.16.0 (embed API, raster PDF)](https://github.com/stffnb/edentext) | converter | EdenText |  |  |
+| [EdenText 0.16.0 (desktop app, Vector PDF beta)](https://github.com/stffnb/edentext) | converter | EdenText |  |  |
+| [VibeOffice Quire v2026.11.22 (web app, Export to PDF)](https://github.com/tcchen2026/VibeOffice) | converter | VibeOffice Quire |  |  |
+| [AbiWord 3.0.8 (Alpine package, Docker)](https://gitlab.gnome.org/World/AbiWord) | converter | AbiWord |  |  |
+| [Calligra 26.08.3 (Alpine package, Docker)](https://invent.kde.org/office/calligra) | converter | Calligra Words |  |  |
+| [Stirling-PDF 3.5.0 (Docker)](https://github.com/Stirling-Tools/Stirling-PDF) | converter | Stirling Office Convert 0.5.0 (Stirling-PDF 3.5.0-fat image) |  |  |
+| [ConvertX 0.20.0 (Docker)](https://github.com/C4illin/ConvertX) | converter | LibreOffice 26.8.1.1 (ConvertX 0.20.0 image) |  |  |
+| [Carbone 5.18.0 CE (Docker, LibreOffice)](https://github.com/carboneio/carbone) | converter | LibreOffice 26.2.7.1 (Carbone build, carbone-ee full-5.18.0 image) |  |  |
+| [Carbone 5.18.0 CE (Docker, Carbone ICE)](https://github.com/carboneio/carbone) | converter | Carbone ICE (carbone-ee full-5.18.0 image) |  |  |
+| [Carbone 5.18.0 CE (Docker, OnlyOffice)](https://github.com/carboneio/carbone) | converter | OnlyOffice 9.0.4 (carbone-ee full-5.18.0 image) |  |  |
+| [jodconverter-cli 5.1.1 (Docker)](https://github.com/jodconverter/jodconverter) | converter | LibreOffice 26.8.3.1 (Debian trixie, ndb/jodconverter:5.1.1 image) |  |  |
+| [ONLYOFFICE Docs Community 10.0.0.1 (Docker)](https://github.com/ONLYOFFICE/DocumentServer) | converter | ONLYOFFICE x2t 10.0.0.169 (onlyoffice/documentserver:10.0.0.1 image) |  |  |
+| [Collabora Online CODE 26.04.6.2 (Docker)](https://github.com/CollaboraOnline/online) | converter | Collabora Office 26.04.6.2 (collabora/code image) |  |  |
+| [Euro-Office DocumentServer 9.3.8 (Docker)](https://github.com/Euro-Office/DocumentServer) | converter | Euro-Office x2t 2.5.565.0 (ghcr.io/euro-office/documentserver image) |  |  |
+| [docboss 0.3.0 (PyPI)](https://github.com/4thel00z/docboss) | converter | docboss |  |  |
+| [gotenberg 9.11.1 (Docker)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.11.1 image) |  |  |
+| [gotenberg 9.11.1 (Docker, showTrackedChanges=true)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.11.1 image) |  |  |
+| [rdocx-cli 0.17.0 (--revision-view tracked)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
+| [docxide-pdf 0.23.0 (--markup)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
+| [docx2pdf-converter 2.1.1 (npm, Linux: unoconv)](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | LibreOffice 7.4.7 via unoconv (Debian bookworm) |  |  |
+| [@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)](https://github.com/matbeedotcom/libreoffice-document-converter) | converter | LibreOffice (WASM, bentopdf 2.8.12) |  |  |
+| [MiniPdf.Cli 0.43.2 (NuGet)](https://github.com/mini-software/MiniPdf) | converter | MiniPdf |  |  |
+| [OfficeIMO.Word.Pdf 3.6.2 (NuGet)](https://github.com/EvotecIT/OfficeIMO) | converter | OfficeIMO |  |  |
+| [docx4j 17.3.7 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
+| [fr.opensagres.poi.xwpf.converter.pdf 2.2.0 (Maven Central)](https://github.com/opensagres/xdocreport) | converter | XDocReport |  |  |
+| [pandoc 3.14 + typst 0.15.1](https://github.com/jgm/pandoc) | converter | pandoc 3.14 + typst 0.15.1 |  |  |
+| [f-office 0.4.2 (foffice CLI)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
+| [f-office 0.4.2 (foffice mcp)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
+| [@f-office/core 0.4.2 (WebAssembly, Node)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
+| [@f-office/core 0.4.2 (WebAssembly, Chromium)](https://github.com/osolmaz/f-office) | converter | f-office 0.4.2 |  |  |
+| [weavon 0.2.0 (CLI, embedded PDF engine)](https://github.com/weavon/weavon) | converter | weavon 0.2.0 |  |  |
+| [weavon 0.2.0 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.2.0 |  |  |
+| [GenOffice 0.14.96 (macOS release, CLI)](https://github.com/genspark-ai/genoffice) | converter | GenOffice |  |  |
+| [docxodus 17.1.0 (npm, docxodus style)](https://github.com/JSv4/Docxodus) | converter | docxodus (WASM) |  |  |
+| [docx-preview 0.4.1 (npm, browser)](https://github.com/VolodymyrBaydalka/docxjs) | editor | docx-preview |  |  |
+| [doc-ops-mcp 0.3.8 (npm MCP; HTML printed by Chromium)](https://github.com/Tele-AI/doc-ops-mcp) | converter | doc-ops-mcp HTML, printed by Chromium |  |  |
 | [jubarte (lossless)](https://github.com/jandira-tech/jubarte-redlines) | generator | jubarte-final | yes |  |
 | [jubarte (ast)](https://github.com/jandira-tech/jubarte-redlines) | generator | jubarte-final | yes |  |
 | [jubarte-rust](https://github.com/jandira-tech/jubarte-redlines) | generator | jubarte-redlines | yes |  |

@@ -1,0 +1,9 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ndb</groupId><artifactId>docx4j-lane</artifactId><version>1</version>
+  <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <dependencies>
+    <dependency><groupId>org.docx4j</groupId><artifactId>docx4j-JAXB-ReferenceImpl</artifactId><version>17.3.7</version></dependency>
+    <dependency><groupId>org.docx4j</groupId><artifactId>docx4j-export-fo</artifactId><version>17.3.7</version></dependency>
+  </dependencies>
+</project>

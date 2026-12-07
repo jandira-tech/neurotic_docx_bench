@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The edition's C# lane: the same worker as utils/docxodus/docxodus-csharp-inproc, built
+       against the published NuGet package instead of a local Docxodus checkout. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>docxodus-inproc</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Docxodus" Version="17.1.0" />
+  </ItemGroup>
+</Project>

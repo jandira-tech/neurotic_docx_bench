@@ -1,0 +1,20 @@
+{
+  "lane": "ranuts-document-0.0.9",
+  "task": "redline (set-redline_1000_pairs.csv)",
+  "status": "not applicable",
+  "tool": "ranuts/document v0.0.9 (commit cf4e9a7f10fd8581740f453c33c01900e94dbfdf), image ghcr.io/ranuts/document@sha256:fd71a0a4a82d2ba0bd9338f5b0cfae3609314763d3b1d4e35e7b2e5c89c297be",
+  "summary": "The vendored OnlyOffice editor shows a Compare button and its sdkjs API has asc_CompareDocumentFile/Url, but in this serverless build the revised document is never converted: the compare path asks the (absent) document server for the conversion through downloadAs(CANVAS_WORD, isGetTextFromUrl), which the build reroutes to its local x2t export of the OPEN document; x2t refuses it (code 88) and the comparison never starts. The GUI button makes the same call, so Compare does not work for a human either. The embed API and the WebMCP tools have no compare command.",
+  "evidence": [
+    "results/edition_2612/bin/ranuts-document-0.0.9/src/public/web-apps/apps/documenteditor/main/app.js line 8 (minified): appOptions.canFeatureComparison=!0; onCompareClick('file') -> new AscCommonWord.ComparisonOptions, putWords(true), api.asc_CompareDocumentFile(settings)",
+    "results/edition_2612/bin/ranuts-document-0.0.9/src/public/sdkjs/word/sdk-all-min.js line 2481: isLocalMode() is true only under AscDesktopEditor, so the browser takes the web path",
+    "sdk-all-min.js lines 3181-3182: asc_CompareDocumentUrl / asc_CompareDocumentFile -> _CompareDocument",
+    "sdk-all-min.js line 3191: _CompareDocument -> _ConvertDocuments([doc]) then AscCommonWord.CompareBinary in its convertCallback",
+    "sdk-all-min.js line 3189: _ConvertDocuments stores insertDocumentUrlsData.convertCallback and calls this.downloadAs(DownloadAs, asc_CDownloadOptions(CANVAS_WORD) with isGetTextFromUrl) - a document-server round trip",
+    "sdk-all-min.js line 3795: the serverless override of downloadAs -> _downloadAsFromLocal: AscCommon.x2t.convertFromBin of the open document's own binary; insertDocumentUrlsData / isGetTextFromUrl are not consulted, so convertCallback (and CompareBinary) never run",
+    "results/edition_2612/bin/ranuts-document-0.0.9/src/public/sdkjs/common/wasm/x2t/x2t_helper.js lines 774, 1113-1162: x2t returns a non-zero code -> 'Conversion failed with code: 88'",
+    "results/edition_2612/bin/ranuts-document-0.0.9/src/lib/embed-api.ts lines 183-248 (message switch) and docs/embed-api.md 'Message reference': open-url/open-file/open-buffer/set-readonly/save/get-state only",
+    "results/edition_2612/bin/ranuts-document-0.0.9/src/lib/web-mcp.ts lines 112-261: WebMCP tools open_document_url, open_document_buffer, create_document, save_document, get_document_text, set_readonly, get_document_state - no compare",
+    "results/redlines_0929_full/ranuts-document-0.0.9/compare_probe.json: live run of the editor's own Compare (asc_CompareDocumentFile with the GUI's default options, file picker answered with the revised DOCX) on pair 1: asc_onError -25 (EditingError), console 'Couldn't recognize conversion direction from an argument' / 'Conversion failed with code: 88', no revisions in the document afterwards"
+  ],
+  "reproduce": "uv run python results/edition_2612/lanes_ranuts_document.py redline-probe"
+}
