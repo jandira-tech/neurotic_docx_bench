@@ -5,11 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.1.0 - 2026-12-07
 
-Target: 1.1.0, edition 2026-12 (`results/edition_2612/RUN.md`).
+Edition 2026-12 (`results/edition_2612/RUN.md`).
 
 ### Added
+- Semantic redline score for every edition lane (`results/edition_2612/functional_scores.py` → `FUNCTIONAL.md`): the
+  bench's functional lens accepts (rejects) every change of a lane's redline with its own neutral machinery, never the
+  tool's, and the body text must equal the next (base) document; ITT over redline_1000, a missing redline or a
+  machinery error fails, formatting-only pairs are excluded. Word's own compare is the reference row.
 - Edition 2026-12: every tool the bench has measured, plus the ones found in two discovery rounds (DOCX→PDF or
   redline tools with at least 100 GitHub stars), each at its newest release, on 1000 conversion documents
   (`results/sets/convert_1000.csv`) and 1000 redline pairs (`results/sets/redline_1000.csv`), scored against Word
@@ -40,6 +44,8 @@ Target: 1.1.0, edition 2026-12 (`results/edition_2612/RUN.md`).
 - `results/edition_2612/mcp_client.py --save-blob`: saves a tool's PDF returned as an embedded resource (weavon's
   MCP `convert`), for servers that do not write a file.
 ### Changed
+- eigenpal/docx-editor is named **EigenPal docx-editor** in the awards, badges, issue drafts, hostile-inputs report
+  and site, so it is not taken for superdoc/docx-editor (SuperDoc); lane ids are unchanged.
 - Leaderboard (site and `results/scores.json`) and the edition report show each mean and median twice, as
   `scored (ITT)`: over the documents a tool produced, then (in brackets) over the whole set with each failure counted
   as 0. Rows gain `mean_scored`/`median_scored`; ranking stays on the ITT mean.

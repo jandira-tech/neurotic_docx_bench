@@ -55,7 +55,7 @@ one() {
     ibisoffice)   mkdir -p $B/ibisoffice-0.8.10/dl && curl -sSL -o $B/ibisoffice-0.8.10/dl/i.zip https://github.com/ibisjp/ibis-office/releases/download/v0.8.10/ibisOffice-0.8.10-macOS.zip \
                     && [[ $(shasum -a 256 $B/ibisoffice-0.8.10/dl/i.zip | cut -c1-64) == 8a8a3953f5458256214a7dc1c4f47280e8d120c2d7236a3d5a6c41b0995692a3 ]] \
                     && ditto -x -k $B/ibisoffice-0.8.10/dl/i.zip $B/ibisoffice-0.8.10/app ;;
-    pandoc)       brew install pandoc typst ;;  # pandoc 3.14, typst 0.15.1 (Homebrew, 2026-12-03)
+    pandoc)       brew install pandoc typst tectonic weasyprint ;;  # pandoc 3.14, typst 0.15.1 (2026-12-03); Tectonic 0.17.0, WeasyPrint 70.0 (2026-12-07)
     adeu)         venv_pin $B/adeu-4.2.1 adeu==4.2.1 ;;  # PyPI adeu 4.2.1 (github.com/dealfluence/adeu, MIT)
     betteroffice) npm_pin $B/betteroffice-0.6.1 @betteroffice/docx@0.6.1 ;;  # npm @betteroffice/docx 0.6.1 (github.com/openooxml/betteroffice, Apache-2.0)
     paper-docx)   venv_pin $B/paper-docx-0.2.1 paper-docx==0.2.1 ;;  # PyPI paper-docx 0.2.1 (github.com/paper-instruments/paper-docx, MIT; ships module docx: never beside python-docx)

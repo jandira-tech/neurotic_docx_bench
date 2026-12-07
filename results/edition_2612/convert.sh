@@ -290,10 +290,28 @@ if (( ${external:-0} )); then
       ver="weavon 0.2.0 (weavon mcp, tool convert to pdf, built-in engine)"
       .venv/bin/python $E/mcp_client.py convert --lane $lane --tool convert --save-blob --args '{"path":"{input}","to":"pdf"}' \
         -- $B/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon mcp --root $PWD --timeout 300 >> $log 2>&1 ;;
+    weavon-0.3.0)  # github.com/weavon/weavon v0.3.0 macOS arm64 release (SHA256 checked against SHA256SUMS.txt and the asset digest), as 0.2.0:
+      # README `weavon in.docx -o out.pdf --pdf-engine=embedded` (its built-in PDF writer; the default engine is pdflatex,
+      # which this machine does not have, as the pandoc lane uses typst for the same reason)
+      ver="weavon 0.3.0 (CLI, GitHub release, --pdf-engine=embedded, defaults)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- $B/weavon-0.3.0/weavon-v0.3.0-aarch64-apple-darwin/weavon {input} -o @OUT@ --pdf-engine=embedded >> $log 2>&1 ;;
+    weavon-0.3.0-mcp)  # the same binary's MCP server (`weavon mcp --root <dir>`), tools/call convert {path, to: pdf}; the tool
+      # returns the PDF as an embedded resource blob (mcp_client.py --save-blob); --timeout 300 = the bench's per-document budget
+      ver="weavon 0.3.0 (weavon mcp, tool convert to pdf, built-in engine)"
+      .venv/bin/python $E/mcp_client.py convert --lane $lane --tool convert --save-blob --args '{"path":"{input}","to":"pdf"}' \
+        -- $B/weavon-0.3.0/weavon-v0.3.0-aarch64-apple-darwin/weavon mcp --root $PWD --timeout 300 >> $log 2>&1 ;;
     pandoc-3.14)  # Homebrew pandoc 3.14: `pandoc <in.docx> --pdf-engine=typst -o <out.pdf>`; pandoc's default engine is
       # LaTeX (no TeX here), so its supported typst engine (Homebrew typst 0.15.1); other options defaults (--track-changes accept)
       ver="pandoc 3.14 (--pdf-engine typst 0.15.1)"
       .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- pandoc {input} --pdf-engine=typst -o @OUT@ >> $log 2>&1 ;;
+    pandoc-3.14-tectonic)  # pandoc's LaTeX route (its default engine family) through Homebrew Tectonic 0.17.0, a
+      # self-contained XeTeX that pandoc supports as --pdf-engine=tectonic; pandoc's default LaTeX template, defaults
+      ver="pandoc 3.14 (--pdf-engine tectonic 0.17.0)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- pandoc {input} --pdf-engine=tectonic -o @OUT@ >> $log 2>&1 ;;
+    pandoc-3.14-weasyprint)  # pandoc's HTML route: --pdf-engine=weasyprint (Homebrew WeasyPrint 70.0), pandoc's default
+      # HTML template and CSS, defaults
+      ver="pandoc 3.14 (--pdf-engine weasyprint 70.0)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- pandoc {input} --pdf-engine=weasyprint -o @OUT@ >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \

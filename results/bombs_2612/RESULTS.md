@@ -28,7 +28,7 @@ Coordinated disclosure: the cases that name a network reference (B7, B8, N1, N2,
 | react-docxodus-viewer | convert | docxodus-viewer-0.8.0-default | 87.9 |
 | wordcraft | convert | wordcraft-cli-0.19.1 | 87.4 |
 | OfficeIMO | convert | officeimo-3.6.2 | 87.4 |
-| docx-editor | convert | docx-editor-2.42.1 | 87.4 |
+| EigenPal docx-editor | convert | docx-editor-2.42.1 | 87.4 |
 | gotenberg | convert | gotenberg-9.11.1-markup | 86.8 |
 | SuperDoc | convert | superdoc-editor-2.37.0 | 86.8 |
 | calibre | convert | calibre-9.19.0 | 86.3 |
@@ -60,7 +60,7 @@ Coordinated disclosure: the cases that name a network reference (B7, B8, N1, N2,
 | jubarte-js | redline | jubarte-js-0.2.0-ast | 97.9 |
 | reference | redline | reference | 96.3 |
 | docxodus | redline | docxodus-csharp-17.1.0 | 94.2 |
-| docx-editor | redline | docx-editor-2.42.1 | 93.7 |
+| EigenPal docx-editor | redline | docx-editor-2.42.1 | 93.7 |
 | adeu | redline | adeu-4.2.1 | 93.2 |
 | paper-docx | redline | paper-docx-0.2.1 | 92.6 |
 | redlines | redline | redlines-0.6.2 | 92.1 |

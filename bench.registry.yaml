@@ -623,6 +623,22 @@ tools:
     configuration: brew-pandoc-3.14-typst-0.15.1
     converter_tools: [pandoc-3.14]
     url: https://github.com/jgm/pandoc
+  - id: pandoc-3.14-tectonic
+    vendor: pandoc
+    display: "pandoc 3.14 + Tectonic 0.17.0"
+    role: converter
+    engine: "pandoc 3.14 + Tectonic 0.17.0"
+    configuration: brew-pandoc-3.14-tectonic-0.17.0
+    converter_tools: [pandoc-3.14-tectonic]
+    url: https://github.com/jgm/pandoc
+  - id: pandoc-3.14-weasyprint
+    vendor: pandoc
+    display: "pandoc 3.14 + WeasyPrint 70.0"
+    role: converter
+    engine: "pandoc 3.14 + WeasyPrint 70.0"
+    configuration: brew-pandoc-3.14-weasyprint-70.0
+    converter_tools: [pandoc-3.14-weasyprint]
+    url: https://github.com/jgm/pandoc
   - id: f-office-0.4.2
     vendor: f-office
     display: "f-office 0.4.2 (foffice CLI)"
@@ -670,6 +686,22 @@ tools:
     engine: "weavon 0.2.0"
     configuration: github-release-weavon-0.2.0-mcp-convert-pdf
     converter_tools: [weavon-0.2.0-mcp]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.3.0
+    vendor: weavon
+    display: "weavon 0.3.0 (CLI, embedded PDF engine)"
+    role: converter
+    engine: "weavon 0.3.0"
+    configuration: github-release-weavon-0.3.0-aarch64-apple-darwin-pdf-engine-embedded
+    converter_tools: [weavon-0.3.0]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.3.0-mcp
+    vendor: weavon
+    display: "weavon 0.3.0 (weavon mcp)"
+    role: converter
+    engine: "weavon 0.3.0"
+    configuration: github-release-weavon-0.3.0-mcp-convert-pdf
+    converter_tools: [weavon-0.3.0-mcp]
     url: https://github.com/weavon/weavon
   - id: genoffice-0.14.96
     vendor: genoffice

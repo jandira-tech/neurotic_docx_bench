@@ -131,6 +131,8 @@ for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- node $E/betteroffice_one.mjs @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
   weavon-0.2.0)  # github.com/weavon/weavon v0.2.0 release: its CLI `weavon diff OLD NEW -o out.docx` (tracked changes), defaults
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
+  weavon-0.3.0)  # github.com/weavon/weavon v0.3.0 release: its CLI `weavon diff OLD NEW -o out.docx` (tracked changes), defaults
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.3.0/weavon-v0.3.0-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
   paper-docx-0.2.1)  # PyPI paper-docx 0.2.1 (own venv: it ships a `docx` package): its README's
     # `from docx.package import compare; compare(a, b, author=...).document.save(out)`, word granularity, materialize='accept'
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/paper-docx-0.2.1/bin/python -I \
