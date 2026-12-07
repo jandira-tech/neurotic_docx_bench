@@ -1061,7 +1061,9 @@ def _without_scored(row: dict) -> dict:
 
 
 def test_scores_json_matches_results_md_on_the_real_store() -> None:
-    bundle = bd.build(REPO_ROOT)
+    # scores.json is the stores' contract; the published RESULTS.md shows the
+    # edition instead, so compare against the store tables build() renders.
+    bundle = bd.build(REPO_ROOT, edition_pages=False)
     obj = json.loads(bundle.scores_json)
     assert set(obj) == TOP_KEYS
     assert obj["version"] == bundle.provenance.bench_version
@@ -1234,7 +1236,7 @@ def test_every_results_md_section_with_a_score_table_has_a_json_table() -> None:
     # Scores), so the test also asserts the exception is the speed section.
     # The md keeps its own section headings; scores.json titles are the human
     # ones (#133), so the match runs over table ids, not titles.
-    bundle = bd.build(REPO_ROOT)
+    bundle = bd.build(REPO_ROOT, edition_pages=False)
     obj = json.loads(bundle.scores_json)
     md_to_id = {heading: bid for bid, heading in MD_SECTION.items()}
     ids = {t["id"] for t in obj["tables"]}

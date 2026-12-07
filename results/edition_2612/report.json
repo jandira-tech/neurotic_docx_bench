@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06 16:13 UTC",
+ "generated": "2026-12-07 14:21 UTC",
  "redlines": [
   {
    "lane": "jubarte-0.21.0-cli",
@@ -23,7 +23,10 @@
    "nocolor_itt_mean": 84.77208469255667,
    "nocolor_itt_median": 98.0564819945759,
    "gen_median_s": 0.0469022295,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "betteroffice-0.6.1",
@@ -47,7 +50,10 @@
    "nocolor_itt_mean": 0.0,
    "nocolor_itt_median": 0.0,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 0.0,
+   "semantic_accept_ok": 0.0,
+   "semantic_reject_ok": 0.0
   },
   {
    "lane": "paper-docx-0.2.1",
@@ -71,7 +77,10 @@
    "nocolor_itt_mean": 0.18597593465214998,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 0.49465800049802056,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 0.1,
+   "semantic_accept_ok": 0.1,
+   "semantic_reject_ok": 0.1
   },
   {
    "lane": "docxodus-17.1.0",
@@ -95,7 +104,10 @@
    "nocolor_itt_mean": 80.69194200391195,
    "nocolor_itt_median": 94.46981661062456,
    "gen_median_s": 0.07077475,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 63.9,
+   "semantic_accept_ok": 98.58,
+   "semantic_reject_ok": 64.31
   },
   {
    "lane": "docxodus-17.1.0-browser",
@@ -119,7 +131,10 @@
    "nocolor_itt_mean": 80.69194200391195,
    "nocolor_itt_median": 94.46981661062456,
    "gen_median_s": 0.13105249999836088,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 63.9,
+   "semantic_accept_ok": 98.58,
+   "semantic_reject_ok": 64.31
   },
   {
    "lane": "jubarte-0.21.0-wasm-node",
@@ -143,7 +158,10 @@
    "nocolor_itt_mean": 85.03536460377912,
    "nocolor_itt_median": 97.9424385581228,
    "gen_median_s": 0.0977858125,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "jubarte-0.21.0-wasm-browser",
@@ -167,7 +185,10 @@
    "nocolor_itt_mean": 85.1800224526683,
    "nocolor_itt_median": 97.9424385581228,
    "gen_median_s": 0.09330499999970197,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "jubarte-0.21.0-python",
@@ -191,7 +212,10 @@
    "nocolor_itt_mean": 85.06218711067856,
    "nocolor_itt_median": 97.91775909714286,
    "gen_median_s": 0.0623001875,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "docxodus-csharp-17.1.0",
@@ -215,7 +239,10 @@
    "nocolor_itt_mean": 80.70147648495997,
    "nocolor_itt_median": 94.5607138346014,
    "gen_median_s": 0.0812375,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 63.9,
+   "semantic_accept_ok": 98.69,
+   "semantic_reject_ok": 64.11
   },
   {
    "lane": "jubarte-0.21.0-mcp-python",
@@ -239,7 +266,10 @@
    "nocolor_itt_mean": 85.15891972803273,
    "nocolor_itt_median": 97.94045693487004,
    "gen_median_s": 0.2966326250025304,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "wordcraft-0.19.1",
@@ -263,7 +293,10 @@
    "nocolor_itt_mean": 54.05547283446497,
    "nocolor_itt_median": 49.91672775161328,
    "gen_median_s": 0.3468280209999648,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 58.44,
+   "semantic_accept_ok": 92.11,
+   "semantic_reject_ok": 62.08
   },
   {
    "lane": "stemma-0.9.0",
@@ -287,7 +320,10 @@
    "nocolor_itt_mean": 22.596017100726225,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 0.023063375,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 24.06,
+   "semantic_accept_ok": 26.69,
+   "semantic_reject_ok": 24.17
   },
   {
    "lane": "redlines-0.6.2",
@@ -311,7 +347,10 @@
    "nocolor_itt_mean": 45.90296615789452,
    "nocolor_itt_median": 46.16084919876292,
    "gen_median_s": 0.014878625,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 33.27,
+   "semantic_accept_ok": 58.04,
+   "semantic_reject_ok": 49.54
   },
   {
    "lane": "jubarte-js-0.2.0-ast",
@@ -335,7 +374,10 @@
    "nocolor_itt_mean": 60.129389785929526,
    "nocolor_itt_median": 61.828184846725776,
    "gen_median_s": 0.1968712704999998,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 88.37,
+   "semantic_accept_ok": 93.53,
+   "semantic_reject_ok": 90.8
   },
   {
    "lane": "jubarte-js-0.2.0-ast-browser",
@@ -359,7 +401,10 @@
    "nocolor_itt_mean": 60.98739805152964,
    "nocolor_itt_median": 62.41009951464654,
    "gen_median_s": 0.04391000000014901,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 88.37,
+   "semantic_accept_ok": 93.53,
+   "semantic_reject_ok": 90.8
   },
   {
    "lane": "jubarte-js-0.2.0-lossless-browser",
@@ -383,7 +428,10 @@
    "nocolor_itt_mean": 78.02964378045868,
    "nocolor_itt_median": 84.76686618581924,
    "gen_median_s": 0.262952500000596,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 84.33,
+   "semantic_accept_ok": 93.83,
+   "semantic_reject_ok": 89.48
   },
   {
    "lane": "docx-redline-js-0.11.3",
@@ -407,7 +455,10 @@
    "nocolor_itt_mean": 42.36724218422052,
    "nocolor_itt_median": 44.77679110432645,
    "gen_median_s": 0.12362868699990212,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 25.38,
+   "semantic_accept_ok": 33.47,
+   "semantic_reject_ok": 59.66
   },
   {
    "lane": "jubarte-0.21.0-inproc",
@@ -431,7 +482,10 @@
    "nocolor_itt_mean": 85.15891972803273,
    "nocolor_itt_median": 97.94045693487004,
    "gen_median_s": 4.304574083,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "jubarte-js-0.2.0-lossless",
@@ -455,7 +509,10 @@
    "nocolor_itt_mean": 78.01898732794531,
    "nocolor_itt_median": 84.75912121181389,
    "gen_median_s": 1.3693954164999305,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 84.33,
+   "semantic_accept_ok": 93.83,
+   "semantic_reject_ok": 89.48
   },
   {
    "lane": "jubarte-js-0.2.0-mcp",
@@ -479,7 +536,10 @@
    "nocolor_itt_mean": 78.03382893474904,
    "nocolor_itt_median": 84.76686618581924,
    "gen_median_s": 72.29088787499859,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 84.33,
+   "semantic_accept_ok": 93.83,
+   "semantic_reject_ok": 89.48
   },
   {
    "lane": "jubarte-0.21.0-mcp-rust",
@@ -503,7 +563,10 @@
    "nocolor_itt_mean": 84.77242345234951,
    "nocolor_itt_median": 98.0564819945759,
    "gen_median_s": 0.17380439599969577,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 77.65,
+   "semantic_accept_ok": 97.37,
+   "semantic_reject_ok": 78.87
   },
   {
    "lane": "folio-0.89.0",
@@ -527,7 +590,10 @@
    "nocolor_itt_mean": 31.461785205567637,
    "nocolor_itt_median": 0.0,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 37.92,
+   "semantic_accept_ok": 41.86,
+   "semantic_reject_ok": 38.62
   },
   {
    "lane": "folio-0.89.0-emit",
@@ -551,7 +617,10 @@
    "nocolor_itt_mean": 51.3787127390734,
    "nocolor_itt_median": 50.46667407381236,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 53.19,
+   "semantic_accept_ok": 76.24,
+   "semantic_reject_ok": 57.33
   },
   {
    "lane": "safe-docx-0.26.1",
@@ -575,7 +644,10 @@
    "nocolor_itt_mean": 31.886389692533466,
    "nocolor_itt_median": 0.0,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 42.16,
+   "semantic_accept_ok": 50.25,
+   "semantic_reject_ok": 42.16
   },
   {
    "lane": "safe-docx-0.26.1-mcp",
@@ -599,7 +671,10 @@
    "nocolor_itt_mean": 28.67238566780046,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 0.36350047899941273,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 37.71,
+   "semantic_accept_ok": 44.19,
+   "semantic_reject_ok": 37.71
   },
   {
    "lane": "superdoc-2.34.0",
@@ -623,7 +698,10 @@
    "nocolor_itt_mean": 10.284044774558902,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 1.547595375,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 12.23,
+   "semantic_accept_ok": 13.25,
+   "semantic_reject_ok": 12.34
   },
   {
    "lane": "superdoc-node-2.34.0",
@@ -647,7 +725,10 @@
    "nocolor_itt_mean": 10.286071238409017,
    "nocolor_itt_median": 0.0,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 12.23,
+   "semantic_accept_ok": 13.25,
+   "semantic_reject_ok": 12.34
   },
   {
    "lane": "python-redlines-3.0.0-docxodus",
@@ -671,7 +752,10 @@
    "nocolor_itt_mean": 80.71766840147826,
    "nocolor_itt_median": 94.5479887112833,
    "gen_median_s": 3.689494333500079,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 63.9,
+   "semantic_accept_ok": 98.58,
+   "semantic_reject_ok": 64.31
   },
   {
    "lane": "python-redlines-3.0.0-ooxmlpowertools",
@@ -695,7 +779,10 @@
    "nocolor_itt_mean": 53.31700769366444,
    "nocolor_itt_median": 49.156152713112476,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 83.32,
+   "semantic_accept_ok": 94.14,
+   "semantic_reject_ok": 85.64
   },
   {
    "lane": "superdoc-rust-2.34.0",
@@ -719,7 +806,10 @@
    "nocolor_itt_mean": 10.284044774558902,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 2.3582353334999997,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 12.23,
+   "semantic_accept_ok": 13.25,
+   "semantic_reject_ok": 12.34
   },
   {
    "lane": "docx-editor-2.42.1",
@@ -743,7 +833,10 @@
    "nocolor_itt_mean": 62.36622777044017,
    "nocolor_itt_median": 60.387212917855905,
    "gen_median_s": 0.22,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 86.15,
+   "semantic_accept_ok": 90.7,
+   "semantic_reject_ok": 86.96
   },
   {
    "lane": "null-baseline",
@@ -767,7 +860,10 @@
    "nocolor_itt_mean": 44.91153670444607,
    "nocolor_itt_median": 45.20913467697676,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 0.0,
+   "semantic_accept_ok": 0.0,
+   "semantic_reject_ok": 89.48
   },
   {
    "lane": "word-identity",
@@ -791,7 +887,10 @@
    "nocolor_itt_mean": 96.13969410370233,
    "nocolor_itt_median": 99.76046368768675,
    "gen_median_s": null,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 88.27,
+   "semantic_accept_ok": 93.63,
+   "semantic_reject_ok": 89.79
   },
   {
    "lane": "adeu-4.2.1",
@@ -815,7 +914,10 @@
    "nocolor_itt_mean": 34.21679898281834,
    "nocolor_itt_median": 39.25781115948914,
    "gen_median_s": 1.9220654994969664,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 23.86,
+   "semantic_accept_ok": 27.7,
+   "semantic_reject_ok": 48.23
   },
   {
    "lane": "unoserver-3.7",
@@ -839,7 +941,10 @@
    "nocolor_itt_mean": 49.74993456859151,
    "nocolor_itt_median": 52.631654449361434,
    "gen_median_s": 0.551409039999271,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 42.37,
+   "semantic_accept_ok": 71.89,
+   "semantic_reject_ok": 47.02
   },
   {
    "lane": "genoffice-0.14.96",
@@ -863,7 +968,10 @@
    "nocolor_itt_mean": 21.297390325233074,
    "nocolor_itt_median": 0.0,
    "gen_median_s": 1.7028445414980524,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 23.36,
+   "semantic_accept_ok": 29.02,
+   "semantic_reject_ok": 27.0
   },
   {
    "lane": "docxodus-csharp-17.1.0-readme-api",
@@ -887,7 +995,10 @@
    "nocolor_itt_mean": 80.6919989813362,
    "nocolor_itt_median": 94.4697675705003,
    "gen_median_s": 0.204,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 63.9,
+   "semantic_accept_ok": 98.58,
+   "semantic_reject_ok": 64.31
   },
   {
    "lane": "weavon-0.2.0",
@@ -911,7 +1022,10 @@
    "nocolor_itt_mean": 48.45150213639868,
    "nocolor_itt_median": 47.18716858233426,
    "gen_median_s": 0.21641120850108564,
-   "status": "scored"
+   "status": "scored",
+   "semantic_both_ok": 45.7,
+   "semantic_accept_ok": 78.46,
+   "semantic_reject_ok": 55.21
   }
  ],
  "tracks": [
