@@ -91,6 +91,8 @@ Target: 1.1.0, edition 2026-12 (`results/edition_2612/RUN.md`).
   build (0c74c1c2) on 2026-11-03, and the two adapter tests failed on `const DATA` (#150).
 
 ### Added
+- Hostile inputs, coordinated disclosure: the public report withholds the seven network-reference cases and the
+  security flags for every lane alike until 2027-03-07; the full report and the attempt store stay local until then.
 - `bench bombs`, a hostile-DOCX benchmark (edition 2026-12): 54 deterministic hostile packages (the October 31 set
   rebuilt with a fidelity note per case, plus a new family: overlapping-entry and size-lie ZIPs, duplicate and truncated
   archives, nested docx, image and entity bombs, XXE to a loopback sink, style and field cycles, absurd geometry, row,

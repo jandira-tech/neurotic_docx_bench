@@ -246,6 +246,23 @@ def test_report_requires_both_controls_and_comparable_limits():
     assert len(summarize(rows, registry)["lanes"]) == 2
 
 
+def test_public_report_withholds_network_cases_and_security_flags():
+    from neurotic_docx_bench.bombs.report import EMBARGOED, SECURITY_FLAGS, render
+
+    registry = [{"lane": "reference", "tool": "test", "track": "convert", "package": "demo", "isolation": "host"}]
+    rows = [scored(c, egress=c == "B8") for c in f.CASES]
+    full, public = summarize(rows, registry), summarize(rows, registry, public=True)
+    assert full["lanes"][0]["egress"] == 1 and full["lanes"][0]["mean"] < 1
+    lane = public["lanes"][0]
+    assert lane["mean"] == 1  # computed without the withheld cases, the same way for every lane
+    assert not {c["case"] for c in lane["cells"]} & set(EMBARGOED)
+    assert not any(k in item for item in (lane, *lane["cells"]) for k in SECURITY_FLAGS)
+    assert public["embargo"]["cases"] == list(EMBARGOED)
+    text = render(public, public=True)
+    assert "| Egress |" not in text and "egress" not in text.split("## Best")[1].lower()
+    assert "| Egress |" in render(full, public=False)
+
+
 def test_lanes_edition_and_docker_flags(tmp_path):
     entries = runner.lanes()
     edition = runner.EDITION / "lanes_meta.json"

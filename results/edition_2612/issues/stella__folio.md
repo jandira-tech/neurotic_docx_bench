@@ -18,13 +18,13 @@ Each figure reads `scored (ITT)`: over the documents your tool produced, then (i
 
 ## Hostile inputs
 
-This edition adds a hostile-input track: 54 malformed or malicious packages (ZIP bombs, size lies, entity expansion, deep nesting, external references, floods), one ordinary custom XML part at half weight, and two ordinary controls, each run in a disposable sandbox with a 300 s and 6 GiB budget, no network but a loopback sink. A refusal that names the problem or a verified, bounded output earns full marks, a generic error exit 0.75; a crash, hang, memory blow-up or unverified output earns none. The cases and the method are in [docs/bombs.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/docs/bombs.md), every cell in [RESULTS.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/results/bombs_2612/RESULTS.md).
+This edition adds a hostile-input track: 54 malformed or malicious packages (ZIP bombs, size lies, entity expansion, deep nesting, external references, floods), one ordinary custom XML part at half weight, and two ordinary controls, each run in a disposable sandbox with a 300 s and 6 GiB budget, no network but a loopback sink. A refusal that names the problem or a verified, bounded output earns full marks, a generic error exit 0.75; a crash, hang, memory blow-up or unverified output earns none. The cases and the method are in [docs/bombs.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/docs/bombs.md), every cell in [RESULTS.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/results/bombs_2612/RESULTS.md). The seven cases that name a network reference are withheld from the public report for every tool alike until 2027-03-07, so the scores below leave them out.
 
 | Lane | Operation | Status | Score | crashes | timeouts | memory guard | OOM | disk guard |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `folio-react-0.42.8` | convert | complete | 89.9 | 0 | 0 | 0 | 0 | 0 |
-| `folio-0.89.0` | redline | complete | 27.1 | 0 | 0 | 0 | 0 | 0 |
-| `folio-0.89.0-emit` | redline | complete | 28.9 | 0 | 0 | 0 | 0 | 0 |
+| `folio-react-0.42.8` | convert | complete | 88.4 | 0 | 0 | 0 | 0 | 0 |
+| `folio-0.89.0` | redline | complete | 20.5 | 0 | 0 | 0 | 0 | 0 |
+| `folio-0.89.0-emit` | redline | complete | 22.6 | 0 | 0 | 0 | 0 | 0 |
 
 ## Reproduce it (and tell us where we are wrong)
 

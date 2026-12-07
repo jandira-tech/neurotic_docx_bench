@@ -185,7 +185,10 @@ def main(site: Path) -> None:
                 'Score: a refusal that names the problem or a verified bounded output earns 1, a generic error exit '
                 '0.75, a slow verified output 0.5, a crash, hang, memory blow-up or unverified output 0. '
                 f'<em>Adapter broken</em>: the lane failed the ordinary controls, so its hostile cells are not scored. '
-                f'Every cell: <a href="{blob}/results/bombs_2612/RESULTS.md">RESULTS.md</a>.', bombs_html(bombs)),
+                f'Every cell: <a href="{blob}/results/bombs_2612/RESULTS.md">RESULTS.md</a>. Coordinated disclosure: the '
+                f'cases that name a network reference ({", ".join(json.loads(BOMBS.read_text())["embargo"]["cases"])}) '
+                f'are withheld for every lane alike until {json.loads(BOMBS.read_text())["embargo"]["until"]}, and the '
+                f'scores leave them out.', bombs_html(bombs)),
         f'<footer class="mt-72"><p class="note">Benchmark home: <a href="../">leaderboard</a> · <a href="{REPO}">'
         'repository</a> · corrections welcome as issues; we re-run the lane and credit you.</p></footer>',
     ]

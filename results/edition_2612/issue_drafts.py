@@ -21,6 +21,8 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+from neurotic_docx_bench.bombs.report import EMBARGO_UNTIL
+
 ROOT = Path(__file__).resolve().parents[2]
 E = ROOT / 'results/edition_2612'
 OUT = E / 'issues'
@@ -179,10 +181,11 @@ publish the corrected numbers.
 """
 
 
-def load_bombs(meta: list[dict]) -> dict[str, list[dict]]:
+def load_bombs(meta: list[dict], name: str = 'scores.json') -> dict[str, list[dict]]:
     """Hostile-input lanes by repository: a bombs lane belongs to the edition lane of the same name, else to the
-    repositories whose edition tool has the bombs lane's tool name."""
-    path = BOMBS / 'scores.json'
+    repositories whose edition tool has the bombs lane's tool name. scores.json is the public report (network cases and
+    security flags withheld until the embargo ends); scores.full.json, local only, feeds the private advisories."""
+    path = BOMBS / name
     if not path.is_file():
         raise SystemExit(f'no hostile-input scores at {path} (set NDB_BOMBS_DIR)')
     by_lane = {r['lane']: r['repo'] for r in meta}
@@ -228,7 +231,9 @@ def bombs_section(lanes: list[dict]) -> list[str]:
               f'weight, and two ordinary controls, each run in a disposable sandbox with a 300 s and 6 GiB budget, no '
               f'network but a loopback sink. A refusal that names the problem or a verified, bounded output earns '
               f'full marks, a generic error exit 0.75; a crash, hang, memory blow-up or unverified output earns none. The cases and the method are in [docs/bombs.md]({BENCH}/blob/main/docs/bombs.md), every '
-              f'cell in [RESULTS.md]({BENCH}/blob/main/results/bombs_2612/RESULTS.md).'), '',
+              f'cell in [RESULTS.md]({BENCH}/blob/main/results/bombs_2612/RESULTS.md). The seven cases that name a '
+              f'network reference are withheld from the public report for every tool alike until {EMBARGO_UNTIL}, '
+              f'so the scores below leave them out.'), '',
              '| Lane | Operation | Status | Score | ' + ' | '.join(n for _, n in BOMB_COUNTS) + ' |',
              '| --- | --- | --- | ---: | ' + ' | '.join('---:' for _ in BOMB_COUNTS) + ' |']
     for ln in sorted(lanes, key=lambda x: (x['operation'], x['lane'])):
@@ -242,9 +247,6 @@ def bombs_section(lanes: list[dict]) -> list[str]:
     if any(ln['status'] == 'adapter broken' for ln in lanes):
         lines += [('*Adapter broken* means the lane did not give a verified output for the two ordinary controls, so '
                    'its hostile cells are not scored: that may well be our harness, and we would welcome a pointer.'), '']
-    if any(ln[f] for ln in lanes for f in FLAGS):
-        lines += [('One result in this track is security-relevant. We are not describing it here; we will send the '
-                   'details privately, through your security policy or a GitHub private advisory, and wait for you.'), '']
     return lines
 
 
@@ -400,7 +402,7 @@ def main() -> None:
         if r['repo'] and not r['jubarte'] and not r['calibration']:
             by_repo[r['repo']].append(r)
     numbers = {(r['lane'], r['track']): lane_numbers(r) for r in meta}
-    bombs = load_bombs(meta)
+    bombs, full = load_bombs(meta), load_bombs(meta, 'scores.full.json')
     private: list[str] = []
     for old in ADVISORIES.glob('*.md') if ADVISORIES.is_dir() else []:
         old.unlink()
@@ -424,9 +426,9 @@ def main() -> None:
         won = [a for a in aw['awards'] if a['repo'] == repo]
         name = repo.replace('/', '__').replace('.', '_') + '.md'
         (OUT / name).write_text(draft(repo, lanes, aw['awards'], stars, numbers, pending, bombs.get(repo, [])))
-        if any(ln[f] for ln in bombs.get(repo, []) for f in FLAGS):
+        if any(ln[f] for ln in full.get(repo, []) for f in FLAGS):
             ADVISORIES.mkdir(exist_ok=True)
-            (ADVISORIES / name).write_text(advisory(repo, tool, bombs[repo]))
+            (ADVISORIES / name).write_text(advisory(repo, tool, full[repo]))
             private.append(repo)
         st = ', '.join(f"{t} {s['stars']}" for t, s in stars.items() if s['stars'])
         index.append(f"| {repo} | {tool} | {', '.join(sorted({a['award'] for a in won}))} | {st} | "

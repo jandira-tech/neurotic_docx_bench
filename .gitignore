@@ -263,3 +263,9 @@ results/edition_2612/advisories/
 # Generated document admission controls and disposable workers
 /corpus/bombs/
 /results/bombs_2612/work/
+
+# Hostile-inputs embargo (coordinated disclosure until 2027-03-07): the attempt store and the full report stay local.
+/results/bombs_2612/runs.jsonl
+/results/bombs_2612/RESULTS.full.md
+/results/bombs_2612/scores.full.json
+/BOMBS_HANDOFF.md

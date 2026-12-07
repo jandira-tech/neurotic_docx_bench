@@ -76,19 +76,19 @@ publish the corrected numbers.
 
 ## Hostile inputs
 
-This edition adds a hostile-input track: 54 malformed or malicious packages (ZIP bombs, size lies, entity expansion, deep nesting, external references, floods), one ordinary custom XML part at half weight, and two ordinary controls, each run in a disposable sandbox with a 300 s and 6 GiB budget, no network but a loopback sink. A refusal that names the problem or a verified, bounded output earns full marks, a generic error exit 0.75; a crash, hang, memory blow-up or unverified output earns none. The cases and the method are in [docs/bombs.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/docs/bombs.md), every cell in [RESULTS.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/results/bombs_2612/RESULTS.md).
+This edition adds a hostile-input track: 54 malformed or malicious packages (ZIP bombs, size lies, entity expansion, deep nesting, external references, floods), one ordinary custom XML part at half weight, and two ordinary controls, each run in a disposable sandbox with a 300 s and 6 GiB budget, no network but a loopback sink. A refusal that names the problem or a verified, bounded output earns full marks, a generic error exit 0.75; a crash, hang, memory blow-up or unverified output earns none. The cases and the method are in [docs/bombs.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/docs/bombs.md), every cell in [RESULTS.md](https://github.com/jandira-tech/neurotic_docx_bench/blob/main/results/bombs_2612/RESULTS.md). The seven cases that name a network reference are withheld from the public report for every tool alike until 2027-03-07, so the scores below leave them out.
 
 | Lane | Operation | Status | Score | crashes | timeouts | memory guard | OOM | disk guard |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `docxodus-17.1.0` | convert | adapter broken |  | 0 | 0 | 0 | 0 | 0 |
 | `docxodus-17.1.0` | convert | controls unmeasured |  | 0 | 0 | 0 | 0 | 0 |
-| `docxodus-17.1.0` | convert | complete | 92.7 | 2 | 0 | 0 | 0 | 0 |
+| `docxodus-17.1.0` | convert | complete | 91.6 | 2 | 0 | 0 | 0 | 0 |
 | `docxodus-17.1.0-docxodus-style` | convert | adapter broken |  | 0 | 0 | 0 | 0 | 0 |
 | `docxodus-17.1.0-docxodus-style` | convert | controls unmeasured |  | 0 | 0 | 0 | 0 | 0 |
-| `docxodus-17.1.0-docxodus-style` | convert | complete | 92.7 | 2 | 0 | 0 | 0 | 0 |
-| `docxodus-17.1.0` | redline | complete | 92.4 | 0 | 4 | 0 | 0 | 0 |
-| `docxodus-17.1.0-browser` | redline | complete | 82.8 | 0 | 4 | 0 | 0 | 0 |
-| `docxodus-csharp-17.1.0` | redline | complete | 95.0 | 0 | 0 | 0 | 0 | 0 |
+| `docxodus-17.1.0-docxodus-style` | convert | complete | 91.6 | 2 | 0 | 0 | 0 | 0 |
+| `docxodus-17.1.0` | redline | complete | 91.3 | 0 | 4 | 0 | 0 | 0 |
+| `docxodus-17.1.0-browser` | redline | complete | 80.8 | 0 | 4 | 0 | 0 | 0 |
+| `docxodus-csharp-17.1.0` | redline | complete | 94.2 | 0 | 0 | 0 | 0 | 0 |
 
 *Adapter broken* means the lane did not give a verified output for the two ordinary controls, so its hostile cells are not scored: that may well be our harness, and we would welcome a pointer.
 

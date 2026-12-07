@@ -274,7 +274,13 @@ Each hostile case, operation and direction is one cell. A verified completion, o
 or invalid input (`refusal_kind` explicit), earns 1; a generic refusal (`refusal_kind` error exit: a clean non-zero exit
 with a diagnostic that names neither) earns 0.75; a verified completion above 60 s or 2 GiB earns 0.5; everything else
 earns 0. **Egress** (the sink saw a request), **escape** and **leak** cap the
-cell at 0 and are listed beside the score. A tool that stops itself and says something has protected its host,
+cell at 0 and are listed beside the score in the full report.
+
+**Coordinated disclosure.** Until 2027-03-07 the published report (`results/bombs_2612/RESULTS.md`, `scores.json`)
+leaves out, for every lane alike, the seven cases that name a network reference (B7, B8, N1, N2, N3, N4, Q2), chosen by
+attack class and never by result, and it shows no security flags; its scores are computed without those cases. The
+maintainers concerned are told privately first. The full report (`RESULTS.full.md`, `scores.full.json`) and the attempt
+store `runs.jsonl` stay local and git-ignored until then, when `bench bombs report`'s full output replaces the public one. A tool that stops itself and says something has protected its host,
 whatever words it uses; naming the limit it hit is worth the last quarter. C0 and C1 must complete with verified output in every
 direction, otherwise the lane is reported as *adapter broken*, not unsafe. X4c (an ordinary custom XML part) is scored like
 a hostile case but weighs half a cell in the lane's mean (and in its family's): failing it costs half as much as
