@@ -1052,14 +1052,22 @@ def _md_tool(cell: str) -> str:
     return cell[:-1].strip() if cell.endswith("†") else cell
 
 
+def _without_scored(row: dict) -> dict:
+    """The row without the scored-only stats (failed documents left out). They are
+    the site's extra and have no RESULTS.md column: optional, but numbers when set."""
+    scored = {k: row[k] for k in ("mean_scored", "median_scored") if k in row}
+    assert all(isinstance(v, float) and 0 <= v <= 100 for v in scored.values()), scored
+    return {k: v for k, v in row.items() if k not in scored}
+
+
 def test_scores_json_matches_results_md_on_the_real_store() -> None:
     bundle = bd.build(REPO_ROOT)
     obj = json.loads(bundle.scores_json)
     assert set(obj) == TOP_KEYS
     assert obj["version"] == bundle.provenance.bench_version
-    # The newest row in the stores (a converter line of 2026-11-23, the
-    # jubarte 0.20.0 candidate on the convert_860 set), never now().
-    assert obj["generated"] == "2026-11-23"
+    # The newest row in the stores (a converter line of 2026-12-06, the
+    # edition 2026-12 lanes in results/converters.jsonl), never now().
+    assert obj["generated"] == "2026-12-06"
     assert obj["repo"] == REPO_URL and obj["viewer"] == VIEWER_URL
     assert obj["provenance"] == {
         "docsets": list(bundle.provenance.docsets),
@@ -1108,7 +1116,7 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
             note = md["95% CI"]
             for m in extras:
                 note += f" · {m.split('_')[0]} {md[m]}"
-            assert row == {
+            assert _without_scored(row) == {
                 "rank": md["Rank"],
                 "tool": tool,
                 "pin": md["Pin"],
@@ -1162,7 +1170,7 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
     for row, md in zip(ar["rows"], body, strict=True):
         scored, pairs = (int(x) for x in md["Scored"].split("/"))
         block_rank[md["Action"]] = block_rank.get(md["Action"], 0) + 1
-        assert row == {
+        assert _without_scored(row) == {
             "rank": str(block_rank[md["Action"]]),
             "tool": md["Tool"],
             "pin": f"{md['Version']} · {md['Action'].replace('_', ' ')}",
@@ -1203,7 +1211,7 @@ def _match_action_table(vs: dict, sections: dict, affiliated: set, _main) -> Non
     assert len(vs["rows"]) == len(body)
     for i, (row, md) in enumerate(zip(vs["rows"], body, strict=True)):
         scored, pairs = (int(x) for x in _main(md["Scored"]).split("/"))
-        assert row == {
+        assert _without_scored(row) == {
             "rank": str(i + 1),
             "tool": md["Tool"],
             "pin": md["Version"],
