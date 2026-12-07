@@ -295,8 +295,12 @@ def award(n: int, name: str = PLACEHOLDER, label: str | None = None) -> str:
         rules(RED, [(x - 1, b1 - 3, tw("nominee") + 2)]),
     ]
     x += tw("nominee")  # no space: the deletion runs straight into the insertion, as in a Word redline
-    body += [text(x, b1, label, BLUE, bold=True),
-             rules(BLUE, [(x, b1 + 2, tw(label))]),
+    # Only the first word ("Best") is the insertion: blue and underlined; the rest of the label is unchanged text.
+    head, _, rest = label.partition(" ")
+    body += [text(x, b1, head, BLUE, bold=True), rules(BLUE, [(x, b1 + 2, tw(head))])]
+    if rest:
+        body.append(text(x + tw(head + " "), b1, rest, GOLD_DK, bold=True))
+    body += [
              text(left + 10, b2, f"{BENCH} · {EDITION}", "#57606a", 9)]
     xw = left + mid + (right - tw(name)) / 2
     body.append(text(xw, 22, name, GOLD, bold=True, extra=' id="winner"'))
