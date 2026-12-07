@@ -106,7 +106,7 @@ failed status, ONLYOFFICE success and error JSON).
    under 512 PIDs (ONLYOFFICE and Euro-Office run postgres, rabbitmq, redis and nginx in one container), whether the
    `ndb-curl:1` client can read the service cgroup with `--cgroupns host` on OrbStack (for Collabora, whose image has no
    `cat`; without it completions score as unmeasured), and whether more images tolerate `--read-only` (only moalhaddar
-   does now). HRConvert2 stays unavailable: not approved by the owner.
+   does now).
 2. **Disclosure.** A crash, hang, OOM, egress, escape or leak in a third-party tool is a security finding. Report it
    privately to the maintainer before anything is published; that is the owner's call.
 3. **Refusal rule.** Any clean non-zero exit with a diagnostic counts as a refusal. `refusal_kind` keeps explicit

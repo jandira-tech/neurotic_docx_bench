@@ -5,6 +5,13 @@
   runtime: "native"
   isolation: "host"
   argv: ["{edition}/bin/cargo/docxide-pdf-0.23.0/bin/docxide-pdf","{base}","{out}"]
+- lane: "docxide-pdf-0.23.0-markup"
+  track: "convert"
+  tool: "docxide-pdf"
+  package: "docxide-pdf 0.23.0 (crates.io; --markup)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{edition}/bin/cargo/docxide-pdf-0.23.0/bin/docxide-pdf","--markup","{base}","{out}"]
 - lane: "rdocx-0.17.0"
   track: "convert"
   tool: "rdocx"
@@ -12,6 +19,13 @@
   runtime: "native"
   isolation: "host"
   argv: ["{edition}/bin/cargo/rdocx-cli-0.17.0/bin/rdocx","convert","{base}","--to","pdf","-o","{out}"]
+- lane: "rdocx-0.17.0-markup"
+  track: "convert"
+  tool: "rdocx"
+  package: "rdocx-cli 0.17.0 (crates.io; --revision-view tracked)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{edition}/bin/cargo/rdocx-cli-0.17.0/bin/rdocx","convert","{base}","--to","pdf","-o","{out}","--revision-view","tracked"]
 - lane: "office2pdf-0.11.1"
   track: "convert"
   tool: "office2pdf"
@@ -34,6 +48,7 @@
   isolation: "host"
   unavailable: "Edition documents no supported PDF export format."
 - lane: "libreoffice_convert_rust-0.1.0"
+  osl_pipe: true  # LibreOffice single-instance pipe in /tmp
   track: "convert"
   tool: "libreoffice_convert_rust"
   package: "libreoffice_convert_rust 0.1.0 (crates.io)"
@@ -48,14 +63,16 @@
   isolation: "host"
   argv: ["{edition}/bin/wordcraft-0.19.1/wordcraft-cli-0.19.1-macos-universal/wordcraft-cli","convert","{base}","{out}","--markup"]
 - lane: "calibre-9.19.0"
+  # QtWebEngine's own Chromium sandbox cannot start inside sandbox-exec; the harness sandbox still applies.
   track: "convert"
   tool: "calibre"
   package: "calibre 9.19.0 (macOS release, ebook-convert, document page setup)"
   runtime: "native"
   isolation: "host"
   argv: ["{edition}/bin/calibre-9.19.0/calibre.app/Contents/MacOS/ebook-convert","{base}","{out}","--docx-no-cover","--disable-font-rescaling","--minimum-line-height","0","--custom-size","612x792","--unit","point"]
-  env: {"CALIBRE_CONFIG_DIRECTORY":"{scratch}/calibre"}
+  env: {"CALIBRE_CONFIG_DIRECTORY":"{scratch}/calibre","QTWEBENGINE_DISABLE_SANDBOX":"1"}
 - lane: "calibre-9.19.0-default"
+  env: {"QTWEBENGINE_DISABLE_SANDBOX":"1"}
   track: "convert"
   tool: "calibre"
   package: "calibre 9.19.0 (macOS release, ebook-convert, defaults)"
@@ -70,8 +87,10 @@
   isolation: "docker"
   argv: ["php","/app/convert.php","mpdf","{base}","{out}"]
   image: "ndb/phpword:1.4.0"
+  tmpfs: ["/app/vendor/mpdf/mpdf/tmp"]  # mpdf's default temp folder, under the read-only root
 - lane: "shiva-1.4.9"
   track: "convert"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "shiva"
   package: "shiva 1.4.9 (CLI built from git 2ef25a52)"
   runtime: "native"
@@ -87,6 +106,7 @@
   loopback: true
   env: {"PLAYWRIGHT_BROWSERS_PATH":"/Users/arthrod/Library/Caches/ms-playwright"}
 - lane: "edentext-0.16.0-vector"
+  user_temp: true
   track: "convert"
   tool: "EdenText"
   package: "EdenText 0.16.0 desktop (Vector PDF beta)"
@@ -94,8 +114,9 @@
   isolation: "host"
   argv: ["node","{edition}/edentext_vector_one.mjs","{base}","{out}"]
   loopback: true
-  env: {"PLAYWRIGHT_BROWSERS_PATH":"/Users/arthrod/Library/Caches/ms-playwright"}
+  env: {"PLAYWRIGHT_BROWSERS_PATH":"/Users/arthrod/Library/Caches/ms-playwright","NDB_ELECTRON_NO_SANDBOX":"1"}
 - lane: "vibeoffice-2026.11.22"
+  user_temp: true
   track: "convert"
   tool: "VibeOffice"
   package: "VibeOffice Quire v2026.11.22-6657e9 (web app)"
@@ -120,14 +141,6 @@
   isolation: "docker"
   argv: ["calligraconverter","--batch","--mimetype","application/pdf","{base}","{out}"]
   image: "ndb-calligra:26.08.3"
-- lane: "filee-2.5.0"
-  track: "convert"
-  tool: "Filee"
-  package: "Filee 2.5.0 (GitHub release linux-arm64, Docker)"
-  runtime: "docker"
-  isolation: "docker"
-  argv: ["filee","convert","{base}","--to","pdf","-o","/out"]
-  image: "ndb-filee:2.5.0"
 - lane: "stirling-pdf-3.5.0"
   track: "convert"
   tool: "Stirling-PDF"
@@ -241,14 +254,8 @@
   isolation: "docker"
   argv: ["jodconverter-cli","-t","300","{base}","{out}"]
   image: "ndb/jodconverter:5.1.1"
-- lane: "hrconvert2-4.3.1"
-  track: "convert"
-  tool: "HRConvert2"
-  package: "HRConvert2 4.3.1 (Docker)"
-  runtime: "docker"
-  isolation: "docker"
-  unavailable: "Not approved by the owner for this track (the edition needs seccomp=unconfined and systempaths=unconfined for its bwrap sandbox)."
 - lane: "ibisoffice-0.8.10"
+  user_temp: true
   track: "convert"
   tool: "ibisOffice"
   package: "ibisOffice 0.8.10 (macOS release)"
@@ -257,6 +264,7 @@
   argv: ["{edition}/ibisoffice_one.sh","{base}","{out}"]
 - lane: "pdfitdown-4.2.0"
   track: "convert"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "pdfitdown"
   package: "pdfitdown 4.2.0 (PyPI)"
   runtime: "python"
@@ -278,6 +286,7 @@
   isolation: "host"
   argv: ["{main}/src/neurotic_docx_bench/utils/pymupdf-pro/pymupdf-pro-convert","{base}","{out}"]
 - lane: "soffice-26.8.3"
+  osl_pipe: true  # LibreOffice single-instance pipe in /tmp
   track: "convert"
   tool: "LibreOffice"
   package: "LibreOffice 26.8.3 (soffice --convert-to pdf)"
@@ -298,6 +307,21 @@
     hardened: true
     request: |
       code=$(curl -sS -o "$B" -w '%{http_code}' -F "files=@$IN" "$U/forms/libreoffice/convert")
+      printf %s "$code" > "$S"
+- lane: "gotenberg-9.11.1-markup"
+  track: "convert"
+  tool: "gotenberg"
+  package: "gotenberg 9.11.1 (Docker; showTrackedChanges=true)"
+  runtime: "docker"
+  isolation: "service"
+  service:
+    image: "gotenberg/gotenberg:9.11.1"
+    command: ["gotenberg", "--api-timeout=300s"]
+    port: 3000
+    ready: ["/health"]
+    hardened: true
+    request: |
+      code=$(curl -sS -o "$B" -w '%{http_code}' -F "files=@$IN" --form-string showTrackedChanges=true "$U/forms/libreoffice/convert")
       printf %s "$code" > "$S"
 - lane: "moalhaddar-docx-to-pdf-b532f3a"
   track: "convert"
@@ -360,12 +384,14 @@
   argv: ["/opt/homebrew/opt/openjdk/bin/java","-cp","{edition}/docx4j-17.3.7/target/docx4j-lane-1.jar:{edition}/docx4j-17.3.7/target/lib/*","Lane","{tsv}","{outdir}","{scratch}"]
 - lane: "xdocreport-2.2.0"
   track: "convert"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "XDocReport"
   package: "fr.opensagres.poi.xwpf.converter.pdf 2.2.0 (Maven Central)"
   runtime: "java"
   isolation: "host"
   argv: ["/opt/homebrew/opt/openjdk/bin/java","-cp","{edition}/xdocreport-2.2.0/target/xdocreport-lane-1.jar:{edition}/xdocreport-2.2.0/target/lib/*","Lane","{tsv}","{outdir}","{scratch}"]
 - lane: "pandoc-3.14"
+  cwd: "scratch"  # pandoc writes its media folder in the working directory
   track: "convert"
   tool: "pandoc"
   package: "pandoc 3.14 + typst 0.15.1"
@@ -379,21 +405,27 @@
   runtime: "electron"
   isolation: "host"
   argv: ["{edition}/bin/genoffice-0.14.96/app/GenOffice.app/Contents/Resources/cli/genoffice","convert","{base}","--to","pdf","--out","{out}","--force"]
+  env: {"GENOFFICE_APP_BIN":"{local}/electron_no_sandbox.sh","NDB_ELECTRON_APP":"{edition}/bin/genoffice-0.14.96/app/GenOffice.app/Contents/MacOS/GenOffice"}
 - lane: "docxodus-17.1.0"
   track: "convert"
   tool: "docxodus"
-  package: "docxodus 17.1.0 (npm, .NET in WASM, Node)"
+  package: "docxodus 17.1.0 (npm, .NET in WASM, Node, Linux arm64 VM)"
   runtime: "node"
-  isolation: "host"
-  argv: ["{edition}/bin/docxodus-export-17.1.0/node_modules/.bin/docxodus","convert","{base}","--to","pdf","--output","{out}","--review-profile","markup","--markup-presentation","word","--comments","margin","--comment-column-placement","balloons","--timeout","180000","--font-directory","/Users/arthrod/.cache/neurotic-docx-bench/docxodus-fonts"]
+  isolation: "vm"
+  argv: ["/home/arthrod/ndb/docxodus/node_modules/.bin/docxodus","convert","{base}","--to","pdf","--output","{out}","--review-profile","markup","--markup-presentation","word","--comments","margin","--comment-column-placement","balloons","--timeout","180000","--font-directory","/home/arthrod/ndb/fonts"]
+  machine: "ubuntu"
+  vm_package: "OrbStack machine ubuntu (Ubuntu 26.04.1 arm64, isolated, no mounts); node 24.14.0 (nodejs.org, SHA-256 checked); bin/docxodus-export-17.1.0 lockfile via npm ci; Playwright chromium-1200 (platform override ubuntu24.04-arm64); the bench docxodus font set"
 - lane: "docxodus-17.1.0-docxodus-style"
   track: "convert"
   tool: "docxodus"
-  package: "docxodus 17.1.0 (npm, docxodus style)"
+  package: "docxodus 17.1.0 (npm, docxodus style, Linux arm64 VM)"
   runtime: "node"
-  isolation: "host"
-  argv: ["{edition}/bin/docxodus-export-17.1.0/node_modules/.bin/docxodus","convert","{base}","--to","pdf","--output","{out}","--review-profile","markup","--markup-presentation","docxodus","--comments","margin","--timeout","180000","--font-directory","/Users/arthrod/.cache/neurotic-docx-bench/docxodus-fonts"]
+  isolation: "vm"
+  argv: ["/home/arthrod/ndb/docxodus/node_modules/.bin/docxodus","convert","{base}","--to","pdf","--output","{out}","--review-profile","markup","--markup-presentation","docxodus","--comments","margin","--timeout","180000","--font-directory","/home/arthrod/ndb/fonts"]
+  machine: "ubuntu"
+  vm_package: "OrbStack machine ubuntu (Ubuntu 26.04.1 arm64, isolated, no mounts); node 24.14.0 (nodejs.org, SHA-256 checked); bin/docxodus-export-17.1.0 lockfile via npm ci; Playwright chromium-1200 (platform override ubuntu24.04-arm64); the bench docxodus font set"
 - lane: "docxodus-viewer-0.8.0"
+  user_temp: true
   track: "convert"
   tool: "react-docxodus-viewer"
   package: "react-docxodus-viewer 0.8.0 (npm, browser)"
@@ -402,6 +434,7 @@
   argv: ["{python}","{local}/editor_one.py","{edition}/editors/run_editor_lane.py","docxodus-viewer-0.8.0","{base}","{out}","/Users/arthrod/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"]
   loopback: true
 - lane: "docxodus-viewer-0.8.0-default"
+  user_temp: true
   track: "convert"
   tool: "react-docxodus-viewer"
   package: "react-docxodus-viewer 0.8.0 (npm, browser, defaults)"
@@ -410,6 +443,7 @@
   argv: ["{python}","{local}/editor_one.py","{edition}/editors/run_editor_lane.py","docxodus-viewer-0.8.0-default","{base}","{out}","/Users/arthrod/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"]
   loopback: true
 - lane: "folio-react-0.42.8"
+  user_temp: true
   track: "convert"
   tool: "folio"
   package: "@stll/folio-react 0.42.8 (npm, browser)"
@@ -418,6 +452,7 @@
   argv: ["{python}","{local}/editor_one.py","{edition}/editors/run_editor_lane.py","folio-react-0.42.8","{base}","{out}","/Users/arthrod/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"]
   loopback: true
 - lane: "superdoc-editor-2.37.0"
+  user_temp: true
   track: "convert"
   tool: "SuperDoc"
   package: "superdoc 2.37.0 (npm editor, browser)"
@@ -426,6 +461,7 @@
   argv: ["{python}","{local}/editor_one.py","{edition}/editors/run_editor_lane.py","superdoc-editor-2.37.0","{base}","{out}","/Users/arthrod/Library/Caches/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-mac-arm64/chrome-headless-shell"]
   loopback: true
 - lane: "superdoc-editor-2.37.0-default"
+  user_temp: true
   track: "convert"
   tool: "SuperDoc"
   package: "superdoc 2.37.0 (npm editor, browser, defaults)"
@@ -448,6 +484,7 @@
   isolation: "host"
   argv: ["node","{local}/editor_worker.mjs","{edition}/lanes_docx_editor.mjs","convert","best-effort","{out}","{base}"]
 - lane: "docx-preview-0.4.1"
+  user_temp: true
   track: "convert"
   tool: "docx-preview"
   package: "docx-preview 0.4.1 (npm, browser)"
@@ -496,6 +533,7 @@
   product: "render.pdf"
   env: {"MCP_STDERR":"1"}
 - lane: "jubarte-0.21.0-mcp-rust"
+  state_dirs: [".jubarte-staging"]  # the server's private staging under its --root; listed, not an escape
   track: "convert"
   tool: "jubarte"
   package: "jubarte 0.21.0 (jubarte mcp)"
@@ -599,6 +637,7 @@
   argv: ["{edition}/bin/python-redlines-3.0.0/bin/python","-P","{edition}/python_redlines_one.py","docxodus","{base}","{next}","{out}"]
 - lane: "python-redlines-3.0.0-ooxmlpowertools"
   track: "redline"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "python-redlines"
   package: "python-redlines 3.0.0 (PyPI, Open-XML-PowerTools)"
   runtime: "python"
@@ -643,6 +682,7 @@
   cwd: "main"
 - lane: "paper-docx-0.2.1"
   track: "redline"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "paper-docx"
   package: "paper-docx 0.2.1 (PyPI)"
   runtime: "python"
@@ -658,6 +698,7 @@
   argv: ["sh","-ec","unoserver --port 2003 --uno-port 2004 >&2 &\nwhile ! python3 -c 'import socket; socket.create_connection((\"127.0.0.1\",2003),1).close()' 2>/dev/null; do sleep 1; done\nexec unocompare --port 2003 --file-type docx \"$1\" \"$2\" \"$3\"","uno","{base}","{next}","{out}"]
 - lane: "docx-redline-js-0.11.3"
   track: "redline"
+  fixtures: "filled"  # cannot open the minimal package; see filled.py and docs/bombs.md
   tool: "docx-redline-js"
   package: "@ansonlai/docx-redline-js 0.11.3 (npm)"
   runtime: "node"
@@ -694,7 +735,7 @@
   runtime: "node"
   isolation: "host"
   argv: ["{python}","{local}/mcp_one.py","{edition}/mcp_client.py","compare_documents","{{\"original_file_path\":\"{base}\",\"revised_file_path\":\"{next}\",\"save_to_local_path\":\"{out}\",\"author\":\"safe-docx\"}}","{edition}/bin/safe-docx-mcp-0.26.1/node_modules/.bin/safe-docx"]
-  env: {"MCP_STDERR":"1"}
+  env: {"MCP_STDERR":"1","SAFE_DOCX_ALLOWED_ROOTS":"{input_dir}:{outdir}"}  # its documented allowed-roots setting
 - lane: "superdoc-2.34.0"
   track: "redline"
   tool: "SuperDoc"
@@ -771,6 +812,7 @@
   argv: ["{python}","{local}/mcp_one.py","{edition}/mcp_client.py","docx_compare","{{\"original\":\"{base}\",\"modified\":\"{next}\",\"out\":\"{out}\",\"author\":\"Redline\",\"date\":\"1970-01-01T00:00:00Z\",\"overwrite\":true}}","{edition}/bin/jubarte-py-0.21.0/bin/jubarte-mcp","--root","{cwd}"]
   env: {"MCP_STDERR":"1"}
 - lane: "jubarte-0.21.0-mcp-rust"
+  state_dirs: [".jubarte-staging"]  # the server's private staging under its --root; listed, not an escape
   track: "redline"
   tool: "jubarte"
   package: "jubarte 0.21.0 (jubarte mcp)"
@@ -882,6 +924,15 @@
   isolation: "host"
   argv: ["{python}","{main}/scripts/word_pdf.py","--src","{input_dir}","--out","{outdir}"]
   reference: true
+# The only lane run on Windows: python -m neurotic_docx_bench.bombs.word_windows (Contabo, key-only SSH, one
+# interactive scheduled task per case, a fresh hidden Word per case, 4 GiB cap to spare the host's live endpoint).
+# No argv on purpose: the Mac chain selects lanes by argv + isolation and never launches this one.
+- lane: "word-windows"
+  track: "convert"
+  tool: "Microsoft Word"
+  package: "Word 16.0.17932 (Office LTSC 2024 Pro Plus) on Windows Server 2025, COM SaveAs2 PDF"
+  isolation: "windows-host"
+  reference: true
 - lane: "onlyoffice-docs-10.0.0.1"
   track: "convert"
   tool: "ONLYOFFICE Docs"
@@ -948,3 +999,58 @@
     request: |
       code=$(curl -sS -o "$B" -w '%{http_code}' -F "data=@$IN" "$U/cool/convert-to/pdf")
       printf %s "$code" > "$S"
+- lane: "f-office-0.4.2"
+  track: "convert"
+  tool: "F-Office"
+  package: "f-office 0.4.2 (foffice CLI, GitHub release)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{edition}/bin/f-office-0.4.2/foffice","convert","{base}","--to","pdf","--out","{out}","--format","quiet"]
+- lane: "f-office-0.4.2-mcp"
+  track: "convert"
+  tool: "F-Office"
+  package: "f-office 0.4.2 (foffice mcp, GitHub release)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{python}","{local}/mcp_one.py","{edition}/mcp_client.py","convert","{{\"file\":\"input/document.docx\",\"out\":\"out/document.pdf\",\"to\":\"pdf\"}}","{edition}/bin/f-office-0.4.2/foffice","mcp","--allow","{cwd}"]
+  env: {"MCP_STDERR":"1"}
+- lane: "f-office-core-0.4.2-node"
+  track: "convert"
+  tool: "F-Office"
+  package: "@f-office/core 0.4.2 (npm, WebAssembly in Node)"
+  runtime: "node"
+  isolation: "host"
+  argv: ["node","{edition}/f_office_core_one.mjs","{base}","{out}"]
+- lane: "f-office-core-0.4.2-browser"
+  track: "convert"
+  tool: "F-Office"
+  package: "@f-office/core 0.4.2 (npm, WebAssembly in Chromium)"
+  runtime: "browser"
+  isolation: "host"
+  argv: ["node","{edition}/browser/run.mjs","f-office","convert","lane"]
+  one_row: true
+  product: "results/edition_2612/work/convert/lane/pdf/document.pdf"
+  env: {"PLAYWRIGHT_BROWSERS_PATH":"/Users/arthrod/Library/Caches/ms-playwright"}
+  loopback: true
+- lane: "weavon-0.2.0"
+  track: "convert"
+  tool: "Weavon"
+  package: "weavon 0.2.0 (CLI, GitHub release, embedded PDF engine)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{edition}/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon","{base}","-o","{out}","--pdf-engine=embedded"]
+- lane: "weavon-0.2.0-mcp"
+  track: "convert"
+  tool: "Weavon"
+  package: "weavon 0.2.0 (weavon mcp, GitHub release)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{python}","{local}/mcp_one.py","{edition}/mcp_client.py","convert","{{\"path\":\"input/document.docx\",\"to\":\"pdf\"}}","{edition}/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon","mcp","--root","{cwd}","--timeout","300"]
+  env: {"MCP_STDERR":"1","MCP_SAVE_BLOB":"out/document.pdf"}
+- lane: "weavon-0.2.0"
+  track: "redline"
+  tool: "Weavon"
+  package: "weavon 0.2.0 (CLI `weavon diff`, GitHub release)"
+  runtime: "native"
+  isolation: "host"
+  argv: ["{edition}/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon","diff","{base}","{next}","-o","{out}"]

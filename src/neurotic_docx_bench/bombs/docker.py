@@ -11,7 +11,8 @@ OUTPUT_LIMIT = 512 << 20  # tmpfs pages count against the worker's memory limit
 SINK_IMAGE = "python:3.12-slim"
 
 
-def start_command(name: str, image: str, inputs: Path, memory: int, package_dir: str | None = None) -> list[str]:
+def start_command(name: str, image: str, inputs: Path, memory: int, package_dir: str | None = None,
+                  tmpfs: list[str] | None = None) -> list[str]:
     return [
         "docker", "run", "--rm", "-d", "--init", "--name", name, "--network", "none", "--pull", "never",
         "--memory", str(memory), "--memory-swap", str(memory), "--pids-limit", "512", "--cpus", "2",
@@ -20,6 +21,7 @@ def start_command(name: str, image: str, inputs: Path, memory: int, package_dir:
         *(["--mount", f"type=bind,src={package_dir},dst=/pkg,readonly"] if package_dir else []),
         "--tmpfs", f"/out:rw,nosuid,nodev,size={OUTPUT_LIMIT},mode=1777",
         "--tmpfs", "/tmp:rw,nosuid,nodev,size=33554432,mode=1777",
+        *[arg for path in tmpfs or [] for arg in ("--tmpfs", f"{path}:rw,nosuid,nodev,size=33554432,mode=1777")],
         "--env", "HOME=/out", "--workdir", "/out", "--log-driver", "none",
         "--entrypoint", "/bin/sh", image, "-c", "exec sleep infinity",
     ]
@@ -69,7 +71,7 @@ def run_container(row: dict, inputs: Path, output: Path) -> None:
 
     try:
         row["container_argv"] = start_command(name, row["image"], inputs, row["limits"]["rss_bytes"],
-                                               row.get("package_dir"))
+                                               row.get("package_dir"), row.get("tmpfs"))
         launch = command(row["container_argv"], stdout=subprocess.PIPE)
         if launch.returncode:
             row.update(setup="unavailable", stderr_tail=launch.stderr[-8192:].decode(errors="replace"))

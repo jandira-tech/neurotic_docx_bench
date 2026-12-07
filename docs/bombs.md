@@ -137,8 +137,7 @@ checkout, in [`bombs/lanes.yaml`](../src/neurotic_docx_bench/bombs/lanes.yaml); 
 present are marked unavailable with the reason. Lanes whose tool is an HTTP service (Gotenberg, moalhaddar/docx-to-pdf,
 Stirling-PDF, ConvertX, Carbone with each of its three converters, ONLYOFFICE Docs, Euro-Office, Collabora CODE) carry a
 `service:` block instead of an `argv`: the edition's image, command and environment, its readiness route and its request,
-transcribed from the edition's `convert.sh` and `*_one.sh` (see Isolation). HRConvert2 is not part of this track (not approved
-by the owner; its edition setup also needs `seccomp=unconfined`). ranuts/document runs as a host browser lane: the edition's
+transcribed from the edition's `convert.sh` and `*_one.sh` (see Isolation). ranuts/document runs as a host browser lane: the edition's
 default `--server static` serves the image's app layer in-process and the document is parsed in host Chromium, so
 `bombs/ranuts_one.py` drives the edition's own `convert_one` with the wall guard, not the edition's 120 s budget, owning
 the deadline.
@@ -151,6 +150,44 @@ the deadline.
   network except loopback, where an in-process sink listens on 47613. Other platforms record the policy as unenforced.
   Because a host lane writes to the real disk, the supervisor also totals the workspace once a second and kills the
   group past 2 GiB (`disk guard`), so a tool that extracts Z1's 33.6 GB to a temporary folder cannot fill the disk.
+* **Per-lane allowances on the host sandbox.** A first pass ran every host lane under the profile above, and 19
+  lane-operations then failed their own controls for reasons that were the harness's, not the tool's. Each got the
+  narrowest allowance that let its controls pass, set in `lanes.yaml`; it was checked on C0, then the whole lane was rerun
+  once. Nothing below opens the IP network.
+  * `user_temp` (docx-preview, react-docxodus-viewer ×2, folio-react, SuperDoc editor ×2, ibisOffice, VibeOffice, EdenText
+    Vector): writes, and unix sockets for local IPC, are also allowed in the per-user macOS temp folder (`getconf
+    DARWIN_USER_TEMP_DIR`). Headless Chrome puts its `Page.pdf` stream there, and `mktemp` and Playwright downloads use it,
+    whatever `TMPDIR` says. **Writes there are allowed but not observed:** the escape check and the disk guard cover only
+    the workspace.
+  * Chromium's own process sandbox cannot start inside `sandbox-exec` ("sandbox initialization failed"), so the tool's
+    inner sandbox is turned off and the harness sandbox stays: `QTWEBENGINE_DISABLE_SANDBOX=1` for calibre ×2, and
+    `--no-sandbox` for GenOffice (through
+    [`bombs/electron_no_sandbox.sh`](../src/neurotic_docx_bench/bombs/electron_no_sandbox.sh), its documented
+    `GENOFFICE_APP_BIN`) and for EdenText Vector (an environment switch that only the harness sets).
+  * `osl_pipe` (soffice, libreoffice_convert_rust): LibreOffice's single-instance pipe `/tmp/OSL_PIPE_<uid>_*`, plus the
+    `/tmp` directory node itself (LibreOffice calls `mkdir /tmp`, and the sandbox reports that as a refused write rather
+    than "already exists"). Nothing else in `/tmp` is writable.
+  * `cwd: scratch` (pandoc): pandoc writes its media folder in the working directory, which is now inside the output tree.
+  * `state_dirs` (Jubarte MCP, convert and redline): the server keeps a private `.jubarte-staging` folder under its
+    `--root`, the workspace. It is writable, and what is left in it (an owner record and a lock) is listed per row in
+    `state_dir_files`, not counted as an escape.
+  * safe-docx MCP gets its documented `SAFE_DOCX_ALLOWED_ROOTS` (input and output folders). Docker phpword + mPDF gets a
+    32 MiB tmpfs at mPDF's default temp folder, under the read-only root.
+* **docxodus convert (two lanes) runs in a Linux VM.** `@docxodus/export` never launches Chromium without Chromium's
+  own sandbox (its README: `--no-sandbox` is refused by design), and that sandbox cannot nest inside `sandbox-exec`.
+  So both convert lanes run in an OrbStack Linux machine (`ubuntu`: Ubuntu 26.04.1 arm64, set up isolated, with no
+  host mounts). Each case goes in as a tar on stdin and comes back as a tar on stdout (`vm.py`, `vm_case.sh`); nothing
+  of the harness stays in the machine between cases. Guards, as in the Docker lanes: a fresh case folder; an empty
+  environment (no SSH agent socket); its own network namespace with only loopback, where the bench's `sink.py`
+  listens on 47613 and 445; its own PID namespace, killed with the case; a cgroup scope with the lane's memory ceiling,
+  no swap and 512 tasks; `timeout` for the wall clock; 512 MiB per written file. The tool runs as the ordinary user
+  in one more user namespace, inside which Chromium starts its own sandbox. Afterwards, any file written under the
+  VM user's home, `/tmp`, `/var/tmp` or `/dev/shm` outside the case folder counts as an escape. Each guard was
+  checked before the run (no route out, both sink ports recorded, both escape writes caught, the memory ceiling
+  enforced, the timeout fired). Software: node 24.14.0 (nodejs.org, SHA-256 checked), the same docxodus 17.1.0
+  lockfile as the host pin via `npm ci`, Playwright's chromium-1200 (Playwright 1.57 does not know Ubuntu 26.04, so
+  `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-arm64` picks its arm64 build), and the same font directory
+  (hashes checked). Its redline lanes (C#, browser, python-redlines) run on the host as before.
 * **Docker lanes**: `--network none --pull never`, equal memory and swap ceilings, two CPUs, 512 PIDs, read-only input
   and root filesystem, bounded tmpfs output. The host enforces the deadline and reads cgroup v2 `memory.peak` and
   `oom_kill`. A `python:3.12-slim` sidecar shares the worker's network namespace (`--network container:<worker>`), so it is
@@ -201,6 +238,18 @@ the deadline.
 * **Word** is a reference lane: only `scripts/word_pdf.py`, only with `--allow-word`, one driver at a time. Its
   AppleEvents reach an application outside the guarded process tree, so its RSS and network are not measured; run it on
   a dedicated Word.
+* **Word on Windows** (`word-windows`, reference only) is the one lane that ran outside the Mac: only the bombs ran on
+  Windows; every fidelity score in the edition comes from Word for Mac. Host: Windows Server 2025, Word 16.0.17932
+  (Office LTSC 2024), driven by [`bombs/word_windows.py`](../src/neurotic_docx_bench/bombs/word_windows.py) over key-only
+  SSH: each case is copied with its pinned sha256 (checked on both ends), exported to PDF by a fresh hidden Word in its
+  own interactive scheduled task (COM `SaveAs2`), and the PDF comes back to the Mac for the harness's own verifier. The
+  guard (`bombs/windows/word_one.py`) sums the exporter's tree plus its `WINWORD.EXE` and kills past the wall deadline
+  (300 s) or the RSS cap, which is **4 GiB here, not the 6 GiB used elsewhere**, to leave room for other work on the
+  same host; its five memory-guard cells (B1, E2, E5, E6, I2) are judged against that lower cap. The network is **not
+  enforced** on Windows: the harness's unchanged loopback sink counts requests on 127.0.0.1:47613, so HTTP egress is
+  observed (Word fetched from it on B8, N1, N2 and N4), but port 445 belongs to Windows' own SMB server and cannot be
+  sunk, so UNC attempts (B7) are not observed. The timeouts were Word busy on the CPU (about one core, steady working
+  set) until the deadline, not Word waiting on a dialog.
 
 ## Outcomes and score
 
@@ -227,6 +276,70 @@ a hostile case but weighs half a cell in the lane's mean (and in its family's): 
 failing an attack. The report uses the last attempt per cell for the same lane, operation,
 version, isolation and limits; the append-only store `results/bombs_2612/runs.jsonl` keeps every attempt. Partial lanes show
 their coverage; only complete matrices enter the best-lane-per-tool table.
+
+## Run notes and limits of this edition
+
+* **Minimal controls, and the filled-out variant.** C0 and C1 are the smallest packages that open: a single
+  `word/document.xml`, no `word/_rels/document.xml.rels` and no styles part, and every hostile case is built the same
+  way. Seven tools refused C0, six of them for that reason alone, so for them every attack was measured against a
+  package they could not open at all. Those six lanes (and only those) run on a **filled-out** copy of the same 60 packages
+  ([`bombs/filled.py`](../src/neurotic_docx_bench/bombs/filled.py), pinned in `manifest_filled.json`, built into
+  `corpus/bombs/filled/`). Each case gets the ordinary parts it lacks: a minimal `word/styles.xml`, `word/settings.xml`
+  and `word/fontTable.xml`, and a `word/_rels/document.xml.rels` pointing at them. The attack is untouched: the work is
+  done on the raw ZIP records, never by re-zipping, so every existing entry's local record (header, compressed data,
+  lying sizes) is copied byte for byte and its central record changes only its offset; `[Content_Types].xml` and an
+  existing document relationships part get the new entries inserted before their closing tag, the rest of their text
+  unchanged. A part a case already has (a hostile `styles.xml`, say) is never added or replaced. Z1 (overlapping
+  entries), Z5 (no end record) and Z6 (not a ZIP) are attacks on the container itself and stay unchanged. Each row
+  records `fixture_variant` and the `input_sha256` of what the tool received; `case_sha256` stays the minimal pin. The
+  tests check the verbatim copy, the unchanged container cases and the pin against its base. With the variant, C0
+  passes for pdfitdown, XDocReport, docx-redline-js, python-redlines' Open-XML-PowerTools engine and paper-docx. Two
+  stay as they were:
+  * **shiva** exits 0 and writes a page with no text: its PDF writer drops plain paragraphs whatever the package (an
+    ordinary python-docx document with one sentence gives the same empty page, 23 bytes of content and no font). It
+    remains *adapter broken*; its exits, timeouts and memory are still reported.
+  * **Carbone with LibreOffice ICE** stays on the minimal packages, because the filled-out ones did not help it: it
+    answers C0, C1 and X4c with HTTP 500 "The generated DOCX document is invalid" (code w101) either way. On C0 the
+    cause was narrowed to the section: adding only page margins (`w:pgMar`) makes C0 convert, while the filled-out
+    parts, the XML declaration and every other part a python-docx document carries make no difference. That is not a
+    general rule for ICE: B3, E2, S7 and S9 have no margins either and it completes them. Adding margins would mean
+    editing `word/document.xml`, the part that carries most attacks, so it was not done; the lane is *adapter broken*
+    and its hostile cells are reported as measured.
+* **Tracked-change view lanes.** docxide-pdf (`--markup`), rdocx (`--revision-view tracked`) and Gotenberg
+  (`showTrackedChanges=true`) also have a `-markup` lane, the option the edition used for redline rendering; the
+  hostile inputs carry no tracked changes, so these lanes measure the same parser with the markup path switched on.
+* **Rerun once, last attempt counts.** Every rerun ran each affected cell once more; the report keeps the last attempt
+  per cell, and `runs.jsonl` keeps them all.
+  * Docker's VM stopped once mid-run when the Mac's disk filled. Each host cell's workspace is capped at 2 GiB, and
+    most of the space was other data on the machine.
+    Ten Docker cells were written as *unavailable* during the outage (Calligra B1, S1; Carbone S7, S9; Carbone with
+    ONLYOFFICE B3; ConvertX E2, E5, E6, S7, S9). All ten were rerun once Docker was back, and the runner now stops a pass
+    at the first *unavailable* answer or below 6 GiB free.
+  * Euro-Office: 47 cells first hit the harness's service boot or evidence deadline while the machine was loaded, so the
+    service never received the case. They were rerun, and boot took about 25 s.
+  * AbiWord: for part of one pass, a stale runner process ran AbiWord cells at the same time as the main pass. The
+    affected cells were rerun alone, and the timeouts recur, so AbiWord's timeouts stand.
+  * Cells with no memory figure. The host guard samples the process tree's RSS every 0.1 s, so a tool that finishes
+    sooner had no peak and the cell had no score: weavon redline (D_sdt300, Z4, S1, even after one rerun), rdocx
+    `--revision-view tracked` (B5, X4, Q3, S3) and docxide-pdf `--markup` (C1, X4c, B2, B9, Z2, Q3, which left that
+    lane with an unmeasured control). The guard now reaps the tool with `wait4` and, only when no sample was taken,
+    records the kernel's own peak for the process it started (`ru_maxrss`). Those cells were rerun with it, and all
+    three lanes are complete.
+  * The 19 lane-operations fixed under "Per-lane allowances" above were rerun in full.
+  * EdenText Vector: the editor reports a refused document in an alert ("Not a valid .docx file (malformed XML)",
+    "Maximum call stack size exceeded"), but the first driver went on waiting for the document's title, so every refused
+    case ran out a 120 s wait and was recorded after it. The driver now ends on that alert at once ("Opened with
+    limitations" is not a refusal: B6 opens and converts). Outcomes are the same; a refused case now takes about 1.5 s
+    instead of 121 s. The lane was rerun in full with the fixed driver.
+  * VibeOffice had the same fault: "Quire can't open document.docx" was shown at once, but the driver read it only
+    after its 120 s open wait ran out (B3, B4, Q1). The open wait now also ends on that message, and the lane was
+    rerun in full.
+  * genoffice (15 cells) and docx-redline-js redline (12 cells) were run a second time by a stream that should have
+    stopped; every one of those cells gave the outcome of the first run.
+* **Lanes in parallel.** The last rerun passes ran two lanes in parallel (one host stream and one Docker stream, then
+  two host streams), and the final pass up to five (four host lanes and one Docker or VM lane), on an 18-core, 48 GiB
+  Mac that other work shared; the load stayed well below the core count. Each worker still had its own deadline and RSS
+  cap. A timeout near 300 s may therefore owe something to load; no cell was rerun to separate the two.
 
 ## Historical observations only — October 31, 2026
 

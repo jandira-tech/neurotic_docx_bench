@@ -31,8 +31,11 @@ def test_fresh_process_determinism(tmp_path):
                        env=dict(os.environ, PYTHONHASHSEED=str(i)))
         f.verify(root)
         assert (root / "manifest.json").read_bytes() == f.PIN.read_bytes()
-    for a in roots[0].iterdir():
-        assert a.read_bytes() == (roots[1] / a.name).read_bytes()
+        assert (root / "filled" / "manifest.json").read_bytes() == f.FILLED_PIN.read_bytes()
+    files = sorted(p.relative_to(roots[0]) for p in roots[0].rglob("*") if p.is_file())
+    assert len(files) == 2 * 61  # 60 packages and a manifest, minimal and filled
+    for rel in files:
+        assert (roots[0] / rel).read_bytes() == (roots[1] / rel).read_bytes()
 
 
 def test_central_directory_and_text(tmp_path):
@@ -200,10 +203,10 @@ def test_pdf_and_reduced_admission_budget(tmp_path):
 
 
 def scored(case, **kw):
-    row = dict(attempt=case, lane="reference", tool_version="demo", case=case,
-               case_sha256=f.pinned_sha(case), direction="convert", operation="convert",
-               isolation="host", limits={"wall_s": 300, "rss_bytes": 6 << 30}, outcome="bounded completion",
-               verification={"ok": True}, wall_s=0.5, peak_rss=30 << 20)
+    row = {"attempt": case, "lane": "reference", "tool_version": "demo", "case": case,
+               "case_sha256": f.pinned_sha(case), "direction": "convert", "operation": "convert",
+               "isolation": "host", "limits": {"wall_s": 300, "rss_bytes": 6 << 30}, "outcome": "bounded completion",
+               "verification": {"ok": True}, "wall_s": 0.5, "peak_rss": 30 << 20}
     return row | kw
 
 
@@ -245,10 +248,14 @@ def test_lanes_edition_and_docker_flags(tmp_path):
     edition = runner.EDITION / "lanes_meta.json"
     if edition.exists():
         assert {(r["lane"], r["track"]) for r in json.loads(edition.read_text())} == {
-            (r["lane"], r["track"]) for r in entries if r["lane"] not in {"reference", "word"}}
+            (r["lane"], r["track"]) for r in entries if r["lane"] not in {"reference", "word", "word-windows"}}
     for lane in entries:
+        if lane["isolation"] == "windows-host":  # run by word_windows.py over SSH, never by the Mac runner
+            assert lane.get("reference") and not lane.get("argv") and not lane.get("service"), lane["lane"]
+            continue
         assert sum(map(bool, (lane.get("argv"), lane.get("service"), lane.get("unavailable")))) == 1, lane["lane"]
-        assert lane["isolation"] in {"host", "docker", "service"}
+        assert lane["isolation"] in {"host", "docker", "service", "vm"}
+        assert bool(lane.get("machine")) == (lane["isolation"] == "vm"), lane["lane"]
         assert bool(lane.get("service")) == (lane["isolation"] == "service"), lane["lane"]
     cmd = start_command("example", "local:pin", tmp_path, 12345)
     for flag, expected in [("--network", "none"), ("--pull", "never"), ("--memory", "12345"),
@@ -298,8 +305,14 @@ def test_every_mapped_command_can_stage_a_single_cell(tmp_path, monkeypatch):
         assert row["image"] == spec["image"] and output.name == "document.pdf"
         row.update(setup="preflight refusal", stderr_tail="test intercepted service launch")
 
+    def vm(row, inputs, output):
+        assert (inputs / "document.docx").read_bytes() == f.fixture(f.CASES["C0"])
+        assert row["machine"] and row["argv"] and not any(arg.startswith("/input") for arg in row["argv"])
+        row.update(setup="preflight refusal", stderr_tail="test intercepted VM launch")
+
     monkeypatch.setattr(runner, "run_container", container)
     monkeypatch.setattr(runner, "run_service", service)
+    monkeypatch.setattr(runner, "run_vm", vm)
     for lane in runner.lanes():
         if not lane.get("argv") and not lane.get("service"):
             continue
@@ -330,8 +343,8 @@ def test_successful_host_row_and_scratch_audit(tmp_path, monkeypatch):
 
     def simulate(argv, cwd, env, wall_s, rss_bytes, **_):
         calls.append(argv)
-        result = dict(exit_code=0, signal=None, wall_s=0.2, peak_rss=2 << 20, guard=None,
-                      stderr_tail="", stdout_tail="")
+        result = {"exit_code": 0, "signal": None, "wall_s": 0.2, "peak_rss": 2 << 20, "guard": None,
+                      "stderr_tail": "", "stdout_tail": ""}
         if "verify" in argv:
             assert wall_s == 10 and rss_bytes == 512 << 20
             result["stdout_tail"] = json.dumps({"ok": True, "sha256": "test-digest"})
@@ -374,8 +387,8 @@ def test_disposable_docker_lifecycle_without_daemon(tmp_path, monkeypatch, expir
         return subprocess.CompletedProcess(argv, rc, stdout=output, stderr=b"")
 
     monkeypatch.setattr(docker.subprocess, "run", fake)
-    row = dict(image="local:pin", argv=["converter"], limits={"wall_s": 60, "rss_bytes": 1 << 30},
-               wall_s=None, stderr_tail="", exit_code=None, oom_event=None, guard=None)
+    row = {"image": "local:pin", "argv": ["converter"], "limits": {"wall_s": 60, "rss_bytes": 1 << 30},
+               "wall_s": None, "stderr_tail": "", "exit_code": None, "oom_event": None, "guard": None}
     docker.run_container(row, tmp_path, tmp_path / "document.pdf")
     name = calls[0][calls[0].index("--name") + 1]
     assert calls[-1] == ["docker", "rm", "-f", "-v", name, name + "-sink"]
@@ -548,10 +561,9 @@ def test_service_lanes_match_the_edition_and_the_worker_ceilings(tmp_path):
     )
 
     names = {lane["lane"] for lane in SERVICE_LANES}
-    assert names == {"gotenberg-9.11.1", "moalhaddar-docx-to-pdf-b532f3a", "stirling-pdf-3.5.0", "convertx-0.20.0",
+    assert names == {"gotenberg-9.11.1", "gotenberg-9.11.1-markup", "moalhaddar-docx-to-pdf-b532f3a", "stirling-pdf-3.5.0", "convertx-0.20.0",
                      "carbone-5.18.0", "carbone-5.18.0-ice", "carbone-5.18.0-onlyoffice", "onlyoffice-docs-10.0.0.1",
                      "euro-office-9.3.8", "collabora-code-26.04.6.2"}
-    assert next(r for r in runner.lanes() if r["lane"] == "hrconvert2-4.3.1")["unavailable"]
     for lane in SERVICE_LANES:
         spec = lane["service"]
         cmd = service_command("svc", spec, tmp_path, 12345)
@@ -691,3 +703,135 @@ def test_service_lane_runs_through_attempt(tmp_path, monkeypatch):
     assert row["outcome"] == "bounded completion" and row["isolation"] == "service"
     assert row["sink_requests"] is None  # counted by the sidecar, not by the host sink
     assert cell_score(row) == 1
+
+
+def test_host_sandbox_opt_ins(tmp_path):
+    if sys.platform != "darwin":
+        return
+    out, state = tmp_path / "out", tmp_path / ".tool-state"
+    plain, policy = runner.host_command(["x"], out)
+    assert policy.endswith("writes limited to output") and "unix-socket" not in plain[2] and "OSL" not in plain[2]
+    temp = runner.user_temp_dir()
+    assert temp is not None and temp.is_dir() and not str(temp).startswith("/var/")  # resolved, as seatbelt matches
+    profile, policy = runner.host_command(["x"], out, user_temp=True)
+    assert str(temp) in profile[2] and "unix-socket" in profile[2] and "user temp folder" in policy
+    assert "(allow network* (local ip" not in profile[2]  # no IP network from the temp opt-in
+    profile, _ = runner.host_command(["x"], out, state_dirs=[state], osl_pipe=True)
+    assert str(state.resolve()) in profile[2] and '(prefix "/private/tmp/OSL_PIPE_")' in profile[2]
+    assert '(subpath "/private/tmp")' not in profile[2]
+
+
+def test_vm_lane_reads_evidence_and_separates_oom_from_timeout(tmp_path, monkeypatch):
+    """vm.py takes the case's tar back and fills the row; nothing launches."""
+    import io
+    import subprocess
+    import tarfile
+
+    from neurotic_docx_bench.bombs import vm
+
+    def fake(files):
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode="w") as tar:
+            for name, data in files.items():
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
+        return subprocess.CompletedProcess([], 0, buf.getvalue(), b"")
+
+    inputs = tmp_path / "input"
+    inputs.mkdir()
+    (inputs / "document.docx").write_bytes(b"x")
+    monkeypatch.setattr(vm.shutil, "which", lambda name: "/usr/bin/orb")
+
+    def run(files):
+        monkeypatch.setattr(vm.subprocess, "run", lambda *a, **k: fake(files))
+        row = {"machine": "ubuntu", "argv": ["tool"], "limits": {"wall_s": 10, "rss_bytes": 1 << 20}, "stderr_tail": ""}
+        out = tmp_path / "document.pdf"
+        out.unlink(missing_ok=True)
+        vm.run_vm(row, inputs, out)
+        return row, out
+
+    row, out = run({"ev/exit": b"0", "ev/peak": b"123", "ev/oom": b"oom_kill 0", "ev/escapes": b"/tmp/x\n",
+                    "ev/sink.jsonl": b'{"ready": [47613]}\n{"port": 47613, "line": "GET /"}\n',
+                    "out/document.pdf": b"%PDF"})
+    assert row["exit_code"] == 0 and row["cgroup_peak"] == 123 and row["oom_event"] is False
+    assert row["files_outside_output"] == ["/tmp/x"] and row["sink_requests"] == [{"port": 47613, "line": "GET /"}]
+    assert out.read_bytes() == b"%PDF" and "guard" not in row
+    row, out = run({"ev/exit": b"137", "ev/oom": b"oom_kill 1"})
+    assert row["oom_event"] is True and "guard" not in row and not out.exists()
+    row, _ = run({"ev/exit": b"124", "ev/oom": b"oom_kill 0"})
+    assert row["guard"] == "timeout/hang"
+    row, _ = run({})
+    assert row["setup"] == "unavailable"
+
+
+def _local_records(data: bytes) -> dict[str, bytes]:
+    """Each entry's local span (header through data) as the central directory places it."""
+    with ZipFile(io.BytesIO(data)) as z:
+        infos = sorted(z.infolist(), key=lambda i: i.header_offset)
+    ends = [i.header_offset for i in infos[1:]] + [data.rfind(b"PK\x01\x02", 0, data.rfind(b"PK\x05\x06"))]
+    starts = {i.filename: i.header_offset for i in infos}
+    first_central = min(data.find(b"PK\x01\x02", s) for s in starts.values())
+    out = {}
+    for info, end in zip(infos, ends, strict=True):
+        out[info.filename] = data[info.header_offset:min(end, first_central)]
+    return out
+
+
+def test_filled_variant_copies_every_original_record_verbatim():
+    from neurotic_docx_bench.bombs.filled import PARTS
+
+    for case in f.CASES.values():
+        base = f.fixture(case)
+        data, record = f.filled_built(case.id)
+        if record["variant"] == "unchanged":
+            assert data == base
+            continue
+        edited = set(record["extended"])
+        original = _local_records(base)
+        filled = _local_records(data)
+        for name, span in original.items():
+            if name not in edited:
+                assert filled[name] == span, (case.id, name)
+        added = set(record["added"])
+        assert added <= set(PARTS) | {"word/_rels/document.xml.rels"}
+        assert not added & set(original), (case.id, "a part the case already had was added")
+        with ZipFile(io.BytesIO(data)) as z:
+            names = z.namelist()
+            types = z.read("[Content_Types].xml")
+            for part in added & set(PARTS):
+                assert f'PartName="/{part}"'.encode() in types
+        with ZipFile(io.BytesIO(base)) as z:
+            assert len(names) == len(z.namelist()) + len(added)
+
+
+def test_filled_variant_leaves_container_attacks_unchanged():
+    for case_id in ("Z1", "Z5", "Z6"):
+        data, record = f.filled_built(case_id)
+        assert record["variant"] == "unchanged", case_id
+        assert data == f.fixture(f.CASES[case_id])
+
+
+def test_filled_variant_is_pinned_and_checked_against_its_base(tmp_path):
+    f.build(tmp_path)
+    case = f.CASES["C0"]
+    pin = f.pins("filled")["C0"]
+    assert pin["base_sha256"] == f.pinned_sha("C0")
+    assert f.trusted_input(tmp_path, case, "filled") == f.filled_built("C0")[0]
+    (tmp_path / "filled" / "C0.docx").write_bytes(f.fixture(case))
+    with pytest.raises(ValueError, match="differs from the pinned"):
+        f.trusted_input(tmp_path, case, "filled")
+    with pytest.raises(ValueError, match="unknown fixture variant"):
+        f.trusted_input(tmp_path, case, "bogus")
+
+
+def test_guarded_keeps_a_peak_for_a_process_that_exits_before_the_first_sample(tmp_path):
+    from neurotic_docx_bench.bombs.guard import guarded
+
+    got = guarded(["/usr/bin/true"], tmp_path, {"PATH": "/usr/bin:/bin"}, 10, 1 << 30)
+    assert got["exit_code"] == 0
+    assert got["peak_rss"] and got["peak_rss"] > 0
+    failed = guarded(["/bin/sh", "-c", "exit 3"], tmp_path, {"PATH": "/usr/bin:/bin"}, 10, 1 << 30)
+    assert failed["exit_code"] == 3 and failed["peak_rss"] > 0
+    killed = guarded(["/bin/sh", "-c", "kill -9 $$"], tmp_path, {"PATH": "/usr/bin:/bin"}, 10, 1 << 30)
+    assert killed["signal"] == 9 and killed["exit_code"] is None

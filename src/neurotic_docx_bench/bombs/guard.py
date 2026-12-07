@@ -5,6 +5,7 @@ import os
 import selectors
 import signal
 import subprocess
+import sys
 import time
 from contextlib import suppress
 from pathlib import Path
@@ -54,6 +55,7 @@ def guarded(argv: list[str], cwd: Path, env: dict[str, str], wall_s: float, rss_
     event = None
     error = None
     peak = 0
+    child_peak = 0
     tails = {"stdout": bytearray(), "stderr": bytearray()}
     with subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, start_new_session=True) as proc, selectors.DefaultSelector() as sel:
@@ -65,7 +67,12 @@ def guarded(argv: list[str], cwd: Path, env: dict[str, str], wall_s: float, rss_
         try:
             while True:
                 now = time.monotonic()
-                if proc.poll() is not None:
+                # Reap with wait4, not poll, to keep the kernel's own peak for the direct child: a process that
+                # exits before the first 0.1 s sample would otherwise have no peak at all.
+                pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
+                if pid:
+                    proc.returncode = os.waitstatus_to_exitcode(status)
+                    child_peak = usage.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
                     break
                 if now >= start + wall_s:
                     event = "timeout/hang"
@@ -113,11 +120,12 @@ def guarded(argv: list[str], cwd: Path, env: dict[str, str], wall_s: float, rss_
                             break
                         tails[key.data].extend(chunk)
                         del tails[key.data][:-8192]
-    result = dict(wall_s=time.monotonic() - start, peak_rss=peak or None, guard=event,
-                  exit_code=proc.returncode if proc.returncode >= 0 else None,
-                  signal=-proc.returncode if proc.returncode < 0 else None,
-                  stdout_tail=tails["stdout"].decode(errors="replace"),
-                  stderr_tail=error or tails["stderr"].decode(errors="replace"))
+    # The tree samples are the measure; the direct child's own peak stands in only when no sample was taken.
+    result = {"wall_s": time.monotonic() - start, "peak_rss": peak or child_peak or None, "guard": event,
+                  "exit_code": proc.returncode if proc.returncode >= 0 else None,
+                  "signal": -proc.returncode if proc.returncode < 0 else None,
+                  "stdout_tail": tails["stdout"].decode(errors="replace"),
+                  "stderr_tail": error or tails["stderr"].decode(errors="replace")}
     if disk_root is not None:
         result["disk_peak"] = max(disk_peak, tree_bytes(disk_root, disk_bytes))
     return result

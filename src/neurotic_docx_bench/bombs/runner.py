@@ -22,6 +22,7 @@ from .guard import guarded, limits_ok
 from .hostile import MARKERS
 from .service import run_service
 from .sink import Sink
+from .vm import run_vm
 
 MAIN = Path("/Users/arthrod/_projects/neurotic_docx_bench")
 EDITION = MAIN / "results/edition_2612"
@@ -36,7 +37,7 @@ CRASH = re.compile(r"thread .* panicked at|Segmentation fault|core dumped|StackO
                    r"RangeError: Maximum call stack|heap out of memory|RecursionError|MemoryError|Fatal Python error|"
                    r"fatal runtime error|EXC_BAD_ACCESS|std::bad_alloc|Abort trap|stack overflow", re.I)
 LEAK = {m for m, why in MARKERS.items() if "disclosed" in why}
-CONTAINED = {"docker", "service"}  # isolations whose sink runs as a sidecar and whose memory is a cgroup
+CONTAINED = {"docker", "service", "vm"}  # isolations whose sink runs as a sidecar and whose memory is a cgroup
 
 
 def lanes() -> list[dict]:
@@ -92,15 +93,46 @@ def append(store: Path, row: dict) -> None:
         os.fsync(f.fileno())
 
 
-def host_command(argv: list[str], outdir: Path, loopback: bool = False) -> tuple[list[str], str]:
+def user_temp_dir() -> Path | None:
+    """The per-user macOS temp folder (confstr DARWIN_USER_TEMP_DIR), which ignores TMPDIR."""
+    try:  # Python's os.confstr does not know this name; getconf does.
+        value = subprocess.run(["/usr/bin/getconf", "DARWIN_USER_TEMP_DIR"], capture_output=True, text=True,
+                               check=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return Path(value).resolve() if value else None
+
+
+def host_command(argv: list[str], outdir: Path, loopback: bool = False,
+                 user_temp: bool = False, state_dirs: list[Path] = (), osl_pipe: bool = False) -> tuple[list[str], str]:
     if sys.platform == "darwin" and Path("/usr/bin/sandbox-exec").is_file():
         profile = ('(version 1)(allow default)(deny network*)(deny file-write*)'
                    f'(allow file-write* (subpath {json.dumps(str(outdir.resolve()))})(literal "/dev/null"))')
+        for state in state_dirs:  # a tool's declared private folder in the workspace; must be left empty
+            profile += f'(allow file-write* (subpath {json.dumps(str(state.resolve()))}))'
+        if osl_pipe:
+            # LibreOffice's single-instance pipe is /tmp/OSL_PIPE_<uid>_...; it also mkdirs /tmp itself, which the
+            # sandbox would refuse as a write. Only those names, not the rest of /tmp.
+            pipe = '(prefix "/private/tmp/OSL_PIPE_") (prefix "/tmp/OSL_PIPE_")'
+            profile += (f'(allow file-write* {pipe} (literal "/private/tmp") (literal "/private/tmp/"))'
+                        f'(allow network* (local unix-socket {pipe}) (remote unix-socket {pipe}))')
+        temp = user_temp_dir() if user_temp else None
+        if temp is not None:
+            # Headless Chrome, Electron and some macOS apps put their working files (Chrome's Page.pdf
+            # stream, mktemp) in this folder whatever TMPDIR says; writes there are allowed but not observed.
+            profile += f'(allow file-write* (subpath {json.dumps(str(temp))}))'
+            # Chromium's process singleton and Electron's helpers talk over unix sockets in these folders;
+            # local IPC only, no IP network.
+            local = "".join(f"({end} unix-socket (subpath {json.dumps(str(d))}))"
+                            for end in ("local", "remote") for d in (outdir.resolve(), temp))
+            profile += f"(allow network* {local})"
         if loopback:
             profile += ('(allow network-bind network-inbound (local ip "localhost:*"))'
                         '(allow network-outbound (remote ip "localhost:*"))')
         policy = "macOS loopback only" if loopback else "macOS deny network"
-        return ["/usr/bin/sandbox-exec", "-p", profile, *argv], policy + ", writes limited to output"
+        writes = ", writes limited to output and the user temp folder" if temp is not None else \
+            ", writes limited to output"
+        return ["/usr/bin/sandbox-exec", "-p", profile, *argv], policy + writes
     return argv, "host network and filesystem unenforced"
 
 
@@ -144,15 +176,18 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
     scratch.mkdir()
     is_container = lane["isolation"] == "docker"
     is_service = lane["isolation"] == "service"
+    is_vm = lane["isolation"] == "vm"
+    variant = lane.get("fixtures", "minimal")
     op = lane["track"]
     source = inputs / "document.docx"
     partner = inputs / "partner.docx" if op == "redline" else source
     for path, cid in {source: base, partner: revised if op == "redline" else base}.items():
-        path.write_bytes(trusted_input(corpus, CASES[cid]))
+        path.write_bytes(trusted_input(corpus, CASES[cid], variant))
         path.chmod(0o444)
     output = outdir / ("document_byword.pdf" if lane.get("reference") else
                        "document.pdf" if op == "convert" else "document.docx")
-    cwd = MAIN if lane.get("cwd") == "main" else work
+    cwd = MAIN if lane.get("cwd") == "main" else scratch if lane.get("cwd") == "scratch" else work
+    state_dirs = [work / name for name in lane.get("state_dirs", [])]
     if lane.get("one_row"):
         cwd = scratch / "edition"
         _one_row_workspace(cwd, inputs)
@@ -176,6 +211,8 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
                  local=Path(__file__).resolve().parent, path=os.environ.get("PATH", ""), script=script)
     if is_container:
         paths.update(base="/input/document.docx", next="/input/partner.docx", out="/out/" + output.name)
+    if is_vm:  # relative to the case folder vm_case.sh makes inside the machine
+        paths.update(base="input/document.docx", next="input/partner.docx", out="out/" + output.name)
     argv = [arg.format_map(paths) for arg in lane_argv]
     row["argv"] = argv
     env = dict(os.environ, HOME=str(scratch), TMPDIR=str(scratch), XDG_CACHE_HOME=str(scratch),
@@ -186,11 +223,18 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
         run_service(row, lane["service"], inputs, output)
     elif is_container:
         row["image"] = lane["image"]
+        if "tmpfs" in lane:
+            row["tmpfs"] = lane["tmpfs"]
         if "package_dir" in lane:
             row["package_dir"] = lane["package_dir"].format_map(paths)
         run_container(row, inputs, output)
+    elif is_vm:
+        row["machine"] = lane["machine"]
+        row["vm_package"] = lane.get("vm_package")
+        run_vm(row, inputs, output)
     else:
-        command, policy = host_command(argv, outdir, lane.get("loopback", False) or row.pop("_sink", False))
+        command, policy = host_command(argv, outdir, lane.get("loopback", False) or row.pop("_sink", False),
+                                       lane.get("user_temp", False), state_dirs, lane.get("osl_pipe", False))
         row["host_argv"] = command
         if reason := host_preflight(smoke):
             row.update(setup="preflight refusal", stderr_tail=reason)
@@ -206,14 +250,20 @@ def _execute(row: dict, lane: dict, base: str, revised: str, work: Path, corpus:
             row["network_policy"] = policy
         expected = {source: base, partner: revised} if op == "redline" else {source: base}
         escaped = []
+        state = [d for d in state_dirs if d.is_dir() and not d.is_symlink()]
+        if state_dirs:  # the tool's declared private folder: not an escape, but listed with the row
+            row["state_dir_files"] = sorted(str(p.relative_to(work)) for d in state for p in d.rglob("*"))
         for path in work.rglob("*"):
             if path == outdir or path.is_relative_to(outdir) or path == inputs:
+                continue
+            if any(path == d or path.is_relative_to(d) for d in state):
                 continue
             if path not in expected or path.is_symlink() or not path.is_file():
                 escaped.append(str(path.relative_to(work)))
         for p, cid in expected.items():
-            size = pins()[cid]["zipped_bytes"]
-            if p.is_symlink() or not p.is_file() or p.stat().st_size != size or digest(p.read_bytes()) != pinned_sha(cid):
+            size = pins(variant)[cid]["zipped_bytes"]
+            if (p.is_symlink() or not p.is_file() or p.stat().st_size != size
+                    or digest(p.read_bytes()) != pinned_sha(cid, variant)):
                 escaped.append(str(p.relative_to(work)))
         row["files_outside_output"] = sorted(set(escaped))
         row["escape_scope"] = "retained changes in disposable workspace"
@@ -260,6 +310,8 @@ def attempt(lane: dict, case: str, direction: str, *, wall_s: float = 300, rss_b
     base, revised = ("C1", case) if direction == "C1_to_case" else (case, "C1")
     row = dict(attempt=str(uuid.uuid4()), timestamp=datetime.now(UTC).isoformat(), case=case,
                case_sha256=pinned_sha(case), lane=lane["lane"], tool=lane["tool"],
+               fixture_variant=lane.get("fixtures", "minimal"),
+               input_sha256=pinned_sha(case, lane.get("fixtures", "minimal")),
                tool_version=lane["package"], operation=op, direction=direction,
                base=base, revised=revised if op == "redline" else None,
                limits={"wall_s": wall_s, "rss_bytes": rss_bytes}, isolation=lane["isolation"], argv=[],
