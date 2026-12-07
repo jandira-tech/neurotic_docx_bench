@@ -158,7 +158,7 @@ runs:
   # Refresh WASM: see react-docxodus-viewer/README.bench.md
   # Playwright fail-fasts on window.__rdvError instead of timing out.
   - name: docxodus-playwright-rendering
-    package: "docxodus@15.0.0"
+    package: "docxodus@17.1.0"
     docx: corpus/word/clean/docx
     render: playwright
     jobs: 12
@@ -178,7 +178,7 @@ runs:
       timeout_ms: 60000
 
   - name: docxodus-playwright-redlines
-    package: "docxodus@15.0.0"
+    package: "docxodus@17.1.0"
     docx: corpus/word/tracking_without_comments/docx
     render: playwright
     jobs: 12
@@ -187,7 +187,7 @@ runs:
     harness: *docxodus-harness
 
   - name: docxodus-playwright-accepted
-    package: "docxodus@15.0.0"
+    package: "docxodus@17.1.0"
     docx: corpus/word/accept_all/docx
     render: playwright
     jobs: 12

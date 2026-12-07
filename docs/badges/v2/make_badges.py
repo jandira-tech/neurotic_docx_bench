@@ -316,7 +316,7 @@ def stars(track: str, n: int) -> str:
     assert track in TRACKS and 1 <= n <= 3
     t, b = TRACKS[track], 13.5
     lw = tw(f"{BENCH} · {t}")
-    wl, wr = math.ceil(lw + 16), 56
+    wl, wr = math.ceil(lw + 16), 70
     x = (wl - lw) / 2
     body = [seg(0, 0, wl, 20, SLATE, rl=3), seg(wl, 0, wr, 20, NAVY, rr=3),
             text(x, b, BENCH, "#fff"),
@@ -324,12 +324,12 @@ def stars(track: str, n: int) -> str:
             f'<circle cx="{f(x + tw(BENCH) + 1.5 * CW[11])}" cy="10" r="1.1" fill="#adbac7"/>']
     x += tw(f"{BENCH} · ")
     body += [text(x, b, t, GOLD, bold=True), rules(GOLD, [(x, b + 2, tw(t)), (x, b + 4, tw(t))])]
-    cx0 = wl + (wr - 28) / 2
-    full = "".join(star_path(cx0 + 14 * i, 10.57) for i in range(n))
-    empty = "".join(star_path(cx0 + 14 * i, 10.57) for i in range(n, 3))
+    cx0 = wl + (wr - 36) / 2  # three stars, 18 apart, each 16 wide: large enough to read at badge size
+    full = "".join(star_path(cx0 + 18 * i, 10.9, 8.0, 3.6) for i in range(n))
+    empty = "".join(star_path(cx0 + 18 * i, 10.9, 7.3, 3.2) for i in range(n, 3))
     body.append(f'<path d="{full}" fill="{GOLD}"/>')
-    if empty:
-        body.append(f'<path d="{empty}" fill="{GOLD}" fill-opacity=".18" stroke="{GOLD}" stroke-opacity=".75" stroke-linejoin="round"/>')
+    if empty:  # an outline in full colour: an empty star must still be seen
+        body.append(f'<path d="{empty}" fill="none" stroke="{GOLD}" stroke-width="1.3" stroke-linejoin="round"/>')
     glyphs = "★" * n + "☆" * (3 - n)
     return svg(wl + wr, 20, f"{BENCH} · {t}: {glyphs} ({n} of 3 stars)", body)
 

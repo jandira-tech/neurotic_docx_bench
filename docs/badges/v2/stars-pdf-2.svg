@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="270" height="20" viewBox="0 0 270 20" role="img" aria-label="neurotic_docx_bench · DOCX→PDF: ★★☆ (2 of 3 stars)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="11">
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="20" viewBox="0 0 284 20" role="img" aria-label="neurotic_docx_bench · DOCX→PDF: ★★☆ (2 of 3 stars)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="11">
 <title>neurotic_docx_bench · DOCX→PDF: ★★☆ (2 of 3 stars)</title>
 <path d="M3 0h211v20h-211a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3z" fill="#444c56"/>
-<path d="M214 0h53a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-53v-20z" fill="#0a3069"/>
+<path d="M214 0h67a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-67v-20z" fill="#0a3069"/>
 <text x="8" y="13.5" fill="#fff" textLength="125.4">neurotic_docx_bench</text>
 <circle cx="143.3" cy="10" r="1.1" fill="#adbac7"/>
 <text x="153.2" y="13.5" fill="#f2cc60" font-weight="700" textLength="52.8">DOCX→PDF</text>
 <path d="M153.2 15.5h52.8M153.2 17.5h52.8" stroke="#f2cc60" fill="none"/>
-<path d="M228 4.57L229.7 8.22L233.71 8.72L230.76 11.47L231.53 15.42L228 13.47L224.47 15.42L225.24 11.47L222.29 8.72L226.3 8.22zM242 4.57L243.7 8.22L247.71 8.72L244.76 11.47L245.53 15.42L242 13.47L238.47 15.42L239.24 11.47L236.29 8.72L240.3 8.22z" fill="#f2cc60"/>
-<path d="M256 4.57L257.7 8.22L261.71 8.72L258.76 11.47L259.53 15.42L256 13.47L252.47 15.42L253.24 11.47L250.29 8.72L254.3 8.22z" fill="#f2cc60" fill-opacity=".18" stroke="#f2cc60" stroke-opacity=".75" stroke-linejoin="round"/>
+<path d="M231 2.9L233.12 7.99L238.61 8.43L234.42 12.01L235.7 17.37L231 14.5L226.3 17.37L227.58 12.01L223.39 8.43L228.88 7.99zM249 2.9L251.12 7.99L256.61 8.43L252.42 12.01L253.7 17.37L249 14.5L244.3 17.37L245.58 12.01L241.39 8.43L246.88 7.99z" fill="#f2cc60"/>
+<path d="M267 3.6L268.88 8.31L273.94 8.64L270.04 11.89L271.29 16.81L267 14.1L262.71 16.81L263.96 11.89L260.06 8.64L265.12 8.31z" fill="none" stroke="#f2cc60" stroke-width="1.3" stroke-linejoin="round"/>
 </svg>

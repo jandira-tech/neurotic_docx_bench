@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="264" height="20" viewBox="0 0 264 20" role="img" aria-label="neurotic_docx_bench · Redline: ★★★ (3 of 3 stars)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="11">
+<svg xmlns="http://www.w3.org/2000/svg" width="278" height="20" viewBox="0 0 278 20" role="img" aria-label="neurotic_docx_bench · Redline: ★★★ (3 of 3 stars)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="11">
 <title>neurotic_docx_bench · Redline: ★★★ (3 of 3 stars)</title>
 <path d="M3 0h205v20h-205a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3z" fill="#444c56"/>
-<path d="M208 0h53a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-53v-20z" fill="#0a3069"/>
+<path d="M208 0h67a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-67v-20z" fill="#0a3069"/>
 <text x="8.3" y="13.5" fill="#fff" textLength="125.4">neurotic_docx_bench</text>
 <circle cx="143.6" cy="10" r="1.1" fill="#adbac7"/>
 <text x="153.5" y="13.5" fill="#f2cc60" font-weight="700" textLength="46.2">Redline</text>
 <path d="M153.5 15.5h46.2M153.5 17.5h46.2" stroke="#f2cc60" fill="none"/>
-<path d="M222 4.57L223.7 8.22L227.71 8.72L224.76 11.47L225.53 15.42L222 13.47L218.47 15.42L219.24 11.47L216.29 8.72L220.3 8.22zM236 4.57L237.7 8.22L241.71 8.72L238.76 11.47L239.53 15.42L236 13.47L232.47 15.42L233.24 11.47L230.29 8.72L234.3 8.22zM250 4.57L251.7 8.22L255.71 8.72L252.76 11.47L253.53 15.42L250 13.47L246.47 15.42L247.24 11.47L244.29 8.72L248.3 8.22z" fill="#f2cc60"/>
+<path d="M225 2.9L227.12 7.99L232.61 8.43L228.42 12.01L229.7 17.37L225 14.5L220.3 17.37L221.58 12.01L217.39 8.43L222.88 7.99zM243 2.9L245.12 7.99L250.61 8.43L246.42 12.01L247.7 17.37L243 14.5L238.3 17.37L239.58 12.01L235.39 8.43L240.88 7.99zM261 2.9L263.12 7.99L268.61 8.43L264.42 12.01L265.7 17.37L261 14.5L256.3 17.37L257.58 12.01L253.39 8.43L258.88 7.99z" fill="#f2cc60"/>
 </svg>
