@@ -25,6 +25,10 @@ overrides:
   "@hono/node-server@>=2.0.0 <2.1.6": ^2.1.6
   "body-parser@>=2.0.0 <2.4.0": ^2.4.0
   "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
+  # svgo 4.1.0 (via astro) asks for css-what ^7; 8.1.0 fixes GHSA-4x64-245j-54h4,
+  # GHSA-9j36-46c5-8qff and GHSA-2xp8-p559-r942. 8.0 only drops the CommonJS
+  # build, and svgo's ESM entry imports it as ESM (pnpm audit, 2026-12-17).
+  "css-what@>=3 <8.1.0": ^8.1.0
   "dompurify@<3.5.0": ^3.5.0
   "fast-xml-parser@>=5.0.0 <5.12.1": ^5.12.1
   "hono@<4.13.16": ^4.13.16
