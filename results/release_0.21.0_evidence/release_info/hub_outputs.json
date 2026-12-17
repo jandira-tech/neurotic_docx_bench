@@ -1,0 +1,13 @@
+{
+ "n_files": 2658,
+ "paths": [
+  "outputs/convert_860/jubarte_0.21.0",
+  "outputs/redlines_0929_full/jubarte-0.21.0/docx",
+  "outputs/redlines_0929_full/jubarte-0.21.0/pdf_by_word",
+  "outputs/redlines_0929_full/jubarte-0.21.0/meta"
+ ],
+ "repo": "arthrod/neurotic_docx_bench",
+ "revision": "6c1b6cd3f6c37afd0fd2833f37590999aa07ef36",
+ "uploaded_at": "2026-12-17T11:21:29+00:00",
+ "verified": true
+}
