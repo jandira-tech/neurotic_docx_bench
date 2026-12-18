@@ -70,7 +70,7 @@ in `word/` or `word_unindexed/`; LibreOffice renders are kept apart in `libreoff
 
 | | |
 |---|---|
-| Files | 17,051 (2.77 GB), every one pinned in `MANIFEST.sha256.json` |
+| Files | 17,346 (2.81 GB), every one pinned in `MANIFEST.sha256.json` |
 | Documents (`word/`) | 2,925 DOCX, each with Word's PDF |
 | Word compares (`word/`) | 3,503 redline DOCX (base vs next), 3,502 with Word's PDF |
 | Accept All / Reject All | 800 DOCX + PDF (400 redlines × 2) |
@@ -121,6 +121,7 @@ mutation_probes/           one seed DOCX and 13 single-edit mutations (insert, d
 canary_expected.json       canary hashes a bench run must reproduce
 holdout_combined.txt       the sealed holdout list
 editions/2026-12/          the sets of the 2026-12 edition: convert_1000.csv, redline_1000.csv, oracle_pdf/
+tryout/                    the `bench try` set: tryout_100.csv (100 Word compares) and jubarte/ (its outputs, MANIFEST.json)
 data/*.parquet             the tables above as viewer configs (derived; the CSVs are the originals)
 ```
 ### Edition 2026-12 sets
@@ -130,6 +131,14 @@ config `edition_2612_convert`) and every redline engine on **1,000 Word compares
 repo and the sha256 of every file. The redline oracle is Word's PDF of Word's own redline; for 193 pairs it is a later
 Word print than the one under `word/`, kept in `editions/2026-12/oracle_pdf/` (`oracle_pdf_repo_path` points to the
 one the edition scored against).
+
+### Tryout set
+`tryout/tryout_100.csv` is the set `bench try` scores one fixture of: 100 of the Word compares Word also accepted
+cleanly, off the sealed holdout, drawn with `random.Random(20260927)` (`bench try build-set`). Each row names the
+pair's eight files under `word/` with their sha256. `tryout/jubarte/` holds jubarte 0.21.0's redline DOCX and its own
+PDF of it for every pair, and its PDF of each pair's base document (93 distinct bases), with `MANIFEST.json`
+recording the binary's sha256 and every output's sha256. `bench try fetch <pair>` downloads one fixture and checks
+every hash.
 
 ### States
 

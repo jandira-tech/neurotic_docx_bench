@@ -1,0 +1,1779 @@
+{
+  "binary": "/Users/arthrod/.cache/neurotic-docx-bench/jubarte/0.21.0/jubarte-0.21.0-macos-aarch64/jubarte",
+  "binary_sha256": "936b2b4977b0febb814facbed3c3bd17609321b2f0c43f5750888e7d0bdf0a3f",
+  "binary_version": "jubarte 0.21.0+e90681c",
+  "commands": {
+    "convert": "jubarte convert <base.docx> -o <out.pdf> --force",
+    "redline": "jubarte <base.docx> <next.docx> -o <out.docx> --force --quiet",
+    "redline_pdf": "jubarte convert <pair_jubarte_redline.docx> -o <out.pdf> --force"
+  },
+  "corpus": "corpus/word",
+  "failures": [],
+  "finished_at": "2026-12-18T20:45:39.180657+00:00",
+  "generated_at": "2026-12-18T20:45:24.259476+00:00",
+  "outputs": {
+    "corpus/tryout/jubarte/convert/24_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.02063612500205636,
+      "sha256": "eb7729524f79f820dd1de6fb98efa58a3142dc318863c7874833e96213b44be6",
+      "stem": "24_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/Strict01_jubarte.pdf": {
+      "seconds": 0.11119041696656495,
+      "sha256": "511d2f78ece93b2750c1f68ba8ac98872587524dcf20bb137c475974044f82b2",
+      "stem": "Strict01",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/anchor_images_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "d37f6c9c7b08ddb1e753b8e76afbd233b3168282fd7fcfa1f8a71b4e6fd45b8f",
+      "stem": "anchor_images",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/behavior__math_groupchr_tests_4a4970fc_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "38a0fe6cfcf3e55d2da849ba30460d67b9c12eae350806182f62fb0003970d3d",
+      "stem": "behavior__math_groupchr_tests_4a4970fc",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/behavior__pageref_standalone_uppercase_h_7701e07f_jubarte.pdf": {
+      "seconds": 0.030085957958362997,
+      "sha256": "282ed19f809bc8a895a3df43554b48e8ac829deee92ebb3ad0c7122189cde0d4",
+      "stem": "behavior__pageref_standalone_uppercase_h_7701e07f",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/behavior__rtl_header_footer_e1ac81f6_jubarte.pdf": {
+      "seconds": 0.024084749980829656,
+      "sha256": "02da62ed05583ac882540082963d8781c4e84636c732cbe8152c13655ec13e22",
+      "stem": "behavior__rtl_header_footer_e1ac81f6",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/behavior__sd_2672_multipara_cell_4d1f068e_jubarte.pdf": {
+      "seconds": 0.02296754199778661,
+      "sha256": "ae126f3c23e6f93ee1b91e275aea3191a0bccb2633aaf7cef7061d14a0379731",
+      "stem": "behavior__sd_2672_multipara_cell_4d1f068e",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/blue_centered_title_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.02001812495291233,
+      "sha256": "cb80492e2aaee1e272b5cc85c751a4ae15dec11289d77167555b440c6c39b929",
+      "stem": "blue_centered_title_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/bold_superscript_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.019052999967243522,
+      "sha256": "a4c0e102afc528372e30b92addf2a3d51db83bed4f760e525a0364d80ea76a80",
+      "stem": "bold_superscript_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/clear_formatting_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.01961891702376306,
+      "sha256": "5ac3deeb310bb11fed049ccb185c9a9d35d4488da918aa5bacdc965030c05d8b",
+      "stem": "clear_formatting_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/cli_legacy__replace_test_0a793f01_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "54d38437e8a401710529f6c2ade6781036a8b6ba5cb074947e5cc0e8a9ac9e21",
+      "stem": "cli_legacy__replace_test_0a793f01",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/comments_jubarte.pdf": {
+      "seconds": 0.025874875020235777,
+      "sha256": "ed8cddbb4ffbb8195df7dd695262fe010ba8d91feeeb31956648b32b5766ea4b",
+      "stem": "comments",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/contract_review_suggesting_insertions_jubarte.pdf": {
+      "seconds": 0.01822800002992153,
+      "sha256": "404139742653bf7edc3d023fece409ba44c8121efd06411ae1c81ae5e66f0770",
+      "stem": "contract_review_suggesting_insertions",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/contract_review_suggesting_mixed_edits_jubarte.pdf": {
+      "seconds": 0.020379540976136923,
+      "sha256": "6e00dd185e8c665c2d106f20012ed4a1b38b3da18834fc9edfcb5a41af953201",
+      "stem": "contract_review_suggesting_mixed_edits",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/employee_directory_table_jubarte.pdf": {
+      "seconds": 0.022076666995417327,
+      "sha256": "7929098ad1fb3151044593067ab50836c8945c1fa7b1ee1bcbe27ace19865be5",
+      "stem": "employee_directory_table",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/evals__blank_bc294b57_jubarte.pdf": {
+      "seconds": 0.03930691699497402,
+      "sha256": "3502cbc20af2aa5d60018e75b3d32df9f2289c1ff19ea920261f98177747b407",
+      "stem": "evals__blank_bc294b57",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/evals__nda_7f304918_jubarte.pdf": {
+      "seconds": 0.04883879201952368,
+      "sha256": "80477f64de368baf52bbc1799be6be17f9f1efe55f41b66754dd893a050e628c",
+      "stem": "evals__nda_7f304918",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_110_jubarte.pdf": {
+      "seconds": 0.022476584010291845,
+      "sha256": "4a09b94ecde7cea4ce696623f0834419590008df4548493e806a92f1609d3cad",
+      "stem": "file_110",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_114_jubarte.pdf": {
+      "seconds": 0.022991708014160395,
+      "sha256": "44d8462198ef93e93805abc4ba895d91805a0fb4a96129d72aef42c16e7c9f6b",
+      "stem": "file_114",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_120_jubarte.pdf": {
+      "seconds": 0.026637625007424504,
+      "sha256": "163bd378cfcd6cb92ae21b5a6ef587d9903ad15417397911557e43f4fbf9ba94",
+      "stem": "file_120",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_127_jubarte.pdf": {
+      "seconds": 0.01954104204196483,
+      "sha256": "591193c90c712738d8482fe258e8d7ecfcb0fe503e32a1fc53278202097bd303",
+      "stem": "file_127",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_136_jubarte.pdf": {
+      "seconds": 0.0210103330318816,
+      "sha256": "a3ffb802a79b2c42a6b609f395f7a8ff19cd1b2177462da76e33bf51a9757fbc",
+      "stem": "file_136",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_152_jubarte.pdf": {
+      "seconds": 0.023156250012107193,
+      "sha256": "bd43f51b113a7ee91b682642403745328f58610f4f83c3ed9c5dc89de241b2b5",
+      "stem": "file_152",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_157_jubarte.pdf": {
+      "seconds": 0.024488291004672647,
+      "sha256": "8b40f0b75efaaedef9ad46e963edfb675ca820eb45b15565bf15ccf3a3d11597",
+      "stem": "file_157",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_164_jubarte.pdf": {
+      "seconds": 0.023916459002066404,
+      "sha256": "d6a70c84f47982abac9ebefd0482d999a7f6d762139db9738e98a979b773fc63",
+      "stem": "file_164",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_167_jubarte.pdf": {
+      "seconds": 0.022104499978013337,
+      "sha256": "4d3edad1fa6051a360e092595c2b274555e5e826c55133544ef6c2425db6b426",
+      "stem": "file_167",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_172_jubarte.pdf": {
+      "seconds": 0.023124874976929277,
+      "sha256": "09839ca34feb6170fae50b7088b183d269d4acc7ba13950f601944dc9c170276",
+      "stem": "file_172",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_181_jubarte.pdf": {
+      "seconds": 0.02175616699969396,
+      "sha256": "ebcab67bfa36fce3652a6258b799ccca704e65f436e9894a1db38a4c638b4c95",
+      "stem": "file_181",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_198_jubarte.pdf": {
+      "seconds": 0.023224083008244634,
+      "sha256": "797a7c85e51201b136a005f3faa1b80d4485b529b6af25548ef25a41003cc340",
+      "stem": "file_198",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_20_jubarte.pdf": {
+      "seconds": 0.021776042005512863,
+      "sha256": "2f6a30d55d81339cdb0808c4723b3d854421ae0d27813ceb0d9d986aec2cf2b4",
+      "stem": "file_20",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_24_jubarte.pdf": {
+      "seconds": 0.023514000000432134,
+      "sha256": "60b540377af4939deb9ebd5bd622c2092e95908388f4ad6b29265ae3531538a1",
+      "stem": "file_24",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_34_jubarte.pdf": {
+      "seconds": 0.0427923749666661,
+      "sha256": "43bc4da85facb594580fe47be3dda10f450907b184602dba4b277e40e763b1e0",
+      "stem": "file_34",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_46_jubarte.pdf": {
+      "seconds": 0.025417083001229912,
+      "sha256": "ebf0fea28bd134091d7048fb6578a3edd5e9213c77a3eed8b01d85966df220a1",
+      "stem": "file_46",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_49_jubarte.pdf": {
+      "seconds": 0.022905750025529414,
+      "sha256": "f6553b65c7fb4b5ec4878598abdd1cb16821234f5525b2e92c8d4e1625f5f049",
+      "stem": "file_49",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_52_jubarte.pdf": {
+      "seconds": 0.02233320800587535,
+      "sha256": "5c2111d39d86684aac7caed52302af7af96bbacc9152f9bbc3017d59e97d9a4d",
+      "stem": "file_52",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_77_jubarte.pdf": {
+      "seconds": 0.021156208007596433,
+      "sha256": "f8d9ff5a7f68e4df1e92c4533af9cbfe548204e5fa1c30da63d5713710ea0bf4",
+      "stem": "file_77",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_85_jubarte.pdf": {
+      "seconds": 0.021888499963097274,
+      "sha256": "a003bfca843a73ffde90da32ad9e1f8e2acc22b1978e4d552aee1c602bdf7145",
+      "stem": "file_85",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_95_jubarte.pdf": {
+      "seconds": 0.021428791980724782,
+      "sha256": "79fbeddf7c45b289d49cbf342e223147c8ed34b3670b11a59ced0fb84e0a30f8",
+      "stem": "file_95",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/file_99_jubarte.pdf": {
+      "seconds": 0.02577345899771899,
+      "sha256": "6cc06e2855b73f7f6f6b65bbe0209b2c5bef2a6d090cbcfec677588876b6ca4b",
+      "stem": "file_99",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/font_color_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.01956679200520739,
+      "sha256": "267037c0ce753d66649aae8b0cd8d7e6d29308d55deea8290152552ca69d0b59",
+      "stem": "font_color_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/font_size_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.021038792037870735,
+      "sha256": "2f4e345b20698b9963d7844efef1f300d5217603d773e35b9f9b1e4fddcb64e5",
+      "stem": "font_size_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/hr_onboarding_checklist_table_jubarte.pdf": {
+      "seconds": 0.022654374944977462,
+      "sha256": "9c51c4703e6ad7610395822e5ef8df4a5930692f2090a2167f5fc0e6703c430b",
+      "stem": "hr_onboarding_checklist_table",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/insert_link_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.02028358296956867,
+      "sha256": "0e7de9c74f2207c1f70e1c2a3fdcd46438a86552210ace1425a3cafba563ec0c",
+      "stem": "insert_link_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/inventory_list_suggesting_deletions_jubarte.pdf": {
+      "seconds": 0.02059075003489852,
+      "sha256": "0aab941987066728c98f642a1a13a53402cde82db8f5f15b8fd2a07f25dbdb3f",
+      "stem": "inventory_list_suggesting_deletions",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/it_security_policy_v2_suggesting_insertions_jubarte.pdf": {
+      "seconds": 0.021147040999494493,
+      "sha256": "db5b714f5de2079f18c9b3e8639f29426bcb9473146640ecf3fc0a2569f466b9",
+      "stem": "it_security_policy_v2_suggesting_insertions",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/large_font_size_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.020422833040356636,
+      "sha256": "2a0ff59c3d4b03732bfb2127fbba6deb7cb2db3e736e27e7eb0396294fe4745b",
+      "stem": "large_font_size_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/marketing_strategy_2026_suggesting_insertions_jubarte.pdf": {
+      "seconds": 0.026775166974402964,
+      "sha256": "ba8eac088c09fafee28981f252b0e77dede49ecd53e38263a956ddae3028e48e",
+      "stem": "marketing_strategy_2026_suggesting_insertions",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/numbered_list_italic_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.022407833021134138,
+      "sha256": "40b0c8a6bc1ff76767792960530af0156a7b3a05e40417dd43de70f491666f3a",
+      "stem": "numbered_list_italic_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/ooxml_style_link_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "83cd1ab513ac52fd73c35780cfae07c209900c9ae461c987884e538d22745ed2",
+      "stem": "ooxml_style_link",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/red_strikethrough_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.019305708003230393,
+      "sha256": "cef804ca2a0c4df769774230f76461e6b6585145a6d3074d066cdb2544da8788",
+      "stem": "red_strikethrough_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/sample_document_really_repaired_word_repaired_jubarte.pdf": {
+      "seconds": 0.03802645899122581,
+      "sha256": "712d75775bc4fb75e7fc72cd5f93df25ec31a2208516ec53c32f5b9835aac7df",
+      "stem": "sample_document_really_repaired_word_repaired",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/sd_2517_localized_heading_styles_jubarte.pdf": {
+      "seconds": 0.3707097090082243,
+      "sha256": "ba84b9b6211d08f7c3b071a87fbd7f208d32f3e3458dc59578ddbd46791e45df",
+      "stem": "sd_2517_localized_heading_styles",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/sectpr_headerref_jubarte.pdf": {
+      "seconds": 0.02600091602653265,
+      "sha256": "f53ea8580f661bda139780d6b15e921227f9ca5dd3a4d3323fb8f89e3ab61d20",
+      "stem": "sectpr_headerref",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__basic_page_nums_d5b08fc3_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "19cd589e5b82836434d00daf9a969814bffc9e3c6ebf72b15068cb6624ab0e68",
+      "stem": "super_editor__basic_page_nums_d5b08fc3",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__bookmark_use_cases_d20f31f6_jubarte.pdf": {
+      "seconds": 0.052317290974315256,
+      "sha256": "13348ae14778ba997b969ffbdc09f02057f780aabe5bf2418a7ba86dfba9645d",
+      "stem": "super_editor__bookmark_use_cases_d20f31f6",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__broken_complex_list_293fda86_jubarte.pdf": {
+      "seconds": 0.10900970798684284,
+      "sha256": "0021464598fa2f1b6156775406f91b352c575331048ad74264236c405d94b36d",
+      "stem": "super_editor__broken_complex_list_293fda86",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__broken_list_7e9b9bf7_jubarte.pdf": {
+      "seconds": 0.13483850000193343,
+      "sha256": "b87607681a65f5ac4b182d803201878d0c7fbf71aab3ae4d2d76c896991462a4",
+      "stem": "super_editor__broken_list_7e9b9bf7",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__diff_after2_fc1e0763_jubarte.pdf": {
+      "seconds": 0.025625666021369398,
+      "sha256": "7ec0fc8418f3266c8589c3a68888e82c081d34ce7db3a25a13d6d456fa88e23c",
+      "stem": "super_editor__diff_after2_fc1e0763",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__diff_after_10f1912e_jubarte.pdf": {
+      "seconds": 0.020635082968510687,
+      "sha256": "4306a7ad78a3df55ecae170d59f4c79738f7e7bfd5fe1a185d687df0f233e3d3",
+      "stem": "super_editor__diff_after_10f1912e",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__diff_before19_97e0f4e6_jubarte.pdf": {
+      "seconds": 0.020509750000201166,
+      "sha256": "b403bd7b92d052dbbb5b47b6cd8622b2e1908fb95b05a752a520a50c0d76c527",
+      "stem": "super_editor__diff_before19_97e0f4e6",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__diff_before2_ca0c6859_jubarte.pdf": {
+      "seconds": 0.020934666972607374,
+      "sha256": "9bd24a3308fbf4a23892299184ec4e844642381efd131d62edfbeeb930bc0db4",
+      "stem": "super_editor__diff_before2_ca0c6859",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__doc_with_graphs_diagrams_rotated_ef2e2f98_jubarte.pdf": {
+      "seconds": 0.02540645800763741,
+      "sha256": "b5c0bcbe162d780e3cd90cdc328d49f35d433d38265089746cac08f2851d27c9",
+      "stem": "super_editor__doc_with_graphs_diagrams_rotated_ef2e2f98",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__doc_with_spaces_from_styles_734ca26f_jubarte.pdf": {
+      "seconds": 0.02233949996298179,
+      "sha256": "ef1647ec0a276d17226405108dc84fb90b31ca4babe205675e813bf9d8674dfe",
+      "stem": "super_editor__doc_with_spaces_from_styles_734ca26f",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__gdocs_tracked_changes_3c1de315_jubarte.pdf": {
+      "seconds": 0.023009083000943065,
+      "sha256": "c19e55a4b152078ce51d38e7f0d3c46a912490bf35c58e3d8e4f3e9a79eb8b1b",
+      "stem": "super_editor__gdocs_tracked_changes_3c1de315",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__hyperlink_node_52b7695b_jubarte.pdf": {
+      "seconds": 0.020888083963654935,
+      "sha256": "5bf6b3c1e0ffd6d04c14d820e3184ec88ec27b4f6234286c4b177c6d03b1f860",
+      "stem": "super_editor__hyperlink_node_52b7695b",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__listWithSpacerNodes_cf53e890_jubarte.pdf": {
+      "seconds": 0.02764095802558586,
+      "sha256": "33bab18c76a2249d271144ecc9c6e3246cb7bdae24da1227056a0c12f5f57e41",
+      "stem": "super_editor__listWithSpacerNodes_cf53e890",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__list_with_break_exported_broken_45f7bd19_jubarte.pdf": {
+      "seconds": 0.02459600003203377,
+      "sha256": "f1d58fbd417ef79ba654c2d717c99cfbcdd2f54b62a52068739d82bf18f470f8",
+      "stem": "super_editor__list_with_break_exported_broken_45f7bd19",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__list_with_indents_efc7d4f5_jubarte.pdf": {
+      "seconds": 0.022411042009480298,
+      "sha256": "d96ac0452c289a2043592e4c8c41c563daaa4a2f56d8ce99f4aa1503433a7620",
+      "stem": "super_editor__list_with_indents_efc7d4f5",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__longer_header_sign_area_7c80b525_jubarte.pdf": {
+      "seconds": 0.024983457988128066,
+      "sha256": "064ed2d2f42edfd90431e03d30a399e03ac0c1c4bf834f9deb31156b3d0ec04c",
+      "stem": "super_editor__longer_header_sign_area_7c80b525",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__missing_sectpr_967a402d_jubarte.pdf": {
+      "seconds": 0.016730250034015626,
+      "sha256": "ea6813a2ee5c4f13b4f22844432976af3560936821744acffd46fcec52fa729a",
+      "stem": "super_editor__missing_sectpr_967a402d",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__multiple_nodes_in_list_79d915a2_jubarte.pdf": {
+      "seconds": 0.0,
+      "sha256": "b00e98a5c7c58c6896f3bc5389b4dca4b0f2dc0b94d87c97b9fd195f02e7a8dd",
+      "stem": "super_editor__multiple_nodes_in_list_79d915a2",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__ooxml_rFonts_rstyle_linked_combos_dem_213298de_jubarte.pdf": {
+      "seconds": 0.12110845796996728,
+      "sha256": "9a87210ff318f8e6798759d02dedecdab016ad92a5fb27f17d4371240e5fae76",
+      "stem": "super_editor__ooxml_rFonts_rstyle_linked_combos_dem_213298de",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__ooxml_strike_rstyle_linked_combos_dem_b8167cd3_jubarte.pdf": {
+      "seconds": 0.041443791007623076,
+      "sha256": "976d18e5e047809cf3279f681fbfc6b525735314e89adef68f2fb17e1bb3cf35",
+      "stem": "super_editor__ooxml_strike_rstyle_linked_combos_dem_b8167cd3",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__orderedlist_interrupted1_a3cd0dd3_jubarte.pdf": {
+      "seconds": 0.020545708015561104,
+      "sha256": "e46e2af058943f0899bf1141f53ccd003a700321ead3118ec6aa3574008a093c",
+      "stem": "super_editor__orderedlist_interrupted1_a3cd0dd3",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__paragraph_spacing_missing_de418c38_jubarte.pdf": {
+      "seconds": 0.022687499993480742,
+      "sha256": "12a2187b4af5ed1f7e5ccc30b278d0a26c1c259252e0a3e5f691ac167722c1e3",
+      "stem": "super_editor__paragraph_spacing_missing_de418c38",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__sd_1494_table_left_indent_03277d35_jubarte.pdf": {
+      "seconds": 0.023961166967637837,
+      "sha256": "db8ca7cac7360011cb4b7cfe6efc1d13e331152b989295cc88a47896ecf9e76e",
+      "stem": "super_editor__sd_1494_table_left_indent_03277d35",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__sd_1495_auto_page_break_2_f0f3bf0e_jubarte.pdf": {
+      "seconds": 0.025631124968640506,
+      "sha256": "c14c75ec36ee08c48a5c067c52a0c7403179915ab0b00a4fb9a438a5364eb14c",
+      "stem": "super_editor__sd_1495_auto_page_break_2_f0f3bf0e",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__sd_1919_word_mixed_33e049ca_jubarte.pdf": {
+      "seconds": 0.030291416973341256,
+      "sha256": "0ca028aa92461e237a29ba12c9e41a29040a94beec259d7f988aa571899ea3ba",
+      "stem": "super_editor__sd_1919_word_mixed_33e049ca",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__sd_1919_word_table_74726d6c_jubarte.pdf": {
+      "seconds": 0.023977375007234514,
+      "sha256": "0726452ab7386d1dd3462debf915eefd07fd48410c2dab5d3b257e83bad1af55",
+      "stem": "super_editor__sd_1919_word_table_74726d6c",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__sd_2766_pirates_tracked_changes_3285d875_jubarte.pdf": {
+      "seconds": 0.03681229200446978,
+      "sha256": "03289c2cf16f52e29ab4292a32f1a8efa5b92df5777dcdca995a6e0efea7ed5b",
+      "stem": "super_editor__sd_2766_pirates_tracked_changes_3285d875",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__shape_group_ce60e1e6_jubarte.pdf": {
+      "seconds": 0.023087334004230797,
+      "sha256": "ec949604c5807cb96a95804d3b9a0ffc64dac695850930daa3e6a56c67cae974",
+      "stem": "super_editor__shape_group_ce60e1e6",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__simple_ordered_list_8288421a_jubarte.pdf": {
+      "seconds": 0.0208157500019297,
+      "sha256": "7d7d54ac106049cce3de2d6f68598a9f70c4e0e07a4f8b6562576967c34296cf",
+      "stem": "super_editor__simple_ordered_list_8288421a",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__superdoc_hyperlink_cases_1dde9cd3_jubarte.pdf": {
+      "seconds": 0.02139524999074638,
+      "sha256": "d54b563e96bad3c1f5052251ee8f745827b8564e7dd4c31c5fb0c94b614f8dcf",
+      "stem": "super_editor__superdoc_hyperlink_cases_1dde9cd3",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/super_editor__superdoc_table_tester_3b2de2e1_jubarte.pdf": {
+      "seconds": 0.04601766599807888,
+      "sha256": "8af79db20853b0eb3ca4d1e653f72f596ca0e216a8f408f8fb510482bcc4de6d",
+      "stem": "super_editor__superdoc_table_tester_3b2de2e1",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/superscript_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.021191916021052748,
+      "sha256": "9f2569d5091cf892446fcbe9b0733d7963f1406d53fc22906bfb731b8db3c237",
+      "stem": "superscript_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/text_highlight_demo_style_default_missing_jubarte.pdf": {
+      "seconds": 0.01948970794910565,
+      "sha256": "9c021ee79d3a0cbf66db76031e9d5c01bdbfd3febd12e3385d6d9c503c11e1bf",
+      "stem": "text_highlight_demo_style_default_missing",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/title_style_centered_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.018302874988876283,
+      "sha256": "61481c13369410d03424ecbbc181563d7b8e3edf7d9ec9e6e5802ea74645ccd6",
+      "stem": "title_style_centered_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/title_style_demo_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.022785874956753105,
+      "sha256": "91bbc61ba13dc3bbda0c5f90f9f727bf011fbdf63a42de4f5a306c7a8aa72504",
+      "stem": "title_style_demo_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/track_changes_suggesting_bold_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.020576417038682848,
+      "sha256": "7467c7648e11175496580021d96a72ad037612e0828d0795768e3f0486355a40",
+      "stem": "track_changes_suggesting_bold_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/track_changes_suggesting_title_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.02274516603210941,
+      "sha256": "9c9443fad2d55e5c677f687a542019ec180295322f3ebeac5eab29750c72b6bd",
+      "stem": "track_changes_suggesting_title_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/verdana_bold_large_font_id_paraid_overflow_jubarte.pdf": {
+      "seconds": 0.023417708987835795,
+      "sha256": "a0811221a82e106761a71217721003f68cc371aab061054f4257ccc351872f8d",
+      "stem": "verdana_bold_large_font_id_paraid_overflow",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/word_tolerated_broken_media_rel_jubarte.pdf": {
+      "seconds": 0.02520199998980388,
+      "sha256": "23a1781960c64c377d1441032e126d5b296cc2ca7c653d53e3b11ff601409593",
+      "stem": "word_tolerated_broken_media_rel",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/convert/word_tolerated_misplaced_uipriority_jubarte.pdf": {
+      "seconds": 0.05245837499387562,
+      "sha256": "a2d47784018539c6daca4b7be3544dda012353151de9da6408bdc350762b9cae",
+      "stem": "word_tolerated_misplaced_uipriority",
+      "task": "convert"
+    },
+    "corpus/tryout/jubarte/redline/02c9605488_bold_superscript_demo_style_default_missing__vs__f84571f3fc_bold_text_formatting_demo_id_paraid_overflow_2_redline_0602dd8630_jubarte_redline.docx": {
+      "seconds": 0.034154709021095186,
+      "sha256": "c8f45c183f83b4b4c483da49fb7b5070f59e8a7d5a4f7ade791f3f7e2619ff42",
+      "stem": "02c9605488_bold_superscript_demo_style_default_missing__vs__f84571f3fc_bold_text_formatting_demo_id_paraid_overflow_2_redline_0602dd8630",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/02c9605488_bold_superscript_demo_style_default_missing__vs__f84571f3fc_bold_text_formatting_demo_id_paraid_overflow_2_redline_0602dd8630_jubarte_redline.pdf": {
+      "seconds": 0.04975279199425131,
+      "sha256": "8b6c1b656e3c12fe6d6d5a20547d98dd04dcb35a201fb76f32eef7dde3b6a8eb",
+      "stem": "02c9605488_bold_superscript_demo_style_default_missing__vs__f84571f3fc_bold_text_formatting_demo_id_paraid_overflow_2_redline_0602dd8630",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/053db61e03_file_198__vs__bf1e40dbc1_file_199_redline_323a1a1e2c_jubarte_redline.docx": {
+      "seconds": 0.036686207982711494,
+      "sha256": "a9d9043d38af1882282c48ae08ecb564daaa69db7d393e49dbd8d571d57d6df1",
+      "stem": "053db61e03_file_198__vs__bf1e40dbc1_file_199_redline_323a1a1e2c",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/053db61e03_file_198__vs__bf1e40dbc1_file_199_redline_323a1a1e2c_jubarte_redline.pdf": {
+      "seconds": 0.10298587498255074,
+      "sha256": "62eeef14f8fdca705e470317022e6b3ff98304ed6492e2f36326df4f244fa528",
+      "stem": "053db61e03_file_198__vs__bf1e40dbc1_file_199_redline_323a1a1e2c",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0a1badc333_super_editor__missing_sectpr_967a402d__vs__b5a6dd6c66_super_editor__diff_before_019353a2_redline_5e1c82cdea_jubarte_redline.docx": {
+      "seconds": 0.035977791994810104,
+      "sha256": "8b88f2a1203e4b73ec5b47c11ea74888fec2107b24c3db125fc9b04cd6f0ae5e",
+      "stem": "0a1badc333_super_editor__missing_sectpr_967a402d__vs__b5a6dd6c66_super_editor__diff_before_019353a2_redline_5e1c82cdea",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0a1badc333_super_editor__missing_sectpr_967a402d__vs__b5a6dd6c66_super_editor__diff_before_019353a2_redline_5e1c82cdea_jubarte_redline.pdf": {
+      "seconds": 0.023156957991886884,
+      "sha256": "a7096a06752e179e2f90d7bafd73531d5cb2292791b11db29c5d2fc541823082",
+      "stem": "0a1badc333_super_editor__missing_sectpr_967a402d__vs__b5a6dd6c66_super_editor__diff_before_019353a2_redline_5e1c82cdea",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831_jubarte_redline.docx": {
+      "seconds": 0.1769533749902621,
+      "sha256": "bafa270de7fd7cab06692744bb4e20c124ba445850d67a18ff5acb18c108f577",
+      "stem": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831_jubarte_redline.pdf": {
+      "seconds": 0.11412762495456263,
+      "sha256": "be460db03bc07eeb01d3b35204218cc4b36fe7a8017cf099ee3e805f7da7cd06",
+      "stem": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0b9cc47345_file_136__vs__049e83d7a7_file_137_redline_3fb014942a_jubarte_redline.docx": {
+      "seconds": 0.029296791006345302,
+      "sha256": "0d9aeb270f8de20bd2ec3cf4604f46d47a9ac3d3351e5228817c78a59c8ba71f",
+      "stem": "0b9cc47345_file_136__vs__049e83d7a7_file_137_redline_3fb014942a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0b9cc47345_file_136__vs__049e83d7a7_file_137_redline_3fb014942a_jubarte_redline.pdf": {
+      "seconds": 0.022613083012402058,
+      "sha256": "76ce0b19a357647487c62b373ab57516961518ac9afde636a0406512ebcf0ad8",
+      "stem": "0b9cc47345_file_136__vs__049e83d7a7_file_137_redline_3fb014942a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0cf73436ac_contract_review_suggesting_insertions__vs__93477c6068_contract_review_suggesting_mixed_edits_redline_bda43b51f7_jubarte_redline.docx": {
+      "seconds": 0.024613625020720065,
+      "sha256": "8415766e60ffdaafc5203dcd3a8fec3d98701697bc4349ce5c8c6b325dba856b",
+      "stem": "0cf73436ac_contract_review_suggesting_insertions__vs__93477c6068_contract_review_suggesting_mixed_edits_redline_bda43b51f7",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0cf73436ac_contract_review_suggesting_insertions__vs__93477c6068_contract_review_suggesting_mixed_edits_redline_bda43b51f7_jubarte_redline.pdf": {
+      "seconds": 0.020649124984629452,
+      "sha256": "3c3dca3ac784c25693fdd1bd2ac58908a457d37fa85ef2d53854f2c8f4deb31b",
+      "stem": "0cf73436ac_contract_review_suggesting_insertions__vs__93477c6068_contract_review_suggesting_mixed_edits_redline_bda43b51f7",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0e08fd6d80_super_editor__diff_before19_97e0f4e6__vs__301e302820_super_editor__basic_page_nums_d5b08fc3_redline_813a58decb_jubarte_redline.docx": {
+      "seconds": 0.030931374989449978,
+      "sha256": "10fcb881393367a02fdd791c1350003e5d7825fa09d094ae2d4544432b66d53c",
+      "stem": "0e08fd6d80_super_editor__diff_before19_97e0f4e6__vs__301e302820_super_editor__basic_page_nums_d5b08fc3_redline_813a58decb",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0e08fd6d80_super_editor__diff_before19_97e0f4e6__vs__301e302820_super_editor__basic_page_nums_d5b08fc3_redline_813a58decb_jubarte_redline.pdf": {
+      "seconds": 0.059468750027008355,
+      "sha256": "b3ba601486810252013c81aa93b8e916079e47c49ccd2efe70119b60d6adf506",
+      "stem": "0e08fd6d80_super_editor__diff_before19_97e0f4e6__vs__301e302820_super_editor__basic_page_nums_d5b08fc3_redline_813a58decb",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e__vs__8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2_redline_0a3919850c_jubarte_redline.docx": {
+      "seconds": 0.035853874986059964,
+      "sha256": "f0cbdcfd841537e744288a816aadc202ffbc0aae72931db0f6af3b584baaa40b",
+      "stem": "0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e__vs__8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2_redline_0a3919850c",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e__vs__8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2_redline_0a3919850c_jubarte_redline.pdf": {
+      "seconds": 0.03204929200001061,
+      "sha256": "41428f56b65d7f73f7517c313a7b742690c5df204d764dd5c1a46a8d3e3e7dcd",
+      "stem": "0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e__vs__8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2_redline_0a3919850c",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/13911cfdb9_file_49__vs__da2ab05f0b_file_50_redline_b821d8c23c_jubarte_redline.docx": {
+      "seconds": 0.03261049999855459,
+      "sha256": "3d18d9cb95beb082c7b1c5d5ccdcdf6506f19e68fa661a4871cfb51b585a7456",
+      "stem": "13911cfdb9_file_49__vs__da2ab05f0b_file_50_redline_b821d8c23c",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/13911cfdb9_file_49__vs__da2ab05f0b_file_50_redline_b821d8c23c_jubarte_redline.pdf": {
+      "seconds": 0.02249424997717142,
+      "sha256": "dc565a0d27734af0bfa13da322970cd65555f0ae6ae0fb445d8a2e87b0197ca9",
+      "stem": "13911cfdb9_file_49__vs__da2ab05f0b_file_50_redline_b821d8c23c",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/14211b982b_super_editor__simple_ordered_list_8288421a__vs__9c7f21c23e_super_editor__line_break_627a7159_redline_247ba17e1e_jubarte_redline.docx": {
+      "seconds": 0.04025704198284075,
+      "sha256": "e5c46626bd3c82bb544c5c8dc2e2cf2eeaad3b5bff14bcc7a8ee9ad85bd3eed0",
+      "stem": "14211b982b_super_editor__simple_ordered_list_8288421a__vs__9c7f21c23e_super_editor__line_break_627a7159_redline_247ba17e1e",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/14211b982b_super_editor__simple_ordered_list_8288421a__vs__9c7f21c23e_super_editor__line_break_627a7159_redline_247ba17e1e_jubarte_redline.pdf": {
+      "seconds": 0.023522166011389345,
+      "sha256": "932504f252f43406cb86b956746ebfa257c1e5b89da3c77a63767fbe558b9eb1",
+      "stem": "14211b982b_super_editor__simple_ordered_list_8288421a__vs__9c7f21c23e_super_editor__line_break_627a7159_redline_247ba17e1e",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/16e831d01f_file_95__vs__e4e4a073e9_file_96_redline_d07bde3859_jubarte_redline.docx": {
+      "seconds": 0.028793832985684276,
+      "sha256": "c8d3683f8c988fa3fe9704ec0cfd0c0feb81b515c918f2a8ad23067227e5c190",
+      "stem": "16e831d01f_file_95__vs__e4e4a073e9_file_96_redline_d07bde3859",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/16e831d01f_file_95__vs__e4e4a073e9_file_96_redline_d07bde3859_jubarte_redline.pdf": {
+      "seconds": 0.048103292006999254,
+      "sha256": "31804a2c62a5055407b622fa0755bc700401d94f8672ea12e77eecbb2fae8f68",
+      "stem": "16e831d01f_file_95__vs__e4e4a073e9_file_96_redline_d07bde3859",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/1bdbf15f5a_super_editor__orderedlist_interrupted1_a3cd0dd3__vs__82348eef4b_multi_section_redline_81af8af777_jubarte_redline.docx": {
+      "seconds": 0.11365158297121525,
+      "sha256": "d20da6f2295971a95ddcae1d9ca066d0ccd21f52e03cca2ee407e0ac7626d480",
+      "stem": "1bdbf15f5a_super_editor__orderedlist_interrupted1_a3cd0dd3__vs__82348eef4b_multi_section_redline_81af8af777",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/1bdbf15f5a_super_editor__orderedlist_interrupted1_a3cd0dd3__vs__82348eef4b_multi_section_redline_81af8af777_jubarte_redline.pdf": {
+      "seconds": 0.04122941702371463,
+      "sha256": "443cf07ff604a9e9e425f28f02ac9228d2cb96ec849959bf133d5ded1e895760",
+      "stem": "1bdbf15f5a_super_editor__orderedlist_interrupted1_a3cd0dd3__vs__82348eef4b_multi_section_redline_81af8af777",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e_redline_3b980fe151_jubarte_redline.docx": {
+      "seconds": 0.033228374959435314,
+      "sha256": "e390798f4a53daa7844e71555fcf413c6488d966b2a218b42c683d7cfa57fc59",
+      "stem": "1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e_redline_3b980fe151",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e_redline_3b980fe151_jubarte_redline.pdf": {
+      "seconds": 0.026246999972499907,
+      "sha256": "8d7e2e536609b3096465c264f510675b8c3a3d368fbb987fc714f63e27dcc81a",
+      "stem": "1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__0e1d01ec7d_super_editor__doc_with_graphs_diagrams_rotated_e_redline_3b980fe151",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__d03da97287_super_editor__nested_comments_gdocs_0c8668e1_redline_83ec2122ff_jubarte_redline.docx": {
+      "seconds": 0.03089379199082032,
+      "sha256": "50e2fdb88b5159f159dea265462b00e41b5179004e6937d313e12f70eb9bbcb2",
+      "stem": "1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__d03da97287_super_editor__nested_comments_gdocs_0c8668e1_redline_83ec2122ff",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__d03da97287_super_editor__nested_comments_gdocs_0c8668e1_redline_83ec2122ff_jubarte_redline.pdf": {
+      "seconds": 0.024134791980031878,
+      "sha256": "fdf5417aa46fe1819cbf1227fa9f94a90b8307139b5a74940f1249fec9bbbd05",
+      "stem": "1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2__vs__d03da97287_super_editor__nested_comments_gdocs_0c8668e1_redline_83ec2122ff",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/1e1f1ad583_super_editor__diff_before2_ca0c6859__vs__1eb80036ee_super_editor__diff_before3_19d22832_redline_9eee66ebb9_jubarte_redline.docx": {
+      "seconds": 0.02939504198729992,
+      "sha256": "436b302eb2e89f5543cc6111532c408b66db5e1e16bd0d2854e58f8af4cb7968",
+      "stem": "1e1f1ad583_super_editor__diff_before2_ca0c6859__vs__1eb80036ee_super_editor__diff_before3_19d22832_redline_9eee66ebb9",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/1e1f1ad583_super_editor__diff_before2_ca0c6859__vs__1eb80036ee_super_editor__diff_before3_19d22832_redline_9eee66ebb9_jubarte_redline.pdf": {
+      "seconds": 0.022210625000298023,
+      "sha256": "f2eeb58d4e77514c53e819707312f8ec47f13f7a33546cc8625ba19e9bc35d54",
+      "stem": "1e1f1ad583_super_editor__diff_before2_ca0c6859__vs__1eb80036ee_super_editor__diff_before3_19d22832_redline_9eee66ebb9",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/1f4891aebe_large_font_size_demo_id_paraid_overflow__vs__b4ba29d456_left_alignment_demo_id_paraid_overflow_redline_55e7a12ff4_jubarte_redline.docx": {
+      "seconds": 0.02233725000405684,
+      "sha256": "d7ada99541a6d81eaadac66030b6bd268c770f000b3a24341026485924ef0685",
+      "stem": "1f4891aebe_large_font_size_demo_id_paraid_overflow__vs__b4ba29d456_left_alignment_demo_id_paraid_overflow_redline_55e7a12ff4",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/1f4891aebe_large_font_size_demo_id_paraid_overflow__vs__b4ba29d456_left_alignment_demo_id_paraid_overflow_redline_55e7a12ff4_jubarte_redline.pdf": {
+      "seconds": 0.021737625007517636,
+      "sha256": "c06db65a5d1ab874ee50467a2ce00ae7c7629b309b1556b7faca4c1135549ac0",
+      "stem": "1f4891aebe_large_font_size_demo_id_paraid_overflow__vs__b4ba29d456_left_alignment_demo_id_paraid_overflow_redline_55e7a12ff4",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/25f07e0823_super_editor__sd_1919_word_mixed_33e049ca__vs__159d00085d_super_editor__sd_1919_word_simple_e3a4a818_redline_2d445349d4_jubarte_redline.docx": {
+      "seconds": 0.030876083008479327,
+      "sha256": "3b99482c4740251e19fa175a33241596d1936848a5a79ec1efec2ec4ef449e6d",
+      "stem": "25f07e0823_super_editor__sd_1919_word_mixed_33e049ca__vs__159d00085d_super_editor__sd_1919_word_simple_e3a4a818_redline_2d445349d4",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/25f07e0823_super_editor__sd_1919_word_mixed_33e049ca__vs__159d00085d_super_editor__sd_1919_word_simple_e3a4a818_redline_2d445349d4_jubarte_redline.pdf": {
+      "seconds": 0.025717083015479147,
+      "sha256": "05dc1955fcdc5b7c31913a08914098f373b42ec99af5ea9559162e6d1b7448ad",
+      "stem": "25f07e0823_super_editor__sd_1919_word_mixed_33e049ca__vs__159d00085d_super_editor__sd_1919_word_simple_e3a4a818_redline_2d445349d4",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/2bf4db734d_file_20__vs__080c4822ff_file_21_redline_98ebd05df6_jubarte_redline.docx": {
+      "seconds": 0.024989042023662478,
+      "sha256": "39460b1614a15f0558e6e8b3aa7b4a7bda5d47be2e304fe131f0daa80a8e1c5f",
+      "stem": "2bf4db734d_file_20__vs__080c4822ff_file_21_redline_98ebd05df6",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/2bf4db734d_file_20__vs__080c4822ff_file_21_redline_98ebd05df6_jubarte_redline.pdf": {
+      "seconds": 0.020485083980020136,
+      "sha256": "e03d7910966cafe64e34be799f3b423dfa83b6d9169a89cc6a49ae6f7c79896a",
+      "stem": "2bf4db734d_file_20__vs__080c4822ff_file_21_redline_98ebd05df6",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32__vs__aa940255be_behavior__sd_2343_table_border_widths_b5148e83_redline_28d97cb1f1_jubarte_redline.docx": {
+      "seconds": 0.07090883300406858,
+      "sha256": "123bd454dc938cc1ef409f7c2d43d8fe0b6ad8fe4e07f317fc1ec4c97c4214df",
+      "stem": "2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32__vs__aa940255be_behavior__sd_2343_table_border_widths_b5148e83_redline_28d97cb1f1",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32__vs__aa940255be_behavior__sd_2343_table_border_widths_b5148e83_redline_28d97cb1f1_jubarte_redline.pdf": {
+      "seconds": 0.11770900001283735,
+      "sha256": "9254fcc41c460a1aa5f7235c31f34af2de657929c84848c3e7e61687170b4a6f",
+      "stem": "2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32__vs__aa940255be_behavior__sd_2343_table_border_widths_b5148e83_redline_28d97cb1f1",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/2d9166078a_file_24__vs__cec0607d40_file_25_redline_7a7dde5cc0_jubarte_redline.docx": {
+      "seconds": 0.03051708301063627,
+      "sha256": "4d585eab4421268e28b2c2dcf5571ee787200dcdbcd314d8c6e464b9c821b34c",
+      "stem": "2d9166078a_file_24__vs__cec0607d40_file_25_redline_7a7dde5cc0",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/2d9166078a_file_24__vs__cec0607d40_file_25_redline_7a7dde5cc0_jubarte_redline.pdf": {
+      "seconds": 0.021946749999187887,
+      "sha256": "f95640c89ec5ff8a2db700f206a2ef857b27234b668d0cf6a509b5d2f33c4559",
+      "stem": "2d9166078a_file_24__vs__cec0607d40_file_25_redline_7a7dde5cc0",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/2dc3e97d2a_super_editor__hyperlink_node_52b7695b__vs__7c31a68295_behavior__pageref_standalone_h_7b3ab72e_redline_cb6bcf6c40_jubarte_redline.docx": {
+      "seconds": 0.03755795897450298,
+      "sha256": "aedd529f5135a4af30968e63c29e7b759c09bcb4decdb76b6cbb7d91cd373ef4",
+      "stem": "2dc3e97d2a_super_editor__hyperlink_node_52b7695b__vs__7c31a68295_behavior__pageref_standalone_h_7b3ab72e_redline_cb6bcf6c40",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/2dc3e97d2a_super_editor__hyperlink_node_52b7695b__vs__7c31a68295_behavior__pageref_standalone_h_7b3ab72e_redline_cb6bcf6c40_jubarte_redline.pdf": {
+      "seconds": 0.022625667043030262,
+      "sha256": "a63b13bbae0efca47c86f66db27d4557ae4f1b48851f56231c64e5c4ffe102a8",
+      "stem": "2dc3e97d2a_super_editor__hyperlink_node_52b7695b__vs__7c31a68295_behavior__pageref_standalone_h_7b3ab72e_redline_cb6bcf6c40",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/301e302820_super_editor__basic_page_nums_d5b08fc3__vs__df3c3e7c40_behavior__math_func_tests_0434dd11_redline_60cfc15a78_jubarte_redline.docx": {
+      "seconds": 0.03749887499725446,
+      "sha256": "d0665d2d8c8d7e90b535a36d2ced3aea1d8de61b29a254b1d162d9762245763d",
+      "stem": "301e302820_super_editor__basic_page_nums_d5b08fc3__vs__df3c3e7c40_behavior__math_func_tests_0434dd11_redline_60cfc15a78",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/301e302820_super_editor__basic_page_nums_d5b08fc3__vs__df3c3e7c40_behavior__math_func_tests_0434dd11_redline_60cfc15a78_jubarte_redline.pdf": {
+      "seconds": 0.025157292024232447,
+      "sha256": "e190f1810a0c7a2ce452381f3b0f49ba86e835c02901fd67310773285f3047b3",
+      "stem": "301e302820_super_editor__basic_page_nums_d5b08fc3__vs__df3c3e7c40_behavior__math_func_tests_0434dd11_redline_60cfc15a78",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/301e302820_super_editor__basic_page_nums_d5b08fc3__vs__e3d152989b_behavior__math_eqarr_tests_40a1adb0_redline_10a8ec9bee_jubarte_redline.docx": {
+      "seconds": 0.031208583968691528,
+      "sha256": "1c30fde60c6cfc92aabf2cb9625263b9fd3a424627cd58f6ead9496a04e6210e",
+      "stem": "301e302820_super_editor__basic_page_nums_d5b08fc3__vs__e3d152989b_behavior__math_eqarr_tests_40a1adb0_redline_10a8ec9bee",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/301e302820_super_editor__basic_page_nums_d5b08fc3__vs__e3d152989b_behavior__math_eqarr_tests_40a1adb0_redline_10a8ec9bee_jubarte_redline.pdf": {
+      "seconds": 0.024865291023161262,
+      "sha256": "5f9f65dcc27c2317c29ace4cd9f8a6c664b109a3bd96d04e14fc2c258c446176",
+      "stem": "301e302820_super_editor__basic_page_nums_d5b08fc3__vs__e3d152989b_behavior__math_eqarr_tests_40a1adb0_redline_10a8ec9bee",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/33e7d339be_font_color_demo_style_default_missing__vs__b4b7c76ecd_font_family_demo_id_paraid_overflow_redline_bda144be42_jubarte_redline.docx": {
+      "seconds": 0.021019833046011627,
+      "sha256": "c1d6fd49ec5c1a77fc92c529fa48648047072cfa02cd101f15d6b79b0c732489",
+      "stem": "33e7d339be_font_color_demo_style_default_missing__vs__b4b7c76ecd_font_family_demo_id_paraid_overflow_redline_bda144be42",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/33e7d339be_font_color_demo_style_default_missing__vs__b4b7c76ecd_font_family_demo_id_paraid_overflow_redline_bda144be42_jubarte_redline.pdf": {
+      "seconds": 0.05051262496272102,
+      "sha256": "de031ae535959931c70ebb565b8e1ab0016ce2ae7a897c345cbdebae755641fa",
+      "stem": "33e7d339be_font_color_demo_style_default_missing__vs__b4b7c76ecd_font_family_demo_id_paraid_overflow_redline_bda144be42",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_1b5dd9fc3f_jubarte_redline.docx": {
+      "seconds": 0.11359504202846438,
+      "sha256": "1748eb49b6b965a71d7b8891ab023c7e1513003af4a2b1180bd11c9653e1f59a",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_1b5dd9fc3f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_1b5dd9fc3f_jubarte_redline.pdf": {
+      "seconds": 0.20504462503595278,
+      "sha256": "0a2d19a5ab13c58f0d2ecfe7e71b29ab7d38c80820432eb0bb1c2afb4c3c9fc2",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_1b5dd9fc3f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__8df6dfa8d7_alternate_content_redline_ac5e632cd2_jubarte_redline.docx": {
+      "seconds": 0.1658703749999404,
+      "sha256": "46f9f78da5684e2a17feb8ab153b95cd64bb4594ecc0f2722c4983a3f4385ba8",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__8df6dfa8d7_alternate_content_redline_ac5e632cd2",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__8df6dfa8d7_alternate_content_redline_ac5e632cd2_jubarte_redline.pdf": {
+      "seconds": 0.12624041695380583,
+      "sha256": "06c6db9c2ce98bfb7219e305a005602b50472dbf11d44f2d9270bc94cb9ea551",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__8df6dfa8d7_alternate_content_redline_ac5e632cd2",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_d6eb2a4115_jubarte_redline.docx": {
+      "seconds": 0.0848851670161821,
+      "sha256": "3420f3348e66f46a926c644190fc4434dc8310b4156deb17bec0511506c7f0cf",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_d6eb2a4115",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/3539cf2404_cli_legacy__replace_test_0a793f01__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_d6eb2a4115_jubarte_redline.pdf": {
+      "seconds": 0.11286104196915403,
+      "sha256": "4f400a1020e0e1d180bed19839b4915833b33b30bd0aca075da6dd9424c3cfa1",
+      "stem": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_d6eb2a4115",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/356b7a3629_text_highlight_demo_style_default_missing__vs__d0423646cd_times_new_roman_bold_id_paraid_overflow_redline_3455009668_jubarte_redline.docx": {
+      "seconds": 0.019248666998464614,
+      "sha256": "f59bd0a80c75ab16785f820caa0b16c2f3851f34eeb24c3a74cd87cf82e6c524",
+      "stem": "356b7a3629_text_highlight_demo_style_default_missing__vs__d0423646cd_times_new_roman_bold_id_paraid_overflow_redline_3455009668",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/356b7a3629_text_highlight_demo_style_default_missing__vs__d0423646cd_times_new_roman_bold_id_paraid_overflow_redline_3455009668_jubarte_redline.pdf": {
+      "seconds": 0.01904783397912979,
+      "sha256": "84740f443e50fd859a46f7a040535b4889cc3172dcb503a6a45b19a2df54a441",
+      "stem": "356b7a3629_text_highlight_demo_style_default_missing__vs__d0423646cd_times_new_roman_bold_id_paraid_overflow_redline_3455009668",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/36c5050fba_super_editor__list_with_indents_efc7d4f5__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_97b4c2de49_jubarte_redline.docx": {
+      "seconds": 0.039783500018529594,
+      "sha256": "2b200bc97ff46d48d61989fb1b11ffc7ab8dc5836bcb445e0097212c9e852f1a",
+      "stem": "36c5050fba_super_editor__list_with_indents_efc7d4f5__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_97b4c2de49",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/36c5050fba_super_editor__list_with_indents_efc7d4f5__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_97b4c2de49_jubarte_redline.pdf": {
+      "seconds": 0.024975917011033744,
+      "sha256": "ddea417dce8b90bb1d948221f6ffb2abd25b3b67bd96a3187ca8b28be1cd9090",
+      "stem": "36c5050fba_super_editor__list_with_indents_efc7d4f5__vs__a21c45464c_super_editor__shape_group_ce60e1e6_redline_97b4c2de49",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/3acaee795f_red_strikethrough_demo_style_default_missing__vs__1e1a24aeab_right_align_bold_demo_id_paraid_overflow_redline_b9ff832216_jubarte_redline.docx": {
+      "seconds": 0.024377374968025833,
+      "sha256": "681f21173a930ddb4aaf9bacd0dddaf8ce8d3d51de3cd731eb79f72303271ef4",
+      "stem": "3acaee795f_red_strikethrough_demo_style_default_missing__vs__1e1a24aeab_right_align_bold_demo_id_paraid_overflow_redline_b9ff832216",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/3acaee795f_red_strikethrough_demo_style_default_missing__vs__1e1a24aeab_right_align_bold_demo_id_paraid_overflow_redline_b9ff832216_jubarte_redline.pdf": {
+      "seconds": 0.025745542021468282,
+      "sha256": "d883456a684f50c7fe642136179b8192cc6973b243164e84cac69c4cd36f1cc2",
+      "stem": "3acaee795f_red_strikethrough_demo_style_default_missing__vs__1e1a24aeab_right_align_bold_demo_id_paraid_overflow_redline_b9ff832216",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/3e43d24c46_clear_formatting_demo_id_paraid_overflow__vs__0cf73436ac_contract_review_suggesting_insertions_redline_35a8be94f9_jubarte_redline.docx": {
+      "seconds": 0.02197037497535348,
+      "sha256": "7679854b052efd59482e9a7880351ceca6b8d0f8fa32f328c66a4a35770784a6",
+      "stem": "3e43d24c46_clear_formatting_demo_id_paraid_overflow__vs__0cf73436ac_contract_review_suggesting_insertions_redline_35a8be94f9",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/3e43d24c46_clear_formatting_demo_id_paraid_overflow__vs__0cf73436ac_contract_review_suggesting_insertions_redline_35a8be94f9_jubarte_redline.pdf": {
+      "seconds": 0.02228049997938797,
+      "sha256": "c0c853f0e99bb396fcad25cb2f04e2f95c0678b89c210148301f09fd0f2fcdf9",
+      "stem": "3e43d24c46_clear_formatting_demo_id_paraid_overflow__vs__0cf73436ac_contract_review_suggesting_insertions_redline_35a8be94f9",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/4492bbb1f8_file_172__vs__838af02d11_file_173_redline_ffcb9d33c5_jubarte_redline.docx": {
+      "seconds": 0.029953416029457003,
+      "sha256": "3b40e9a2d34516b8b49be8dcaf15d8339179eac4cc04c56e89fbed8a6b23ce3b",
+      "stem": "4492bbb1f8_file_172__vs__838af02d11_file_173_redline_ffcb9d33c5",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/4492bbb1f8_file_172__vs__838af02d11_file_173_redline_ffcb9d33c5_jubarte_redline.pdf": {
+      "seconds": 0.023072959040291607,
+      "sha256": "d1d227e1172c980d5be8ba4647ab098ca17209701b9feb8d499e70cb7f36975a",
+      "stem": "4492bbb1f8_file_172__vs__838af02d11_file_173_redline_ffcb9d33c5",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/45f61cfd4f_super_editor__sd_1495_auto_page_break_2_f0f3bf0e__vs__9c1fb4747e_super_editor__sd_1495_auto_page_break_854a2dd9_redline_a185cbd134_jubarte_redline.docx": {
+      "seconds": 0.042873250029515475,
+      "sha256": "1285b205c31de93d5c1a7ad4a18776f8d3b9167175a6491ab181f257941ee4be",
+      "stem": "45f61cfd4f_super_editor__sd_1495_auto_page_break_2_f0f3bf0e__vs__9c1fb4747e_super_editor__sd_1495_auto_page_break_854a2dd9_redline_a185cbd134",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/45f61cfd4f_super_editor__sd_1495_auto_page_break_2_f0f3bf0e__vs__9c1fb4747e_super_editor__sd_1495_auto_page_break_854a2dd9_redline_a185cbd134_jubarte_redline.pdf": {
+      "seconds": 0.025543499970808625,
+      "sha256": "6d8cbbe17206563957fe2507dc2da063c8084e6ffb9db26486fa7b6ea2210471",
+      "stem": "45f61cfd4f_super_editor__sd_1495_auto_page_break_2_f0f3bf0e__vs__9c1fb4747e_super_editor__sd_1495_auto_page_break_854a2dd9_redline_a185cbd134",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/47400ffd33_file_127__vs__d62736ce40_file_128_redline_dd25a44caf_jubarte_redline.docx": {
+      "seconds": 0.034296375000849366,
+      "sha256": "397e6709d24ecc5e570cd15358dd2b65c71a8a63b2a7a3a5917f8e3b18efa43a",
+      "stem": "47400ffd33_file_127__vs__d62736ce40_file_128_redline_dd25a44caf",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/47400ffd33_file_127__vs__d62736ce40_file_128_redline_dd25a44caf_jubarte_redline.pdf": {
+      "seconds": 0.02303616696735844,
+      "sha256": "a07475e1e66b608e44b63b692bd4dc7cd13516c85cc0238ee70c19654545e324",
+      "stem": "47400ffd33_file_127__vs__d62736ce40_file_128_redline_dd25a44caf",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/4ba01802a7_super_editor__diff_after_10f1912e__vs__98bc895b4b_super_editor__listwithspacernodes_cf53e890_redline_0ace7bbff2_jubarte_redline.docx": {
+      "seconds": 0.04681975004496053,
+      "sha256": "5ee5c3ccca18be2841c61dde1a105e4bc6c3ee0a24784e00cbc4b8d3277efedc",
+      "stem": "4ba01802a7_super_editor__diff_after_10f1912e__vs__98bc895b4b_super_editor__listwithspacernodes_cf53e890_redline_0ace7bbff2",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/4ba01802a7_super_editor__diff_after_10f1912e__vs__98bc895b4b_super_editor__listwithspacernodes_cf53e890_redline_0ace7bbff2_jubarte_redline.pdf": {
+      "seconds": 0.026196249993517995,
+      "sha256": "ddf858c176a30ab6db740cc1cf9ec886621457d9a2b0c2f344178a5727ffce1d",
+      "stem": "4ba01802a7_super_editor__diff_after_10f1912e__vs__98bc895b4b_super_editor__listwithspacernodes_cf53e890_redline_0ace7bbff2",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/4c4f8515c5_title_style_centered_demo_id_paraid_overflow__vs__f8f9857e80_title_style_demo_id_paraid_overflow_redline_9544277d9a_jubarte_redline.docx": {
+      "seconds": 0.020675042003858835,
+      "sha256": "9850bf9bec1e92b132f5b4612ae443ba28232e6f594f2e1d80649519de8de0c2",
+      "stem": "4c4f8515c5_title_style_centered_demo_id_paraid_overflow__vs__f8f9857e80_title_style_demo_id_paraid_overflow_redline_9544277d9a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/4c4f8515c5_title_style_centered_demo_id_paraid_overflow__vs__f8f9857e80_title_style_demo_id_paraid_overflow_redline_9544277d9a_jubarte_redline.pdf": {
+      "seconds": 0.01972899999236688,
+      "sha256": "f2fef4e925737b4a130309108c0e86a1d88d3ca8292373ed45805405725e8e44",
+      "stem": "4c4f8515c5_title_style_centered_demo_id_paraid_overflow__vs__f8f9857e80_title_style_demo_id_paraid_overflow_redline_9544277d9a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__d6a1c42901_super_editor__diff_before16_f518c031_redline_d22973c8f1_jubarte_redline.docx": {
+      "seconds": 0.034946291998494416,
+      "sha256": "0876a27e49b0298207a19191986aba21b50b00197ffe0c204886cbc0f0441a2b",
+      "stem": "4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__d6a1c42901_super_editor__diff_before16_f518c031_redline_d22973c8f1",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__d6a1c42901_super_editor__diff_before16_f518c031_redline_d22973c8f1_jubarte_redline.pdf": {
+      "seconds": 0.029682082997169346,
+      "sha256": "915fa85b8232e136fbd2d0dfe8201e0b5ef7735bda292b18db389a25558cec71",
+      "stem": "4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__d6a1c42901_super_editor__diff_before16_f518c031_redline_d22973c8f1",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__fe11d14f44_behavior__sd_2447_toc_tab_alignment_8319c14c_redline_0b30494579_jubarte_redline.docx": {
+      "seconds": 0.04404220898868516,
+      "sha256": "1461237984116959f957d5d1d22cea159a06e402fe2a6e9ab939bfdde193fa9b",
+      "stem": "4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__fe11d14f44_behavior__sd_2447_toc_tab_alignment_8319c14c_redline_0b30494579",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__fe11d14f44_behavior__sd_2447_toc_tab_alignment_8319c14c_redline_0b30494579_jubarte_redline.pdf": {
+      "seconds": 0.029763917031232268,
+      "sha256": "1b61fad71205483be22c22d611307b0100d201cbfb6e27c4bdae60f9ba91a042",
+      "stem": "4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__fe11d14f44_behavior__sd_2447_toc_tab_alignment_8319c14c_redline_0b30494579",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/563331c6f3_super_editor__broken_complex_list_293fda86__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_de5c26892b_jubarte_redline.docx": {
+      "seconds": 0.09660233301110566,
+      "sha256": "14057206579a3c925d0d3b45f4f94f3519c32dc2ed7a8e73da70d66a7fb85922",
+      "stem": "563331c6f3_super_editor__broken_complex_list_293fda86__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_de5c26892b",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/563331c6f3_super_editor__broken_complex_list_293fda86__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_de5c26892b_jubarte_redline.pdf": {
+      "seconds": 0.14233150001382455,
+      "sha256": "02aea96dfb0452815348e104ab1faa034909854dfea5fcc7debe9f9fa7164c91",
+      "stem": "563331c6f3_super_editor__broken_complex_list_293fda86__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_de5c26892b",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/5adc853144_insert_link_demo_id_paraid_overflow__vs__e615c89269_inventory_list_suggesting_deletions_redline_0907085a84_jubarte_redline.docx": {
+      "seconds": 0.024696958949789405,
+      "sha256": "44dfe8a2f04a83656b5dfaa7d10964693aa4ccc3835ed05ef04ad0b1279e5fc6",
+      "stem": "5adc853144_insert_link_demo_id_paraid_overflow__vs__e615c89269_inventory_list_suggesting_deletions_redline_0907085a84",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/5adc853144_insert_link_demo_id_paraid_overflow__vs__e615c89269_inventory_list_suggesting_deletions_redline_0907085a84_jubarte_redline.pdf": {
+      "seconds": 0.02265279198763892,
+      "sha256": "fa2e449c4c2c56a87aefb10d009ecba2c29a952f6c99ed6ed6069b72ef3bb8a7",
+      "stem": "5adc853144_insert_link_demo_id_paraid_overflow__vs__e615c89269_inventory_list_suggesting_deletions_redline_0907085a84",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/5b421850d5_super_editor__ooxml_strike_rstyle_linked_combos__vs__1e1f1ad583_super_editor__diff_before2_ca0c6859_redline_9d94d27d7a_jubarte_redline.docx": {
+      "seconds": 0.12096637499053031,
+      "sha256": "21d35ba2820d5716b5a3656cd8c2b9083d982f7e4709390e27c7fb26115c611d",
+      "stem": "5b421850d5_super_editor__ooxml_strike_rstyle_linked_combos__vs__1e1f1ad583_super_editor__diff_before2_ca0c6859_redline_9d94d27d7a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/5b421850d5_super_editor__ooxml_strike_rstyle_linked_combos__vs__1e1f1ad583_super_editor__diff_before2_ca0c6859_redline_9d94d27d7a_jubarte_redline.pdf": {
+      "seconds": 0.045270665956195444,
+      "sha256": "8a91d7640363339133965b4b68b5d6a2bdf3bf9138fcac3009b19c5fd117ab8d",
+      "stem": "5b421850d5_super_editor__ooxml_strike_rstyle_linked_combos__vs__1e1f1ad583_super_editor__diff_before2_ca0c6859_redline_9d94d27d7a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/60697d46b7_strict01__vs__60697d46b7_strict01_redline_4720423c07_jubarte_redline.docx": {
+      "seconds": 0.09816245798720047,
+      "sha256": "1b102779604061acc595114041b8e17dfcaf86e692046835d5ea879087289059",
+      "stem": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_4720423c07",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/60697d46b7_strict01__vs__60697d46b7_strict01_redline_4720423c07_jubarte_redline.pdf": {
+      "seconds": 0.09301029203925282,
+      "sha256": "a7334f14c27fb22612b5a408fc7233e500c534c54a1f74ed311ede81d89edf09",
+      "stem": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_4720423c07",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/62d3dce03b_file_110__vs__d426359dd9_file_111_redline_9c7d0d77b2_jubarte_redline.docx": {
+      "seconds": 0.031928082986269146,
+      "sha256": "173213503841270a82a410e52cf895ab1eca94068e9af367493cb7a27167bade",
+      "stem": "62d3dce03b_file_110__vs__d426359dd9_file_111_redline_9c7d0d77b2",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/62d3dce03b_file_110__vs__d426359dd9_file_111_redline_9c7d0d77b2_jubarte_redline.pdf": {
+      "seconds": 0.023636832949705422,
+      "sha256": "7d36eb1925f037fd0542a55c29e440e8e08264c67d6c4efd876ec00e6c614395",
+      "stem": "62d3dce03b_file_110__vs__d426359dd9_file_111_redline_9c7d0d77b2",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/68526de79b_file_77__vs__7476f5fbb1_file_78_redline_822ad81a4c_jubarte_redline.docx": {
+      "seconds": 0.08856508298777044,
+      "sha256": "1e29af93d666a838ad08a9a05fca4f94f7a66caab1b920fdd03508a013674520",
+      "stem": "68526de79b_file_77__vs__7476f5fbb1_file_78_redline_822ad81a4c",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/68526de79b_file_77__vs__7476f5fbb1_file_78_redline_822ad81a4c_jubarte_redline.pdf": {
+      "seconds": 0.06987520901020616,
+      "sha256": "9c7972768ac9156a9d0bd6e7f1e0848550d180b44c954c1db3e4a53a3c8dbc94",
+      "stem": "68526de79b_file_77__vs__7476f5fbb1_file_78_redline_822ad81a4c",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/6a65e5219d_24_id_paraid_overflow__vs__8df6dfa8d7_alternate_content_redline_52a957c23d_jubarte_redline.docx": {
+      "seconds": 0.09635787503793836,
+      "sha256": "b3add1ec08c3168eccc58abd3cca98789af044f2579ef77ed5ec715e31cf6014",
+      "stem": "6a65e5219d_24_id_paraid_overflow__vs__8df6dfa8d7_alternate_content_redline_52a957c23d",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/6a65e5219d_24_id_paraid_overflow__vs__8df6dfa8d7_alternate_content_redline_52a957c23d_jubarte_redline.pdf": {
+      "seconds": 0.04281408298993483,
+      "sha256": "da576e926ae62fd9784d889bff4675f18eb65ee3217e4e025381f8fd52eb714f",
+      "stem": "6a65e5219d_24_id_paraid_overflow__vs__8df6dfa8d7_alternate_content_redline_52a957c23d",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/6f510caeea_file_157__vs__8ef32902e8_file_158_redline_9d26556a7f_jubarte_redline.docx": {
+      "seconds": 0.03107166604604572,
+      "sha256": "229db66b8f9f63fd479757dbda8d094ee56faa316641b630d6b535a7a7898d50",
+      "stem": "6f510caeea_file_157__vs__8ef32902e8_file_158_redline_9d26556a7f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/6f510caeea_file_157__vs__8ef32902e8_file_158_redline_9d26556a7f_jubarte_redline.pdf": {
+      "seconds": 0.023147416999563575,
+      "sha256": "7223bb3eef4c3c298716831a5f14f80c63da3da709a49fb45e8c4cbd6e8cea23",
+      "stem": "6f510caeea_file_157__vs__8ef32902e8_file_158_redline_9d26556a7f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7692b33045_super_editor__list_with_break_exported_broken_45__vs__ddfa313a5f_super_editor__list_with_break_from_word_5cc0d638_redline_bfd4f46b68_jubarte_redline.docx": {
+      "seconds": 0.03612512501422316,
+      "sha256": "ba3ec5aad1b06623b70b5690ba79e0a4b68946e6e7ecab2bfebb4e0979a63d22",
+      "stem": "7692b33045_super_editor__list_with_break_exported_broken_45__vs__ddfa313a5f_super_editor__list_with_break_from_word_5cc0d638_redline_bfd4f46b68",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7692b33045_super_editor__list_with_break_exported_broken_45__vs__ddfa313a5f_super_editor__list_with_break_from_word_5cc0d638_redline_bfd4f46b68_jubarte_redline.pdf": {
+      "seconds": 0.02694974996848032,
+      "sha256": "1c9a328afe67206916ce7c8585ea4116b6978dc8c359e92252c102aa2c449031",
+      "stem": "7692b33045_super_editor__list_with_break_exported_broken_45__vs__ddfa313a5f_super_editor__list_with_break_from_word_5cc0d638_redline_bfd4f46b68",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7888085856_employee_directory_table__vs__963d40d5f8_employee_review_john_smith_suggesting_insertions_redline_a2e5c4c4ef_jubarte_redline.docx": {
+      "seconds": 0.02371674997266382,
+      "sha256": "0fc35448107aef2b175530a6537ed7886198f0cfefa818baf1bb0e670cec26a0",
+      "stem": "7888085856_employee_directory_table__vs__963d40d5f8_employee_review_john_smith_suggesting_insertions_redline_a2e5c4c4ef",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7888085856_employee_directory_table__vs__963d40d5f8_employee_review_john_smith_suggesting_insertions_redline_a2e5c4c4ef_jubarte_redline.pdf": {
+      "seconds": 0.023108749999664724,
+      "sha256": "fa60d66ba79ae2f5155e272b90efa99fea5e52706f062c4909a2d02b2fcbbc06",
+      "stem": "7888085856_employee_directory_table__vs__963d40d5f8_employee_review_john_smith_suggesting_insertions_redline_a2e5c4c4ef",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7962b06671_super_editor__bookmark_use_cases_d20f31f6__vs__7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3_redline_f47143b5cb_jubarte_redline.docx": {
+      "seconds": 0.10654837498441339,
+      "sha256": "dad5f3413cb6d1082b2518e98e77474aad4556dd90964c476b3345cb8713f010",
+      "stem": "7962b06671_super_editor__bookmark_use_cases_d20f31f6__vs__7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3_redline_f47143b5cb",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7962b06671_super_editor__bookmark_use_cases_d20f31f6__vs__7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3_redline_f47143b5cb_jubarte_redline.pdf": {
+      "seconds": 0.052664624992758036,
+      "sha256": "ba11bc5e0a58257462275cd02bb672cd459a2961ed96ee7c91703cb840e0c4ba",
+      "stem": "7962b06671_super_editor__bookmark_use_cases_d20f31f6__vs__7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3_redline_f47143b5cb",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3__vs__7098537b0d_super_editor__base_custom_544164f9_redline_686a6405b2_jubarte_redline.docx": {
+      "seconds": 0.03287591697880998,
+      "sha256": "634534d673789f3b307f0575ca7b5a78be1405ce14638b5358855b959c179a43",
+      "stem": "7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3__vs__7098537b0d_super_editor__base_custom_544164f9_redline_686a6405b2",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3__vs__7098537b0d_super_editor__base_custom_544164f9_redline_686a6405b2_jubarte_redline.pdf": {
+      "seconds": 0.02794295799685642,
+      "sha256": "f6c005a2fdba502098a853f8c515e7783b90f50a46cbb40f7fd980f628d931b8",
+      "stem": "7a48682ea5_super_editor__superdoc_hyperlink_cases_1dde9cd3__vs__7098537b0d_super_editor__base_custom_544164f9_redline_686a6405b2",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7b076416b0_sectpr_headerref__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_3a7c6c04a0_jubarte_redline.docx": {
+      "seconds": 0.05113429098855704,
+      "sha256": "fbc8676d42448078f5fcc6087531814f414a6f9fea12a6d1235567c0a0317169",
+      "stem": "7b076416b0_sectpr_headerref__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_3a7c6c04a0",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7b076416b0_sectpr_headerref__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_3a7c6c04a0_jubarte_redline.pdf": {
+      "seconds": 0.03129074996104464,
+      "sha256": "b4874ba695b0b72065e1b92ce7842a6bb2d441a0068ff13bd1323fb663a7e4d8",
+      "stem": "7b076416b0_sectpr_headerref__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_3a7c6c04a0",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/7e77c2f888_file_120__vs__525c779243_file_121_redline_0e99767f9f_jubarte_redline.docx": {
+      "seconds": 0.034148333012126386,
+      "sha256": "4c7af323ead80fdc03c9635fb9e8e5a4109fa9db016b698d26b27b8311f0ca74",
+      "stem": "7e77c2f888_file_120__vs__525c779243_file_121_redline_0e99767f9f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/7e77c2f888_file_120__vs__525c779243_file_121_redline_0e99767f9f_jubarte_redline.pdf": {
+      "seconds": 0.03178074996685609,
+      "sha256": "64fde0da1ddfa0a9ebbb45525022b43e59d24d383f21a78844c7207d83f9a358",
+      "stem": "7e77c2f888_file_120__vs__525c779243_file_121_redline_0e99767f9f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8_jubarte_redline.docx": {
+      "seconds": 0.9807503750198521,
+      "sha256": "2aa42a1432fc914814e0528905bb5af80276370d3c23995afd4e2208e872f710",
+      "stem": "8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8_jubarte_redline.pdf": {
+      "seconds": 0.44238550000591204,
+      "sha256": "bfc60b66156068c0f4ca855006733c4e5b98ab42d950d54a3155e5075a644a4c",
+      "stem": "8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_f6082a8100_jubarte_redline.docx": {
+      "seconds": 0.032746875018347055,
+      "sha256": "33759cd4d3ce4e429732582129f4a6dc7dfec27cafa4578b2eb86f59689285f0",
+      "stem": "8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_f6082a8100",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_f6082a8100_jubarte_redline.pdf": {
+      "seconds": 0.02543354098452255,
+      "sha256": "8ec65775c9653c261bc82c892e8224ba7c43ff1e290cc8955a459e0e3ca2eccf",
+      "stem": "8a553b35e4_super_editor__doc_with_spaces_from_styles_734ca2__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_f6082a8100",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/9082a99ee8_file_164__vs__66b0a9112c_file_165_redline_5ffff64469_jubarte_redline.docx": {
+      "seconds": 0.03202225000131875,
+      "sha256": "ce36ce4e03217e5d1204ff8d22203a9f0329f10ea6e0d828872e253c935b2f91",
+      "stem": "9082a99ee8_file_164__vs__66b0a9112c_file_165_redline_5ffff64469",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/9082a99ee8_file_164__vs__66b0a9112c_file_165_redline_5ffff64469_jubarte_redline.pdf": {
+      "seconds": 0.02596845803782344,
+      "sha256": "29aa16053edf7e54222c24aa9c428dafbf01c864ce827e918b66e3c9652b350e",
+      "stem": "9082a99ee8_file_164__vs__66b0a9112c_file_165_redline_5ffff64469",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/93477c6068_contract_review_suggesting_mixed_edits__vs__9333b7ab9b_customer_satisfaction_survey_q4_suggesting_inser_redline_8b97fbb240_jubarte_redline.docx": {
+      "seconds": 0.024548124987632036,
+      "sha256": "2cc0b52c56e7023dc5c2d9c7c59a2e08a911800746acf6d8f8bc3506fd5fbe6f",
+      "stem": "93477c6068_contract_review_suggesting_mixed_edits__vs__9333b7ab9b_customer_satisfaction_survey_q4_suggesting_inser_redline_8b97fbb240",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/93477c6068_contract_review_suggesting_mixed_edits__vs__9333b7ab9b_customer_satisfaction_survey_q4_suggesting_inser_redline_8b97fbb240_jubarte_redline.pdf": {
+      "seconds": 0.023562499962281436,
+      "sha256": "6d4c06d07cbf99bb97839f00cffe0553a862be187780da26ee8f66f8e7a20428",
+      "stem": "93477c6068_contract_review_suggesting_mixed_edits__vs__9333b7ab9b_customer_satisfaction_survey_q4_suggesting_inser_redline_8b97fbb240",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/972dc076c1_super_editor__longer_header_sign_area_7c80b525__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_aeebe78a1f_jubarte_redline.docx": {
+      "seconds": 0.028711792023386806,
+      "sha256": "e0d06642b61d2ff86cb11f4a6bf19f70da621a9f821d515650079c1c010ff700",
+      "stem": "972dc076c1_super_editor__longer_header_sign_area_7c80b525__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_aeebe78a1f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/972dc076c1_super_editor__longer_header_sign_area_7c80b525__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_aeebe78a1f_jubarte_redline.pdf": {
+      "seconds": 0.027270917023997754,
+      "sha256": "c0d7925eab06758ae9fdc40d8b155e57cb42018479625c5af78ff4d6abdaad80",
+      "stem": "972dc076c1_super_editor__longer_header_sign_area_7c80b525__vs__0a1badc333_super_editor__missing_sectpr_967a402d_redline_aeebe78a1f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/97b2e714de_super_editor__broken_list_7e9b9bf7__vs__b389f55091_super_editor__comment_23ee5ec1_redline_4a9a8d0b4a_jubarte_redline.docx": {
+      "seconds": 0.04505249997600913,
+      "sha256": "484f250c9d6bfafec0998877c4ba9497f68c7b6d7add64c1bcaad407d36ca6f9",
+      "stem": "97b2e714de_super_editor__broken_list_7e9b9bf7__vs__b389f55091_super_editor__comment_23ee5ec1_redline_4a9a8d0b4a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/97b2e714de_super_editor__broken_list_7e9b9bf7__vs__b389f55091_super_editor__comment_23ee5ec1_redline_4a9a8d0b4a_jubarte_redline.pdf": {
+      "seconds": 0.21730166603811085,
+      "sha256": "e86d58ec52d26518a704e074d891c6e57bbad8140cff56afcdb5ee7bba59836e",
+      "stem": "97b2e714de_super_editor__broken_list_7e9b9bf7__vs__b389f55091_super_editor__comment_23ee5ec1_redline_4a9a8d0b4a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/98bc895b4b_super_editor__listwithspacernodes_cf53e890__vs__36c5050fba_super_editor__list_with_indents_efc7d4f5_redline_f132d0152a_jubarte_redline.docx": {
+      "seconds": 0.045154166989959776,
+      "sha256": "3492dee0653d045d96b208d585cd1547ac582c8f4a89bebba6c97fa2248d31bf",
+      "stem": "98bc895b4b_super_editor__listwithspacernodes_cf53e890__vs__36c5050fba_super_editor__list_with_indents_efc7d4f5_redline_f132d0152a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/98bc895b4b_super_editor__listwithspacernodes_cf53e890__vs__36c5050fba_super_editor__list_with_indents_efc7d4f5_redline_f132d0152a_jubarte_redline.pdf": {
+      "seconds": 0.028370624990202487,
+      "sha256": "1b2fac4f3818fbadf6d99218166b076efb5a887b37d2935083ff1cb74a67e519",
+      "stem": "98bc895b4b_super_editor__listwithspacernodes_cf53e890__vs__36c5050fba_super_editor__list_with_indents_efc7d4f5_redline_f132d0152a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/9f56ca58a1_track_changes_suggesting_title_id_paraid_overflo__vs__5e8b43bd70_training_materials_onboarding_program_suggesting_redline_debe68f786_jubarte_redline.docx": {
+      "seconds": 0.024008915992453694,
+      "sha256": "908bcd27067b8a906cb3c3ad60ac0fbfe476a8ddec7a73c30a0afcce1b29640f",
+      "stem": "9f56ca58a1_track_changes_suggesting_title_id_paraid_overflo__vs__5e8b43bd70_training_materials_onboarding_program_suggesting_redline_debe68f786",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/9f56ca58a1_track_changes_suggesting_title_id_paraid_overflo__vs__5e8b43bd70_training_materials_onboarding_program_suggesting_redline_debe68f786_jubarte_redline.pdf": {
+      "seconds": 0.023914624995086342,
+      "sha256": "c934f3a88d5a686b3ca7b42f37f0ec4798de000a307fdaaa50c08a77071824e5",
+      "stem": "9f56ca58a1_track_changes_suggesting_title_id_paraid_overflo__vs__5e8b43bd70_training_materials_onboarding_program_suggesting_redline_debe68f786",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/9f96e7f4f8_it_security_policy_v2_suggesting_insertions__vs__277b6145d6_italic_and_underline_combo_style_default_missing_redline_cfdf26962f_jubarte_redline.docx": {
+      "seconds": 0.025851875019725412,
+      "sha256": "f15dfec4e909bcb5c7f59d4ef826aabb5714a072c8f6bdfc0d4a91119a4504cc",
+      "stem": "9f96e7f4f8_it_security_policy_v2_suggesting_insertions__vs__277b6145d6_italic_and_underline_combo_style_default_missing_redline_cfdf26962f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/9f96e7f4f8_it_security_policy_v2_suggesting_insertions__vs__277b6145d6_italic_and_underline_combo_style_default_missing_redline_cfdf26962f_jubarte_redline.pdf": {
+      "seconds": 0.023058250022586435,
+      "sha256": "febc1e02310fb07e5c5903140d4042c0d29232dafc9a9a5dbb8c86c6888e0445",
+      "stem": "9f96e7f4f8_it_security_policy_v2_suggesting_insertions__vs__277b6145d6_italic_and_underline_combo_style_default_missing_redline_cfdf26962f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/a04e2d2749_ooxml_style_link__vs__20d2e7d58b_word_tolerated_misplaced_pgsz_redline_bb42b4d0bc_jubarte_redline.docx": {
+      "seconds": 0.11430999997537583,
+      "sha256": "ca8c1d9b68846d0328a537f48d0ee4925e67f3f96586508471afc4936ba49884",
+      "stem": "a04e2d2749_ooxml_style_link__vs__20d2e7d58b_word_tolerated_misplaced_pgsz_redline_bb42b4d0bc",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/a04e2d2749_ooxml_style_link__vs__20d2e7d58b_word_tolerated_misplaced_pgsz_redline_bb42b4d0bc_jubarte_redline.pdf": {
+      "seconds": 0.09147112496430054,
+      "sha256": "3aa54d499acef1015f6c866f5364daf3b3d87956bcafee9768692662ec47f74b",
+      "stem": "a04e2d2749_ooxml_style_link__vs__20d2e7d58b_word_tolerated_misplaced_pgsz_redline_bb42b4d0bc",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/a04e2d2749_ooxml_style_link__vs__668fe0a735_super_editor__ooxml_bold_vals_demo_9e688d8f_redline_f51bf4d7a2_jubarte_redline.docx": {
+      "seconds": 0.12492291594389826,
+      "sha256": "87d7a9bea16ed4ef70008eb71fd27dd83bb11194de82404abc79a4a95c881e34",
+      "stem": "a04e2d2749_ooxml_style_link__vs__668fe0a735_super_editor__ooxml_bold_vals_demo_9e688d8f_redline_f51bf4d7a2",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/a04e2d2749_ooxml_style_link__vs__668fe0a735_super_editor__ooxml_bold_vals_demo_9e688d8f_redline_f51bf4d7a2_jubarte_redline.pdf": {
+      "seconds": 0.07768283400218934,
+      "sha256": "bec7d5e59b2921699219a3b88d4675b65d24f081a0c994936055a65acfbdba18",
+      "stem": "a04e2d2749_ooxml_style_link__vs__668fe0a735_super_editor__ooxml_bold_vals_demo_9e688d8f_redline_f51bf4d7a2",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/a21c45464c_super_editor__shape_group_ce60e1e6__vs__14211b982b_super_editor__simple_ordered_list_8288421a_redline_764c23f57d_jubarte_redline.docx": {
+      "seconds": 0.04439862503204495,
+      "sha256": "d8ad5c5055f894cf612b046435535342af4bb6fb7fa92b37d6cca94798163734",
+      "stem": "a21c45464c_super_editor__shape_group_ce60e1e6__vs__14211b982b_super_editor__simple_ordered_list_8288421a_redline_764c23f57d",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/a21c45464c_super_editor__shape_group_ce60e1e6__vs__14211b982b_super_editor__simple_ordered_list_8288421a_redline_764c23f57d_jubarte_redline.pdf": {
+      "seconds": 0.03265370801091194,
+      "sha256": "0ed20a3c02372b4514836322b759426bd94133adb8744180922ec9d8c67d5cc4",
+      "stem": "a21c45464c_super_editor__shape_group_ce60e1e6__vs__14211b982b_super_editor__simple_ordered_list_8288421a_redline_764c23f57d",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/a291bf4a73_behavior__rtl_header_footer_e1ac81f6__vs__10415d5332_behavior__rtl_mixed_bidi_e955f185_redline_13d572a45f_jubarte_redline.docx": {
+      "seconds": 0.03994258301099762,
+      "sha256": "253de824d3b27b92dea0876d537606f591af008fe126f3b8e71076def417e2d7",
+      "stem": "a291bf4a73_behavior__rtl_header_footer_e1ac81f6__vs__10415d5332_behavior__rtl_mixed_bidi_e955f185_redline_13d572a45f",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/a291bf4a73_behavior__rtl_header_footer_e1ac81f6__vs__10415d5332_behavior__rtl_mixed_bidi_e955f185_redline_13d572a45f_jubarte_redline.pdf": {
+      "seconds": 0.031371125020086765,
+      "sha256": "94c84c2eb62efcfb7f63ed096dc9b6290b2d5ef8033e2fd69b7ea1fa5b8637a4",
+      "stem": "a291bf4a73_behavior__rtl_header_footer_e1ac81f6__vs__10415d5332_behavior__rtl_mixed_bidi_e955f185_redline_13d572a45f",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/accec0538a_anchor_images__vs__6d773ca294_super_editor__annot2_03ae6b74_redline_250b44c074_jubarte_redline.docx": {
+      "seconds": 0.043911834014579654,
+      "sha256": "cfe99b2073896e86e0d7999a11e1dd3465a94cdea179315b8ec2ab17ba8ea73d",
+      "stem": "accec0538a_anchor_images__vs__6d773ca294_super_editor__annot2_03ae6b74_redline_250b44c074",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/accec0538a_anchor_images__vs__6d773ca294_super_editor__annot2_03ae6b74_redline_250b44c074_jubarte_redline.pdf": {
+      "seconds": 0.030966499994974583,
+      "sha256": "ebdd4c622573e6bf216d2ac867c2d7cbfd3657167d9ed51db279743a0f1148b1",
+      "stem": "accec0538a_anchor_images__vs__6d773ca294_super_editor__annot2_03ae6b74_redline_250b44c074",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/accec0538a_anchor_images__vs__d72fd74138_super_editor__ooxml_color_rstyle_linked_combos_d_redline_66a6739bf5_jubarte_redline.docx": {
+      "seconds": 0.14185499999439344,
+      "sha256": "7075b1241103f2fceeacdbe745adf77ab681b3dea4b276e1762f969b1ba91f90",
+      "stem": "accec0538a_anchor_images__vs__d72fd74138_super_editor__ooxml_color_rstyle_linked_combos_d_redline_66a6739bf5",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/accec0538a_anchor_images__vs__d72fd74138_super_editor__ooxml_color_rstyle_linked_combos_d_redline_66a6739bf5_jubarte_redline.pdf": {
+      "seconds": 0.05523958301637322,
+      "sha256": "9ef74c8340fd3978a47e53b41394ca0b534f2e17662e47ebd5a50f01007d77ce",
+      "stem": "accec0538a_anchor_images__vs__d72fd74138_super_editor__ooxml_color_rstyle_linked_combos_d_redline_66a6739bf5",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/adc9f524d1_comments__vs__5d17fd43a9_complex_style_attr_redline_ffed78e6e8_jubarte_redline.docx": {
+      "seconds": 0.043868625012692064,
+      "sha256": "113e31d4a45e17eccaea1fc121d36c09eda243cd4802013183d504b347e8cc0b",
+      "stem": "adc9f524d1_comments__vs__5d17fd43a9_complex_style_attr_redline_ffed78e6e8",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/adc9f524d1_comments__vs__5d17fd43a9_complex_style_attr_redline_ffed78e6e8_jubarte_redline.pdf": {
+      "seconds": 0.1576899160281755,
+      "sha256": "043b550b054d7fdd12bcaf912720f7e758446b9316a0cb11bce6355fdaceb39c",
+      "stem": "adc9f524d1_comments__vs__5d17fd43a9_complex_style_attr_redline_ffed78e6e8",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/af458715aa_superscript_demo_style_default_missing__vs__95bdaad1fe_support_tickets_table_redline_c2a8bc8570_jubarte_redline.docx": {
+      "seconds": 0.02699870802462101,
+      "sha256": "f5a0bd1579f0ab921f22f5b1ae9fed46211fb1650ade64b22af312525f7d16d8",
+      "stem": "af458715aa_superscript_demo_style_default_missing__vs__95bdaad1fe_support_tickets_table_redline_c2a8bc8570",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/af458715aa_superscript_demo_style_default_missing__vs__95bdaad1fe_support_tickets_table_redline_c2a8bc8570_jubarte_redline.pdf": {
+      "seconds": 0.02457533299457282,
+      "sha256": "f8571468ed91b9b9e7ae020aade5b2260e1a8456feac7105fa56b607bd85a740",
+      "stem": "af458715aa_superscript_demo_style_default_missing__vs__95bdaad1fe_support_tickets_table_redline_c2a8bc8570",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982_jubarte_redline.docx": {
+      "seconds": 0.1903579590143636,
+      "sha256": "2ebadc0d6903445976dcf83403c159c8359018c8403f073569259fd1367b789d",
+      "stem": "af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982_jubarte_redline.pdf": {
+      "seconds": 0.10661700001219288,
+      "sha256": "740e59a79b0316ddddab59d1b6c7e8aef004024a5a610b9025827a123e0bdb0c",
+      "stem": "af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/b126641535_file_46__vs__3b5c01bae4_file_47_redline_0244dddfe6_jubarte_redline.docx": {
+      "seconds": 0.03686912503326312,
+      "sha256": "b5f6a62164abb0553781178e5c5326a59cb38adfd0c1232227a26e9d544de6d0",
+      "stem": "b126641535_file_46__vs__3b5c01bae4_file_47_redline_0244dddfe6",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/b126641535_file_46__vs__3b5c01bae4_file_47_redline_0244dddfe6_jubarte_redline.pdf": {
+      "seconds": 0.06296929204836488,
+      "sha256": "87e45d0ee112d059b2bed9dffcfd2239c0e12b01dc9d1973525e65daa995c77c",
+      "stem": "b126641535_file_46__vs__3b5c01bae4_file_47_redline_0244dddfe6",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/b2b3095b48_file_52__vs__ec3dd0df69_file_53_redline_e14d8c4c7d_jubarte_redline.docx": {
+      "seconds": 0.24274675000924617,
+      "sha256": "88c757441bf2ecade7f29d4c6110a9d3e5c7f43af3b788a02dc4251b60da227f",
+      "stem": "b2b3095b48_file_52__vs__ec3dd0df69_file_53_redline_e14d8c4c7d",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/b2b3095b48_file_52__vs__ec3dd0df69_file_53_redline_e14d8c4c7d_jubarte_redline.pdf": {
+      "seconds": 0.09849745803512633,
+      "sha256": "dee44d707cfa3f7e078fc3a9d7a289181404ee409b448a67f1d321e87f1bb90d",
+      "stem": "b2b3095b48_file_52__vs__ec3dd0df69_file_53_redline_e14d8c4c7d",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/ba3f04f252_sample_document_really_repaired_word_repaired__vs__d93f1dafca_sample_document_word_repair_of_our_output_iter2_redline_713774d8e1_jubarte_redline.docx": {
+      "seconds": 0.1118105830391869,
+      "sha256": "8d8397a4f8fc3a9f802826af9c550a258318fdf4383bac251f25f677156941f8",
+      "stem": "ba3f04f252_sample_document_really_repaired_word_repaired__vs__d93f1dafca_sample_document_word_repair_of_our_output_iter2_redline_713774d8e1",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/ba3f04f252_sample_document_really_repaired_word_repaired__vs__d93f1dafca_sample_document_word_repair_of_our_output_iter2_redline_713774d8e1_jubarte_redline.pdf": {
+      "seconds": 0.03866333304904401,
+      "sha256": "e88630321ed3faf7b24d13b2d052d69d07f1cc838c94722afb26645a8bbd99de",
+      "stem": "ba3f04f252_sample_document_really_repaired_word_repaired__vs__d93f1dafca_sample_document_word_repair_of_our_output_iter2_redline_713774d8e1",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/ba54c6632c_super_editor__ooxml_rfonts_rstyle_linked_combos__vs__ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35_redline_12628c3805_jubarte_redline.docx": {
+      "seconds": 0.1375372500042431,
+      "sha256": "dfa9c2237ed5b98ff9100644f028a040e1d7bae7c523478e5053c4e64993d79c",
+      "stem": "ba54c6632c_super_editor__ooxml_rfonts_rstyle_linked_combos__vs__ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35_redline_12628c3805",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/ba54c6632c_super_editor__ooxml_rfonts_rstyle_linked_combos__vs__ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35_redline_12628c3805_jubarte_redline.pdf": {
+      "seconds": 0.13794033299200237,
+      "sha256": "2a02e08ff1dad4114071abf06d3b4de98c8a78f328517afc8201d0b80003e9f0",
+      "stem": "ba54c6632c_super_editor__ooxml_rfonts_rstyle_linked_combos__vs__ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35_redline_12628c3805",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/bc78614a22_super_editor__gdocs_tracked_changes_3c1de315__vs__279abea8ce_super_editor__h_f_normal_odd_even_firstpg_9b210d_redline_59d7431859_jubarte_redline.docx": {
+      "seconds": 0.13171041698660702,
+      "sha256": "0969b5bbe2dcff16236c876d62c5c4d761aad19cdb93ceb2ff44742607f6f5cd",
+      "stem": "bc78614a22_super_editor__gdocs_tracked_changes_3c1de315__vs__279abea8ce_super_editor__h_f_normal_odd_even_firstpg_9b210d_redline_59d7431859",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/bc78614a22_super_editor__gdocs_tracked_changes_3c1de315__vs__279abea8ce_super_editor__h_f_normal_odd_even_firstpg_9b210d_redline_59d7431859_jubarte_redline.pdf": {
+      "seconds": 0.0867390829953365,
+      "sha256": "004990e0ebecdb09e70d2e06d4578a7a7b10fa6b78b305bbcecfc3bdcfb9d10b",
+      "stem": "bc78614a22_super_editor__gdocs_tracked_changes_3c1de315__vs__279abea8ce_super_editor__h_f_normal_odd_even_firstpg_9b210d_redline_59d7431859",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/bcc7379f64_super_editor__paragraph_spacing_missing_de418c38__vs__dd6dbfb284_super_editor__diff_after2_fc1e0763_redline_66e78aa205_jubarte_redline.docx": {
+      "seconds": 0.03622120799263939,
+      "sha256": "9f87b8057ff8d1d537df1176c675e66a202f56e8379fa951ae52c8488bc3f5fe",
+      "stem": "bcc7379f64_super_editor__paragraph_spacing_missing_de418c38__vs__dd6dbfb284_super_editor__diff_after2_fc1e0763_redline_66e78aa205",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/bcc7379f64_super_editor__paragraph_spacing_missing_de418c38__vs__dd6dbfb284_super_editor__diff_after2_fc1e0763_redline_66e78aa205_jubarte_redline.pdf": {
+      "seconds": 0.023632582975551486,
+      "sha256": "f1e53cdcf96c319dd7ce503968e33f6aa29c11413f2ef66213947af95da76196",
+      "stem": "bcc7379f64_super_editor__paragraph_spacing_missing_de418c38__vs__dd6dbfb284_super_editor__diff_after2_fc1e0763_redline_66e78aa205",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/bf23b1e436_track_changes_suggesting_bold_id_paraid_overflow__vs__966994cba9_track_changes_suggesting_calibri_id_paraid_overf_redline_9260938760_jubarte_redline.docx": {
+      "seconds": 0.022443792026024312,
+      "sha256": "c364dd76d95b4713c01a6bd215b0b48a309e8972a57afa277f11c459eb8a6b82",
+      "stem": "bf23b1e436_track_changes_suggesting_bold_id_paraid_overflow__vs__966994cba9_track_changes_suggesting_calibri_id_paraid_overf_redline_9260938760",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/bf23b1e436_track_changes_suggesting_bold_id_paraid_overflow__vs__966994cba9_track_changes_suggesting_calibri_id_paraid_overf_redline_9260938760_jubarte_redline.pdf": {
+      "seconds": 0.025266374985221773,
+      "sha256": "710f8b705f3cba200972645138b997cc5e87a7cc0b60659da0a429df68705e97",
+      "stem": "bf23b1e436_track_changes_suggesting_bold_id_paraid_overflow__vs__966994cba9_track_changes_suggesting_calibri_id_paraid_overf_redline_9260938760",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35__vs__2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32_redline_75a9d7262b_jubarte_redline.docx": {
+      "seconds": 0.0676861249958165,
+      "sha256": "cb14e09d00e9ebff32f78fb68d3c39d53c3edfd03d80b1c2d040de6e8c01de82",
+      "stem": "ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35__vs__2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32_redline_75a9d7262b",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35__vs__2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32_redline_75a9d7262b_jubarte_redline.pdf": {
+      "seconds": 0.043165416980627924,
+      "sha256": "5662265eca370c9e707a53bead263792e73040cbaef5532555df51d28ef55bf1",
+      "stem": "ced58cbf54_super_editor__sd_1494_table_left_indent_03277d35__vs__2c0c942234_super_editor__sd_2766_pirates_tracked_changes_32_redline_75a9d7262b",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/d60ccf445a_file_167__vs__d4649ec2db_file_168_redline_ba803b83fd_jubarte_redline.docx": {
+      "seconds": 0.030974166991654783,
+      "sha256": "95dedf4358e46d2204c8305027d34570f6d611abbf9d3cee28ca24130d4c8791",
+      "stem": "d60ccf445a_file_167__vs__d4649ec2db_file_168_redline_ba803b83fd",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/d60ccf445a_file_167__vs__d4649ec2db_file_168_redline_ba803b83fd_jubarte_redline.pdf": {
+      "seconds": 0.0248394159716554,
+      "sha256": "ac7eac9b6e00a7553b634104e69aced9f75b83b3c27c85c7d4fa7d524ac7aa73",
+      "stem": "d60ccf445a_file_167__vs__d4649ec2db_file_168_redline_ba803b83fd",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/d8eda36137_file_34__vs__af5e239443_file_35_redline_e73979ff6b_jubarte_redline.docx": {
+      "seconds": 0.052138666971586645,
+      "sha256": "95e0c6bee4f372fddf6e2b16b61bb4092982c909c55a93e7e54d7f950613473b",
+      "stem": "d8eda36137_file_34__vs__af5e239443_file_35_redline_e73979ff6b",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/d8eda36137_file_34__vs__af5e239443_file_35_redline_e73979ff6b_jubarte_redline.pdf": {
+      "seconds": 0.047479917004238814,
+      "sha256": "2395767bf3947394908406e8cbbabe094245b9344ac77b9fbb5b7ce6fa13404e",
+      "stem": "d8eda36137_file_34__vs__af5e239443_file_35_redline_e73979ff6b",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/da68abdf72_blue_centered_title_demo_style_default_missing__vs__6a4d8ea70c_blue_italic_text_demo_id_paraid_overflow_redline_d4abbe07c3_jubarte_redline.docx": {
+      "seconds": 0.0322024580091238,
+      "sha256": "5a3ad82e5258810d923a21ada1cbb39d2554669cda58cb344808e2045b35c61f",
+      "stem": "da68abdf72_blue_centered_title_demo_style_default_missing__vs__6a4d8ea70c_blue_italic_text_demo_id_paraid_overflow_redline_d4abbe07c3",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/da68abdf72_blue_centered_title_demo_style_default_missing__vs__6a4d8ea70c_blue_italic_text_demo_id_paraid_overflow_redline_d4abbe07c3_jubarte_redline.pdf": {
+      "seconds": 0.02304308401653543,
+      "sha256": "09699dcbf55535d77e8ed2a9d3355e671249d33236d49f601a2eec6057b95fdd",
+      "stem": "da68abdf72_blue_centered_title_demo_style_default_missing__vs__6a4d8ea70c_blue_italic_text_demo_id_paraid_overflow_redline_d4abbe07c3",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/dcf7dd476f_super_editor__superdoc_table_tester_3b2de2e1__vs__9ef2a93274_super_editor__tab_alignment_test_184edb5d_redline_be202a3b7a_jubarte_redline.docx": {
+      "seconds": 0.08340062503702939,
+      "sha256": "4f66b6166b86a4cc8a7aff0085a28682602f9a169fe83d59c1d14abd1b7c3e28",
+      "stem": "dcf7dd476f_super_editor__superdoc_table_tester_3b2de2e1__vs__9ef2a93274_super_editor__tab_alignment_test_184edb5d_redline_be202a3b7a",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/dcf7dd476f_super_editor__superdoc_table_tester_3b2de2e1__vs__9ef2a93274_super_editor__tab_alignment_test_184edb5d_redline_be202a3b7a_jubarte_redline.pdf": {
+      "seconds": 0.050416166021022946,
+      "sha256": "1e3336aa39761cb6067979c626e54128faff68113c6d7fcd4acb39f16e664da1",
+      "stem": "dcf7dd476f_super_editor__superdoc_table_tester_3b2de2e1__vs__9ef2a93274_super_editor__tab_alignment_test_184edb5d_redline_be202a3b7a",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/dd6dbfb284_super_editor__diff_after2_fc1e0763__vs__c51843a182_super_editor__diff_after3_3f4fb6e8_redline_b443fb9207_jubarte_redline.docx": {
+      "seconds": 0.03476224996848032,
+      "sha256": "0bee57e6eb83261c5b312e8e71d7de25329a00303f951f52d7bb4fff2990f8f9",
+      "stem": "dd6dbfb284_super_editor__diff_after2_fc1e0763__vs__c51843a182_super_editor__diff_after3_3f4fb6e8_redline_b443fb9207",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/dd6dbfb284_super_editor__diff_after2_fc1e0763__vs__c51843a182_super_editor__diff_after3_3f4fb6e8_redline_b443fb9207_jubarte_redline.pdf": {
+      "seconds": 0.023411499976646155,
+      "sha256": "bc45dfe254e6fbc5279e0d4dbb1a3113f42af292bb72cced03273a581a8fe781",
+      "stem": "dd6dbfb284_super_editor__diff_after2_fc1e0763__vs__c51843a182_super_editor__diff_after3_3f4fb6e8_redline_b443fb9207",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/de2a4c9936_marketing_strategy_2026_suggesting_insertions__vs__90e2c33814_meeting_agenda_table_2_redline_cf4189e197_jubarte_redline.docx": {
+      "seconds": 0.025994000025093555,
+      "sha256": "0d9ae64a49da903e3e1f0ebfd53ea499718ced443b454aed8d3406dfb59c83b4",
+      "stem": "de2a4c9936_marketing_strategy_2026_suggesting_insertions__vs__90e2c33814_meeting_agenda_table_2_redline_cf4189e197",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/de2a4c9936_marketing_strategy_2026_suggesting_insertions__vs__90e2c33814_meeting_agenda_table_2_redline_cf4189e197_jubarte_redline.pdf": {
+      "seconds": 0.04324574995553121,
+      "sha256": "efada11a239a0962172d5073a13da61b381254a2b349c6285cc87dc8c4ecd20d",
+      "stem": "de2a4c9936_marketing_strategy_2026_suggesting_insertions__vs__90e2c33814_meeting_agenda_table_2_redline_cf4189e197",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/e1771b0063_word_tolerated_misplaced_uipriority__vs__cbb3bab843_word_tolerated_orphan_comment_redline_b41b6b3dec_jubarte_redline.docx": {
+      "seconds": 0.04531650000717491,
+      "sha256": "cbdd8d5171ca2541cc373e775f9620e375701c0a20d9798cfe1cd11ca2fc9e68",
+      "stem": "e1771b0063_word_tolerated_misplaced_uipriority__vs__cbb3bab843_word_tolerated_orphan_comment_redline_b41b6b3dec",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/e1771b0063_word_tolerated_misplaced_uipriority__vs__cbb3bab843_word_tolerated_orphan_comment_redline_b41b6b3dec_jubarte_redline.pdf": {
+      "seconds": 0.07147745898691937,
+      "sha256": "373678dbd3dd75908c25f3a1a484eccc8b26271bf01fde5a23dcc8007613b1e4",
+      "stem": "e1771b0063_word_tolerated_misplaced_uipriority__vs__cbb3bab843_word_tolerated_orphan_comment_redline_b41b6b3dec",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/e615c89269_inventory_list_suggesting_deletions__vs__8e5efb0d0b_inventory_list_suggesting_mixed_edits_redline_137d46157c_jubarte_redline.docx": {
+      "seconds": 0.02612704096827656,
+      "sha256": "4b84e1694127d0a0da4f42302dbae7a471e3305da74eb810124bf0ffe3544ed7",
+      "stem": "e615c89269_inventory_list_suggesting_deletions__vs__8e5efb0d0b_inventory_list_suggesting_mixed_edits_redline_137d46157c",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/e615c89269_inventory_list_suggesting_deletions__vs__8e5efb0d0b_inventory_list_suggesting_mixed_edits_redline_137d46157c_jubarte_redline.pdf": {
+      "seconds": 0.022269917011726648,
+      "sha256": "e4bc616a2ddd6324568586156429a450d149a5d9a02d0973ec43e8355180a8bb",
+      "stem": "e615c89269_inventory_list_suggesting_deletions__vs__8e5efb0d0b_inventory_list_suggesting_mixed_edits_redline_137d46157c",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/e663016796_behavior__sd_2672_multipara_cell_4d1f068e__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_ed8a06e4ff_jubarte_redline.docx": {
+      "seconds": 0.04793308401713148,
+      "sha256": "022557b8999e835239b391af8c954db1e32b2ffb99d855d867fd42713bda4937",
+      "stem": "e663016796_behavior__sd_2672_multipara_cell_4d1f068e__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_ed8a06e4ff",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/e663016796_behavior__sd_2672_multipara_cell_4d1f068e__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_ed8a06e4ff_jubarte_redline.pdf": {
+      "seconds": 0.03303483297349885,
+      "sha256": "8726301311f9368da61166d97bea74aa973484f14b20e23e77d6abd879c6f247",
+      "stem": "e663016796_behavior__sd_2672_multipara_cell_4d1f068e__vs__2ba392cdd2_super_editor__broken_list_missing_items_36b4199e_redline_ed8a06e4ff",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/e81d1fa10c_behavior__pageref_standalone_uppercase_h_7701e07__vs__a291bf4a73_behavior__rtl_header_footer_e1ac81f6_redline_780888b561_jubarte_redline.docx": {
+      "seconds": 0.04464383400045335,
+      "sha256": "6ba061b4a9dc5b036b47d84b791132fff3af86ed7725e6de64e817476b5c255c",
+      "stem": "e81d1fa10c_behavior__pageref_standalone_uppercase_h_7701e07__vs__a291bf4a73_behavior__rtl_header_footer_e1ac81f6_redline_780888b561",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/e81d1fa10c_behavior__pageref_standalone_uppercase_h_7701e07__vs__a291bf4a73_behavior__rtl_header_footer_e1ac81f6_redline_780888b561_jubarte_redline.pdf": {
+      "seconds": 0.03187141701346263,
+      "sha256": "953e2eb101064e5baf7be56748a8e555c91ecc71cde4ccbc5045695d147e6734",
+      "stem": "e81d1fa10c_behavior__pageref_standalone_uppercase_h_7701e07__vs__a291bf4a73_behavior__rtl_header_footer_e1ac81f6_redline_780888b561",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/eb714d5f76_evals__blank_bc294b57__vs__bb35ae41ba_evals__comments_doc_79800b37_redline_04082a11bf_jubarte_redline.docx": {
+      "seconds": 0.096778292034287,
+      "sha256": "2558e02317112db56c6e490372d8bb3c81d03c2a2a23cf2d7aa0be2bf100801c",
+      "stem": "eb714d5f76_evals__blank_bc294b57__vs__bb35ae41ba_evals__comments_doc_79800b37_redline_04082a11bf",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/eb714d5f76_evals__blank_bc294b57__vs__bb35ae41ba_evals__comments_doc_79800b37_redline_04082a11bf_jubarte_redline.pdf": {
+      "seconds": 0.044910708034876734,
+      "sha256": "0416ed44a39d3bb520375f19a44c169a509b66fc401c269a456ef0461c91599f",
+      "stem": "eb714d5f76_evals__blank_bc294b57__vs__bb35ae41ba_evals__comments_doc_79800b37_redline_04082a11bf",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4_jubarte_redline.docx": {
+      "seconds": 0.03706370899453759,
+      "sha256": "6624aeb24d50198eaf30a373a52dd8b623b4402a3247b717d59ce2ad25376b04",
+      "stem": "ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4_jubarte_redline.pdf": {
+      "seconds": 0.028553750016726553,
+      "sha256": "7b68d8294a0569730a268d970cfa6f35dd10cf6aee1cbf89f6190deaba84a712",
+      "stem": "ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/edfaa23563_file_181__vs__0728d64a65_file_182_redline_04dbb28f62_jubarte_redline.docx": {
+      "seconds": 0.032683290948625654,
+      "sha256": "b3b8fb054ffb412d82417c06110071884338efc26f5543ff3451e81671e42b22",
+      "stem": "edfaa23563_file_181__vs__0728d64a65_file_182_redline_04dbb28f62",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/edfaa23563_file_181__vs__0728d64a65_file_182_redline_04dbb28f62_jubarte_redline.pdf": {
+      "seconds": 0.02527974999975413,
+      "sha256": "c3fd99ba4d722bb0c998cbb2dd0616ff3d9dfb5c624e6c80ebf46ce9fa213c4f",
+      "stem": "edfaa23563_file_181__vs__0728d64a65_file_182_redline_04dbb28f62",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f1ea4a51fd_hr_onboarding_checklist_table__vs__d0e7f278b8_i_am_sharing_microsoft_word_vs_google_docs_compr_redline_a0d1b167f5_jubarte_redline.docx": {
+      "seconds": 0.17422074999194592,
+      "sha256": "27a8298f83d52dbe39e680fafe0d949fc5db58a06e39fcf47aafdd4069b3ba20",
+      "stem": "f1ea4a51fd_hr_onboarding_checklist_table__vs__d0e7f278b8_i_am_sharing_microsoft_word_vs_google_docs_compr_redline_a0d1b167f5",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f1ea4a51fd_hr_onboarding_checklist_table__vs__d0e7f278b8_i_am_sharing_microsoft_word_vs_google_docs_compr_redline_a0d1b167f5_jubarte_redline.pdf": {
+      "seconds": 0.09532799996668473,
+      "sha256": "d194b273784fab07e8d1c757a0d962d6170cf432658d4c13f2cf06425674bf4c",
+      "stem": "f1ea4a51fd_hr_onboarding_checklist_table__vs__d0e7f278b8_i_am_sharing_microsoft_word_vs_google_docs_compr_redline_a0d1b167f5",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f43929f70c_verdana_bold_large_font_id_paraid_overflow__vs__3413da1703_verdana_font_demo_id_paraid_overflow_2_redline_a0d2331c56_jubarte_redline.docx": {
+      "seconds": 0.029554791981354356,
+      "sha256": "91ea999d594db75d1f7a27ba5fe4dce21047c6131ed00fd3406c063e8399525d",
+      "stem": "f43929f70c_verdana_bold_large_font_id_paraid_overflow__vs__3413da1703_verdana_font_demo_id_paraid_overflow_2_redline_a0d2331c56",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f43929f70c_verdana_bold_large_font_id_paraid_overflow__vs__3413da1703_verdana_font_demo_id_paraid_overflow_2_redline_a0d2331c56_jubarte_redline.pdf": {
+      "seconds": 0.0261680000112392,
+      "sha256": "cd90164878665051b90523a24ba59ecdd52f0a181b7f5233f7293ef89000182e",
+      "stem": "f43929f70c_verdana_bold_large_font_id_paraid_overflow__vs__3413da1703_verdana_font_demo_id_paraid_overflow_2_redline_a0d2331c56",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f49b3b0ec2_super_editor__sd_1919_word_table_74726d6c__vs__a0738533be_gdocs_comments_export_redline_515c0aa8ab_jubarte_redline.docx": {
+      "seconds": 0.033430000010412186,
+      "sha256": "604291e70f851c043f61444d5de94c44f62f61a9a9a4a553b129b24dad22ac25",
+      "stem": "f49b3b0ec2_super_editor__sd_1919_word_table_74726d6c__vs__a0738533be_gdocs_comments_export_redline_515c0aa8ab",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f49b3b0ec2_super_editor__sd_1919_word_table_74726d6c__vs__a0738533be_gdocs_comments_export_redline_515c0aa8ab_jubarte_redline.pdf": {
+      "seconds": 0.02706687501631677,
+      "sha256": "d6700bce5770a23fcc2f2c70c65f47a0152907b6e798ee3a13737de7cf0f6503",
+      "stem": "f49b3b0ec2_super_editor__sd_1919_word_table_74726d6c__vs__a0738533be_gdocs_comments_export_redline_515c0aa8ab",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f601de1855_file_152__vs__746ad2b7f6_file_153_redline_49ed3281ea_jubarte_redline.docx": {
+      "seconds": 0.03148270898964256,
+      "sha256": "20f8f652c7f503f24ef7dfb0f9f1f837a0c0927fa274ae6c21a7db8db2feca1c",
+      "stem": "f601de1855_file_152__vs__746ad2b7f6_file_153_redline_49ed3281ea",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f601de1855_file_152__vs__746ad2b7f6_file_153_redline_49ed3281ea_jubarte_redline.pdf": {
+      "seconds": 0.02610604203073308,
+      "sha256": "ed970b61b9d6aac0d11ea7f7885045458e38386f52c88bd34c986b85a6199034",
+      "stem": "f601de1855_file_152__vs__746ad2b7f6_file_153_redline_49ed3281ea",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f6de76cc94_numbered_list_italic_demo_id_paraid_overflow__vs__053c86de5f_open_sans_bold_underline_id_paraid_overflow_redline_0bde72da10_jubarte_redline.docx": {
+      "seconds": 0.023494083958212286,
+      "sha256": "49ed411e40b1beffea9ac9c184b41580dc850f9b643f5c30399cd13e73da1268",
+      "stem": "f6de76cc94_numbered_list_italic_demo_id_paraid_overflow__vs__053c86de5f_open_sans_bold_underline_id_paraid_overflow_redline_0bde72da10",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f6de76cc94_numbered_list_italic_demo_id_paraid_overflow__vs__053c86de5f_open_sans_bold_underline_id_paraid_overflow_redline_0bde72da10_jubarte_redline.pdf": {
+      "seconds": 0.06021487497491762,
+      "sha256": "5f5575373da110fe8c75da7215819812c6edef2912ee55e108ac033900d582e4",
+      "stem": "f6de76cc94_numbered_list_italic_demo_id_paraid_overflow__vs__053c86de5f_open_sans_bold_underline_id_paraid_overflow_redline_0bde72da10",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f89ff5989b_evals__nda_7f304918__vs__0a2898b58a_evals__report_with_formatting_03f385ed_redline_cd9b4144f9_jubarte_redline.docx": {
+      "seconds": 0.12284745898796245,
+      "sha256": "8b04be215b33493fccedf62e874f2e0dddb60a1d626e9957857cc366717adce5",
+      "stem": "f89ff5989b_evals__nda_7f304918__vs__0a2898b58a_evals__report_with_formatting_03f385ed_redline_cd9b4144f9",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f89ff5989b_evals__nda_7f304918__vs__0a2898b58a_evals__report_with_formatting_03f385ed_redline_cd9b4144f9_jubarte_redline.pdf": {
+      "seconds": 0.05681287503102794,
+      "sha256": "3665006cf1dd28054053cbbfddd8f9124b03eb28864039d75d6ca334e6f1fcd6",
+      "stem": "f89ff5989b_evals__nda_7f304918__vs__0a2898b58a_evals__report_with_formatting_03f385ed_redline_cd9b4144f9",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f8ecf81d8b_font_size_demo_id_paraid_overflow__vs__2a69e1ce5c_green_bold_text_demo_id_paraid_overflow_redline_527cb6025d_jubarte_redline.docx": {
+      "seconds": 0.022926917008589953,
+      "sha256": "860958b473454ca6b8fa9a5b7fb1188ed3a877311b6c4195aaf1540665a38b94",
+      "stem": "f8ecf81d8b_font_size_demo_id_paraid_overflow__vs__2a69e1ce5c_green_bold_text_demo_id_paraid_overflow_redline_527cb6025d",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f8ecf81d8b_font_size_demo_id_paraid_overflow__vs__2a69e1ce5c_green_bold_text_demo_id_paraid_overflow_redline_527cb6025d_jubarte_redline.pdf": {
+      "seconds": 0.022364208009094,
+      "sha256": "741b532ef8db3c1f0d5948318284b074debd11b6a6770f435f6fe8bcad5ab5d6",
+      "stem": "f8ecf81d8b_font_size_demo_id_paraid_overflow__vs__2a69e1ce5c_green_bold_text_demo_id_paraid_overflow_redline_527cb6025d",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/f8f9857e80_title_style_demo_id_paraid_overflow__vs__39b73c977c_title_style_demo_style_default_missing_redline_949c95e719_jubarte_redline.docx": {
+      "seconds": 0.02274258399847895,
+      "sha256": "82681ff18a661eb8d09ad841b34e5427e9d611ed2460d37c9ad7674de378def1",
+      "stem": "f8f9857e80_title_style_demo_id_paraid_overflow__vs__39b73c977c_title_style_demo_style_default_missing_redline_949c95e719",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/f8f9857e80_title_style_demo_id_paraid_overflow__vs__39b73c977c_title_style_demo_style_default_missing_redline_949c95e719_jubarte_redline.pdf": {
+      "seconds": 0.02204304200131446,
+      "sha256": "05730c48b6faeca82d3dd7631a1491997078dfe750682891a973189563b8fac2",
+      "stem": "f8f9857e80_title_style_demo_id_paraid_overflow__vs__39b73c977c_title_style_demo_style_default_missing_redline_949c95e719",
+      "task": "redline_pdf"
+    },
+    "corpus/tryout/jubarte/redline/fad179ac0c_file_85__vs__16c15842ae_file_86_redline_049b6411ab_jubarte_redline.docx": {
+      "seconds": 0.030080625030677766,
+      "sha256": "59ba8188cb9206a461537b9b9f4ae27aa1efb4c3441b38e8b28feca4a5813315",
+      "stem": "fad179ac0c_file_85__vs__16c15842ae_file_86_redline_049b6411ab",
+      "task": "redline"
+    },
+    "corpus/tryout/jubarte/redline/fad179ac0c_file_85__vs__16c15842ae_file_86_redline_049b6411ab_jubarte_redline.pdf": {
+      "seconds": 0.026335583010222763,
+      "sha256": "a16aab36f7fd2992b8e234921dfdc495b627ba52f4a4a384d5588fa1af4931dc",
+      "stem": "fad179ac0c_file_85__vs__16c15842ae_file_86_redline_049b6411ab",
+      "task": "redline_pdf"
+    }
+  },
+  "set": "corpus/tryout/tryout_100.csv",
+  "set_seed": 20260927,
+  "set_sha256": "915746a005b68305c6d6cd18c6c48141574a587eb73c68c72b5f4a62f852f01c",
+  "set_size": 100,
+  "vendored": {}
+}
