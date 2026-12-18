@@ -1,4 +1,4 @@
-# Edition 2026-12 against Word for Windows (2026-12-18 18:16 UTC)
+# Edition 2026-12 against Word for Windows (2026-12-18 20:40 UTC)
 
 The same tool outputs as the Mac edition ([REPORT.md](../edition_2612/REPORT.md)), scored against **Microsoft Word for Microsoft 365 on Windows 11** (Parallels VM, Word 16.0.20625) instead of Word for Mac. Only Word's work was redone: its PDFs of the convert set, its compares of the redline set, its PDFs of every lane's redline and its Accept/Reject All. The Mac scores are unchanged and stay the primary publication; this page offers both side by side. Δ is Windows minus Mac.
 
@@ -168,13 +168,15 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | jubarte-js-0.2.0-mcp | 107 | 107 | 0 | 87.35 | 94.41 | 86.70 | +0.66 |
 | jubarte-js-0.2.0-lossless-browser | 107 | 107 | 0 | 87.28 | 95.38 | 86.70 | +0.58 |
 | docx-editor-2.42.1 | 107 | 96 | 0 | 77.71 | 89.37 | 77.57 | +0.14 |
+| genoffice-0.14.953 | 107 | 106 | 0 | 76.35 | 86.93 | 75.19 | +1.16 |
 | jubarte-js-0.2.0-ast-browser | 107 | 99 | 0 | 75.00 | 80.45 | 76.43 | -1.43 |
 | jubarte-js-0.2.0-ast | 107 | 99 | 0 | 74.78 | 80.01 | 76.44 | -1.66 |
 | python-redlines-3.0.0-ooxmlpowertools | 107 | 101 | 0 | 66.05 | 55.16 | 65.00 | +1.05 |
 | folio-0.89.0-emit | 107 | 99 | 0 | 65.33 | 56.78 | 64.66 | +0.67 |
 | wordcraft-0.19.1 | 107 | 99 | 0 | 62.12 | 51.94 | 59.41 | +2.71 |
 | safe-docx-0.26.1 | 107 | 68 | 0 | 52.89 | 62.80 | 51.49 | +1.40 |
-| rdocx-0.18.0-best-effort | 107 | 91 | 0 | 49.70 | 47.75 |  |  |
+| weavon-0.3.1 | 107 | 106 | 0 | 51.03 | 48.26 | 50.07 | +0.95 |
+| rdocx-0.18.0-best-effort | 107 | 91 | 0 | 49.70 | 47.75 | 46.36 | +3.35 |
 | weavon-0.2.0 | 107 | 106 | 0 | 49.53 | 48.25 | 49.41 | +0.12 |
 | folio-0.89.0 | 107 | 67 | 0 | 48.86 | 48.27 | 47.44 | +1.42 |
 | safe-docx-0.26.1-mcp | 107 | 61 | 0 | 48.24 | 59.54 | 46.32 | +1.92 |
@@ -185,7 +187,7 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | adeu-4.2.1 | 107 | 71 | 0 | 37.36 | 45.34 | 37.02 | +0.34 |
 | stemma-0.9.0 | 107 | 35 | 0 | 31.87 | 0.00 | 31.13 | +0.74 |
 | genoffice-0.14.96 | 107 | 38 | 0 | 30.93 | 0.00 | 28.89 | +2.03 |
-| rdocx-0.18.0 | 107 | 19 | 0 | 16.96 | 0.00 |  |  |
+| rdocx-0.18.0 | 107 | 19 | 0 | 16.96 | 0.00 | 16.49 | +0.47 |
 | superdoc-2.34.0 | 107 | 8 | 0 | 7.35 | 0.00 | 6.90 | +0.45 |
 | superdoc-node-2.34.0 | 107 | 8 | 0 | 7.35 | 0.00 | 6.90 | +0.45 |
 | superdoc-rust-2.34.0 | 107 | 8 | 0 | 7.35 | 0.00 | 6.90 | +0.45 |
@@ -219,10 +221,12 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | jubarte-js-0.2.0-ast | 105 | 99 | 0 | 71.20 | 78.73 | 70.37 | +0.83 |
 | docx-redline-js-0.11.3 | 105 | 85 | 0 | 63.62 | 74.09 | 62.08 | +1.54 |
 | python-redlines-3.0.0-ooxmlpowertools | 105 | 101 | 0 | 63.01 | 51.34 | 63.22 | -0.21 |
-| rdocx-0.18.0-best-effort | 105 | 95 | 0 | 62.96 | 54.50 |  |  |
+| rdocx-0.18.0-best-effort | 105 | 95 | 0 | 62.96 | 54.50 | 50.45 | +12.51 |
 | adeu-4.2.1 | 105 | 74 | 0 | 62.50 | 85.05 | 61.65 | +0.85 |
 | wordcraft-0.19.1 | 105 | 90 | 0 | 61.41 | 66.43 | 67.30 | -5.89 |
+| genoffice-0.14.953 | 105 | 105 | 0 | 60.01 | 48.92 | 58.48 | +1.53 |
 | folio-0.89.0 | 105 | 65 | 0 | 57.49 | 85.05 | 57.11 | +0.38 |
+| weavon-0.3.1 | 105 | 97 | 0 | 47.17 | 47.83 | 51.13 | -3.95 |
 | weavon-0.2.0 | 105 | 98 | 0 | 47.12 | 47.85 | 50.35 | -3.24 |
 | redlines-0.6.2 | 105 | 100 | 0 | 45.41 | 48.05 | 44.50 | +0.91 |
 | safe-docx-0.26.1 | 105 | 59 | 0 | 45.28 | 52.65 | 45.12 | +0.16 |
@@ -230,7 +234,7 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | unoserver-3.7 | 105 | 57 | 0 | 33.29 | 39.80 | 33.33 | -0.04 |
 | stemma-0.9.0 | 105 | 36 | 0 | 33.20 | 0.00 | 33.73 | -0.53 |
 | genoffice-0.14.96 | 105 | 47 | 0 | 32.58 | 0.00 | 31.18 | +1.40 |
-| rdocx-0.18.0 | 105 | 21 | 0 | 19.53 | 0.00 |  |  |
+| rdocx-0.18.0 | 105 | 21 | 0 | 19.53 | 0.00 | 19.60 | -0.06 |
 | superdoc-2.34.0 | 105 | 13 | 0 | 12.08 | 0.00 | 12.06 | +0.01 |
 | superdoc-node-2.34.0 | 105 | 13 | 0 | 11.84 | 0.00 | 12.06 | -0.22 |
 | superdoc-rust-2.34.0 | 105 | 13 | 0 | 11.84 | 0.00 | 12.06 | -0.22 |

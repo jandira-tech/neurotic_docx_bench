@@ -30,13 +30,42 @@ while true; do
     [[ -z $(grep -v -x -F -f $E/word_done.txt $E/word_queue_maint.txt | grep -v '^\s*$') ]] && { echo "$(date -u +%FT%TZ) word_queue3: every maintainer lane exported"; exit 0; }
     sleep 60; continue
   fi
+  # tracks (2026-12-18, evening): run under the Word lock another session's wb.sh uses, so the two take turns
+  case $lane in
+    accept:*|reject:*)
+      MK=/private/tmp/claude-501/s/202848147176/scratchpad/mk
+      while pgrep -f "scripts/word_pdf.py" >/dev/null; do
+        echo "$(date -u +%FT%TZ) another session is running word_pdf.py; waiting"; sleep 300
+      done
+      if [[ -d $MK ]]; then
+        own=0; idle=0
+        while true; do
+          mkdir $MK/word.lock 2>/dev/null && { own=1; break; }
+          # a word.lock left with no wb.sh alive for 10 min is stale: go on with the kernel lock alone
+          if pgrep -f "scratchpad/mk/wb.sh" >/dev/null; then idle=0; else idle=$((idle+15)); fi
+          (( idle >= 600 )) && { echo "$(date -u +%FT%TZ) $lane: word.lock left with no wb.sh for 10 min; using the kernel lock alone"; break; }
+          sleep 15
+        done
+        echo "$(date -u +%FT%TZ) $lane: holding the shared Word lock"
+        /usr/bin/lockf -t 86400 $MK/word.flock zsh $E/track_one.sh $lane; rc=$?
+        (( own )) && rmdir $MK/word.lock 2>/dev/null
+      else
+        zsh $E/track_one.sh $lane; rc=$?
+      fi
+      if (( rc == 1 )); then
+        echo "$(date -u +%FT%TZ) Word's revisions display is not the oracle's; queue stopped"; touch $E/word_queue.stop; exit 3
+      elif (( rc != 0 )); then
+        echo "$(date -u +%FT%TZ) $lane: canary got no PDF (rc $rc); retrying in 10 min"; sleep 600
+      fi
+      continue ;;
+  esac
   # one Word driver at a time: between lanes this queue runs none, so any word_pdf.py now is another
   # session's (e.g. a baseline export); wait until it is gone
   # 2026-12-18: another session drives Word through its own wb.sh with no WordLock; so also wait while
   # Word holds any document other than a blank DocumentN (this queue leaves Word with none between lanes)
-  while pgrep -f "scripts/word_pdf.py|pdf-control-panel/run.py|jjs-pdf-control/|scratchpad/mk/wb.sh" >/dev/null || \
+  while pgrep -f "scripts/word_pdf.py|scratchpad/mk/wb.sh" >/dev/null || \
         timeout 20 osascript -e 'if application "Microsoft Word" is running then tell application "Microsoft Word" to get name of every document' 2>/dev/null | tr ',' '\n' | sed 's/^ *//' | grep -v -E '^(Document[0-9]+)?$' | grep -q .; do
-    echo "$(date -u +%FT%TZ) another session is driving Word (word_pdf.py / pdf-control panel / wb.sh, or Word holds its documents); waiting"
+    echo "$(date -u +%FT%TZ) another session is driving Word (word_pdf.py / wb.sh, or Word holds its documents); waiting"
     sleep 300
   done
   # a real Apple event (`version` is answered locally by osascript): wait until Word takes one

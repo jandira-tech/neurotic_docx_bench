@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07 14:21 UTC",
+ "generated": "2026-12-18 20:30 UTC",
  "redlines": [
   {
    "lane": "jubarte-0.21.0-cli",
@@ -1026,6 +1026,114 @@
    "semantic_both_ok": 45.7,
    "semantic_accept_ok": 78.46,
    "semantic_reject_ok": 55.21
+  },
+  {
+   "lane": "rdocx-0.18.0",
+   "calibration": false,
+   "redlines": 200,
+   "generate_failures": 800,
+   "word_pdfs": 176,
+   "reused_pdfs": 0,
+   "word_done": true,
+   "scored": 176,
+   "itt_mean": 10.979845416175452,
+   "itt_median": 0.0,
+   "mean": 62.385485319178706,
+   "median": 60.91376077277127,
+   "exact_100": 3,
+   "at_least_90": 5,
+   "below_50": 835,
+   "ink_jaccard": 0.189161950633557,
+   "itt600": 8.920236379425669,
+   "itt400": 14.06925897130013,
+   "nocolor_itt_mean": 12.83758899798418,
+   "nocolor_itt_median": 0.0,
+   "gen_median_s": 0.06843102051061578,
+   "status": "scored",
+   "semantic_both_ok": null,
+   "semantic_accept_ok": null,
+   "semantic_reject_ok": null
+  },
+  {
+   "lane": "rdocx-0.18.0-best-effort",
+   "calibration": false,
+   "redlines": 956,
+   "generate_failures": 44,
+   "word_pdfs": 923,
+   "reused_pdfs": 174,
+   "word_done": true,
+   "scored": 923,
+   "itt_mean": 40.765041603450705,
+   "itt_median": 39.47970773721917,
+   "mean": 44.16580888781225,
+   "median": 40.55246839955266,
+   "exact_100": 3,
+   "at_least_90": 5,
+   "below_50": 735,
+   "ink_jaccard": 0.0675796707160409,
+   "itt600": 38.510847725764954,
+   "itt400": 44.14633241997934,
+   "nocolor_itt_mean": 47.83514689119103,
+   "nocolor_itt_median": 46.44671498496373,
+   "gen_median_s": 0.20874331251252443,
+   "status": "scored",
+   "semantic_both_ok": null,
+   "semantic_accept_ok": null,
+   "semantic_reject_ok": null
+  },
+  {
+   "lane": "weavon-0.3.1",
+   "calibration": false,
+   "redlines": 1000,
+   "generate_failures": 0,
+   "word_pdfs": 996,
+   "reused_pdfs": 0,
+   "word_done": true,
+   "scored": 996,
+   "itt_mean": 41.75676390345676,
+   "itt_median": 40.16644968389103,
+   "mean": 41.92446175045859,
+   "median": 40.25827317867787,
+   "exact_100": 0,
+   "at_least_90": 0,
+   "below_50": 770,
+   "ink_jaccard": 0.053629020146350515,
+   "itt600": 40.77735220116559,
+   "itt400": 43.225881456893504,
+   "nocolor_itt_mean": 49.121845105691236,
+   "nocolor_itt_median": 47.25464668693062,
+   "gen_median_s": 0.016511770518263802,
+   "status": "scored",
+   "semantic_both_ok": null,
+   "semantic_accept_ok": null,
+   "semantic_reject_ok": null
+  },
+  {
+   "lane": "genoffice-0.14.953",
+   "calibration": false,
+   "redlines": 1000,
+   "generate_failures": 0,
+   "word_pdfs": 999,
+   "reused_pdfs": 4,
+   "word_done": true,
+   "scored": 999,
+   "itt_mean": 51.2439042272487,
+   "itt_median": 47.10362267089446,
+   "mean": 51.295199426675374,
+   "median": 47.11746552349241,
+   "exact_100": 3,
+   "at_least_90": 11,
+   "below_50": 560,
+   "ink_jaccard": 0.12819451629591308,
+   "itt600": 50.192995430598955,
+   "itt400": 52.82026742222331,
+   "nocolor_itt_mean": 59.959580752239724,
+   "nocolor_itt_median": 55.379657186230446,
+   "gen_median_s": 0.6912557909963652,
+   "status": "scored",
+   "semantic_both_ok": null,
+   "semantic_accept_ok": null,
+   "semantic_reject_ok": null
   }
  ],
  "tracks": [
@@ -2256,6 +2364,138 @@
     "itt_mean": 59.0540337580268,
     "itt_median": 56.709971057171444
    }
+  },
+  {
+   "lane": "rdocx-0.18.0",
+   "accepted": {
+    "n": 107,
+    "n_scored": 19,
+    "mean": 92.8538,
+    "median": 99.5442,
+    "itt_mean": 16.4881,
+    "itt_median": 0.0,
+    "exact_100": 5,
+    "at_least_90": 16,
+    "below_50": 1
+   },
+   "accepted_nocolor": {
+    "itt_mean": 16.84616685412159,
+    "itt_median": 0.0
+   },
+   "rejected": {
+    "n": 105,
+    "n_scored": 21,
+    "mean": 97.9787,
+    "median": 99.6958,
+    "itt_mean": 19.5957,
+    "itt_median": 0.0,
+    "exact_100": 5,
+    "at_least_90": 20,
+    "below_50": 0
+   },
+   "rejected_nocolor": {
+    "itt_mean": 19.83048666889185,
+    "itt_median": 0.0
+   }
+  },
+  {
+   "lane": "rdocx-0.18.0-best-effort",
+   "accepted": {
+    "n": 107,
+    "n_scored": 86,
+    "mean": 57.6761,
+    "median": 48.3037,
+    "itt_mean": 46.3565,
+    "itt_median": 47.2442,
+    "exact_100": 8,
+    "at_least_90": 22,
+    "below_50": 51
+   },
+   "accepted_nocolor": {
+    "itt_mean": 50.988776954665724,
+    "itt_median": 55.58135514604087
+   },
+   "rejected": {
+    "n": 105,
+    "n_scored": 76,
+    "mean": 69.6952,
+    "median": 67.6019,
+    "itt_mean": 50.4461,
+    "itt_median": 47.8119,
+    "exact_100": 7,
+    "at_least_90": 29,
+    "below_50": 28
+   },
+   "rejected_nocolor": {
+    "itt_mean": 54.20091477848463,
+    "itt_median": 56.11170558702901
+   }
+  },
+  {
+   "lane": "weavon-0.3.1",
+   "accepted": {
+    "n": 107,
+    "n_scored": 107,
+    "mean": 50.0737,
+    "median": 48.1831,
+    "itt_mean": 50.0737,
+    "itt_median": 48.1831,
+    "exact_100": 0,
+    "at_least_90": 0,
+    "below_50": 63
+   },
+   "accepted_nocolor": {
+    "itt_mean": 58.85699940694812,
+    "itt_median": 56.68598718000332
+   },
+   "rejected": {
+    "n": 105,
+    "n_scored": 105,
+    "mean": 51.1268,
+    "median": 48.2027,
+    "itt_mean": 51.1268,
+    "itt_median": 48.2027,
+    "exact_100": 1,
+    "at_least_90": 1,
+    "below_50": 64
+   },
+   "rejected_nocolor": {
+    "itt_mean": 59.80595169568371,
+    "itt_median": 56.70910276338586
+   }
+  },
+  {
+   "lane": "genoffice-0.14.953",
+   "accepted": {
+    "n": 107,
+    "n_scored": 107,
+    "mean": 75.1869,
+    "median": 80.6389,
+    "itt_mean": 75.1869,
+    "itt_median": 80.6389,
+    "exact_100": 4,
+    "at_least_90": 47,
+    "below_50": 19
+   },
+   "accepted_nocolor": {
+    "itt_mean": 80.79415481225621,
+    "itt_median": 92.53039423724667
+   },
+   "rejected": {
+    "n": 105,
+    "n_scored": 105,
+    "mean": 58.4831,
+    "median": 48.2333,
+    "itt_mean": 58.4831,
+    "itt_median": 48.2333,
+    "exact_100": 5,
+    "at_least_90": 28,
+    "below_50": 65
+   },
+   "rejected_nocolor": {
+    "itt_mean": 64.3971080424097,
+    "itt_median": 56.24108105266032
+   }
   }
  ],
  "conversions": [
@@ -2470,6 +2710,20 @@
    "backend": "torch-mps"
   },
   {
+   "lane": "docx2pdf-converter-c13fb94-linux",
+   "label": "docx2pdf-converter-c13fb94-linux",
+   "version": "docx2pdf-converter commit c13fb94 (Linux container: Debian bookworm soffice, its run-libreoffice.js 120 s deadline)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 57.9803,
+   "itt_median": 53.4105,
+   "perfect": 0,
+   "mean": 57.9803,
+   "median": 53.4105,
+   "backend": "torch-mps"
+  },
+  {
    "lane": "docx4j-17.3.7",
    "label": "docx4j-17.3.7",
    "version": "docx4j 17.3.7 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27)",
@@ -2481,6 +2735,20 @@
    "perfect": 0,
    "mean": 63.7477,
    "median": 62.8543,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "docx4j-17.3.9",
+   "label": "docx4j-17.3.9",
+   "version": "docx4j 17.3.9 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 70.4607,
+   "itt_median": 77.7899,
+   "perfect": 0,
+   "mean": 70.4607,
+   "median": 77.7899,
    "backend": "torch-mps"
   },
   {
@@ -2509,6 +2777,34 @@
    "perfect": 0,
    "mean": 52.3349,
    "median": 51.3969,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "docxide-pdf-0.23.2-fonts-markup",
+   "label": "docxide-pdf-0.23.2-fonts-markup",
+   "version": "docxide-pdf 0.23.2 (crates.io), --markup, --fonts Word.app DFonts + Office CloudFonts",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 72.7337,
+   "itt_median": 79.9776,
+   "perfect": 0,
+   "mean": 72.7337,
+   "median": 79.9776,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "docxide-pdf-0.23.2-fonts",
+   "label": "docxide-pdf-0.23.2-fonts",
+   "version": "docxide-pdf 0.23.2 (crates.io), --fonts Word.app DFonts + Office CloudFonts",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 59.0285,
+   "itt_median": 61.827,
+   "perfect": 0,
+   "mean": 59.0285,
+   "median": 61.827,
    "backend": "torch-mps"
   },
   {
@@ -2708,6 +3004,20 @@
    "backend": "torch-mps"
   },
   {
+   "lane": "genoffice-0.14.953",
+   "label": "genoffice-0.14.953",
+   "version": "GenOffice 0.14.953 (macOS arm64 release, its genoffice CLI: convert --to pdf, defaults)",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 56.4162,
+   "itt_median": 49.1203,
+   "perfect": 0,
+   "mean": 56.4727,
+   "median": 49.1506,
+   "backend": "torch-mps"
+  },
+  {
    "lane": "genoffice-0.14.96",
    "label": "genoffice-0.14.96",
    "version": "GenOffice 0.14.96 (macOS arm64 release, its genoffice CLI: convert --to pdf, defaults)",
@@ -2750,6 +3060,34 @@
    "backend": "torch-mps"
   },
   {
+   "lane": "gotenberg-9.15.0-markup",
+   "label": "gotenberg-9.15.0-markup",
+   "version": "gotenberg 9.15.0 (docker, /forms/libreoffice/convert showTrackedChanges=true), LibreOffice 26.8.3.1 680(Build:1)",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 59.4948,
+   "itt_median": 55.5323,
+   "perfect": 0,
+   "mean": 59.5543,
+   "median": 55.5343,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "gotenberg-9.15.0",
+   "label": "gotenberg-9.15.0",
+   "version": "gotenberg 9.15.0 (docker, /forms/libreoffice/convert defaults), LibreOffice 26.8.3.1 680(Build:1)",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 52.7525,
+   "itt_median": 49.6632,
+   "perfect": 0,
+   "mean": 52.8053,
+   "median": 49.6804,
+   "backend": "torch-mps"
+  },
+  {
    "lane": "ibisoffice-0.8.10",
    "label": "ibisoffice-0.8.10",
    "version": "ibisOffice 0.8.10 (macOS release, --export pdf)",
@@ -2761,6 +3099,20 @@
    "perfect": 0,
    "mean": 60.7036,
    "median": 56.8556,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "ibisoffice-0.8.12",
+   "label": "ibisoffice-0.8.12",
+   "version": "ibisOffice 0.8.12 (macOS release, --export pdf)",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 62.6608,
+   "itt_median": 60.8087,
+   "perfect": 0,
+   "mean": 62.7235,
+   "median": 60.8381,
    "backend": "torch-mps"
   },
   {
@@ -3002,6 +3354,34 @@
    "backend": "torch-mps"
   },
   {
+   "lane": "pandoc-3.14-tectonic",
+   "label": "pandoc-3.14-tectonic",
+   "version": "pandoc 3.14 (--pdf-engine tectonic 0.17.0)",
+   "n": 1000,
+   "scored": 937,
+   "failures": 63,
+   "itt_mean": 34.6511,
+   "itt_median": 36.8,
+   "perfect": 0,
+   "mean": 36.9809,
+   "median": 37.3432,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "pandoc-3.14-weasyprint",
+   "label": "pandoc-3.14-weasyprint",
+   "version": "pandoc 3.14 (--pdf-engine weasyprint 70.0)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 37.8292,
+   "itt_median": 37.7154,
+   "perfect": 0,
+   "mean": 37.8292,
+   "median": 37.7154,
+   "backend": "torch-mps"
+  },
+  {
    "lane": "pandoc-3.14",
    "label": "pandoc-3.14",
    "version": "pandoc 3.14 (--pdf-engine typst 0.15.1)",
@@ -3041,6 +3421,20 @@
    "perfect": 0,
    "mean": 39.534,
    "median": 37.5281,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "pymupdf-office-2.2",
+   "label": "pymupdf-office-2.2",
+   "version": "PyMuPDF Office 2.2 (PyPI pymupdf-office, unlicensed)",
+   "n": 1000,
+   "scored": 972,
+   "failures": 28,
+   "itt_mean": 45.1714,
+   "itt_median": 46.134,
+   "perfect": 0,
+   "mean": 46.4727,
+   "median": 46.5936,
    "backend": "torch-mps"
   },
   {
@@ -3097,6 +3491,34 @@
    "perfect": 0,
    "mean": 48.7458,
    "median": 45.8656,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "rdocx-0.18.0-sysfonts-markup",
+   "label": "rdocx-0.18.0-sysfonts-markup",
+   "version": "rdocx-cli 0.18.0 (crates.io), convert --to pdf --system-fonts --revision-view tracked",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 60.7542,
+   "itt_median": 59.1079,
+   "perfect": 0,
+   "mean": 60.8151,
+   "median": 59.1405,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "rdocx-0.18.0-sysfonts",
+   "label": "rdocx-0.18.0-sysfonts",
+   "version": "rdocx-cli 0.18.0 (crates.io), convert --to pdf --system-fonts",
+   "n": 1000,
+   "scored": 999,
+   "failures": 1,
+   "itt_mean": 51.9798,
+   "itt_median": 48.1549,
+   "perfect": 0,
+   "mean": 52.0318,
+   "median": 48.2059,
    "backend": "torch-mps"
   },
   {
@@ -3209,6 +3631,48 @@
    "perfect": 0,
    "mean": 37.7575,
    "median": 37.8825,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "weavon-0.3.0",
+   "label": "weavon-0.3.0",
+   "version": "weavon 0.3.0 (CLI, GitHub release, --pdf-engine=embedded, defaults)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 37.6781,
+   "itt_median": 37.7945,
+   "perfect": 0,
+   "mean": 37.6781,
+   "median": 37.7945,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "weavon-0.3.1-mcp",
+   "label": "weavon-0.3.1-mcp",
+   "version": "weavon 0.3.1 (weavon mcp, tool convert to pdf, built-in engine)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 37.7087,
+   "itt_median": 37.8436,
+   "perfect": 0,
+   "mean": 37.7087,
+   "median": 37.8436,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "weavon-0.3.1",
+   "label": "weavon-0.3.1",
+   "version": "weavon 0.3.1 (CLI, GitHub release, --pdf-engine=embedded, defaults)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 38.1967,
+   "itt_median": 37.8695,
+   "perfect": 0,
+   "mean": 38.1967,
+   "median": 37.8695,
    "backend": "torch-mps"
   },
   {

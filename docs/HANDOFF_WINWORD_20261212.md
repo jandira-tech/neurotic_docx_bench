@@ -14,8 +14,8 @@ Committed on `edition/2026-12` in dbd75444, with the maintainer replies recorded
 
 - DOCX to PDF: 85 of 85 lanes scored against Word for Windows. 69 ran the tool's Windows build on
   the VM (`docs/WINCONVERT.md`); 16 have no Windows build and use the Linux container's PDFs.
-- Redlines: 42 lanes scored against Word for Windows' own compare. Accept all and Reject all: 40
-  lanes each.
+- Redlines: 42 lanes scored against Word for Windows' own compare. Accept all and Reject all: 42
+  lanes each (weavon-0.3.1 and genoffice-0.14.953 were scored on the evening of 2026-12-18).
 - Calibration: `word-identity` (Word's compare re-exported) has ITT mean 85.08 on Windows and 85.06
   on the Mac. Accept/Reject identity is 100.00 on Windows (96.28 and 98.43 on the Mac).
 - Colab is stopped. The background scripts named below exited; nothing of theirs is running.
