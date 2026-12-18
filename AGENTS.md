@@ -456,6 +456,15 @@ See the note in the script.
 **sticky**: Word reuses whatever you last chose in the GUI Export dialog, so set it once by hand
 (File → Export... → PDF → **"Best for printing"**) before a batch.
 
+**Review settings and view (Word for Mac).** The oracle's redline PDFs were exported inline (revisions in
+line, all markup, final view, no "Formatted:" balloons). A fresh Word for Mac defaults to balloons and shows
+formatting changes, which moves scores more than most tool differences. The full table, read from Word 16.115
+with `mac-review-view.applescript`, is `word-endpoint/docs/review-view.md` on the `word-endpoint/mac-review-view`
+branch (PR #193). `scripts/word_pdf.py --revisions-view inline` sets the inline view before every export; the
+other settings (marks, author colours, `TrackFormatting`) come from Word's profile, so check them before a batch.
+Calibrate a new machine with the `word-identity` lane (edition 2026-12: ITT mean 85.06 on Mac, 85.08 on
+Windows; Word's per-session author colours keep it below 100, `results/edition_2612/REPORT.md`).
+
 **Rules to avoid the permission-prompt nightmare:**
 1. **One `osascript` call, all files inside.** Never loop `osascript` per-file.
 2. **Run in foreground** (`osascript ...` directly, not backgrounded). Background mode

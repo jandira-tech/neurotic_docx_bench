@@ -5,6 +5,23 @@ results. The Mac results stay as they are; both are published. Only Word's own w
 redone (its PDFs, compares and accept/reject runs). The tools' outputs are reused as they
 are. Nothing is committed yet.
 
+## Outcome (2026-12-18)
+
+This handoff is the 2026-12-12 snapshot; everything it lists as running or queued has finished.
+Committed on `edition/2026-12` in dbd75444, with the maintainer replies recorded in 94a94a14
+(`docs/REQUESTS_20261216.md`). The Windows results page is
+[`results/edition_2612_winword/REPORT.md`](../results/edition_2612_winword/REPORT.md):
+
+- DOCX to PDF: 85 of 85 lanes scored against Word for Windows. 69 ran the tool's Windows build on
+  the VM (`docs/WINCONVERT.md`); 16 have no Windows build and use the Linux container's PDFs.
+- Redlines: 42 lanes scored against Word for Windows' own compare. Accept all and Reject all: 40
+  lanes each.
+- Calibration: `word-identity` (Word's compare re-exported) has ITT mean 85.08 on Windows and 85.06
+  on the Mac. Accept/Reject identity is 100.00 on Windows (96.28 and 98.43 on the Mac).
+- Colab is stopped. The background scripts named below exited; nothing of theirs is running.
+
+The rest of this file is the record of 2026-12-12, kept as it was.
+
 ## Where things stand
 
 | Phase | State |

@@ -1,5 +1,8 @@
 # Edition 2026-12: consolidated partials (2026-12-06 02:45 UTC)
 
+> Snapshot of 2026-12-06, kept as it was. The final tables are [REPORT.md](REPORT.md) (Word for Mac) and
+> [../edition_2612_winword/REPORT.md](../edition_2612_winword/REPORT.md) (Word for Windows).
+
 Figures are **scored (ITT)**: scored = over what the tool produced; ITT counts every failure as 0. Ranked by ITT mean.
 
 ## DOCX -> PDF (convert_1000, vs Word's PDFs): 64 lanes scored

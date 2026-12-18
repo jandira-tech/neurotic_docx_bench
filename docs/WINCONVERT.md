@@ -39,7 +39,7 @@ version moves to the VM like every other lane; the rest stay as the Linux-contai
 | Chromium (Playwright) | docxodus-viewer x2, folio-react, docx-preview, f-office-core-browser, jubarte-wasm-browser, jubarte-js-browser, edentext, vibeoffice |
 | desktop app | edentext-vector (Windows installer) |
 | **Linux container** (kept as run) | abiword 3.0.8 and calligra 26.08.3 (Alpine packages; no Windows build of these versions); onlyoffice-docs 10.0.0.1 (the Windows Document Server installer, GitHub release v10.0.0, sha256 5106656f, is x64-only: on this Windows 11 ARM64 VM Inno Setup stops with "This program does not support the version of Windows your computer is running", `onlyoffice_install.log` 2026-12-15 00:33); carbone x3 (5.18.0 binaries are Linux and macOS only, and its L/O converters are Carbone's own LibreOffice 26.2.7.1 and OnlyOffice 9.0.4 builds); collabora-code, convertx, gotenberg x2 (Linux server images only); euro-office 9.3.8 (DocumentServer ships deb/rpm/Docker only); moalhaddar (its image's LibreOffice 7.4.7; on Windows it would be another LibreOffice); docx2pdf-converter-linux (the npm package's Linux path, unoconv) |
-| **ran on macOS** (kept as run) | none. pymupdf-pro 1.28.2 was listed here ("its `fontconfig-py` dependency has no Windows wheel"), but on 2026-12-16 `uv pip install pymupdfpro==1.28.2` installed it into the VM's x64 venv and it converts in Restricted Mode, the unlicensed mode the Mac lane ran in; it is queued (`queue3s.sh`) |
+| **ran on macOS** (kept as run) | none. pymupdf-pro 1.28.2 was listed here ("its `fontconfig-py` dependency has no Windows wheel"), but on 2026-12-16 `uv pip install pymupdfpro==1.28.2` installed it into the VM's x64 venv and it converts in Restricted Mode, the unlicensed mode the Mac lane ran in. It ran on the VM: 972 of 1000 PDFs, ITT 45.27 against Word for Windows. PyMuPDF Office 2.2 renders the same pages pixel for pixel, so both lanes score the same |
 
 The trial gate (`out/winword/winconv/check_lane.py`, run by `wave.sh`) judges a font by the program embedded in
 the PDF: its full name and version (name table IDs 4 and 5) against the VM's inventory
@@ -187,3 +187,9 @@ of a timed-out document (`scripts/winconv/run_editor_lane_win.py`) now runs one 
   PDFs on disk.
 - **Mac load from other projects** (an Astro build at ~690% CPU) starved the VM to 10–50% CPU; that build was put on
   background QoS (`taskpolicy -b -p <pid>`, undo with `-B`), not stopped.
+
+## Outcome (2026-12-18)
+
+Every lane is scored against Word for Windows: 85 of 85 convert lanes, 69 run on the VM from the tool's Windows
+build and 16 from the Linux container's PDFs. None is left "ran on macOS". The table is
+`results/edition_2612_winword/REPORT.md`; the queues, watchdogs and stale guard above have all exited.

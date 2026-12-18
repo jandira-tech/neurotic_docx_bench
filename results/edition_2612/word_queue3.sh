@@ -1,5 +1,5 @@
 #!/bin/zsh
-# word_queue3 (2026-12-18 15:20Z): word_queue2.sh over word_queue_maint.txt only (the maintainers' redline lanes;
+# word_queue3 (2026-12-18 15:20Z): word_queue2.sh over word_queue_maint.txt only (the maintainers' lanes, then their Accept/Reject tracks, queued 2026-12-18),
 # their Accept/Reject tracks left for later, at the user's word), exiting once every one is in word_done.txt.
 # word_queue2 (2026-12-18): word_queue.sh plus extra batch passes with a Word restart (see below).
 # The edition's one Word driver: export every queued lane's redlines to PDF, one lane at a time.
@@ -32,8 +32,11 @@ while true; do
   fi
   # one Word driver at a time: between lanes this queue runs none, so any word_pdf.py now is another
   # session's (e.g. a baseline export); wait until it is gone
-  while pgrep -f "scripts/word_pdf.py|pdf-control-panel/run.py|jjs-pdf-control/" >/dev/null; do
-    echo "$(date -u +%FT%TZ) another session is driving Word (word_pdf.py / pdf-control panel); waiting"
+  # 2026-12-18: another session drives Word through its own wb.sh with no WordLock; so also wait while
+  # Word holds any document other than a blank DocumentN (this queue leaves Word with none between lanes)
+  while pgrep -f "scripts/word_pdf.py|pdf-control-panel/run.py|jjs-pdf-control/|scratchpad/mk/wb.sh" >/dev/null || \
+        timeout 20 osascript -e 'if application "Microsoft Word" is running then tell application "Microsoft Word" to get name of every document' 2>/dev/null | tr ',' '\n' | sed 's/^ *//' | grep -v -E '^(Document[0-9]+)?$' | grep -q .; do
+    echo "$(date -u +%FT%TZ) another session is driving Word (word_pdf.py / pdf-control panel / wb.sh, or Word holds its documents); waiting"
     sleep 300
   done
   # a real Apple event (`version` is answered locally by osascript): wait until Word takes one

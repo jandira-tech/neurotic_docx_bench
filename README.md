@@ -52,7 +52,18 @@ Ranked today: the newest edition's conversions, redlines (visual and semantic) a
   catches that case, but it reads text only, so it cannot see formatting changes
   (the 11 formatting-only pairs are excluded from it).
 - The oracle is one build of Word for Mac. Word-rendered rows can only be
-  reproduced on a machine with Word; CI cannot regenerate them.
+  reproduced on a machine with Word; CI cannot regenerate them. A fresh Word
+  for Mac does not export the way the oracle did (it puts revisions in balloons
+  and shows formatting changes), and those defaults move a redline's score more
+  than most tool differences do. The review settings and view the oracle used,
+  read from Word 16.115, are in
+  [`word-endpoint/docs/review-view.md`](https://github.com/jandira-tech/neurotic_docx_bench/blob/word-endpoint/mac-review-view/word-endpoint/docs/review-view.md)
+  (PR #193); set them before rendering, and check your setup against the
+  `word-identity` calibration row (Word's own compare re-exported: ITT mean
+  85.06 on Word for Mac and 85.08 on Word for Windows, edition 2026-12, where
+  Word's per-session author colours cap it below 100). Edition 2026-12 also
+  scores every lane against Word for Windows:
+  [`results/edition_2612_winword/REPORT.md`](results/edition_2612_winword/REPORT.md).
 - Adapters for other tools are written by the Jubarte author. A low score can be
   the adapter's fault; [`docs/VENDOR_NOTES.md`](docs/VENDOR_NOTES.md) records
   the known cases, including adapter failures first found by a tool's maintainer.
