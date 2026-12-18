@@ -1,0 +1,13 @@
+docboss==0.3.0
+flatbuffers==25.12.19
+networkx==3.7
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+protobuf==7.36.2
+psutil==7.2.2
+pymupdf==2.2
+pymupdf-layout==2.2
+pymupdf4llm==2.2
+pyyaml==6.0.4
+tabulate==0.10.0

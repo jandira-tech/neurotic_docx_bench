@@ -1,0 +1,17 @@
+{
+ "lane": "doxx-0.1.4",
+ "oracle": "microsoft_word_windows",
+ "n": 1000,
+ "tools": {
+  "doxx": {
+   "tool": "doxx",
+   "version": "doxx 0.1.4",
+   "mean": 0.0,
+   "median": 0.0,
+   "n_scored": 0,
+   "itt_n": 1000,
+   "failures": 1000,
+   "per_doc": {}
+  }
+ }
+}

@@ -312,6 +312,46 @@ if (( ${external:-0} )); then
       # HTML template and CSS, defaults
       ver="pandoc 3.14 (--pdf-engine weasyprint 70.0)"
       .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- pandoc {input} --pdf-engine=weasyprint -o @OUT@ >> $log 2>&1 ;;
+    # ---- versions the maintainers asked for on 2026-12-16 (docs/REQUESTS_20261216.md); each beside the old lane ----
+    rdocx-0.18.0-sysfonts|rdocx-0.18.0-sysfonts-markup)  # the maintainer's ask: 0.18.0 with --system-fonts (discover the
+      # machine's fonts instead of the bundled omission tier); -markup adds --revision-view tracked, as rdocx-0.17.0-markup
+      rx=(); ver="rdocx-cli 0.18.0 (crates.io), convert --to pdf --system-fonts"
+      [[ $lane == *-markup ]] && { rx=(--revision-view tracked); ver="rdocx-cli 0.18.0 (crates.io), convert --to pdf --system-fonts --revision-view tracked"; }
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 6 --timeout 300 -- \
+        $C/rdocx-cli-0.18.0/bin/rdocx convert {input} --to pdf -o @OUT@ --system-fonts $rx >> $log 2>&1 ;;
+    docxide-pdf-0.23.2-fonts|docxide-pdf-0.23.2-fonts-markup)  # the maintainer's ask (docxide-pdf#188): --fonts with Word's own
+      # font folders, its bundled DFonts first, then the Office cloud-font cache; -markup adds --markup, as the 0.23.0 markup lane
+      dx=(); ver="docxide-pdf 0.23.2 (crates.io), --fonts Word.app DFonts + Office CloudFonts"
+      [[ $lane == *-markup ]] && { dx=(--markup); ver="docxide-pdf 0.23.2 (crates.io), --markup, --fonts Word.app DFonts + Office CloudFonts"; }
+      fd=("/Applications/Microsoft Word.app/Contents/Resources/DFonts" $HOME/Library/Group\ Containers/UBF8T346G9.Office/FontCache/*/CloudFonts(N/))
+      fx=(); for d in $fd; do fx+=(--fonts "$d"); done
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 6 --timeout 300 -- \
+        $C/docxide-pdf-0.23.2/bin/docxide-pdf $dx $fx {input} @OUT@ >> $log 2>&1 ;;
+    genoffice-0.14.953)  ver="GenOffice 0.14.953 (macOS arm64 release, its genoffice CLI: convert --to pdf, defaults)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 3 --timeout 300 -- $B/genoffice-0.14.953/app/GenOffice.app/Contents/Resources/cli/genoffice convert {input} --to pdf --out {out} --force >> $log 2>&1 ;;
+    weavon-0.3.1)  ver="weavon 0.3.1 (CLI, GitHub release, --pdf-engine=embedded, defaults)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- $B/weavon-0.3.1/weavon-v0.3.1-aarch64-apple-darwin/weavon {input} -o @OUT@ --pdf-engine=embedded >> $log 2>&1 ;;
+    weavon-0.3.1-mcp)  ver="weavon 0.3.1 (weavon mcp, tool convert to pdf, built-in engine)"
+      .venv/bin/python $E/mcp_client.py convert --lane $lane --tool convert --save-blob --args '{"path":"{input}","to":"pdf"}' \
+        -- $B/weavon-0.3.1/weavon-v0.3.1-aarch64-apple-darwin/weavon mcp --root $PWD --timeout 300 >> $log 2>&1 ;;
+    ibisoffice-0.8.12)  ver="ibisOffice 0.8.12 (macOS release, --export pdf)"
+      IBIS_VER=0.8.12 .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- $E/ibisoffice_one.sh {input} @OUT@ >> $log 2>&1 ;;
+    docx4j-17.3.9)  ver="docx4j 17.3.9 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27)"
+      mkdir -p $P; .venv/bin/python -c "import csv;[print(r['stem']+chr(9)+r['docx']) for r in csv.DictReader(open('results/sets/convert_1000.csv'))]" > $P/../list.tsv
+      /opt/homebrew/opt/openjdk/bin/java -cp "$E/docx4j-17.3.9/target/docx4j-lane-1.jar:$E/docx4j-17.3.9/target/lib/*" Lane $P/../list.tsv $P $P/.. >> $log 2>&1 ;;
+    gotenberg-9.15.0|gotenberg-9.15.0-markup)  # as the 9.11.1 lanes, on the 9.15.0 image (B8 fixed in 9.13.0)
+      gx=(); ver="gotenberg 9.15.0 (docker, /forms/libreoffice/convert defaults)"
+      [[ $lane == *-markup ]] && { gx=(showTrackedChanges=true); ver="gotenberg 9.15.0 (docker, /forms/libreoffice/convert showTrackedChanges=true)"; }
+      docker rm -f ndb-gotenberg >/dev/null 2>&1
+      docker run -d --rm --name ndb-gotenberg --cpus 2 -p 127.0.0.1:3130:3000 gotenberg/gotenberg:9.15.0 gotenberg --api-timeout=300s >/dev/null
+      until curl -sf http://127.0.0.1:3130/health >/dev/null; do sleep 2; done
+      ver="$ver, $(docker exec ndb-gotenberg sh -c 'soffice --version 2>/dev/null | head -1' | tr -s ' ' | cut -c1-60)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 1 --timeout 330 -- $E/gotenberg_one.sh {input} @OUT@ $gx >> $log 2>&1
+      docker rm -f ndb-gotenberg >/dev/null 2>&1 ;;
+    docx2pdf-converter-c13fb94-linux)  ver="docx2pdf-converter commit c13fb94 (Linux container: Debian bookworm soffice, its run-libreoffice.js 120 s deadline)"
+      uv run python $E/lanes_docx2pdf_c13fb94.py run $lane >> $log 2>&1 ;;
+    pymupdf-office-2.2)  ver="PyMuPDF Office 2.2 (PyPI pymupdf-office, unlicensed)"
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- $B/pymupdf-office-2.2/bin/python $E/pymupdf_office_one.py {input} @OUT@ >> $log 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \
