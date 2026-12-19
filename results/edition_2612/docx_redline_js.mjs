@@ -41,6 +41,7 @@ const redline = async (base, next) => {
 	const nextXml = await (await JSZip.loadAsync(next)).file("word/document.xml").async("string");
 	const res = await rl.applyRedlineToOxml(baseXml, toText(baseXml), toText(nextXml), {
 		generateRedlines: true,
+		numberingXml: await baseZip.file("word/numbering.xml")?.async("string"),
 		author: "docx-redline-js",
 	});
 	const normalized = rl.extractReplacementNodesFromOoxml(res.oxml ?? res.ooxml);
