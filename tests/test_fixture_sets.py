@@ -202,3 +202,140 @@ def test_a_kept_local_file_is_reported_as_not_the_sets(tmp_path: Path, monkeypat
     text = report.describe()
     assert "every file verified" not in text
     assert "1 kept local file(s) are not the hub's" in text and "clean/pdf/a.pdf" in text
+
+
+# --- the Word for Windows set (edition 2026-12) --------------------------------
+
+WINDOWS = ROOT / "corpus" / "word_windows"
+
+
+def _windows_tree(root: Path, files: dict[str, bytes], table: list[dict[str, str]]) -> dict[str, tuple[int, str, None]]:
+    """A small corpus/word_windows: the files, its documents.csv and manifest; returns the hub listing."""
+    for rel, data in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(data)
+    with (root / "documents.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fs.WINDOWS_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(table)
+    (root / "README.md").write_text("Word for Windows\n")
+    tables = ("documents.csv", "README.md")
+    sha = {rel: hashlib.sha256((root / rel).read_bytes()).hexdigest() for rel in (*files, *tables)}
+    (root / "MANIFEST.sha256.json").write_text(json.dumps({"version": 1, "algorithm": "sha256", "files": sha}))
+    listing: dict[str, tuple[int, str, None]] = {}
+    for rel in (*files, *tables, "MANIFEST.sha256.json"):
+        data = (root / rel).read_bytes()
+        listing[rel] = (len(data), blob_id(data), None)
+    return listing
+
+
+WIN_FILES = {
+    "clean/docx/a.docx": b"PK" + b"a" * 50,
+    "clean/pdf/a.pdf": b"%PDF" + b"a" * 50,
+    "tracking_without_comments/docx/b.docx": b"PK" + b"b" * 50,
+    "tracking_without_comments/pdf/b.pdf": b"%PDF" + b"b" * 50,
+}
+WIN_TABLE = [
+    {"id": "aaaaaaaaaa", "kind": "document", "state": "clean", "docx": "clean/docx/a.docx",
+     "pdf": "clean/pdf/a.pdf", "sha256": hashlib.sha256(WIN_FILES["clean/docx/a.docx"]).hexdigest(),
+     "producer": "Microsoft® Word for Microsoft 365"},
+    {"id": "bbbbbbbbbb", "kind": "comparison", "state": "tracking_without_comments",
+     "docx": "tracking_without_comments/docx/b.docx", "pdf": "tracking_without_comments/pdf/b.pdf",
+     "sha256": hashlib.sha256(WIN_FILES["tracking_without_comments/docx/b.docx"]).hexdigest(),
+     "producer": "Microsoft® Word for Microsoft 365"},
+]
+
+
+def test_the_windows_builder_makes_one_docx_to_pdf_case_per_row(tmp_path: Path) -> None:
+    listing = _windows_tree(tmp_path, WIN_FILES, WIN_TABLE)
+    built = fs.build_windows(tmp_path, listing)
+    cases = [(r.test, r.case, r.state, r.role, r.path) for r in built if r.test != fs.SUPPORT]
+    assert cases == [
+        ("docx_to_pdf", "aaaaaaaaaa", "clean", "input_docx", "clean/docx/a.docx"),
+        ("docx_to_pdf", "aaaaaaaaaa", "clean", "word_pdf", "clean/pdf/a.pdf"),
+        ("docx_to_pdf", "bbbbbbbbbb", "tracking_without_comments", "input_docx", "tracking_without_comments/docx/b.docx"),
+        ("docx_to_pdf", "bbbbbbbbbb", "tracking_without_comments", "word_pdf", "tracking_without_comments/pdf/b.pdf"),
+    ]
+    assert all(r.sha256 == hashlib.sha256((tmp_path / r.path).read_bytes()).hexdigest() for r in built)
+    assert {r.path for r in built if r.test == fs.SUPPORT} == {"documents.csv", "README.md", "MANIFEST.sha256.json"}
+
+
+def test_the_windows_builder_refuses_a_file_the_hub_lacks(tmp_path: Path) -> None:
+    listing = _windows_tree(tmp_path, WIN_FILES, WIN_TABLE)
+    del listing["tracking_without_comments/pdf/b.pdf"]
+    with pytest.raises(fs.FixtureSetError, match="b.pdf"):
+        fs.build_windows(tmp_path, listing)
+
+
+def test_the_windows_builder_refuses_a_table_that_is_not_the_hubs(tmp_path: Path) -> None:
+    listing = _windows_tree(tmp_path, WIN_FILES, WIN_TABLE)
+    (tmp_path / "README.md").write_text("edited after the upload\n")
+    with pytest.raises(fs.FixtureSetError, match="README.md"):
+        fs.build_windows(tmp_path, listing)
+
+
+def test_the_windows_builder_refuses_a_table_whose_columns_are_not_its_own(tmp_path: Path) -> None:
+    listing = _windows_tree(tmp_path, WIN_FILES, WIN_TABLE)
+    (tmp_path / "documents.csv").write_text("id,state,docx,pdf\n")
+    with pytest.raises(fs.FixtureSetError, match="columns"):
+        fs.build_windows(tmp_path, listing)
+
+
+@pytest.fixture(scope="module")
+def win() -> fs.FixtureSet:
+    return fs.load(fs.WINDOWS_SET)
+
+
+@pytest.fixture(scope="module")
+def win_rows(win: fs.FixtureSet) -> list[fs.Row]:
+    return fs.rows(fs.WINDOWS_SET)
+
+
+def test_the_windows_set_is_pinned_to_its_own_folder_and_one_test(win: fs.FixtureSet) -> None:
+    assert win.name == fs.WINDOWS_SET == "windows-v1"
+    assert win.repo_id == hub.FIXTURES_REPO
+    assert re.fullmatch(r"[0-9a-f]{40}", win.revision)
+    assert win.path == fs.WINDOWS_PATH == "word_windows"
+    assert win.dest == hub.DEFAULT_CORPUS / "word_windows"
+    assert win.tests == ("docx_to_pdf",)
+    assert "Windows" in win.about
+
+
+def test_the_windows_set_holds_every_convert_1000_case(win_rows: list[fs.Row], win: fs.FixtureSet) -> None:
+    cases = Counter(t for t, _ in {(r.test, r.case) for r in win_rows if r.test != fs.SUPPORT})
+    assert cases == {"docx_to_pdf": 1000} == win.cases
+    assert Counter(r.role for r in win_rows if r.test == "docx_to_pdf") == {"input_docx": 1000, "word_pdf": 1000}
+    assert win.files == 2000 + len([r for r in win_rows if r.test == fs.SUPPORT])
+
+
+def test_the_windows_inputs_are_the_mac_corpus_bytes(win_rows: list[fs.Row]) -> None:
+    """Only Word's PDF differs from the Mac set: every input is byte for byte a corpus/word file."""
+    mac = json.loads((WORD / "MANIFEST.sha256.json").read_text())["files"]
+    inputs = [r for r in win_rows if r.role == "input_docx"]
+    assert inputs and all(mac[r.path] == r.sha256 for r in inputs)
+
+
+def test_the_shipped_windows_manifest_is_what_its_tables_build(win_rows: list[fs.Row]) -> None:
+    listing = {r.path: (r.size, r.blob_id, None if r.blob_id else r.sha256) for r in win_rows}
+    assert fs.build_windows(WINDOWS, listing) == win_rows
+
+
+def test_cli_build_set_reads_the_windows_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from neurotic_docx_bench.cli import app
+
+    listing = _windows_tree(tmp_path / "word_windows", WIN_FILES, WIN_TABLE)
+    asked: list[str] = []
+
+    def remote_files(api: object, repo_id: str, revision: str, path: str, **_: object) -> list[hub_get.RemoteFile]:
+        asked.append(path)
+        return [hub_get.RemoteFile(rel, f"{path}/{rel}", size, None, blob) for rel, (size, blob, _lfs) in listing.items()]
+
+    monkeypatch.setattr(hub_get, "remote_files", remote_files)
+    monkeypatch.setattr(hub, "default_api", lambda: object())
+    out = CliRunner().invoke(app, ["fixtures", "build-set", "w", "--revision", "c" * 40, "--oracle", "windows",
+                                   "--word", str(tmp_path / "word_windows"), "--out", str(tmp_path / "sets")])
+    assert out.exit_code == 0, out.output
+    assert asked == ["word_windows"]
+    meta = json.loads((tmp_path / "sets" / "w.json").read_text())
+    assert meta["path"] == "word_windows" and meta["tests"] == ["docx_to_pdf"]
+    assert meta["cases"] == {"docx_to_pdf": 2}

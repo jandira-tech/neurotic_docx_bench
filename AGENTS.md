@@ -502,6 +502,18 @@ checks the hub listing at that commit against the manifest, downloads through `h
   fails it.
 - The sdist is the package only (`only-include` in `pyproject.toml`); scripts, results, the
   corpus and the harnesses stay in git.
+- **`windows-v1` is the Windows oracle, not a successor of v1** (2026-12-18). It holds the
+  `docx_to_pdf` cases of convert_1000 under `word_windows/` of the same dataset. Each case is a
+  document and the PDF that Word for Microsoft 365 on Windows 11 made of it (Word 16.0.20625 in Parallels,
+  `scripts/word_windows.py`, edition 2026-12).
+  - The inputs are byte for byte `corpus/word`'s, and a test checks that.
+  - Its tables are `corpus/word_windows/documents.csv` (id, kind document|comparison, state, docx, pdf,
+    sha256, producer), `README.md` and `MANIFEST.sha256.json`.
+  - `fixture_sets.build_windows` builds it, with the same refusals as `build`. Rebuild it with
+    `bench fixtures build-set NAME --revision <40hex> --oracle windows`.
+  - `v2` stays reserved for the next version of the Mac set.
+  - The upload added `word_windows/**` and the root manifest's new keys in one commit with the previous
+    `main` as parent, never through `hf_fixtures.py upload`, which replaces the whole tree.
 
 ## Everything else on the hub: `bench hub list|get` (2026-10-26, #79)
 

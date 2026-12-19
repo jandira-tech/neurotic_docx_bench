@@ -114,6 +114,10 @@ The stores (`results/bench.jsonl`, `converters.jsonl`, `speed.jsonl`) were **not
 4. Commit only when asked; leave out `out/`, `corpus/word_windows` binaries and other
    sessions' changes.
 
+**Update 2026-12-18.** The `corpus/word_windows` binaries are published as fixture set `windows-v1`
+(fixtures dataset commit `eca24929`). `bench fixtures get windows-v1` restores them and checks every
+file's hash. `corpus/word_windows/README.md` says how the PDFs were made.
+
 ## 2026-12-14: the Windows redline oracle was redone with `Document.Compare`
 
 **What was wrong.** `scripts/word_windows.py` built Word for Windows' compare with

@@ -260,6 +260,12 @@ and every downloaded file against its sha256 after. From Python: `neurotic_docx_
 Word left without a PDF are not in v1. Generators for the competitor tools are the `competitors`
 extra (`pip install 'neurotic-docx-bench[competitors]'`).
 
+A second set, **`windows-v1`**, holds the Windows oracle of edition 2026-12. It covers the 1,000
+`docx_to_pdf` cases of convert_1000: the same documents as v1, each with the PDF that Word for
+Microsoft 365 on Windows 11 made of it. They live under `word_windows/` of the same dataset, and
+`bench fixtures get windows-v1` puts them in `corpus/word_windows`. The scores against this oracle are in
+[`results/edition_2612_winword/REPORT.md`](results/edition_2612_winword/REPORT.md), beside the Mac scores.
+
 ## Quick start (from a checkout)
 
 Python 3.14 (`uv`), Node 26 + pnpm, LibreOffice 26.2.4.2 on `PATH`.

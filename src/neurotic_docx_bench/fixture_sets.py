@@ -35,6 +35,17 @@ from typing import Any
 from neurotic_docx_bench import hub, hub_get
 
 TESTS = ("docx_to_pdf", "redline", "accept_all", "reject_all")
+# Word for Windows' PDFs of the convert_1000 documents (edition 2026-12): their own set,
+# in their own folder of the fixtures dataset, beside the Mac oracle's ``word/``.
+WINDOWS_SET = "windows-v1"
+WINDOWS_PATH = "word_windows"
+WINDOWS_ABOUT = (
+    "Word for Windows (Microsoft 365, Word 16.0.20625, Windows 11) PDFs of the convert_1000 documents, "
+    "edition 2026-12; the documents are corpus/word's bytes"
+)
+# corpus/word_windows/documents.csv: one row per document Word for Windows exported.
+# ``kind`` says which corpus/word table the id comes from (documents.csv or comparisons.csv).
+WINDOWS_COLUMNS = ("id", "kind", "state", "docx", "pdf", "sha256", "producer")
 # The corpus tables (documents.csv, comparisons.csv, pools/, notices/, the manifest) that
 # name the files; ``get`` always fetches them, whatever ``tests`` asks for.
 SUPPORT = "support"
@@ -135,6 +146,45 @@ def _git_blob(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
+def _support_rows(folder: Path, listing: Mapping[str, tuple[int, str, str | None]]) -> list[Row]:
+    """Every listed file that is not a docx or PDF, as a ``support`` row; the local copy must be the hub's."""
+    out: list[Row] = []
+    for path, (size, blob, lfs) in sorted(listing.items()):
+        if path.endswith((".docx", ".pdf")):
+            continue
+        data = (folder / path).read_bytes() if (folder / path).is_file() else None
+        digest = hashlib.sha256(data).hexdigest() if data is not None else None
+        if data is None or len(data) != size or (lfs or _git_blob(data)) != (lfs and digest or blob):
+            raise FixtureSetError(f"{folder / path} is not the hub's {path} at the pinned commit")
+        out.append(Row(SUPPORT, "tables", "", "table", path, digest, int(size), blob))
+    return out
+
+
+def build_windows(folder: Path, listing: Mapping[str, tuple[int, str, str | None]]) -> list[Row]:
+    """The Word for Windows set's rows from ``corpus/word_windows``'s documents.csv and manifest.
+
+    One ``docx_to_pdf`` case per row of the table: the document and Word for Windows'
+    PDF of it. ``listing`` is the hub listing of ``word_windows/`` at the pinned commit,
+    and the same refusals as ``build`` hold: a file the table names that the manifest or
+    the listing lacks, and a local table that is not the hub's.
+    """
+    sha = json.loads((folder / "MANIFEST.sha256.json").read_text(encoding="utf-8"))["files"]
+    with (folder / "documents.csv").open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if tuple(reader.fieldnames or ()) != WINDOWS_COLUMNS:
+            raise FixtureSetError(f"{folder / 'documents.csv'} has the columns {reader.fieldnames}, "
+                                  f"not {WINDOWS_COLUMNS}")
+        table = list(reader)
+    out: list[Row] = []
+    for d in sorted(table, key=lambda d: d["id"]):
+        for role, path in (("input_docx", d["docx"]), ("word_pdf", d["pdf"])):
+            if path not in sha or path not in listing:
+                raise FixtureSetError(f"docx_to_pdf {d['id']}: {path} is missing from the manifest or the hub listing")
+            size, blob, _ = listing[path]
+            out.append(Row("docx_to_pdf", d["id"], d["state"], role, path, sha[path], int(size), blob))
+    return out + _support_rows(folder, listing)
+
+
 def build(word: Path, listing: Mapping[str, tuple[int, str, str | None]]) -> list[Row]:
     """The v1 rows from ``corpus/word``'s tables, hashes from its ``MANIFEST.sha256.json``.
 
@@ -172,15 +222,7 @@ def build(word: Path, listing: Mapping[str, tuple[int, str, str | None]]) -> lis
             add(action, a["key"], a["state"], "input_docx", a["source_docx"])
             add(action, a["key"], a["state"], "word_docx", a["docx"])
             add(action, a["key"], a["state"], "word_pdf", a["pdf"])
-    for path, (size, blob, lfs) in sorted(listing.items()):
-        if path.endswith((".docx", ".pdf")):
-            continue
-        data = (word / path).read_bytes() if (word / path).is_file() else None
-        digest = hashlib.sha256(data).hexdigest() if data is not None else None
-        if data is None or len(data) != size or (lfs or _git_blob(data)) != (lfs and digest or blob):
-            raise FixtureSetError(f"{word / path} is not the hub's {path} at the pinned commit")
-        out.append(Row(SUPPORT, "tables", "", "table", path, digest, int(size), blob))
-    return out
+    return out + _support_rows(word, listing)
 
 
 def write(name: str, folder: Path, built: Sequence[Row], meta: FixtureSet) -> tuple[Path, Path]:
