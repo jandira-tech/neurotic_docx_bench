@@ -42,6 +42,8 @@ semantics can be exercised in isolation.
 from __future__ import annotations
 
 import hashlib
+import json
+import re
 import subprocess
 from collections import Counter
 from difflib import SequenceMatcher
@@ -208,6 +210,76 @@ def entity_ref(row: dict, kind: str) -> str:
     value = str(row.get("ref") or row.get("id", ""))
     prefix = "c" if kind == "comment" else "r"
     return value if value.startswith(prefix) else prefix + value
+
+
+def revision_refs(row: dict) -> set[str]:
+    """Every ref a revision row answers to: its own, and its members'."""
+
+    return {entity_ref(row, "revision")} | {
+        entity_ref(member, "revision")
+        for member in row.get("members") or ()
+        if isinstance(member, dict)
+    }
+
+
+def settled_texts_by_paragraph(
+    revisions: Iterable[dict], settled: Iterable[str]
+) -> dict[str, list[str]]:
+    """The text of each settled change, by the paragraph that holds it.
+
+    A grouped substitution (r0+1) is settled change by change: naming a
+    member gives that member's text, naming the group gives each member's.
+    """
+
+    wanted = set(settled)
+    texts: dict[str, list[str]] = {}
+    for rev in revisions:
+        members = [m for m in rev.get("members") or () if isinstance(m, dict)]
+        group_named = entity_ref(rev, "revision") in wanted
+        units = members if members else [rev]
+        for unit in units:
+            if not (group_named or entity_ref(unit, "revision") in wanted):
+                continue
+            paragraph = unit.get("paragraph") or rev.get("paragraph")
+            text = unit.get("text")
+            if paragraph and isinstance(text, str) and text:
+                texts.setdefault(str(paragraph), []).append(text)
+    return texts
+
+
+_UNTRACKED_TEXTS = re.compile(r': ("(?:[^"\\]|\\.)*") vs ("(?:[^"\\]|\\.)*")\Z', re.S)
+
+
+def untracked_edit_is_settlement(finding: dict, settled_texts: list[str]) -> bool:
+    """True when an UNTRACKED_EDIT finding's paragraph changed only by the
+    settled revisions' text: each settled text removed or restored at most
+    once, nothing else touched. A message the grader cannot read is not
+    licensed."""
+
+    match = _UNTRACKED_TEXTS.search(finding.get("message") or "")
+    if not match or not settled_texts:
+        return False
+    try:
+        before, after = (json.loads(group) for group in match.groups())
+    except json.JSONDecodeError:
+        return False
+    if not isinstance(before, str) or not isinstance(after, str):
+        return False
+    return before != after and _differs_by(before, after, tuple(settled_texts))
+
+
+def _differs_by(a: str, b: str, texts: tuple[str, ...]) -> bool:
+    if a == b:
+        return True
+    for n, text in enumerate(texts):
+        rest = texts[:n] + texts[n + 1 :]
+        for x, y in ((a, b), (b, a)):  # removed from a, or restored into it
+            start = x.find(text)
+            while start != -1:
+                if _differs_by(x[:start] + x[start + len(text) :], y, rest):
+                    return True
+                start = x.find(text, start + 1)
+    return False
 
 
 def compute_preservation_defects(
@@ -596,9 +668,10 @@ def eval_task_check(
                 detail=f"{'present' if present else 'absent'}: {text!r}",
             )
         if kind == "revision_absent":
+            # A grouped substitution (r0+1) carries its changes as members:
+            # r0 surviving inside the group is r0 still pending.
             absent = not any(
-                entity_ref(row, "revision") == check["ref"]
-                for row in snapshot.revisions
+                check["ref"] in revision_refs(row) for row in snapshot.revisions
             )
             return CheckResult(
                 check=check,
@@ -744,22 +817,19 @@ def grade_one(
             if validate_rc != 0 and audit_source is not None and task.settlement:
                 # The edits audit cannot mark what a settlement task
                 # licenses: removing a `settled_revisions` entry reports
-                # FOREIGN_AUTHOR "gone", and rejecting a foreign
-                # insertion leaves no tracked mark, so the same removal
-                # also shows as UNTRACKED_EDIT at the revision's
-                # paragraph. Both are the declared effect, not foreign
-                # damage. Anything else still fails.
-                settled_locations: set[str] = set()
+                # FOREIGN_AUTHOR "gone", and settling a foreign change
+                # leaves no tracked mark, so the same text change can also
+                # show as UNTRACKED_EDIT at the revision's paragraph. Only
+                # that change is the declared effect: an UNTRACKED_EDIT is
+                # licensed when its two texts differ by nothing but the
+                # settled revisions' own text. Anything else still fails.
+                settled_texts: dict[str, list[str]] = {}
                 try:
                     src_snap = _source_snapshot(grader_binary, audit_source)
                     if src_snap.ok:
-                        settled_locations = {
-                            str(row.get("paragraph") or rev.get("paragraph"))
-                            for rev in src_snap.revisions
-                            for row in (rev, *rev.get("members", []))
-                            if entity_ref(row, "revision") in task.settled_revisions
-                            and (row.get("paragraph") or rev.get("paragraph"))
-                        }
+                        settled_texts = settled_texts_by_paragraph(
+                            src_snap.revisions, task.settled_revisions
+                        )
                 except (
                     OSError,
                     TimeoutError,
@@ -782,8 +852,9 @@ def grade_one(
                     )
                     or (
                         f.get("code") == "UNTRACKED_EDIT"
-                        and bool(f.get("location"))
-                        and f.get("location") in settled_locations
+                        and untracked_edit_is_settlement(
+                            f, settled_texts.get(str(f.get("location") or ""), [])
+                        )
                     )
                     for f in failing
                 )

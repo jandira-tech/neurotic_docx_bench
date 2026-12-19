@@ -402,10 +402,10 @@ def test_settlement_task_licenses_untracked_edit_at_a_settled_paragraph(
     tmp_path, monkeypatch
 ):
     # Settling a revision leaves residue the same audit also reports as
-    # UNTRACKED_EDIT at the revision's paragraph: rejecting a foreign
-    # insertion removes its text with no tracked mark of ours. The
-    # licence reaches that paragraph through the source snapshot; an
-    # untracked edit anywhere else still fails.
+    # UNTRACKED_EDIT at the revision's paragraph: settling a foreign change
+    # moves its text with no tracked mark of ours. The licence covers that
+    # text change only, read from the finding's two quoted texts (the form
+    # jubarte writes); an untracked edit anywhere else still fails.
     from types import SimpleNamespace
 
     source = Snapshot(
@@ -450,7 +450,10 @@ def test_settlement_task_licenses_untracked_edit_at_a_settled_paragraph(
             "part": "word/document.xml",
             "location": "p0",
             "ref": "p0",
-            "message": "p0 differs after rejecting PilotBot's changes",
+            "message": (
+                "p0 differs after rejecting PilotBot's changes: "
+                '"alpha and beta" vs "alpha and "'
+            ),
         },
     ]
     grade, _ = _grade_run(
