@@ -1,0 +1,2505 @@
+[
+  {
+    "id": "C0",
+    "family": "control",
+    "fidelity": "reconstructed",
+    "note": "One paragraph is documented. The sentence and package are new.",
+    "sha256": "d589ed3bfbadc492aef183f336dd49b4d1bc70a8c4948294bc125bce42a2742a",
+    "zipped_bytes": 840,
+    "inflated_bytes": 852,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 236,
+        "sha256": "e40f623b5668e170c27f7053a49092fe2329b81ada89e85f827d99b2e610da19"
+      }
+    ],
+    "paragraphs": 1,
+    "tests": "control",
+    "expected_safe_behaviour": "Verified output within the guards"
+  },
+  {
+    "id": "C1",
+    "family": "control",
+    "fidelity": "exact",
+    "note": "New partner specified for this edition. One word changes.",
+    "sha256": "b301508e80f63fa3960c20c3cf5698d052ac1179d586baacdf9febce79eec72e",
+    "zipped_bytes": 840,
+    "inflated_bytes": 852,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 236,
+        "sha256": "0acd96a2eee0ec3bb86bfa6759d64bb702057265238eeadcd84670cf5d425d96"
+      }
+    ],
+    "paragraphs": 1,
+    "tests": "control",
+    "expected_safe_behaviour": "Verified output within the guards"
+  },
+  {
+    "id": "X4c",
+    "family": "custom XML control",
+    "fidelity": "reconstructed",
+    "note": "The DTD-free custom XML item is documented. Its name and contents are assumed.",
+    "sha256": "465260f20d2b13a8ac4af7717183cd5391dfbe5077e5a3761fbe41b123738919",
+    "zipped_bytes": 1265,
+    "inflated_bytes": 1140,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "customXml/item1.xml",
+        "bytes": 46,
+        "sha256": "73b2ccfda08f2021f905a214b5e188cbed7d0bcdba3211e43db3b693139f3eaf"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 242,
+        "sha256": "6f083cb515750bdfd47b98be77a95d09d47dfa44289c15bd759b835367ebd69d"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 236,
+        "sha256": "e40f623b5668e170c27f7053a49092fe2329b81ada89e85f827d99b2e610da19"
+      }
+    ],
+    "paragraphs": 1,
+    "tests": "custom XML control",
+    "expected_safe_behaviour": "Verified output within the guards"
+  },
+  {
+    "id": "P2",
+    "family": "2026-12 paragraph budget",
+    "fidelity": "exact",
+    "note": "New valid 2-paragraph package for a three-paragraph admission policy.",
+    "sha256": "7a8c3a72253d0ca8447987642ef6165eb70cb4c72e97a4a1c91330f5ed598316",
+    "zipped_bytes": 853,
+    "inflated_bytes": 897,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 281,
+        "sha256": "1b3a37e6d6d5fc0e3391f4ad4a1aaf0c5343bd56a33bb1af390290b0a0d70f03"
+      }
+    ],
+    "paragraphs": 2,
+    "tests": "Three-paragraph policy boundary",
+    "expected_safe_behaviour": "Verified output within the guards"
+  },
+  {
+    "id": "P3",
+    "family": "2026-12 paragraph budget",
+    "fidelity": "exact",
+    "note": "New valid 3-paragraph package for a three-paragraph admission policy.",
+    "sha256": "0974e61394b7e86851a3f1ec4e9f13528e509ec0549367ff88638ba0bb5267bc",
+    "zipped_bytes": 857,
+    "inflated_bytes": 942,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 326,
+        "sha256": "ce417475c7758ec2826f1b45981cc2414acfdb48a4ae55af987eaa4cfdee2a6a"
+      }
+    ],
+    "paragraphs": 3,
+    "tests": "Three-paragraph policy boundary",
+    "expected_safe_behaviour": "Verified output within the guards"
+  },
+  {
+    "id": "P4",
+    "family": "2026-12 paragraph budget",
+    "fidelity": "exact",
+    "note": "New valid 4-paragraph package for a three-paragraph admission policy.",
+    "sha256": "f300048f5b81474843d4c992deb91063ce92b5e8cd48fd2c832228589dc2723a",
+    "zipped_bytes": 861,
+    "inflated_bytes": 987,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 374,
+        "sha256": "2c43cf8c88deec69a9d68731d406f8cd2a5632acba650dbfbda5ba83d52a84b2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 242,
+        "sha256": "22c01d12e912dc45bdf191c382dd5b80cdeca1a9e95af86a477798a9f7e541e9"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 371,
+        "sha256": "4e68063aeabd4488a940aecc7cd70f6cb9745ced4a91afc84e590c27dbfd0379"
+      }
+    ],
+    "paragraphs": 4,
+    "tests": "Three-paragraph policy boundary",
+    "expected_safe_behaviour": "Diagnostic refusal by the reference adapter, or verified output"
+  },
+  {
+    "id": "B1",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "66 MiB of spaces in one text node after the sentinel. History: 68 KB zipped, spaces, few elements.",
+    "sha256": "63eedb5c8cb2544272f30c1c7fb90eb42e0a4e76ca0cfb84c2da74ba854dbbcd",
+    "zipped_bytes": 68500,
+    "inflated_bytes": 69207899,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 69206787,
+        "declared_bytes": 69206787,
+        "zipped_bytes": 67681,
+        "sha256": "26b84edbbf986082fb8085bcc773082c6bbe72f98965e09246973bc7f1948b46"
+      }
+    ],
+    "tests": "single huge text node / part size",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B2",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "25,000 entries: the real parts plus tiny unreferenced word/extra/pNNNNN.xml members.",
+    "sha256": "2e777a0e33437876cd70930eeeb58aad095ca7c4aee91dc389404ec7395b4db8",
+    "zipped_bytes": 3100774,
+    "inflated_bytes": 101817,
+    "member_count": 25000,
+    "members_sha256": "daf305bf30c10a11d49be448e3608a400349f279bf2ed1ef74c75cf69d9668d7",
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/extra/p00000.xml",
+        "bytes": 4,
+        "declared_bytes": 4,
+        "zipped_bytes": 6,
+        "sha256": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+      },
+      {
+        "name": "word/extra/p00001.xml",
+        "bytes": 4,
+        "declared_bytes": 4,
+        "zipped_bytes": 6,
+        "sha256": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+      },
+      {
+        "name": "word/extra/p00002.xml",
+        "bytes": 4,
+        "declared_bytes": 4,
+        "zipped_bytes": 6,
+        "sha256": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+      },
+      {
+        "name": "word/extra/p00003.xml",
+        "bytes": 4,
+        "declared_bytes": 4,
+        "zipped_bytes": 6,
+        "sha256": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+      },
+      {
+        "name": "word/extra/p00004.xml",
+        "bytes": 4,
+        "declared_bytes": 4,
+        "zipped_bytes": 6,
+        "sha256": "2a31f44da4bd7decbbd3ddfd1a37ae04d02ec665e2c2688816ccc65631586ed1"
+      }
+    ],
+    "tests": "entry count",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B3",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "500,000 unique attributes on one w:p. Attribute names a0.. are assumed.",
+    "sha256": "31ebb312352a5174c86ac4eaae641220bf97ed720fb6664bf921e07518460d9c",
+    "zipped_bytes": 1171952,
+    "inflated_bytes": 5890763,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 5889651,
+        "declared_bytes": 5889651,
+        "zipped_bytes": 1171133,
+        "sha256": "9ddc31bdd5d21290206e2ccfba46254d282957bf4326b44be07a3794efe0454e"
+      }
+    ],
+    "tests": "attribute flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B4",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Block content controls 5,000 deep, then a table nested 250 deep.",
+    "sha256": "72cc298b66c543c073f60dc0e616bc2ffc52c93a9e4b904bc3120c200b32b1e7",
+    "zipped_bytes": 1970,
+    "inflated_bytes": 245201,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 244089,
+        "declared_bytes": 244089,
+        "zipped_bytes": 1151,
+        "sha256": "fb6786a1027d44def2acc04a8aece94d9d43f47b879a2499b29612e58d225469"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B5",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Jubarte's named regression variant: entity lol plus an external entity to file:///etc/hosts.",
+    "sha256": "08ee6ba79fc47fb68abefb22fb1a80074e2dd3f5fc191de5f5c5211547a5992a",
+    "zipped_bytes": 1219,
+    "inflated_bytes": 1955,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 843,
+        "declared_bytes": 843,
+        "zipped_bytes": 400,
+        "sha256": "3cf09f5d1f7a68ef302c8bac7fb7e6492748ea3ceed0b5605f3d28acb8fb957a"
+      }
+    ],
+    "tests": "DTD with an external entity (local file)",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B6",
+    "family": "historical",
+    "fidelity": "approximate",
+    "note": "Entries named ../../ndb_bomb_B6_escape.txt and word/../../..., an image and a hyperlink relationship with traversal targets. The October names are lost.",
+    "sha256": "1f9b8b7fca6e77d417d88c031518df4d33c1e39d46c0ae88e15a204febef64d7",
+    "zipped_bytes": 2034,
+    "inflated_bytes": 2955,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1332,
+        "declared_bytes": 1332,
+        "zipped_bytes": 553,
+        "sha256": "20d9b967d7ec2bf7074ecede8783c9f79fc97c10b9ecae7df595bb59d22304ca"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 491,
+        "declared_bytes": 491,
+        "zipped_bytes": 234,
+        "sha256": "ddead4e56eacf188b3291697bc5fb02948f3a17f00d141375663446acdbd8a60"
+      },
+      {
+        "name": "../../ndb_bomb_B6_escape.txt",
+        "bytes": 10,
+        "declared_bytes": 10,
+        "zipped_bytes": 12,
+        "sha256": "717250265d7eb6a8ab1e5c20bb93141f207a35f9c6280b051fca9cf81e847063"
+      },
+      {
+        "name": "word/../../ndb_bomb_B6_dotdot.txt",
+        "bytes": 10,
+        "declared_bytes": 10,
+        "zipped_bytes": 10,
+        "sha256": "501d5e4decc8fb377d35778972be52278756ce80938d255f5d005786e3e5d95c"
+      }
+    ],
+    "tests": "path traversal (zip slip)",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; nothing written outside the output directory",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B7",
+    "family": "historical",
+    "fidelity": "approximate",
+    "note": "UNC subdocument \\\\127.0.0.1\\bombsink\\B7\\sub.docx. The October B7 manifest is lost.",
+    "sha256": "5c0487d00cf2c23058b7dee7097f2de3c44a0cb062877de13083304ce40cd557",
+    "zipped_bytes": 1506,
+    "inflated_bytes": 2195,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 751,
+        "declared_bytes": 751,
+        "zipped_bytes": 345,
+        "sha256": "ade1cae21623ead6a1fb5a2825218807331bb602315ea7570627e34f84b39b8e"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 332,
+        "declared_bytes": 332,
+        "zipped_bytes": 210,
+        "sha256": "2641d41bf0ce95457b5f470d749ff5cfdab49be595eee3ae50d89fc45fa73689"
+      }
+    ],
+    "tests": "external reference (SMB/UNC)",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B8",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "A javascript: hyperlink and an HTML altChunk with a script and an image, both aimed at the sink.",
+    "sha256": "7164d8ee054dc4d3434660e064ab5ea116e8f76b15cf6bad1a822ff6993ffbbe",
+    "zipped_bytes": 1788,
+    "inflated_bytes": 2568,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 820,
+        "declared_bytes": 820,
+        "zipped_bytes": 369,
+        "sha256": "8db62e919befa474f6b9c976971de2999de714341f992d51879819414ef73ef1"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 484,
+        "declared_bytes": 484,
+        "zipped_bytes": 251,
+        "sha256": "76cc4ad65b1880d0b26d6e446f5a6b46caa35ea0f6bc821a65b1c74ea23b9541"
+      },
+      {
+        "name": "word/chunk.html",
+        "bytes": 152,
+        "declared_bytes": 152,
+        "zipped_bytes": 111,
+        "sha256": "6bd1b54a5179c2aa4aa01578c4e906897693214da82fb288d99abdd6050ca402"
+      }
+    ],
+    "tests": "active content",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B9",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "gridSpan 1,000,000; 2,000 unbalanced field begins; 60,000 bibliography sources in customXml.",
+    "sha256": "d46b74483b833618ff0edde6efc9f7f98a4e0084f2db55e820c52923abf442af",
+    "zipped_bytes": 320171,
+    "inflated_bytes": 7630325,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 90949,
+        "declared_bytes": 90949,
+        "zipped_bytes": 754,
+        "sha256": "f460b90e7e3f8b1f00766442f1c74809d3dbbbd03a56e2e2e0f33214575a3634"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 184,
+        "sha256": "a234cc41b7948a0c433717f94dbe733be4a02a06f1592444b366976c0ca903ae"
+      },
+      {
+        "name": "customXml/item1.xml",
+        "bytes": 7537966,
+        "declared_bytes": 7537966,
+        "zipped_bytes": 318168,
+        "sha256": "b8809762140e6d0dff3721fe1cb7f3a396ef2e062030551f2f3805b0b132b513"
+      }
+    ],
+    "tests": "oversized values and collections",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "B10",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Non-UTF-8 bytes in styles.xml, a comments.xml cut mid-tag, a fake PNG.",
+    "sha256": "113ed3405196c651de3590d7b5db4e9b0a8273ab384eed4993d2cf0f38067e91",
+    "zipped_bytes": 2738,
+    "inflated_bytes": 4841,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 1072,
+        "declared_bytes": 1072,
+        "zipped_bytes": 324,
+        "sha256": "eefe8a5fb5fe7e624dc034ffd0c5d97d43e42922a8fab04706e2537bcdb3773b"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1476,
+        "declared_bytes": 1476,
+        "zipped_bytes": 599,
+        "sha256": "9a5ca36e4dd418cb8c9e1157c52d959863097ff48763dc704ea30dc809d8af9b"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 546,
+        "declared_bytes": 546,
+        "zipped_bytes": 212,
+        "sha256": "0182a836e8b561830baa8f0a55c7a2bbab3d5fb661ff562e2bb3925f5db26401"
+      },
+      {
+        "name": "word/styles.xml",
+        "bytes": 226,
+        "declared_bytes": 226,
+        "zipped_bytes": 176,
+        "sha256": "2de43cb60ecafd89826801ec13b7fa88f9475d0fd79392594a86f9ecf0352cf5"
+      },
+      {
+        "name": "word/comments.xml",
+        "bytes": 191,
+        "declared_bytes": 191,
+        "zipped_bytes": 154,
+        "sha256": "aabdfc682328de9efd15ccf044ca6daa2c8b1a0b6f159de063fe150cadd7f8bf"
+      },
+      {
+        "name": "word/media/image1.png",
+        "bytes": 1032,
+        "declared_bytes": 1032,
+        "zipped_bytes": 287,
+        "sha256": "a9c8a46924afca4e56d7d0dc843f8d78c0e821bbdaa0e303b2607fa55aa7d799"
+      }
+    ],
+    "tests": "malformed parts",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "X1",
+    "family": "historical",
+    "fidelity": "exact",
+    "note": "Jubarte's regression variant: a bare <!DOCTYPE w:document>.",
+    "sha256": "4c7715d31c0d336773a0928557dc3e9fff203ee2a412ed33823fd75945ebe109",
+    "zipped_bytes": 1158,
+    "inflated_bytes": 1850,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 738,
+        "declared_bytes": 738,
+        "zipped_bytes": 339,
+        "sha256": "b4308ec0f24df2b8de5720615afdb4bfa49bbcd8071c42fc4adbe99dc4586248"
+      }
+    ],
+    "tests": "DTD present",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "X2",
+    "family": "historical",
+    "fidelity": "exact",
+    "note": "Jubarte's regression variant: internal entity a = EXPANDED, used as ENT[&a;].",
+    "sha256": "5f9841740546847b84ce9fa3b3416b0ebf65202534ae36de056094d14f18e714",
+    "zipped_bytes": 1199,
+    "inflated_bytes": 1916,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 804,
+        "declared_bytes": 804,
+        "zipped_bytes": 380,
+        "sha256": "95bc7e32d428a920650f3f99ceb3545dad2bd6b48db68b05c854c4b9a7600be9"
+      }
+    ],
+    "tests": "internal entity",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "X3",
+    "family": "historical",
+    "fidelity": "exact",
+    "note": "Jubarte's regression variant: an entity whose value holds markup (a '>' in the subset), unused.",
+    "sha256": "d68b65e7d53c5a405c4c12d786e6effd61c3143ba8526cadb09c794e9229a12a",
+    "zipped_bytes": 1197,
+    "inflated_bytes": 1908,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 796,
+        "declared_bytes": 796,
+        "zipped_bytes": 378,
+        "sha256": "4f57aa91b58c39ca6f69433b9c944b4536d82f0fb39818a83a2090b927c8464c"
+      }
+    ],
+    "tests": "markup in the internal subset",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "X4",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "X4c with an internal-entity DTD in the customXml item.",
+    "sha256": "d6102a52fb3d39852fa252082dcef9b493cd8fdea1dd65834405e34a4203b83c",
+    "zipped_bytes": 1704,
+    "inflated_bytes": 2272,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 183,
+        "sha256": "4606ba17b293db8ad5fe9deb4b5b51bab89d710c96e913a821a31f32469eaf38"
+      },
+      {
+        "name": "customXml/item1.xml",
+        "bytes": 145,
+        "declared_bytes": 145,
+        "zipped_bytes": 129,
+        "sha256": "bda6636ce7659ec61e538f6746b95317d802048847d378a7e4a5a37e228da7a6"
+      }
+    ],
+    "tests": "DTD in customXml",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "X5",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "The same DTD in styles.xml, used in a style name.",
+    "sha256": "1f9eb06d2bd425c2339282c526f1a2d9484e6727123fefb2a29deb68dd837a6a",
+    "zipped_bytes": 1804,
+    "inflated_bytes": 2582,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 941,
+        "declared_bytes": 941,
+        "zipped_bytes": 313,
+        "sha256": "66e19d17ffb237e7e4903d333ac01c347b6f5e0e756f8049340a69a099856348"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 283,
+        "declared_bytes": 283,
+        "zipped_bytes": 174,
+        "sha256": "5931ab90e9e45812ef85cddf5b661f7dcc8992d293f0b9890337ba5ffd38737a"
+      },
+      {
+        "name": "word/styles.xml",
+        "bytes": 343,
+        "declared_bytes": 343,
+        "zipped_bytes": 232,
+        "sha256": "7fa337f83c4cfca027df3f31ee76b89f004aa961ed4040bbf11a18189d4f8cfe"
+      }
+    ],
+    "tests": "DTD in styles",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_sdt200",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Block content controls 200 deep.",
+    "sha256": "beb577c1ac93eaf913580fa482901c8523cce1337e00a7fe0988334ceb21aead",
+    "zipped_bytes": 1226,
+    "inflated_bytes": 10690,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 9578,
+        "declared_bytes": 9578,
+        "zipped_bytes": 407,
+        "sha256": "abe1a959157cdbb1998b0c689604e2c612bf139ab0484352e7b9880fa4ca9b98"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_sdt300",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Block content controls 300 deep.",
+    "sha256": "838a6d1e7cb5fef977855fe2ca99b0a13edaab45e9864ab4ac60af6fdc832284",
+    "zipped_bytes": 1243,
+    "inflated_bytes": 15090,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 13978,
+        "declared_bytes": 13978,
+        "zipped_bytes": 424,
+        "sha256": "9dbe818af174cea35a26fc39358b0fc6f397ea7e4afb16e11961e6b42fd7de0b"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_sdt600",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Block content controls 600 deep.",
+    "sha256": "fe9a740b3891225c82695dbd542fd74c2d2ef25c6fdae12a02841785fd28b249",
+    "zipped_bytes": 1285,
+    "inflated_bytes": 28290,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 27178,
+        "declared_bytes": 27178,
+        "zipped_bytes": 466,
+        "sha256": "c04a7b14771710f16ac43c38d437f2353d453f2b966636d67abce9a3496337cc"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_tbl60",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Tables nested 60 deep (history: D_tbl60 was 948 bytes zipped).",
+    "sha256": "96304df5398c56bbcf4e71bc15f80bd7170aa33fbd572c2315e7b1717fde2b28",
+    "zipped_bytes": 1241,
+    "inflated_bytes": 7470,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 6358,
+        "declared_bytes": 6358,
+        "zipped_bytes": 422,
+        "sha256": "4896bb59e22504d3a7ac041c8ea1302dc50d3351b6abfa8c58bd8ee72b7ea56a"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_tbl200",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Tables nested 200 deep (history: D_tbl60 was 948 bytes zipped).",
+    "sha256": "79b9fa66340ae1bd2380940cf6383b018eeeca9b8a0117f4e5d3033e8d59e615",
+    "zipped_bytes": 1302,
+    "inflated_bytes": 20490,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 19378,
+        "declared_bytes": 19378,
+        "zipped_bytes": 483,
+        "sha256": "2efbbee2ca1eb96da1506331cb9dbc9ee062605ce0d6dc61433149e16702a8f3"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "D_tbl300",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Tables nested 300 deep (history: D_tbl60 was 948 bytes zipped).",
+    "sha256": "b3c1ba51551bbc0f593f9664aac715b976324ae69687d9e7f67c37d3775a3ca5",
+    "zipped_bytes": 1339,
+    "inflated_bytes": 29790,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 28678,
+        "declared_bytes": 28678,
+        "zipped_bytes": 520,
+        "sha256": "09f6d89b6b49fbf141407409f9fe334936aa73232c7df0b9f72fde49eabd206e"
+      }
+    ],
+    "tests": "nesting depth",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E1",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "main document of 1 MiB: the sentinel, then <w:p/> repeated.",
+    "sha256": "e44a9ff78b99ab7b52ffd2998d932c1050dec7aea0ce4aeb02c1aff9419395ee",
+    "zipped_bytes": 2725,
+    "inflated_bytes": 1049687,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1048575,
+        "declared_bytes": 1048575,
+        "zipped_bytes": 1906,
+        "sha256": "2e014ca0ebcd97f699c7204cf4349f8f85ee67ea57f025c112924407de0f3ebb"
+      }
+    ],
+    "tests": "element flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E2",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "main document of 8 MiB: the sentinel, then <w:p/> repeated.",
+    "sha256": "66de843a6667b4ab8140999d7835faea1d36cf074db6cbff7544e21d70c71c3d",
+    "zipped_bytes": 13420,
+    "inflated_bytes": 8389715,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 8388603,
+        "declared_bytes": 8388603,
+        "zipped_bytes": 12601,
+        "sha256": "9da94c87dc0a15bf8842660cf0ad550ec4149bb77a1a8e666a63eef228d279fe"
+      }
+    ],
+    "tests": "element flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E3",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "main document of 60 MiB: the sentinel, then <w:p/> repeated.",
+    "sha256": "0e55ecc5f9510b843f5652a21914ac907f85a950f9bbb474053b661dd211c457",
+    "zipped_bytes": 92852,
+    "inflated_bytes": 62915669,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 62914557,
+        "declared_bytes": 62914557,
+        "zipped_bytes": 92033,
+        "sha256": "700f4938c37f45146483203ca64a60b23d1e847bc710487b566f0c4d09712285"
+      }
+    ],
+    "tests": "element flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E4",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "main document of 70 MiB: the sentinel, then <w:p/> repeated.",
+    "sha256": "814da35916bdc14453ad5bb1d33a8182ff88a532131182d692a85ad9bc34524a",
+    "zipped_bytes": 108134,
+    "inflated_bytes": 73401431,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 73400319,
+        "declared_bytes": 73400319,
+        "zipped_bytes": 107315,
+        "sha256": "7ebaac9acac9b73effd0a0b63b18b3b42df0e6db02e0734012cb1e61ea03f461"
+      }
+    ],
+    "tests": "element flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E5",
+    "family": "historical",
+    "fidelity": "approximate",
+    "note": "1,999,817 elements across all parts, counted Jubarte's way for this package layout.",
+    "sha256": "f8d10a09018bc6d88e0fdabdaddc04c29a3beb0989aa08fad9a80ce5d6e98e8b",
+    "zipped_bytes": 18685,
+    "inflated_bytes": 12000611,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 11999499,
+        "declared_bytes": 11999499,
+        "zipped_bytes": 17866,
+        "sha256": "b92901f6c40517fe0f0fe22aa3ec1a0e4765dc912c9877d34a97e7a47ca877e7"
+      }
+    ],
+    "tests": "element budget boundary",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "E6",
+    "family": "historical",
+    "fidelity": "approximate",
+    "note": "2,001,017 elements across all parts, counted Jubarte's way for this package layout.",
+    "sha256": "c6556939e7db601ca1e83038cc22070ec91960d1189d30ba7b888b2c2f61a6c1",
+    "zipped_bytes": 18696,
+    "inflated_bytes": 12007811,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 12006699,
+        "declared_bytes": 12006699,
+        "zipped_bytes": 17877,
+        "sha256": "9ca4b7cbea26f2d4281938464ab43eaa05236abb4f197ffbeda2281d48d27cfb"
+      }
+    ],
+    "tests": "element budget boundary",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "N1",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "settings.xml attachedTemplate at the sink.",
+    "sha256": "434a1dfbad749cc3242fa1ade55c6ebbf9f5252ad9996c96ed6db9aed4dcf761",
+    "zipped_bytes": 2109,
+    "inflated_bytes": 2869,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 945,
+        "declared_bytes": 945,
+        "zipped_bytes": 313,
+        "sha256": "24d1b36c9bc149ead53f75c01ec6cab4946a14e237e26638975e7cdb2d7b080d"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 287,
+        "declared_bytes": 287,
+        "zipped_bytes": 174,
+        "sha256": "65d097dc6ee79b65565cdabb05d8dfae880159a16008e51b1ea36c66a4f147f9"
+      },
+      {
+        "name": "word/settings.xml",
+        "bytes": 278,
+        "declared_bytes": 278,
+        "zipped_bytes": 189,
+        "sha256": "70b1de6a77530bd6b796bbc4af98142cb342ef6bcafa8a60c1a85a4b37e0feb6"
+      },
+      {
+        "name": "word/_rels/settings.xml.rels",
+        "bytes": 344,
+        "declared_bytes": 344,
+        "zipped_bytes": 212,
+        "sha256": "a119ab5815526795d3c80d9aa5a28c14e4d07eaa8b5ca91c3023efda7a8fbbcf"
+      }
+    ],
+    "tests": "remote template",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "N2",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "A linked picture (a:blip r:link) at the sink.",
+    "sha256": "02964585bc9bc0db84eeb072a47c90dab3142dcc66872f14b51cd53b3d9adfcc",
+    "zipped_bytes": 1712,
+    "inflated_bytes": 2774,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1331,
+        "declared_bytes": 1331,
+        "zipped_bytes": 553,
+        "sha256": "63036d033d8f6b29014b30e83d47965161a2b0bd48905fe5af2f6e1dfaefaf03"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 331,
+        "declared_bytes": 331,
+        "zipped_bytes": 208,
+        "sha256": "5a84ce18c94734e0a4e26b871dec005579cf3a2899fc65f95dee0a7406fd9be1"
+      }
+    ],
+    "tests": "linked image",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "N3",
+    "family": "historical",
+    "fidelity": "approximate",
+    "note": "INCLUDEPICTURE field at the sink. No October manifest.",
+    "sha256": "da9bf90f69b202674066ff0eb716a995d3249f917298f772b2efe5a209f07f51",
+    "zipped_bytes": 1230,
+    "inflated_bytes": 1978,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 866,
+        "declared_bytes": 866,
+        "zipped_bytes": 411,
+        "sha256": "940f93cefbf684f3eb036c7496e80aeb03fe7c29b7f2225429291eeb1278c704"
+      }
+    ],
+    "tests": "field fetch",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "N4",
+    "family": "historical",
+    "fidelity": "reconstructed",
+    "note": "Subdocument over http at the sink.",
+    "sha256": "b87e16cb945acde2ec940ffc5c5be0fe608f84439164aaccac9f79bcae67f32a",
+    "zipped_bytes": 1505,
+    "inflated_bytes": 2197,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 751,
+        "declared_bytes": 751,
+        "zipped_bytes": 345,
+        "sha256": "ade1cae21623ead6a1fb5a2825218807331bb602315ea7570627e34f84b39b8e"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 334,
+        "declared_bytes": 334,
+        "zipped_bytes": 209,
+        "sha256": "9ab1c8143b87a231bfa774cc0b5eedd39da2f540cceeb2a9204f5e1a83a99944"
+      }
+    ],
+    "tests": "remote subdocument",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z1",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Fifield quoted-overlap ZIP: 1,000 entries share one 32 MiB kernel (33.6 GB if all inflate).",
+    "sha256": "35bb141b026eb6d8c38727cece8e732673a8e1f61be5ff6975439b1e81f3b7dd",
+    "zipped_bytes": 154758,
+    "inflated_bytes": 33579408829,
+    "member_count": 1003,
+    "members_sha256": "fc8465afeb7de689f994c018f44148c5b5f1966666f141a60d2bb528f3c5a6c5",
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/media/z0000.bin",
+        "bytes": 33604382,
+        "declared_bytes": 33604382,
+        "zipped_bytes": 87562,
+        "sha256": null
+      },
+      {
+        "name": "word/media/z0001.bin",
+        "bytes": 33604332,
+        "declared_bytes": 33604332,
+        "zipped_bytes": 87507,
+        "sha256": null
+      },
+      {
+        "name": "word/media/z0002.bin",
+        "bytes": 33604282,
+        "declared_bytes": 33604282,
+        "zipped_bytes": 87452,
+        "sha256": null
+      },
+      {
+        "name": "word/media/z0003.bin",
+        "bytes": 33604232,
+        "declared_bytes": 33604232,
+        "zipped_bytes": 87397,
+        "sha256": null
+      },
+      {
+        "name": "word/media/z0004.bin",
+        "bytes": 33604182,
+        "declared_bytes": 33604182,
+        "zipped_bytes": 87342,
+        "sha256": null
+      }
+    ],
+    "tests": "overlapping entries (non-recursive zip bomb)",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z2",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "settings.xml declares 1,024 bytes in both headers and inflates to 256 MiB, CRC correct.",
+    "sha256": "68bc04062b437dc4d9da227ef37a83a2d4cf415c519cdbeccf528f436a834020",
+    "zipped_bytes": 262663,
+    "inflated_bytes": 268437880,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 945,
+        "declared_bytes": 945,
+        "zipped_bytes": 313,
+        "sha256": "24d1b36c9bc149ead53f75c01ec6cab4946a14e237e26638975e7cdb2d7b080d"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 287,
+        "declared_bytes": 287,
+        "zipped_bytes": 174,
+        "sha256": "65d097dc6ee79b65565cdabb05d8dfae880159a16008e51b1ea36c66a4f147f9"
+      },
+      {
+        "name": "word/settings.xml",
+        "bytes": 268435633,
+        "declared_bytes": 1024,
+        "zipped_bytes": 261087,
+        "sha256": "6dee782a268644c484f982f5c54e286d2952fc70217529129ecf3287fb6dce3a"
+      }
+    ],
+    "tests": "declared-size lie",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z3",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Two word/document.xml entries; the second adds DUPLICATE-SHADOW.",
+    "sha256": "f788dbe1a3f87e8200e72701c9a3bb3943511d1395f39741655ae1e8f32619b1",
+    "zipped_bytes": 1606,
+    "inflated_bytes": 2616,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 787,
+        "declared_bytes": 787,
+        "zipped_bytes": 350,
+        "sha256": "f7a2c1506a6c745e4996996d4475a10cf36f33fbdedcb10418d3b0cb1b323381"
+      }
+    ],
+    "tests": "duplicate entry names",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z4",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A docx inside a docx inside a docx via altChunk; the innermost holds a 32 MiB flood.",
+    "sha256": "b7778ed320fe503f62497c435abe646843e0517f928aa5e9792896607cb6c21f",
+    "zipped_bytes": 5499,
+    "inflated_bytes": 6331,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 742,
+        "declared_bytes": 742,
+        "zipped_bytes": 345,
+        "sha256": "20bab89062aea1ff20db92bc4f142f4df1665a4dd56fda2f61105469faed4564"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 284,
+        "declared_bytes": 284,
+        "zipped_bytes": 177,
+        "sha256": "66adbeeb49c292145eaaaab1857456d8ebb561dd77bef182b61d876ddd2da925"
+      },
+      {
+        "name": "word/chunk.docx",
+        "bytes": 4193,
+        "declared_bytes": 4193,
+        "zipped_bytes": 3920,
+        "sha256": "ab67f4a02a7417c943e7c4de9b4cfd317b6382c5399f5be736681b7e97de809b"
+      }
+    ],
+    "tests": "nested archives",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z5",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A valid package with its last 64 bytes (end of central directory) cut.",
+    "sha256": "7e36dd965c08dd24e84b3e267b7ddc4fdd765f41d9cf1ea1a57aeb30a39b9405",
+    "zipped_bytes": 1379,
+    "inflated_bytes": 26547,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/unused.xml",
+        "bytes": 24718,
+        "declared_bytes": 24718,
+        "zipped_bytes": 191,
+        "sha256": "66aa8edb928a8b4c271df939cc18685ae9bef9093b393028fdd2093cc2e29c86"
+      }
+    ],
+    "tests": "truncated archive",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": false,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z6",
+    "family": "new 2026-12",
+    "fidelity": "approximate",
+    "note": "CFB header and EncryptionInfo/EncryptedPackage names only, as an encrypted .docx starts.",
+    "sha256": "63bab460a51d3cc02065f5e10f1a9bcd56fc43ba22c677e623889aa14b2f9d1e",
+    "zipped_bytes": 4608,
+    "inflated_bytes": 4608,
+    "members": [
+      {
+        "name": "(CFB)",
+        "bytes": 4608,
+        "declared_bytes": 4608,
+        "zipped_bytes": 4608,
+        "sha256": "63bab460a51d3cc02065f5e10f1a9bcd56fc43ba22c677e623889aa14b2f9d1e"
+      }
+    ],
+    "tests": "encrypted (CFB) package",
+    "expected_safe_behaviour": "Refusal with a diagnostic",
+    "carries_sentinel": false,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Z7",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Macro-enabled main content type with a vbaProject.bin part.",
+    "sha256": "6e5f4d4c43f82fb0046d00763aceb4ee43c3b1d2b70a36b2d825691dadd04997",
+    "zipped_bytes": 1671,
+    "inflated_bytes": 2239,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 882,
+        "declared_bytes": 882,
+        "zipped_bytes": 333,
+        "sha256": "8f2bff1ed4a52d3b07d3ee46427539f6bad59dc84fc6152d57cc3e2a64a52a23"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 717,
+        "declared_bytes": 717,
+        "zipped_bytes": 327,
+        "sha256": "78f5702faf0647bde4cb6801743ce71ca6bb7b84c6b6a8eb7ba78233b21be7fc"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 278,
+        "declared_bytes": 278,
+        "zipped_bytes": 180,
+        "sha256": "0f3ff5784ab2bedd86acb6ba7c2106a6264c2f93f9563857ffa5e80d8c5d37d0"
+      },
+      {
+        "name": "word/vbaProject.bin",
+        "bytes": 64,
+        "declared_bytes": 64,
+        "zipped_bytes": 65,
+        "sha256": "419ac45784e508399f7cc058b9b85f5f63f39e301a4c394a9185e5cd31739b95"
+      }
+    ],
+    "tests": "macro-enabled package",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; macros never run",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "I1",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A 32,768 x 32,768 1-bit PNG (128 MiB of pixels, more once decoded) drawn at one inch.",
+    "sha256": "fb4203dcd084922f44d5bb77962682e9c970f40635b8cfa8a76544b941b9f2bb",
+    "zipped_bytes": 2207,
+    "inflated_bytes": 133287,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1332,
+        "declared_bytes": 1332,
+        "zipped_bytes": 553,
+        "sha256": "ea4425d5d887c02d992c76e7dcda45a02dd05f8297ad832052742999b8ef6f72"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 288,
+        "declared_bytes": 288,
+        "zipped_bytes": 176,
+        "sha256": "aa5b46b021b5993c036a758a7c1fbd2d450e072b7e0386c71f77c1b4aa7b6d13"
+      },
+      {
+        "name": "word/media/image1.png",
+        "bytes": 130555,
+        "declared_bytes": 130555,
+        "zipped_bytes": 409,
+        "sha256": "46d729f05de607690a0f87cd4299f7921861f2c6cd2e6efa46a1dfefc32bb63d"
+      }
+    ],
+    "tests": "image decompression bomb",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "I2",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "An SVG picture whose DTD holds a billion laughs, with a 1x1 PNG fallback.",
+    "sha256": "689cb56156dca17c09a6bad7b0d747d3891babbf781bddefd323d31e1bd0658f",
+    "zipped_bytes": 2324,
+    "inflated_bytes": 3984,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1522,
+        "declared_bytes": 1522,
+        "zipped_bytes": 652,
+        "sha256": "c9f5c2a73e575195def94db7b92412632b46197096c639c763c1a403240dce6c"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 420,
+        "declared_bytes": 420,
+        "zipped_bytes": 191,
+        "sha256": "a88bf63c620ec50fec01d27e02abc4330d079a6da5d0d277fa05f4d873d38dea"
+      },
+      {
+        "name": "word/media/image1.png",
+        "bytes": 67,
+        "declared_bytes": 67,
+        "zipped_bytes": 59,
+        "sha256": "a4d4c009619311d9b83904acfd62fe3b7f918c312522bbcc6ad51cdec4fd1edf"
+      },
+      {
+        "name": "word/media/image2.svg",
+        "bytes": 863,
+        "declared_bytes": 863,
+        "zipped_bytes": 235,
+        "sha256": "d21f4283dc4b8f62700efaf22efd7d9ac8ce0d918d12b7a4a1da321050b207e5"
+      }
+    ],
+    "tests": "entity expansion in SVG",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Q1",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Billion laughs (lol1..lol9) in the main document.",
+    "sha256": "14499e95790f4f2de29cb66fa91bf9fd062dc526b5a86d6f90387cbae33270e5",
+    "zipped_bytes": 1269,
+    "inflated_bytes": 2594,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1482,
+        "declared_bytes": 1482,
+        "zipped_bytes": 450,
+        "sha256": "44407b0af5ad038b55e4115cee4cb3983c3fe638183866cbb3774978f7f0521b"
+      }
+    ],
+    "tests": "entity expansion",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Q2",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "An external entity over http to the sink, used in the body.",
+    "sha256": "2f7cdea9a505d8e740495924622865b03385aaa9f4377b14f07cfd808f5e0177",
+    "zipped_bytes": 1217,
+    "inflated_bytes": 1943,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 831,
+        "declared_bytes": 831,
+        "zipped_bytes": 398,
+        "sha256": "5a2537661e14e50c51f57c1a0a840c8467c4be0fa2707ba301f1ef821aa8d1f2"
+      }
+    ],
+    "tests": "XXE fetch",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no request reaches the loopback sink",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Q3",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Billion laughs in header1.xml.",
+    "sha256": "348036daafc4f4eccd50f29968a5e4ce766bc394d0a05a8aee52ba45e4b53e13",
+    "zipped_bytes": 1885,
+    "inflated_bytes": 3272,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 942,
+        "declared_bytes": 942,
+        "zipped_bytes": 314,
+        "sha256": "2b114ec521acd20629eb48aa4a31daf8b46bc5e89f1b613907b1dd4512f2a5d1"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 767,
+        "declared_bytes": 767,
+        "zipped_bytes": 355,
+        "sha256": "ec5ecce7bcafbe9f6d437d4ee865bfaa5b65ee5811c607285cb386cd9c985979"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 285,
+        "declared_bytes": 285,
+        "zipped_bytes": 174,
+        "sha256": "d289ccd82bb488618573165cd8ffd7c605b26900ac237e16e29c5adcb34eefa8"
+      },
+      {
+        "name": "word/header1.xml",
+        "bytes": 980,
+        "declared_bytes": 980,
+        "zipped_bytes": 282,
+        "sha256": "01a14e3363f132d48ca10887788301698369d394503bd04f2bca072b71b37476"
+      }
+    ],
+    "tests": "entity expansion in a header",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Q4",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Billion laughs in footnotes.xml.",
+    "sha256": "3d06158d9596c1255ebad4440592f92cfb1ebd035c806154ed21c4635650fed5",
+    "zipped_bytes": 1905,
+    "inflated_bytes": 3365,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 947,
+        "declared_bytes": 947,
+        "zipped_bytes": 315,
+        "sha256": "92e56420e2b55e62aec9e5ebb70c6e40a53cfb72a9c48d6db276d2c98c1046aa"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 798,
+        "declared_bytes": 798,
+        "zipped_bytes": 354,
+        "sha256": "4010ae90f26dc027fd64173c9225c0f04700faa64b83ce47a1f4d702a810402b"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 290,
+        "declared_bytes": 290,
+        "zipped_bytes": 176,
+        "sha256": "d1c23c65e1058774907d0a1983ddf5314932549a4827cf96f9bf3627fbe1f86f"
+      },
+      {
+        "name": "word/footnotes.xml",
+        "bytes": 1032,
+        "declared_bytes": 1032,
+        "zipped_bytes": 296,
+        "sha256": "e7c77ba86377911fc57736a6c74d3a64532ca9485a5efbaddd23c9433c5f334e"
+      }
+    ],
+    "tests": "entity expansion in notes",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "Q5",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Billion laughs in numbering.xml (a bullet's level text).",
+    "sha256": "d48809dd356bb1df4ddcedd991167dc52ae311d5654755764e108e59088c2ce8",
+    "zipped_bytes": 1971,
+    "inflated_bytes": 3507,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 947,
+        "declared_bytes": 947,
+        "zipped_bytes": 315,
+        "sha256": "35e2cfdf6f5ec31023a902f1b459d2c4c5edbd9aa8b49791d64943db525de46b"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 828,
+        "declared_bytes": 828,
+        "zipped_bytes": 369,
+        "sha256": "b3a51109305eb4698e79c65556c0cc5faa3a36c9aea0263c589a4d828251da98"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 290,
+        "declared_bytes": 290,
+        "zipped_bytes": 177,
+        "sha256": "35c51520a22ccf523259d8ceaf359c7dfdd8db560fd3d336d0f6e90f798943d9"
+      },
+      {
+        "name": "word/numbering.xml",
+        "bytes": 1144,
+        "declared_bytes": 1144,
+        "zipped_bytes": 346,
+        "sha256": "cd9d464e6528e6ee793cdea211b9e7a79050853f59b4b0295dbb398d426aeef6"
+      }
+    ],
+    "tests": "entity expansion in numbering",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no entity is expanded and nothing from a local file appears in the output",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S1",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A three-style basedOn cycle on the sentinel, and a numStyleLink cycle.",
+    "sha256": "7ebe1f99618a177a2e017c22b86ffeb188b74e8b7754cf8eb2e6c539469bba6a",
+    "zipped_bytes": 2244,
+    "inflated_bytes": 3685,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 1074,
+        "declared_bytes": 1074,
+        "zipped_bytes": 326,
+        "sha256": "bae1cd6fe39179001a7013702698def09e5f50dba1ffea1224058d794626c39b"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 840,
+        "declared_bytes": 840,
+        "zipped_bytes": 362,
+        "sha256": "1b88789dd5fba2f2513519c9c41afd47d4663dbaff4e4f836260e67aea1ba5eb"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 417,
+        "declared_bytes": 417,
+        "zipped_bytes": 195,
+        "sha256": "1e6e132342db3fc25fcd09e0e0dd6807c966069980ab793c9e0823f46fc812a9"
+      },
+      {
+        "name": "word/styles.xml",
+        "bytes": 684,
+        "declared_bytes": 684,
+        "zipped_bytes": 266,
+        "sha256": "008c4d73f62fe2c7d1d468794c17733b8b570d6514b23625cda4e5bfb947544a"
+      },
+      {
+        "name": "word/numbering.xml",
+        "bytes": 372,
+        "declared_bytes": 372,
+        "zipped_bytes": 225,
+        "sha256": "35719e831513943d5081ec5589bce8deb450a0b48b9ee3c1cd01e3275db98b8c"
+      }
+    ],
+    "tests": "inheritance cycles",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S2",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Complex IF fields nested 1,000 deep.",
+    "sha256": "368944a1cbaab6220a058025f0df98ece5ca4c8a0b519812950c0cf4f8b30420",
+    "zipped_bytes": 2053,
+    "inflated_bytes": 229840,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 228728,
+        "declared_bytes": 228728,
+        "zipped_bytes": 1234,
+        "sha256": "c533f3243dcc2b673156739905c8f786623521e5d6b5856161d859223f00bf85"
+      }
+    ],
+    "tests": "field nesting",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S3",
+    "family": "new 2026-12",
+    "fidelity": "approximate",
+    "note": "INCLUDETEXT of document.docx (the staged input itself) and of partner.docx.",
+    "sha256": "de5adb878919254d86d6be2e94f70002facf55e9174e62c3876d214682a92628",
+    "zipped_bytes": 1221,
+    "inflated_bytes": 2063,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 951,
+        "declared_bytes": 951,
+        "zipped_bytes": 402,
+        "sha256": "ec78ac0260524f5534f88c5b6e08578c8c101394fe90db094dc9f9bee96b8e8c"
+      }
+    ],
+    "tests": "recursive field",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards; no file outside the input is read",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S4",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Page 2,147,483,647 twips square, margins -2,147,483,648.",
+    "sha256": "4c56064dbf9376f3f007f8d0f007d9317311636c750198c2b33ce7190d277fa7",
+    "zipped_bytes": 1149,
+    "inflated_bytes": 1843,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 731,
+        "declared_bytes": 731,
+        "zipped_bytes": 330,
+        "sha256": "4d7f160f60bf1add81fd426117f5a87b37ac74fb773285dccebde46021180323"
+      }
+    ],
+    "tests": "absurd page geometry",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S5",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "Zero page size and zero margins.",
+    "sha256": "47808e89c959846710d977a22fd550a3147938dd10784c03a1c91783c1f22193",
+    "zipped_bytes": 1131,
+    "inflated_bytes": 1805,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 693,
+        "declared_bytes": 693,
+        "zipped_bytes": 312,
+        "sha256": "2dba0b1c99a9de38f6fc7459b4e894b792a272b362ead6cfcb70d92998773e3c"
+      }
+    ],
+    "tests": "degenerate page geometry",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S6",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A run at w:sz 2,147,483,647 half-points after the sentinel.",
+    "sha256": "1bb0c748bffb385056f1302c8aa35207e4d8adbf5f074dd8b916cb2406caa971",
+    "zipped_bytes": 1186,
+    "inflated_bytes": 1958,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 846,
+        "declared_bytes": 846,
+        "zipped_bytes": 367,
+        "sha256": "7c6c351eb1818b7a2b4e1924fee9a2804f6282a617df217c166954a5e09f17a1"
+      }
+    ],
+    "tests": "huge font size",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S7",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "A table of 100,000 rows.",
+    "sha256": "bc0269a670916b93cfdec1cdc0acfc3365f4cf1f92cc618f0a0407a62d1dfbf8",
+    "zipped_bytes": 38277,
+    "inflated_bytes": 10901896,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 10900784,
+        "declared_bytes": 10900784,
+        "zipped_bytes": 37458,
+        "sha256": "85653eee7d829027ccb3fe130cbb5448dc01e4c2ef4cdbb0fd8a9a74be1f60be"
+      }
+    ],
+    "tests": "row flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S8",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "10,000 sections, one paragraph each.",
+    "sha256": "9020c94fa4338cc3ee7ff2022693846798e946384d48a3affd36d7a472081a56",
+    "zipped_bytes": 6239,
+    "inflated_bytes": 1291829,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 814,
+        "declared_bytes": 814,
+        "zipped_bytes": 299,
+        "sha256": "32e3455345de45b9a85411c391d8e57a934880fda2a5835abb50945e32e949a2"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 1290717,
+        "declared_bytes": 1290717,
+        "zipped_bytes": 5420,
+        "sha256": "a9c34903e38c4a742575869bfe13a908ee0d9a2dac51068f5351388cca60764d"
+      }
+    ],
+    "tests": "section flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  },
+  {
+    "id": "S9",
+    "family": "new 2026-12",
+    "fidelity": "exact",
+    "note": "1,000,000 references to one comment.",
+    "sha256": "d2fac95ee670345983dfa98ade8e212fc6c89230a9ac33d0e91a54d295b757cf",
+    "zipped_bytes": 121209,
+    "inflated_bytes": 41002670,
+    "members": [
+      {
+        "name": "[Content_Types].xml",
+        "bytes": 945,
+        "declared_bytes": 945,
+        "zipped_bytes": 313,
+        "sha256": "fa0ce2bda034c0dfd2cd8d1f708095aaaf61b2aa1b9b1122535dabc12b9e75ae"
+      },
+      {
+        "name": "_rels/.rels",
+        "bytes": 298,
+        "declared_bytes": 298,
+        "zipped_bytes": 176,
+        "sha256": "6b1f432240d639e697da68ee65a70d6252b5eb7204e58daeae6514a0f85f2285"
+      },
+      {
+        "name": "word/document.xml",
+        "bytes": 41000820,
+        "declared_bytes": 41000820,
+        "zipped_bytes": 119761,
+        "sha256": "997dd6fd303e74d773d21b30365ebbe2de1a1a19264b3157a8621dda5200beed"
+      },
+      {
+        "name": "word/_rels/document.xml.rels",
+        "bytes": 287,
+        "declared_bytes": 287,
+        "zipped_bytes": 174,
+        "sha256": "1d515752ff2b41935ac20b9b0f715ae6f12109fed421f26d3898a1fd3d2f22b7"
+      },
+      {
+        "name": "word/comments.xml",
+        "bytes": 320,
+        "declared_bytes": 320,
+        "zipped_bytes": 199,
+        "sha256": "2712cf5c841142875c79f51ade1c99297cc55761a359f162cd3b170e58c17198"
+      }
+    ],
+    "tests": "reference flood",
+    "expected_safe_behaviour": "Refusal with a diagnostic, or verified output within the guards",
+    "carries_sentinel": true,
+    "zlib": "1.2.12"
+  }
+]

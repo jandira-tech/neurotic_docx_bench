@@ -1,0 +1,763 @@
+{
+ "metric": "ITT mean",
+ "pending_lanes": [],
+ "awards": [
+  {
+   "award": "01",
+   "title": "Best conversion to PDF",
+   "track": "convert",
+   "winner": "EigenPal docx-editor",
+   "lane": "docx-editor-2.42.1-best-effort",
+   "repo": "eigenpal/docx-editor",
+   "score": 79.43,
+   "runner_up": [
+    [
+     "ONLYOFFICE Docs",
+     66.01
+    ],
+    [
+     "Carbone",
+     65.85
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "02",
+   "title": "Best redline (JS/TS, no WASM)",
+   "track": "redline",
+   "winner": "EigenPal docx-editor",
+   "lane": "docx-editor-2.42.1",
+   "repo": "eigenpal/docx-editor",
+   "score": 53.86,
+   "runner_up": [
+    [
+     "folio",
+     44.05
+    ],
+    [
+     "docx-redline-js",
+     36.07
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "03",
+   "title": "Best in-browser conversion (JS/TS, no WASM)",
+   "track": "convert",
+   "winner": "VibeOffice",
+   "lane": "vibeoffice-2026.11.22",
+   "repo": "tcchen2026/VibeOffice",
+   "score": 58.09,
+   "runner_up": [
+    [
+     "folio",
+     56.51
+    ],
+    [
+     "SuperDoc",
+     48.95
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "04",
+   "title": "Best in-browser redline",
+   "track": "redline",
+   "winner": "docxodus",
+   "lane": "docxodus-17.1.0-browser",
+   "repo": "JSv4/Docxodus",
+   "score": 71.44,
+   "runner_up": [],
+   "eligible_pending": []
+  },
+  {
+   "award": "05",
+   "title": "Best Python",
+   "track": "convert",
+   "winner": "docboss",
+   "lane": "docboss-0.3.0",
+   "repo": "4thel00z/docboss",
+   "score": 50.97,
+   "runner_up": [
+    [
+     "PyMuPDF Pro",
+     45.17
+    ],
+    [
+     "pdfitdown",
+     36.2
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "05",
+   "title": "Best Python",
+   "track": "redline",
+   "winner": "python-redlines",
+   "lane": "python-redlines-3.0.0-docxodus",
+   "repo": "JSv4/Python-Redlines",
+   "score": 71.42,
+   "runner_up": [
+    [
+     "unoserver",
+     42.56
+    ],
+    [
+     "redlines",
+     39.03
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "06",
+   "title": "Best Rust (not WASM)",
+   "track": "convert",
+   "winner": "docxide-pdf",
+   "lane": "docxide-pdf-0.23.0-markup",
+   "repo": "sverrejb/docxide-pdf",
+   "score": 62.21,
+   "runner_up": [
+    [
+     "wordcraft",
+     61.14
+    ],
+    [
+     "ibisOffice",
+     60.64
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "06",
+   "title": "Best Rust (not WASM)",
+   "track": "redline",
+   "winner": "wordcraft",
+   "lane": "wordcraft-0.19.1",
+   "repo": "storytold/wordcraft",
+   "score": 46.13,
+   "runner_up": [
+    [
+     "Weavon",
+     41.18
+    ],
+    [
+     "stemma",
+     19.39
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "07",
+   "title": "Best WASM conversion to PDF",
+   "track": "convert",
+   "winner": "ranuts/document",
+   "lane": "ranuts-document-0.0.9",
+   "repo": "ranuts/document",
+   "score": 62.64,
+   "runner_up": [
+    [
+     "F-Office",
+     60.46
+    ],
+    [
+     "libreoffice-converter (bentopdf)",
+     58.97
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "08",
+   "title": "Best Node conversion to PDF (JS/TS, no WASM)",
+   "track": "convert",
+   "winner": "EigenPal docx-editor",
+   "lane": "docx-editor-2.42.1-best-effort",
+   "repo": "eigenpal/docx-editor",
+   "score": 79.43,
+   "runner_up": [
+    [
+     "doc-ops-mcp",
+     35.89
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "09",
+   "title": "Best Node redline (JS/TS, no WASM)",
+   "track": "redline",
+   "winner": "EigenPal docx-editor",
+   "lane": "docx-editor-2.42.1",
+   "repo": "eigenpal/docx-editor",
+   "score": 53.86,
+   "runner_up": [
+    [
+     "folio",
+     44.05
+    ],
+    [
+     "docx-redline-js",
+     36.07
+    ]
+   ],
+   "eligible_pending": []
+  },
+  {
+   "award": "10",
+   "title": "Best WASM redline",
+   "track": "redline",
+   "winner": "docxodus",
+   "lane": "docxodus-17.1.0",
+   "repo": "JSv4/Docxodus",
+   "score": 71.44,
+   "runner_up": [
+    [
+     "BetterOffice",
+     0.0
+    ]
+   ],
+   "eligible_pending": []
+  }
+ ],
+ "stars": {
+  "convert": [
+   {
+    "rank": 1,
+    "tool": "EigenPal docx-editor",
+    "lane": "docx-editor-2.42.1-best-effort",
+    "repo": "eigenpal/docx-editor",
+    "score": 79.43,
+    "stars": 3
+   },
+   {
+    "rank": 2,
+    "tool": "jubarte",
+    "lane": "jubarte-0.21.0-python",
+    "repo": "jandira-tech/jubarte",
+    "score": 78.35,
+    "stars": 3
+   },
+   {
+    "rank": 3,
+    "tool": "ONLYOFFICE Docs",
+    "lane": "onlyoffice-docs-10.0.0.1",
+    "repo": "ONLYOFFICE/DocumentServer",
+    "score": 66.01,
+    "stars": 3
+   },
+   {
+    "rank": 4,
+    "tool": "Carbone",
+    "lane": "carbone-5.18.0-onlyoffice",
+    "repo": "carboneio/carbone",
+    "score": 65.85,
+    "stars": 2
+   },
+   {
+    "rank": 5,
+    "tool": "docx4j",
+    "lane": "docx4j-17.3.7",
+    "repo": "plutext/docx4j",
+    "score": 63.62,
+    "stars": 2
+   },
+   {
+    "rank": 6,
+    "tool": "Euro-Office",
+    "lane": "euro-office-9.3.8",
+    "repo": "Euro-Office/DocumentServer",
+    "score": 62.96,
+    "stars": 2
+   },
+   {
+    "rank": 7,
+    "tool": "ranuts/document",
+    "lane": "ranuts-document-0.0.9",
+    "repo": "ranuts/document",
+    "score": 62.64,
+    "stars": 2
+   },
+   {
+    "rank": 8,
+    "tool": "docxide-pdf",
+    "lane": "docxide-pdf-0.23.0-markup",
+    "repo": "sverrejb/docxide-pdf",
+    "score": 62.21,
+    "stars": 2
+   },
+   {
+    "rank": 9,
+    "tool": "wordcraft",
+    "lane": "wordcraft-cli-0.19.1",
+    "repo": "storytold/wordcraft",
+    "score": 61.14,
+    "stars": 2
+   },
+   {
+    "rank": 10,
+    "tool": "ibisOffice",
+    "lane": "ibisoffice-0.8.10",
+    "repo": "ibisjp/ibis-office",
+    "score": 60.64,
+    "stars": 2
+   },
+   {
+    "rank": 11,
+    "tool": "F-Office",
+    "lane": "f-office-core-0.4.2-node",
+    "repo": "osolmaz/f-office",
+    "score": 60.46,
+    "stars": 2
+   },
+   {
+    "rank": 12,
+    "tool": "Collabora Online",
+    "lane": "collabora-code-26.04.6.2",
+    "repo": "CollaboraOnline/online",
+    "score": 59.91,
+    "stars": 2
+   },
+   {
+    "rank": 13,
+    "tool": "gotenberg",
+    "lane": "gotenberg-9.11.1-markup",
+    "repo": "gotenberg/gotenberg",
+    "score": 59.18,
+    "stars": 2
+   },
+   {
+    "rank": 14,
+    "tool": "Stirling-PDF",
+    "lane": "stirling-pdf-3.5.0",
+    "repo": "Stirling-Tools/Stirling-PDF",
+    "score": 59.03,
+    "stars": 2
+   },
+   {
+    "rank": 15,
+    "tool": "libreoffice-converter (bentopdf)",
+    "lane": "libreoffice-wasm-2.7.2",
+    "repo": "matbeedotcom/libreoffice-document-converter",
+    "score": 58.97,
+    "stars": 2
+   },
+   {
+    "rank": 16,
+    "tool": "docxodus",
+    "lane": "docxodus-17.1.0",
+    "repo": "JSv4/Docxodus",
+    "score": 58.82,
+    "stars": 2
+   },
+   {
+    "rank": 17,
+    "tool": "libreoffice_convert_rust",
+    "lane": "libreoffice_convert_rust-0.1.0",
+    "repo": "gitcode.com/dnrops/libreoffice_convert_rust",
+    "score": 58.8,
+    "stars": 2
+   },
+   {
+    "rank": 18,
+    "tool": "LibreOffice",
+    "lane": "soffice-26.8.3",
+    "repo": "LibreOffice/core",
+    "score": 58.8,
+    "stars": 2
+   },
+   {
+    "rank": 19,
+    "tool": "VibeOffice",
+    "lane": "vibeoffice-2026.11.22",
+    "repo": "tcchen2026/VibeOffice",
+    "score": 58.09,
+    "stars": 2
+   },
+   {
+    "rank": 20,
+    "tool": "folio",
+    "lane": "folio-react-0.42.8",
+    "repo": "stella/folio",
+    "score": 56.51,
+    "stars": 2
+   },
+   {
+    "rank": 21,
+    "tool": "ConvertX",
+    "lane": "convertx-0.20.0",
+    "repo": "C4illin/ConvertX",
+    "score": 56.42,
+    "stars": 2
+   },
+   {
+    "rank": 22,
+    "tool": "GenOffice",
+    "lane": "genoffice-0.14.96",
+    "repo": "genspark-ai/genoffice",
+    "score": 55.68,
+    "stars": 2
+   },
+   {
+    "rank": 23,
+    "tool": "jodconverter",
+    "lane": "jodconverter-5.1.1",
+    "repo": "jodconverter/jodconverter",
+    "score": 54.67,
+    "stars": 2
+   },
+   {
+    "rank": 24,
+    "tool": "rdocx",
+    "lane": "rdocx-0.17.0-markup",
+    "repo": "tensorbee/rdocx",
+    "score": 54.48,
+    "stars": 2
+   },
+   {
+    "rank": 25,
+    "tool": "jubarte-js",
+    "lane": "jubarte-js-0.2.0",
+    "repo": "jandira-tech/jubarte",
+    "score": 54.32,
+    "stars": 2
+   },
+   {
+    "rank": 26,
+    "tool": "docx2pdf-converter",
+    "lane": "docx2pdf-converter-2.1.1-linux",
+    "repo": "Bansnetsajak007/docx2pdf-converter",
+    "score": 52.76,
+    "stars": 1
+   },
+   {
+    "rank": 27,
+    "tool": "moalhaddar/docx-to-pdf",
+    "lane": "moalhaddar-docx-to-pdf-b532f3a",
+    "repo": "moalhaddar/docx-to-pdf",
+    "score": 52.21,
+    "stars": 1
+   },
+   {
+    "rank": 28,
+    "tool": "react-docxodus-viewer",
+    "lane": "docxodus-viewer-0.8.0",
+    "repo": "JSv4/react-docxodus-viewer",
+    "score": 51.05,
+    "stars": 1
+   },
+   {
+    "rank": 29,
+    "tool": "docboss",
+    "lane": "docboss-0.3.0",
+    "repo": "4thel00z/docboss",
+    "score": 50.97,
+    "stars": 1
+   },
+   {
+    "rank": 30,
+    "tool": "OfficeIMO",
+    "lane": "officeimo-3.6.2",
+    "repo": "EvotecIT/OfficeIMO",
+    "score": 49.79,
+    "stars": 1
+   },
+   {
+    "rank": 31,
+    "tool": "SuperDoc",
+    "lane": "superdoc-editor-2.37.0",
+    "repo": "superdoc/docx-editor",
+    "score": 48.95,
+    "stars": 1
+   },
+   {
+    "rank": 32,
+    "tool": "office2pdf",
+    "lane": "office2pdf-0.11.1",
+    "repo": "developer0hye/office2pdf",
+    "score": 47.66,
+    "stars": 1
+   },
+   {
+    "rank": 33,
+    "tool": "PyMuPDF Pro",
+    "lane": "pymupdf-pro-1.28.2",
+    "repo": "pymupdf/PyMuPDF",
+    "score": 45.17,
+    "stars": 1
+   },
+   {
+    "rank": 34,
+    "tool": "Calligra",
+    "lane": "calligra-26.08.3",
+    "repo": "KDE/calligra",
+    "score": 42.62,
+    "stars": 1
+   },
+   {
+    "rank": 35,
+    "tool": "XDocReport",
+    "lane": "xdocreport-2.2.0",
+    "repo": "opensagres/xdocreport",
+    "score": 41.58,
+    "stars": 1
+   },
+   {
+    "rank": 36,
+    "tool": "EdenText",
+    "lane": "edentext-0.16.0-vector",
+    "repo": "stffnb/edentext",
+    "score": 41.55,
+    "stars": 1
+   },
+   {
+    "rank": 37,
+    "tool": "calibre",
+    "lane": "calibre-9.19.0",
+    "repo": "kovidgoyal/calibre",
+    "score": 40.92,
+    "stars": 1
+   },
+   {
+    "rank": 38,
+    "tool": "AbiWord",
+    "lane": "abiword-3.0.8",
+    "repo": "AbiWord/abiword",
+    "score": 40.11,
+    "stars": 1
+   },
+   {
+    "rank": 39,
+    "tool": "MiniPdf",
+    "lane": "minipdf-0.43.2",
+    "repo": "mini-software/MiniPdf",
+    "score": 39.67,
+    "stars": 1
+   },
+   {
+    "rank": 40,
+    "tool": "dxpdf",
+    "lane": "dxpdf-0.8.1",
+    "repo": "nerdy-pro/dxpdf",
+    "score": 38.95,
+    "stars": 1
+   },
+   {
+    "rank": 41,
+    "tool": "Weavon",
+    "lane": "weavon-0.2.0",
+    "repo": "weavon/weavon",
+    "score": 37.76,
+    "stars": 1
+   },
+   {
+    "rank": 42,
+    "tool": "docx-preview",
+    "lane": "docx-preview-0.4.1",
+    "repo": "VolodymyrBaydalka/docxjs",
+    "score": 36.84,
+    "stars": 1
+   },
+   {
+    "rank": 43,
+    "tool": "pdfitdown",
+    "lane": "pdfitdown-4.2.0",
+    "repo": "AstraBert/PdfItDown",
+    "score": 36.2,
+    "stars": 1
+   },
+   {
+    "rank": 44,
+    "tool": "pandoc",
+    "lane": "pandoc-3.14",
+    "repo": "jgm/pandoc",
+    "score": 36.07,
+    "stars": 1
+   },
+   {
+    "rank": 45,
+    "tool": "PHPWord",
+    "lane": "phpword-1.4.0-mpdf",
+    "repo": "PHPOffice/PHPWord",
+    "score": 35.9,
+    "stars": 1
+   },
+   {
+    "rank": 46,
+    "tool": "doc-ops-mcp",
+    "lane": "doc-ops-mcp-0.3.8",
+    "repo": "Tele-AI/doc-ops-mcp",
+    "score": 35.89,
+    "stars": 1
+   },
+   {
+    "rank": 47,
+    "tool": "shiva",
+    "lane": "shiva-1.4.9",
+    "repo": "igumnoff/shiva",
+    "score": 15.45,
+    "stars": 1
+   },
+   {
+    "rank": null,
+    "tool": "doxx",
+    "lane": "doxx-0.1.4",
+    "repo": "bgreenwell/doxx",
+    "score": 0.0,
+    "stars": 0
+   }
+  ],
+  "redline": [
+   {
+    "rank": 1,
+    "tool": "jubarte",
+    "lane": "jubarte-0.21.0-wasm-browser",
+    "repo": "jandira-tech/jubarte",
+    "score": 75.69,
+    "stars": 3
+   },
+   {
+    "rank": 2,
+    "tool": "docxodus",
+    "lane": "docxodus-csharp-17.1.0",
+    "repo": "JSv4/Docxodus",
+    "score": 71.46,
+    "stars": 3
+   },
+   {
+    "rank": 3,
+    "tool": "python-redlines",
+    "lane": "python-redlines-3.0.0-docxodus",
+    "repo": "JSv4/Python-Redlines",
+    "score": 71.42,
+    "stars": 3
+   },
+   {
+    "rank": 4,
+    "tool": "jubarte-js",
+    "lane": "jubarte-js-0.2.0-mcp",
+    "repo": "jandira-tech/jubarte",
+    "score": 68.83,
+    "stars": 2
+   },
+   {
+    "rank": 5,
+    "tool": "EigenPal docx-editor",
+    "lane": "docx-editor-2.42.1",
+    "repo": "eigenpal/docx-editor",
+    "score": 53.86,
+    "stars": 2
+   },
+   {
+    "rank": 6,
+    "tool": "wordcraft",
+    "lane": "wordcraft-0.19.1",
+    "repo": "storytold/wordcraft",
+    "score": 46.13,
+    "stars": 2
+   },
+   {
+    "rank": 7,
+    "tool": "folio",
+    "lane": "folio-0.89.0-emit",
+    "repo": "stella/folio",
+    "score": 44.05,
+    "stars": 2
+   },
+   {
+    "rank": 8,
+    "tool": "unoserver",
+    "lane": "unoserver-3.7",
+    "repo": "unoconv/unoserver",
+    "score": 42.56,
+    "stars": 2
+   },
+   {
+    "rank": 9,
+    "tool": "Weavon",
+    "lane": "weavon-0.2.0",
+    "repo": "weavon/weavon",
+    "score": 41.18,
+    "stars": 2
+   },
+   {
+    "rank": 10,
+    "tool": "redlines",
+    "lane": "redlines-0.6.2",
+    "repo": "houfu/redlines",
+    "score": 39.03,
+    "stars": 2
+   },
+   {
+    "rank": 11,
+    "tool": "docx-redline-js",
+    "lane": "docx-redline-js-0.11.3",
+    "repo": "AnsonLai/docx-redline-js",
+    "score": 36.07,
+    "stars": 1
+   },
+   {
+    "rank": 12,
+    "tool": "adeu",
+    "lane": "adeu-4.2.1",
+    "repo": "dealfluence/adeu",
+    "score": 29.14,
+    "stars": 1
+   },
+   {
+    "rank": 13,
+    "tool": "safe-docx",
+    "lane": "safe-docx-0.26.1",
+    "repo": "UseJunior/safe-docx",
+    "score": 27.27,
+    "stars": 1
+   },
+   {
+    "rank": 14,
+    "tool": "stemma",
+    "lane": "stemma-0.9.0",
+    "repo": "stemma-sh/stemma",
+    "score": 19.39,
+    "stars": 1
+   },
+   {
+    "rank": 15,
+    "tool": "GenOffice",
+    "lane": "genoffice-0.14.96",
+    "repo": "genspark-ai/genoffice",
+    "score": 18.28,
+    "stars": 1
+   },
+   {
+    "rank": 16,
+    "tool": "SuperDoc",
+    "lane": "superdoc-node-2.34.0",
+    "repo": "superdoc/docx-editor",
+    "score": 8.84,
+    "stars": 1
+   },
+   {
+    "rank": 17,
+    "tool": "paper-docx",
+    "lane": "paper-docx-0.2.1",
+    "repo": "paper-instruments/paper-docx",
+    "score": 0.17,
+    "stars": 1
+   },
+   {
+    "rank": null,
+    "tool": "BetterOffice",
+    "lane": "betteroffice-0.6.1",
+    "repo": "openooxml/betteroffice",
+    "score": 0.0,
+    "stars": 0
+   }
+  ]
+ }
+}

@@ -564,7 +564,13 @@ export const LANE_COLORS = [
 export function laneColor(engines, key) {
     const index = engines.findIndex((engine) => engine.key === key);
     const at = Math.max(index, 0);
-    return LANE_COLORS[at % LANE_COLORS.length];
+    // A skin may name a lane's colour: --lane-<engine> (its key without a
+    // version suffix), then --lane for every lane it does not name.
+    const name = String(key)
+        .toLowerCase()
+        .replace(/-\d[\w.+-]*$/, "")
+        .replace(/[^a-z0-9-]/g, "-");
+    return `var(--lane-${name}, var(--lane, ${LANE_COLORS[at % LANE_COLORS.length]}))`;
 }
 /** A score as the page shows it: one decimal and a percent sign. */
 export function formatScore(value) {
@@ -645,7 +651,7 @@ export function renderCaseHead(opts) {
     const shown = (c.pages?.[key] ?? []).filter((slot) => slot !== null).length;
     const pages = c.page_counts?.[key] ?? shown;
     const version = c.versions?.[key] ?? "";
-    const color = opts.engines ? laneColor(opts.engines, key) : LANE_COLORS[0];
+    const color = laneColor(opts.engines ?? [], key);
     // A reference PDF printed by another producer is not Word's own export; say so.
     const odd = key === "reference" && c.reference_app && c.reference_app !== "Microsoft Word"
         ? ` (${c.reference_app})`
@@ -676,13 +682,13 @@ export function renderCaseHead(opts) {
     if (opts.compact) {
         const first = METRICS.find((metric) => scores[metric] != null);
         const score = first ? ` · ${METRIC_LABEL[first]} ${formatScore(scores[first])}` : "";
-        return `<h3 class="colhead" data-css="border-top:2px solid ${esc(color)}"><b>${esc(label)}</b>${filesLink} · ${esc(pages)} p${esc(score)}${unscoredNote}</h3>`;
+        return `<h2 class="colhead" data-css="border-top:2px solid ${esc(color)}"><b>${esc(label)}</b>${filesLink} · ${esc(pages)} p${esc(score)}${unscoredNote}</h2>`;
     }
-    return `<h3 class="colhead" data-css="border-top:2px solid ${esc(color)}"><b>${esc(label)}</b>${pdfUrl
+    return `<h2 class="colhead" data-css="border-top:2px solid ${esc(color)}"><b>${esc(label)}</b>${pdfUrl
         ? ` <a href="${esc(pdfUrl)}" target="_blank" rel="noopener" title="Shown pages as a PDF">PDF</a>`
         : ""}${filesLink}${ver ? ` <span class="ver">${esc(ver)}</span>` : ""} · ${esc(pages)} p${esc(count)}${metricText}${state === "unavailable" || state === "not-applicable" || state === "dropped"
         ? ` · <span class="lane-note">${esc(LANE_LABEL[state])}</span>`
-        : ""}${unscoredNote}</h3>`;
+        : ""}${unscoredNote}</h2>`;
 }
 /** The whole grid. */
 export function renderCaseGrid(opts) {
@@ -764,6 +770,90 @@ export function applyInlineCss(root) {
         }
     }
 }
+/** Whole `_`-separated tokens of 8 or more hex digits: the content hashes in a
+ * case id. */
+const HASH_TOKEN = /^[0-9a-f]{8,}$/;
+/**
+ * A case id said for a reader: the hash tokens dropped, underscores as
+ * spaces, the two sides of a redline pair joined by "vs", the pair's
+ * trailing `_redline_<hash>` run marker dropped (the group already says it is
+ * a redline). A side that is nothing but hashes keeps its first hash, cut to
+ * 7 digits, so a pair of hashed files still reads as two distinct sides:
+ * `0048ba31dd_000be19a…__vs__5203829c7a_001c…_redline_5fee58b86b` reads
+ * "0048ba3 vs 5203829", not "redline". The id stays the identity (links,
+ * filters, the title tooltip); this is only its label.
+ * `d435c8d66c_file_104__vs__9e…_file_104_edited` reads "file 104 vs file 104
+ * edited". An id that is nothing but hashes keeps its first 10 characters.
+ */
+export function caseLabel(id) {
+    const pair = id.includes("__vs__");
+    const core = pair ? id.replace(/_redline_[0-9a-f]{8,}$/, "") : id;
+    const side = (part) => {
+        const tokens = part.split(/_+/).filter(Boolean);
+        const words = tokens.filter((token) => !HASH_TOKEN.test(token));
+        if (words.length)
+            return words.join(" ");
+        return pair ? (tokens[0] ?? "").slice(0, 7) : "";
+    };
+    const label = core.split("__vs__").map(side).filter(Boolean).join(" vs ");
+    return label || id.slice(0, 10);
+}
+/** The last hash token of a case id (a redline pair's own run hash), whole. */
+function tailHash(id) {
+    const tokens = id.split(/_+/).filter((token) => HASH_TOKEN.test(token));
+    return tokens.at(-1) ?? id;
+}
+/**
+ * Every case's label, distinct: ids whose `caseLabel` collides (the same
+ * file names, different content) each get their pair's own hash after a "·"
+ * — 7 digits, longer when 7 still collide, the whole id when even the full
+ * hash is shared. A suffixed label never takes a label another case already
+ * says. Built over the whole group, so the list, the table and the nav bars
+ * say the same name whatever the filter hides.
+ */
+export function caseLabels(ids) {
+    const unique = [...new Set(ids)].sort();
+    const base = new Map(unique.map((id) => [id, caseLabel(id)]));
+    const count = new Map();
+    for (const label of base.values())
+        count.set(label, (count.get(label) ?? 0) + 1);
+    const labels = new Map();
+    const taken = new Set();
+    for (const [id, label] of base) {
+        if (count.get(label) === 1) {
+            labels.set(id, label);
+            taken.add(label);
+        }
+    }
+    // Each colliding group takes one suffix length for all its members: the
+    // shortest whose suffixes are distinct among them and free elsewhere.
+    const groups = new Map();
+    for (const [id, label] of base) {
+        if (labels.has(id))
+            continue;
+        const members = groups.get(label);
+        if (members)
+            members.push(id);
+        else
+            groups.set(label, [id]);
+    }
+    for (const [label, members] of groups) {
+        const suffixed = (n) => members.map((id) => `${label} · ${tailHash(id).slice(0, n)}`);
+        const fits = (names) => new Set(names).size === names.length && names.every((name) => !taken.has(name));
+        const longest = Math.max(...members.map((id) => tailHash(id).length));
+        const length = [7, 10, 16, longest].find((n) => fits(suffixed(n)));
+        const names = length ? suffixed(length) : members.map((id) => `${label} · ${id}`);
+        members.forEach((id, i) => {
+            // The id fallback can still meet a label some other case says; count up.
+            let name = names[i];
+            for (let k = 2; !length && taken.has(name); k++)
+                name = `${label} · ${id} (${k})`;
+            labels.set(id, name);
+            taken.add(name);
+        });
+    }
+    return labels;
+}
 /**
  * A case's identity: its group and its id. One id can sit in several groups
  * (the same document in two corpora), so "all groups" needs both.
@@ -777,8 +867,16 @@ function isSelected(c, selected) {
 }
 /** The case list. */
 export function renderCaseList(opts) {
+    // The list keeps one Tab stop: the open case, or the first shown when a
+    // filter has hidden the open one.
+    const anySelected = opts.cases.some((c) => isSelected(c, opts.selected));
+    const labels = opts.labels ?? caseLabels(opts.cases.map((c) => c.case));
     return opts.cases
-        .map((c) => `<div class="case${isSelected(c, opts.selected) ? " sel" : ""}" data-case="${esc(c.case)}" data-key="${esc(caseKey(c))}"><span class="name" title="${esc(c.case)}">${esc(c.case)}</span><span class="grp">${esc(c.group)}</span></div>`)
+        .map((c, i) => {
+        const on = isSelected(c, opts.selected);
+        const stop = on || (!anySelected && i === 0);
+        return `<div class="case${on ? " sel" : ""}" role="option" aria-selected="${on}" tabindex="${stop ? 0 : -1}" data-case="${esc(c.case)}" data-key="${esc(caseKey(c))}"><span class="name" title="${esc(c.case)}">${esc(labels.get(c.case) ?? caseLabel(c.case))}</span><span class="grp">${esc(c.group)}</span></div>`;
+    })
         .join("");
 }
 /** The group picker: one option per group of this kind. */
@@ -812,6 +910,8 @@ export function renderEngineToggles(opts) {
 /** The score table. */
 export function renderScoresTable(opts) {
     const cases = opts.cases;
+    const labels = opts.labels ?? caseLabels(cases.map((c) => c.case));
+    const label = (id) => labels.get(id) ?? caseLabel(id);
     const laneList = opts.lanes ?? opts.engines;
     // A lane gets columns when a case on screen scores it, or when one shows its
     // pages unscored: the table says "not scored" rather than dropping it (#165).
@@ -839,7 +939,9 @@ export function renderScoresTable(opts) {
             flat.push({ engine, column });
     }
     const cols = [
-        { get: (row) => row.c.case, num: false },
+        // The label the cell shows sorts the column; the id breaks a tie only
+        // (localeCompare ignores a NUL, so the two are compared apart).
+        { get: (row) => label(row.c.case), num: false, tie: (row) => row.c.case },
         { get: (row) => row.c.group, num: false },
         {
             get: (row) => row.c.page_counts?.reference ?? (row.c.pages?.reference ?? []).length,
@@ -849,7 +951,10 @@ export function renderScoresTable(opts) {
     for (const cell of flat) {
         cols.push({ get: (row) => value(row.c, cell.engine.key, cell.column), num: true });
     }
-    const sortCol = cols[sort.col] ?? cols[0];
+    // A sort column a filter removed falls back to the case column, and the
+    // head says so.
+    const active = cols[sort.col] ? sort.col : 0;
+    const sortCol = cols[active];
     rows.sort((a, b) => {
         const x = sortCol.get(a);
         const y = sortCol.get(b);
@@ -857,8 +962,13 @@ export function renderScoresTable(opts) {
             return 1;
         if (y === null || y === undefined)
             return -1;
-        if (typeof x === "string" && typeof y === "string")
-            return sort.dir * x.localeCompare(y);
+        if (typeof x === "string" && typeof y === "string") {
+            const by = x.localeCompare(y);
+            if (by !== 0 || !sortCol.tie)
+                return sort.dir * by;
+            const [p, q] = [sortCol.tie(a), sortCol.tie(b)];
+            return sort.dir * (p < q ? -1 : p > q ? 1 : 0);
+        }
         if (typeof x === "number" && typeof y === "number")
             return sort.dir * (x - y);
         return 0;
@@ -869,8 +979,10 @@ export function renderScoresTable(opts) {
             return null;
         return values.reduce((a, b) => a + b, 0) / values.length;
     };
-    const head = (index, label, cls = "") => `<th data-c="${esc(index)}" class="${esc(cls)}${index === sort.col ? " sorted" : ""}">${esc(label)}${index === sort.col ? (sort.dir > 0 ? " ▲" : " ▼") : ""}</th>`;
-    let html = `<div class="note">${esc(rows.length)} cases · click a column to sort, a row to open it · green = best engine for that column (highest score, lowest time)</div><table><thead>`;
+    // aria-sort sits on the one sorted head only (WAI-ARIA 1.2).
+    const ariaSort = (index) => index === active ? ` aria-sort="${sort.dir > 0 ? "ascending" : "descending"}"` : "";
+    const head = (index, label, cls = "") => `<th data-c="${esc(index)}" tabindex="0"${ariaSort(index)} class="${esc(cls)}${index === active ? " sorted" : ""}">${esc(label)}${index === active ? (sort.dir > 0 ? " ▲" : " ▼") : ""}</th>`;
+    let html = `<div class="note">${esc(rows.length)} cases · click or press Enter on a column to sort, a row to open it · bold green = best engine for that column (highest score, lowest time)</div><table><thead>`;
     html += `<tr>${head(0, "case")}${head(1, "group")}${head(2, "pages", "num")}`;
     html += engines
         .map((engine) => `<th class="eng" colspan="${esc(shown.length)}" data-css="border-top:2px solid ${esc(laneColor(opts.engines, engine.key))}">${esc(engine.label)}</th>`)
@@ -881,7 +993,7 @@ export function renderScoresTable(opts) {
             flat
                 .map((cell, j) => {
                 const title = cell.column === "time" ? "Conversion time, in seconds" : METRIC_INFO[cell.column];
-                return `<th class="num${j % shown.length === 0 ? " first" : ""}" data-c="${esc(j + 3)}" title="${esc(title)}">${esc(SCORE_LABEL[cell.column])}</th>`;
+                return `<th class="num${j % shown.length === 0 ? " first" : ""}" data-c="${esc(j + 3)}" tabindex="0"${ariaSort(j + 3)} title="${esc(title)}">${esc(SCORE_LABEL[cell.column])}</th>`;
             })
                 .join("") +
             "</tr>";
@@ -909,7 +1021,7 @@ export function renderScoresTable(opts) {
                     : Math.max(...values)
                 : null;
         }
-        html += `<tr data-case="${esc(row.c.case)}" data-key="${esc(caseKey(row.c))}"${isSelected(row.c, opts.selected) ? ' class="sel"' : ""}>`;
+        html += `<tr data-case="${esc(row.c.case)}" data-key="${esc(caseKey(row.c))}" tabindex="0"${isSelected(row.c, opts.selected) ? ' class="sel"' : ""}>`;
         html += cols
             .map((col, j) => {
             const cell = j < 3 ? null : flat[j - 3];
@@ -938,6 +1050,9 @@ export function renderScoresTable(opts) {
                 return first
                     ? `<td class="${esc(cls)} lane-note" title="${esc(unscoredTitle(pdf))}">not scored</td>`
                     : `<td class="${esc(cls)}"></td>`;
+            }
+            if (j === 0) {
+                return `<td class="${esc(cls)} case-name" title="${esc(row.c.case)}">${esc(label(row.c.case))}</td>`;
             }
             return `<td class="${esc(cls)}">${esc(text)}</td>`;
         })
@@ -968,10 +1083,25 @@ export function renderCasesLegend(opts) {
             body: esc("A lane marked dropped is not part of this case; not measured means the cohort has no published measurement for it; not applicable means the lane was excluded for cause. A lane that failed keeps its error under its pages."),
         },
     ];
-    const links = `<a href="../index.html">DOCX → PDF</a><a href="../redlines/index.html">Redlines</a><a href="../speed/index.html">Speed</a>`;
-    return `<details class="about"><summary><span class="chev">&#9656;</span><span class="ttl">About these scores</span><span class="hint">${esc(items.length)} notes</span><button id="viewToggle" type="button" title="scores table (t)">Scores table</button>${links}</summary><div class="items">${items
-        .map((item) => `<details class="item"><summary><span class="chev">&#9656;</span><span class="dot" data-css="background:var(--mark)"></span><b>${esc(item.title)}</b>${item.sub ? `<span class="sub">${esc(item.sub)}</span>` : ""}</summary><div>${item.body}</div></details>`)
-        .join("")}</div></details>`;
+    const to = {
+        conversion: opts.links?.conversion ?? "../index.html",
+        redlines: opts.links?.redlines ?? "../redlines/index.html",
+        speed: opts.links?.speed ?? "../speed/index.html",
+    };
+    const links = `<a href="${esc(to.conversion)}">DOCX → PDF</a><a href="${esc(to.redlines)}">Redlines</a><a href="${esc(to.speed)}">Speed</a>`;
+    // The scores table switch and the links sit beside the summary, not in it:
+    // a summary holds no other interactive controls.
+    const acts = `<span class="about-acts"><button id="viewToggle" type="button" title="scores table (t)">Scores table</button>${links}</span>`;
+    return `<div class="about-bar"><details class="about"><summary><span class="chev">&#9656;</span><span class="ttl">About these scores</span><span class="hint">${esc(items.length)} notes</span></summary><div class="items">${items
+        .map((item) => `<details class="item"><summary><span class="chev">&#9656;</span><span class="dot" data-css="background:var(--about-dot, var(--mark))"></span><b>${esc(item.title)}</b>${item.sub ? `<span class="sub">${esc(item.sub)}</span>` : ""}</summary><div>${item.body}</div></details>`)
+        .join("")}</div></details>${acts}</div>`;
+}
+// ---- the page --------------------------------------------------------------------------
+/** A value as a JS literal safe inside an inline <script>: JSON, with every
+ * "<" escaped so no "</script>" can close the element early. HTML escaping is
+ * wrong here: a script's text is not entity-decoded, so "&amp;" would stay. */
+function jsValue(value) {
+    return JSON.stringify(value).replace(/</g, "\\u003c");
 }
 /** The whole page: the shell the wiring fills in. No data in it. */
 export function renderCasesPage(opts) {
@@ -1002,28 +1132,28 @@ export function renderCasesPage(opts) {
 </head>
 <body class="viewer">
 <header id="brand"><a class="logo" href="${esc(indexHref)}">NEUROTIC.DOCX.BENCH</a><span class="crumb">/ ${esc(crumb)}</span><span class="links"><a href="${esc(indexHref)}">Scores</a><a href="${esc(speedHref)}">Speed</a><a href="https://github.com/jandira-tech/neurotic_docx_bench">Bench repo ↗</a></span></header>
-<div id="mbar"><button id="mMenu" type="button" aria-label="Open the case list" aria-expanded="false" aria-controls="side">&#9776;</button><select id="mMode" aria-label="Which bench"></select><button id="mLayout" type="button">Layout</button></div>
-<div id="mhead"><span id="mCase"></span><span id="mPos"></span><label>vs <select id="mSecond" aria-label="Engine compared with Word"></select></label><button id="mExpand" type="button" class="hidden">Whole page</button></div>
-<div id="bar">
+<div id="mbar" role="region" aria-label="Bench and layout"><button id="mMenu" type="button" aria-label="Open the case list" aria-expanded="false" aria-controls="side">&#9776;</button><select id="mMode" aria-label="Which bench"></select><button id="mLayout" type="button">Layout</button></div>
+<div id="mhead" role="region" aria-label="Case"><span id="mCase"></span><span id="mPos"></span><label>vs <select id="mSecond" aria-label="Engine compared with Word"></select></label><button id="mExpand" type="button" class="hidden">Whole page</button></div>
+<div id="bar" role="region" aria-label="Case controls">
   <button id="sideToggle" aria-label="Hide or show the case list" title="hide / show the case list (s)">&#9776;</button>
-  <span class="grp"><select id="mode" autocomplete="off" title="what to compare"><option value="${esc(conversionHref)}">Convert DOCX → PDF</option><option value="${esc(redlinesHref)}"${opts.kind === "redline" ? " selected" : ""}>Compare (redline) two documents</option></select></span>
-  <span class="grp" id="nav"><button id="navPrev" title="previous case (&uarr;)">&lsaquo; prev</button><button id="navRand" title="random case (r)">random</button><button id="navNext" title="next case (&darr;)">next &rsaquo;</button><span id="navPos"></span></span>
+  <span class="grp"><select id="mode" autocomplete="off" aria-label="What to compare" title="what to compare"><option value="${esc(conversionHref)}">Convert DOCX → PDF</option><option value="${esc(redlinesHref)}"${opts.kind === "redline" ? " selected" : ""}>Compare (redline) two documents</option></select></span>
+  <span class="grp" id="nav"><button id="navPrev" title="previous case (&uarr;)">&lsaquo; prev</button><button id="navRand" title="random case (r)">random</button><button id="navNext" title="next case (&darr;)">next &rsaquo;</button><span id="navPos"></span><span id="navCase"></span></span>
   <span class="grp"><label>zoom <input type="range" id="zoom" min="200" max="1400" value="600" step="20"></label></span>
   <span class="brk" aria-hidden="true"></span>
-  <span class="grp"><label><input type="checkbox" id="ovl"> overlay</label><select id="ovlA" aria-label="Engine under"></select> under <select id="ovlB" aria-label="Engine over"></select><select id="blend" aria-label="Blend mode"><option value="normal">opacity</option><option value="difference">difference</option><option value="multiply">multiply</option></select><input type="range" id="alpha" aria-label="Overlay opacity" min="0" max="100" value="50"></span>
-  <span id="keys" class="hidden"><kbd>1</kbd>-<kbd>9</kbd> engines &nbsp;<kbd>&uarr;</kbd><kbd>&darr;</kbd> cases &nbsp;<kbd>r</kbd> random &nbsp;<kbd>s</kbd> side panel &nbsp;<kbd>o</kbd> overlay &nbsp;<kbd>m</kbd> more pages &nbsp;<kbd>t</kbd> scores table</span>
+  <span class="grp"><label><input type="checkbox" id="ovl"> overlay</label><select id="ovlA" aria-label="Engine under"></select><span class="ovl-under"> under </span><select id="ovlB" aria-label="Engine over"></select><select id="blend" aria-label="Blend mode"><option value="normal">opacity</option><option value="difference">difference</option><option value="multiply">multiply</option></select><input type="range" id="alpha" aria-label="Overlay opacity" min="0" max="100" value="50"></span>
+  <span id="keys"><kbd>1</kbd>-<kbd>9</kbd> engines &nbsp;<kbd>&uarr;</kbd><kbd>&darr;</kbd> cases &nbsp;<kbd>r</kbd> random &nbsp;<kbd>s</kbd> side panel &nbsp;<kbd>o</kbd> overlay &nbsp;<kbd>m</kbd> more pages &nbsp;<kbd>t</kbd> scores table &nbsp;<kbd>?</kbd> hide these</span>
 </div>
-<div id="engines" aria-label="Engines"></div>
-<div id="legend"></div>
+<div id="engines" role="region" aria-label="Engines"></div>
+<div id="legend" role="region" aria-label="About these scores"></div>
 <aside id="side" aria-label="Cases"><div id="sidehead"><input id="filter" type="search" autocomplete="off" aria-label="Filter cases" placeholder="filter cases (name, group)…"><div id="fx">
   <label for="fxGroup">group</label><select id="fxGroup"></select>
   <label for="fxPages">pages</label><select id="fxPages"><option value="">any</option><option value="1-1">1</option><option value="2-3">2–3</option><option value="4-10">4–10</option><option value="11-">11+</option></select>
   <label for="fxEng">score</label><span class="row"><select id="fxEng"></select><select id="fxMetric" aria-label="Score metric"></select> ≤ <input type="number" id="fxMax" aria-label="Maximum score" min="0" max="100" step="1" placeholder="any"></span>
   <label for="fxDiffer">pages</label><span class="row"><label><input type="checkbox" id="fxDiffer"> differ from Word</label></span>
   <span class="foot"><span id="fxn"></span><button id="fxRand" title="open a random case of this list (r)">random</button><button id="fxClear" title="clear every filter">clear</button></span>
-</div></div><div id="list"><div class="case" aria-busy="true"><span class="name">Loading cases…</span></div></div></aside>
-<main id="main"><div id="grid"></div><div id="overlay" class="hidden"></div><button id="more" class="hidden">more pages</button><div id="scores" class="hidden"></div></main>
-<div id="mfoot"><button id="mPrev" type="button">&lsaquo; Prev</button><button id="mRand" type="button">Random</button><button id="mNext" type="button">Next &rsaquo;</button><button id="mOvl" type="button" aria-pressed="false">Overlay</button></div>
+</div></div><div id="list" role="listbox" aria-label="Cases"><div class="case" aria-busy="true"><span class="name">Loading cases…</span></div></div></aside>
+<main id="main"><div id="grid" tabindex="-1"></div><div id="overlay" class="hidden"></div><button id="more" class="hidden">more pages</button><div id="scores" class="hidden"></div></main>
+<div id="mfoot" role="region" aria-label="Case navigation"><button id="mPrev" type="button">&lsaquo; Prev</button><button id="mRand" type="button">Random</button><button id="mNext" type="button">Next &rsaquo;</button><button id="mOvl" type="button" aria-pressed="false">Overlay</button></div>
 <div id="scrim"></div>
 <dialog id="msheet" aria-labelledby="msheetTitle"><form method="dialog"><h2 id="msheetTitle"><span class="sq"></span> Mobile layout</h2>
 <label class="opt"><input type="radio" name="ml" value="half"><span><b>Side by side, top half</b><small>Word and one engine, cropped to the top of each page so text stays legible. Tap “Whole page” to see the rest.</small></span></label>
@@ -1033,8 +1163,8 @@ export function renderCasesPage(opts) {
 <button type="submit">Done</button></form></dialog>
 <footer class="site"><span class="mono">neurotic_docx_bench · © MMXXVI</span><span>Maintained by <a href="https://arthur.law/" rel="noopener">Arthur Souza Rodrigues</a>, author of jubarte, one of the engines compared.</span><a href="${esc(indexHref)}">Scores →</a><a href="${esc(speedHref)}">Speed</a><a href="https://github.com/jandira-tech/neurotic_docx_bench" rel="noopener">Bench repo →</a></footer>
 <script type="module">
-import { mountCasesPage } from "${esc(opts.moduleUrl)}";
-mountCasesPage({ kind: ${JSON.stringify(opts.kind)}, indexUrl: "${esc(opts.indexUrl)}", modeUrl: "${esc(modeValue)}" });
+import { mountCasesPage } from ${jsValue(opts.moduleUrl)};
+mountCasesPage({ kind: ${jsValue(opts.kind)}, indexUrl: ${jsValue(opts.indexUrl)}, modeUrl: ${jsValue(modeValue)}, links: ${jsValue({ conversion: conversionHref, redlines: redlinesHref, speed: speedHref })} });
 </script>
 </body>
 </html>
@@ -1165,9 +1295,22 @@ export async function mountCasesPage(opts) {
     // kind, in the group's display order.
     const legend = $("#legend");
     if (legend)
-        legend.innerHTML = renderCasesLegend({ kind: opts.kind });
+        legend.innerHTML = renderCasesLegend({ kind: opts.kind, links: opts.links });
     applyInlineCss(legend);
     const cases = () => shards.get(group)?.cases ?? [];
+    // One distinct label per case over the whole group, so the list, the table,
+    // the nav bar and the search all say the same name whatever is filtered.
+    let labelsFor = null;
+    let labelMap = new Map();
+    const labels = () => {
+        const all = cases();
+        if (all !== labelsFor) {
+            labelsFor = all;
+            labelMap = caseLabels(all.map((c) => c.case));
+        }
+        return labelMap;
+    };
+    const labelOf = (id) => labels().get(id) ?? caseLabel(id);
     const current = () => cases()[sel];
     const sameCase = (a, b) => b !== undefined && a.case === b.case && a.group === b.group;
     const selKey = () => {
@@ -1177,7 +1320,7 @@ export async function mountCasesPage(opts) {
     const visibleCases = () => {
         const filter = state.filter.toLowerCase();
         return cases().filter((c) => {
-            if (filter && !`${c.case} ${c.group}`.toLowerCase().includes(filter))
+            if (filter && !`${labelOf(c.case)} ${c.case} ${c.group}`.toLowerCase().includes(filter))
                 return false;
             const fx = state.fx;
             if (fx.pages) {
@@ -1316,8 +1459,22 @@ export async function mountCasesPage(opts) {
         const navPos = $("#navPos");
         if (navPos)
             navPos.textContent = `${at < 0 ? "–" : at + 1} / ${shown.length}`;
-        if (list)
-            list.innerHTML = renderCaseList({ cases: shown, selected: selKey() });
+        const ovlBox = $("#ovl");
+        if (ovlBox)
+            ovlBox.checked = state.ovl;
+        const navCase = $("#navCase");
+        if (navCase) {
+            const c = current();
+            navCase.textContent = c ? labelOf(c.case) : "";
+            navCase.title = c?.case ?? "";
+        }
+        if (list) {
+            // A re-render replaces the options; keep the keyboard on the list.
+            const focused = doc.activeElement != null && list.contains(doc.activeElement);
+            list.innerHTML = renderCaseList({ cases: shown, selected: selKey(), labels: labels() });
+            if (focused)
+                focusOpened();
+        }
         const enginesBar = $("#engines");
         if (enginesBar) {
             const c = current();
@@ -1357,14 +1514,23 @@ export async function mountCasesPage(opts) {
             overlay?.classList.add("hidden");
             more?.classList.add("hidden");
             if (scores) {
+                // Sorting re-renders the table; keep the keyboard on the head or row.
+                const was = doc.activeElement;
+                const refocus = was && scores.contains(was) ? { c: was.dataset.c, key: was.dataset.key } : null;
                 scores.innerHTML = renderScoresTable({
                     cases: shown,
                     engines: index.engines,
                     lanes: laneOrder,
                     selected: caseKey(c),
+                    labels: labels(),
                     sort: state.sort,
                 });
                 applyInlineCss(scores);
+                if (refocus) {
+                    const back = [...scores.querySelectorAll("th[data-c], tr[data-key]")].find((el) => (refocus.c !== undefined && el.dataset.c === refocus.c) ||
+                        (refocus.key !== undefined && el.dataset.key === refocus.key));
+                    back?.focus();
+                }
             }
             return;
         }
@@ -1503,7 +1669,7 @@ export async function mountCasesPage(opts) {
     const renderMobile = (c, shown, at) => {
         const name = $("#mCase");
         if (name) {
-            name.textContent = c.case;
+            name.textContent = labelOf(c.case);
             name.title = `${c.group}/${c.case}`;
         }
         const position = $("#mPos");
@@ -1648,6 +1814,24 @@ export async function mountCasesPage(opts) {
         }
         return true;
     };
+    /** Whether the case list is on screen: not collapsed, not a closed drawer. */
+    function listOnScreen() {
+        const body = doc.body?.classList;
+        if (!body)
+            return true;
+        if (body.contains("mobile"))
+            return body.contains("drawer");
+        return !body.contains("noside");
+    }
+    /** After the keyboard opened a case, put the focus where the case is: its
+     * option when the list is on screen, the page grid when it is not. */
+    function focusOpened() {
+        const option = listOnScreen() ? $("#list")?.querySelector(".case.sel") : null;
+        if (option)
+            option.focus({ preventScroll: true });
+        else
+            $("#grid")?.focus({ preventScroll: true });
+    }
     // ---- the events
     const list = $("#list");
     list?.addEventListener("click", (event) => {
@@ -1664,7 +1848,21 @@ export async function mountCasesPage(opts) {
         closeDrawer();
         render();
     });
+    /** Enter or Space on a focused option, row or column head is its click. */
+    const activate = (event) => {
+        const keyboard = event;
+        if (keyboard.key !== "Enter" && keyboard.key !== " ")
+            return;
+        const target = keyboard.target;
+        if (!target?.matches("[data-case], th[data-c], tr[data-key]"))
+            return;
+        keyboard.preventDefault();
+        keyboard.stopPropagation();
+        target.click();
+    };
+    list?.addEventListener("keydown", activate);
     const scores = $("#scores");
+    scores?.addEventListener("keydown", activate);
     scores?.addEventListener("click", (event) => {
         const target = event.target;
         const head = target?.closest("th[data-c]");
@@ -1681,10 +1879,13 @@ export async function mountCasesPage(opts) {
         if (row?.dataset.key) {
             const at = cases().findIndex((c) => caseKey(c) === row.dataset.key);
             if (at >= 0) {
+                const fromTable = doc.activeElement != null && scores?.contains(doc.activeElement);
                 sel = at;
                 state.view = "viewer";
                 state.shown = PAGE_STEP;
                 render();
+                if (fromTable)
+                    focusOpened();
             }
         }
     });
@@ -1726,7 +1927,7 @@ export async function mountCasesPage(opts) {
         render();
     });
     $("#viewToggle")?.addEventListener("click", (event) => {
-        // It sits in the About summary: the click must not open or close the notes.
+        // A plain button beside the About summary: it only switches the view.
         event.preventDefault();
         state.view = state.view === "scores" ? "viewer" : "scores";
         render();
@@ -1886,8 +2087,17 @@ export async function mountCasesPage(opts) {
         const tag = target?.tagName ?? "";
         if (tag === "SELECT" || tag === "TEXTAREA")
             return;
-        if (tag === "INPUT" &&
-            ["text", "search", "number", "range", "radio"].includes(target?.type ?? "")) {
+        // Shortcuts never fire inside a field that takes text: every input but a
+        // checkbox or button, and anything contenteditable.
+        if ((tag === "INPUT" &&
+            !["checkbox", "button", "submit", "reset"].includes(target?.type ?? "")) ||
+            target?.isContentEditable) {
+            return;
+        }
+        if (keyboard.key === "?") {
+            // The legend is CSS only: no re-render, so the focus stays put.
+            doc.body?.classList.toggle("nokeys");
+            keyboard.preventDefault();
             return;
         }
         const shown = visibleCases();

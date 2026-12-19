@@ -7,6 +7,7 @@ export type {
   CaseStripOptions,
   CasesIndex,
   CasesLegendOptions,
+  CasesLinks,
   CasesPageOptions,
   Engine,
   EngineToggleOptions,
@@ -73,6 +74,7 @@ export {
 } from "./leaderboard.ts";
 export { parseScores } from "./parse.ts";
 export {
+  isPaired,
   renderBadge,
   renderBars,
   renderHeadlines,

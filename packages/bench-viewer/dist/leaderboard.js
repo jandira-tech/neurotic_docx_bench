@@ -14,11 +14,12 @@
  */
 import { esc } from "./esc.js";
 import { requireHttpUrl } from "./parse.js";
-import { renderBadge, renderMethod, renderProvenance, renderRow, renderStates, renderTableHead, } from "./render.js";
+import { inlineCode, isPaired, renderBadge, renderMethod, renderProvenance, renderRow, renderStates, renderTableHead, } from "./render.js";
 /** The mark that says a tool is the author's own. This page does not use it. */
 const AFFILIATION_MARK = "†";
-/** The heading over the tables scored on the release's own samples. */
-export const SAMPLES_HEADING = "600-document samples";
+/** The heading over the tables scored on the release's own samples. It names
+ * no size: the samples differ, and each table's title states its own. */
+export const SAMPLES_HEADING = "Release samples";
 /** The id of the samples group's heading. */
 export const SAMPLES_HEADING_ID = "lb-samples";
 /** Drop the affiliation mark: this page ranks tools, not owners. */
@@ -36,6 +37,8 @@ function neutralRow(row) {
         docs: row.docs,
         failed: row.failed,
         note: row.note,
+        ...(row.mean_scored !== undefined ? { mean_scored: row.mean_scored } : {}),
+        ...(row.median_scored !== undefined ? { median_scored: row.median_scored } : {}),
     };
 }
 /** The cells as this page shows them: no "ours" marking, no affiliation mark. */
@@ -74,6 +77,9 @@ function leaderOf(table) {
 }
 /** The line that names the leader of a table. */
 function renderLeader(table) {
+    // A table of one leads nothing.
+    if (table.rows.length < 2)
+        return "";
     const leader = leaderOf(table);
     if (!leader)
         return "";
@@ -83,12 +89,12 @@ function renderLeader(table) {
 function renderLeaderboardTable(table) {
     const id = esc(table.id);
     return `<section class="mt-72" id="${id}">
-<div class="section-head"><h2 id="${id}-title">${esc(table.title)}</h2><span>${esc(table.meta)}</span></div>
-<p class="note mt-12">${esc(table.desc)}</p>
+<div class="section-head"><h2 id="${id}-title">${esc(table.title)}</h2><span>${inlineCode(table.meta)}</span></div>
+<p class="note mt-12">${inlineCode(table.desc)}</p>
 ${renderLeader(table)}
 <div class="scroll-x"><div class="bench-table" role="table" aria-labelledby="${id}-title">
-${renderTableHead()}
-${table.rows.map((row) => renderRow(neutralRow(row))).join("\n")}
+${renderTableHead(isPaired(table.rows))}
+${table.rows.map((row) => renderRow(neutralRow(row), { ranked: table.rows.length > 1, paired: isPaired(table.rows) })).join("\n")}
 </div></div>
 </section>`;
 }

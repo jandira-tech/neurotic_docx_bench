@@ -16,6 +16,7 @@ import {
   applyInlineCss,
   caseFilesUrl,
   formatPageScore,
+  laneColor,
   lanesForCase,
   laneUnscored,
   mountCasesPage,
@@ -194,7 +195,7 @@ class FakeDocument {
 
 /** The id of the case the list marks as selected. */
 function selectedCaseId(html: string): string | undefined {
-  return /class="case sel" data-case="([^"]*)"/.exec(html)?.[1];
+  return /class="case sel"[^>]*? data-case="([^"]*)"/.exec(html)?.[1];
 }
 
 /** The number of pages one lane's column drew. */
@@ -475,6 +476,21 @@ describe("the file links", () => {
     );
   });
 
+  test("a head with no engine list still takes a skin's lane colour", () => {
+    const html = renderCaseHead({
+      case: scoredCase(),
+      engine: { key: "jubarte-0.20.0", label: "jubarte" },
+      assetsBase: index.assets_base,
+    });
+    expect(html).toContain("var(--lane-jubarte, var(--lane, ");
+  });
+
+  test("a prerelease or build suffix still names the engine's lane colour", () => {
+    for (const key of ["jubarte-0.21.0-rc.1", "jubarte-0.21.0+build.5"]) {
+      expect(laneColor([], key)).toMatch(/^var\(--lane-jubarte, /);
+    }
+  });
+
   test("a lane without a file gets no link", () => {
     const html = renderCaseHead({
       case: scoredCase(),
@@ -662,6 +678,21 @@ describe("the random case on open", () => {
 
 describe("the old data", () => {
   test("renders exactly as it did before the new fields", async () => {
+    // Two changes since the fixture are deliberate: column heads are h2 (the page
+    // has no h2 above them, so an h3 skipped a level), and a lane's colour is a
+    // var(--lane-<engine>, var(--lane, <default>)) a skin can override. Undo just
+    // those two; everything else must still render byte for byte as before.
+    // The new shape is required, not merely tolerated: no h3 column head and no
+    // bare palette colour may survive, so reverting either change fails here.
+    const legacyShape = (html: string) => {
+      expect(html).not.toContain('<h3 class="colhead"');
+      expect(html).not.toContain("</h3>");
+      expect(html).not.toMatch(/solid #[0-9A-Fa-f]{6}/);
+      return html
+        .replace(/<(\/?)h2( class="colhead"|>)/g, "<$1h3$2")
+        .replace(/<\/h2>/g, "</h3>")
+        .replace(/var\(--lane-[a-z0-9-]+, var\(--lane, (#[0-9A-Fa-f]{6})\)\)/g, "$1");
+    };
     const legacy = (await readJson(
       fileURLToPath(new URL("./fixtures/cases-legacy.json", import.meta.url)),
     )) as Record<string, string>;
@@ -669,54 +700,66 @@ describe("the old data", () => {
     const lane = Object.keys(c.pages).find((key) => key !== "reference") as string;
     const lanes = lanesForCase(c, engines).filter((l) => l.state !== "dropped");
     expect(
-      renderCaseStrip({
-        case: c,
-        engine: { key: lane, label: lane },
-        assetsBase: index.assets_base,
-      }),
+      legacyShape(
+        renderCaseStrip({
+          case: c,
+          engine: { key: lane, label: lane },
+          assetsBase: index.assets_base,
+        }),
+      ),
     ).toBe(legacy.strip);
     expect(
-      renderCaseStrip({
-        case: c,
-        engine: { key: "reference", label: "Word" },
-        assetsBase: index.assets_base,
-      }),
+      legacyShape(
+        renderCaseStrip({
+          case: c,
+          engine: { key: "reference", label: "Word" },
+          assetsBase: index.assets_base,
+        }),
+      ),
     ).toBe(legacy.stripReference);
     expect(
-      renderCaseHead({
-        case: c,
-        engine: { key: lane, label: lane },
-        assetsBase: index.assets_base,
-        engines,
-      }),
+      legacyShape(
+        renderCaseHead({
+          case: c,
+          engine: { key: lane, label: lane },
+          assetsBase: index.assets_base,
+          engines,
+        }),
+      ),
     ).toBe(legacy.head);
     expect(
-      renderCaseHead({
-        case: c,
-        engine: { key: lane, label: lane },
-        assetsBase: index.assets_base,
-        engines,
-        compact: true,
-      }),
+      legacyShape(
+        renderCaseHead({
+          case: c,
+          engine: { key: lane, label: lane },
+          assetsBase: index.assets_base,
+          engines,
+          compact: true,
+        }),
+      ),
     ).toBe(legacy.headCompact);
     expect(
-      renderCaseGrid({
-        case: c,
-        lanes,
-        assetsBase: index.assets_base,
-        engines,
-        limit: 2,
-      }),
+      legacyShape(
+        renderCaseGrid({
+          case: c,
+          lanes,
+          assetsBase: index.assets_base,
+          engines,
+          limit: 2,
+        }),
+      ),
     ).toBe(legacy.grid);
     expect(
-      renderOverlay({
-        case: c,
-        under: { key: "reference", label: "Word" },
-        over: { key: lane, label: "x" },
-        assetsBase: index.assets_base,
-        blend: "difference",
-        alpha: 40,
-      }),
+      legacyShape(
+        renderOverlay({
+          case: c,
+          under: { key: "reference", label: "Word" },
+          over: { key: lane, label: "x" },
+          assetsBase: index.assets_base,
+          blend: "difference",
+          alpha: 40,
+        }),
+      ),
     ).toBe(legacy.overlay);
   });
 });
@@ -740,9 +783,9 @@ describe("switching groups while a load is in flight", () => {
   function twoGroups() {
     const a = caseBundle(1, 2);
     const b = caseBundle(1, 3);
-    const shardA = { ...(a.shard as object), group: "A" } as { cases: Case[] };
+    const shardA = { ...(a.shard as object), group: "A" } as unknown as { cases: Case[] };
     shardA.cases = shardA.cases.map((c) => ({ ...c, group: "A" }));
-    const shardB = { ...(b.shard as object), group: "B" } as { cases: Case[] };
+    const shardB = { ...(b.shard as object), group: "B" } as unknown as { cases: Case[] };
     shardB.cases = shardB.cases.map((c) => ({ ...c, group: "B" }));
     const index = {
       ...(a.index as object),
@@ -1382,5 +1425,38 @@ describe("a lane with pages and no score says so (#165)", () => {
     expect(row).toContain("not scored");
     const other = html.split("<tr").find((r) => r.includes('data-case="other"')) ?? "";
     expect(other).not.toContain("not scored");
+  });
+});
+
+// ---- polish round: Enter and Space on the case list and the scores table --------
+
+describe("the keyboard opens what it focuses", () => {
+  const keyEvent = (key: string, matches: boolean) => {
+    const calls = { click: 0, prevented: 0, stopped: 0 };
+    const event = {
+      key,
+      target: { matches: () => matches, click: () => calls.click++ },
+      preventDefault: () => calls.prevented++,
+      stopPropagation: () => calls.stopped++,
+    };
+    return { event, calls };
+  };
+
+  test("Enter or Space on a focused option is its click; other keys and targets pass", async () => {
+    const bundle = caseBundle(3);
+    const doc = await mountPage({ index: bundle.index, shard: bundle.shard });
+    for (const selector of ["#list", "#scores"]) {
+      for (const key of ["Enter", " "]) {
+        const { event, calls } = keyEvent(key, true);
+        doc.element(selector).dispatch("keydown", event);
+        expect(calls).toEqual({ click: 1, prevented: 1, stopped: 1 });
+      }
+      const other = keyEvent("x", true);
+      doc.element(selector).dispatch("keydown", other.event);
+      expect(other.calls.click).toBe(0);
+      const elsewhere = keyEvent("Enter", false);
+      doc.element(selector).dispatch("keydown", elsewhere.event);
+      expect(elsewhere.calls).toEqual({ click: 0, prevented: 0, stopped: 0 });
+    }
   });
 });

@@ -1,0 +1,72 @@
+[
+  {
+    "doc": "e355cec096_small_font_size_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0cd32d67b2",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0dfc906eb1",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "08147dee09_file_195__vs__c09b14fcd7_file_196_redline_1edc0f56f4",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "9c6ebd430d_file_185__vs__154fce3ec8_file_186_redline_4d40d1f136",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "18eb110b3b_numwords_fldsimple__vs__60697d46b7_strict01_redline_57dfcda882",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "accec0538a_anchor_images__vs__d72fd74138_super_editor__ooxml_color_rstyle_linked_combos_d_redline_2971d117a2",
+    "stage": "generate",
+    "error": "\"There is no item named 'docProps/thumbnail.jpeg' in the archive\""
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "abd0b75d88_file_184__vs__9c6ebd430d_file_185_redline_7f412aa4b4",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "c09b14fcd7_file_196__vs__4e6a261969_file_197_redline_cfb0498eef",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  },
+  {
+    "doc": "b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87",
+    "stage": "generate",
+    "error": "\"no relationship of type 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' in collection\""
+  }
+]

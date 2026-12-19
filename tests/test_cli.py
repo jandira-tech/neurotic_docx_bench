@@ -279,3 +279,20 @@ def test_ledger_report_path_is_repo_relative(tmp_path, monkeypatch):
     assert _ledger_report_path(Path("results/r.json")) == "results/r.json"
     outside = tmp_path.parent / "elsewhere.json"
     assert _ledger_report_path(outside) == str(outside)
+
+
+@pytest.mark.parametrize("command", ["docx-to-pdf", "docxide-metrics"])
+def test_score_only_accepts_any_registered_converter_label(command):
+    # PDFs made outside the bench (a browser lane, an MCP server) are scored under the
+    # label the registry maps; the tool need not be one the bench can invoke itself
+    result = runner.invoke(app, [command, "--score-only", "--tool", "wordcraft-cli-0.7.0"])
+    assert result.exit_code != 0
+    assert "unknown --tool" not in result.output
+    assert "requires --location-to-score" in result.output
+
+
+@pytest.mark.parametrize("command", ["docx-to-pdf", "docxide-metrics"])
+def test_score_only_refuses_an_unregistered_label(command):
+    result = runner.invoke(app, [command, "--score-only", "--tool", "no-such-converter-9.9"])
+    assert result.exit_code != 0
+    assert "unknown --tool" in result.output

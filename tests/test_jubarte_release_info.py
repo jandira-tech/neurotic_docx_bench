@@ -825,7 +825,7 @@ def test_convert_takes_one_files_list_flag_per_fixture(tmp_path: Path) -> None:
     assert convert[convert.index('--convert-workers') + 1] == '2'
     assert not [s for s in steps if s.stage in ('convert', 'score') and 'soffice' in s.name]  # jubarte only
     defaults = _cmd(jri.plan(_rel(tmp_path), conversion=files), 'convert jubarte (converts + scores)')
-    assert defaults[defaults.index('--jobs') + 1] == '4'
+    assert defaults[defaults.index('--jobs') + 1] == str(jri.DEFAULT_JOBS)
     assert defaults[defaults.index('--convert-workers') + 1] == '3'
     # the soffice render-missing path is the --draw-sample flow's
     steps = jri.plan(_rel(tmp_path), binary=Path('/bin/j'), conversion=files, draw_sample=True)
@@ -1460,6 +1460,12 @@ def test_sets_sample_then_write_reads_the_vendor_lanes(tmp_path: Path) -> None:
     assert ranks[-1] == '—' and '1' in ranks[0]  # the not-run row ranks last, unnumbered
     heads = by_key['bench.headlines']['value']
     assert 'docxodus 15.0.0' in heads[1]['vs'] and f'set {fs.SET_VERSION}' in heads[1]['sub']
+    # the headline's tie word agrees with the ranks the table prints, never with the pair alone
+    red_rank = {r['tool']: r['rank'] for r in tables['redlines-sample']['rows']}
+    ours = next(rank for tool, rank in red_rank.items() if tool.startswith('jubarte'))
+    tied = ours == red_rank['docxodus'] and ours.endswith('=')
+    assert ('tied (' in heads[1]['sub']) is tied
+    assert not tied or f'tied ({ours})' in heads[1]['sub']
     assert 'not run' in tables['redlines-sample']['desc']  # never 0, said in the wording
     method = {m['t']: m['d'] for m in by_key['bench.method']['value']}
     assert 'Fixed sets' in method and 'vendor refresh' in method['Fixed sets']
@@ -1983,3 +1989,30 @@ def test_comparator_files_must_cover_what_the_refresh_scored():
                                    fetch='uv run bench hub get --path p --dest d')
     assert 'docxodus_pdf names 1 file(s), the refresh scored 2' in str(err.value)
     assert 'uv run bench hub get --path p --dest d' in str(err.value)
+
+
+
+def test_the_headline_calls_a_tie_only_when_the_table_ranks_one():
+    from neurotic_docx_bench.jubarte_release_info import _tie_note
+    assert _tie_note('1=', '1=') == ' The table ranks the two tied (1=).'
+    # Apryse first, the two tied behind it: the headline names the table's rank.
+    assert _tie_note('2=', '2=') == ' The table ranks the two tied (2=).'
+    # A third tool in the same shared rank is named, never hidden behind "the two".
+    assert _tie_note('1=', '1=', 3) == ' The table ranks them tied (1=) with 1 other tool.'
+    assert _tie_note('1=', '1=', 4) == ' The table ranks them tied (1=) with 2 other tools.'
+    # Different ranks (one of them shared with some other tool), or no rank: no claim.
+    assert _tie_note('1', '2') == ''
+    assert _tie_note('1=', '3') == ''
+    assert _tie_note('1', '1') == ''
+    assert _tie_note(None, '1=') == ''
+    assert _tie_note('—', '—') == ''
+
+
+def test_scorer_jobs_default_is_every_core_up_to_twelve():
+    # Timed on an M5 Pro: scoring levels off at 12 jobs (107 s per 100 items
+    # against 194 s at 4), and 16 or 18 add nothing.
+    assert jri.default_jobs(18) == 12
+    assert jri.default_jobs(8) == 8
+    assert jri.default_jobs(1) == 1
+    assert jri.default_jobs(0) == 1
+    assert 1 <= jri.DEFAULT_JOBS <= 12

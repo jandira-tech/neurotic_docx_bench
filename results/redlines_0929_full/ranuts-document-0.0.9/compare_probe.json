@@ -1,0 +1,25 @@
+{
+  "pair": "572990f05c_right_alignment_demo_id_paraid_overflow__vs__4b97a33168_risk_assessment_product_launch_suggesting_insert_redline_0000ae5089",
+  "image": "ghcr.io/ranuts/document@sha256:fd71a0a4a82d2ba0bd9338f5b0cfae3609314763d3b1d4e35e7b2e5c89c297be",
+  "editor_events": [
+    [
+      "asc_onStartAction",
+      "[1,6]"
+    ],
+    [
+      "asc_onEndAction",
+      "[1,6]"
+    ],
+    [
+      "asc_onError",
+      "[-25,0]"
+    ]
+  ],
+  "has_revisions_after_compare": false,
+  "console_errors": [
+    "error: Couldn't recognize conversion direction from an argument",
+    "error: Error: Document conversion failed: Error: Conversion failed with code: 88\n    at t.onmessage (http://127.0.0.1:61311/assets/document-R_LPooEX.js:10:12836)",
+    "error: changesError: Error: Document conversion failed: Error: Conversion failed with code: 88\n Script: \n Line: :\n userAgent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36\n platform: MacIntel\n isLoadFullApi: true\n isD",
+    "error: [OO] save conversion failed: Document conversion failed: Error: Conversion failed with code: 88"
+  ]
+}

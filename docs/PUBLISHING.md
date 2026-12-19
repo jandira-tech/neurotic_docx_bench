@@ -69,7 +69,7 @@ Every package carries a `MANIFEST.sha256.txt` (and a README); all URLs are relat
 
 | Prefix | What |
 |---|---|
-| `d2p/`, `redlines/` | the review site's page images and per-case PDFs (2026-10-11 renewal; referenced by the gh-pages viewers) |
+| `d2p/`, `redlines/` | the review site's page images and per-case PDFs (2026-10-11 renewal; the viewers that used them were removed from gh-pages) |
 | `wordcraft-20261014/` | the wordcraft 400+400 cohort — oracles, every tool lane, scores, REPORT (12,034 objects) |
 | `wordcraft-20261014-initial/` | the original 200+200 morning run (docxodus pre-12.6.5, jubarte-0.12.0-c551 lanes) |
 | `jubarte-release/compare-regen/` | `bench jubarte-release` working evidence (Word compare regenerations vs old baseline) |
@@ -162,25 +162,23 @@ cd live-bench/frontend && pnpm install --frozen-lockfile --filter jubarte-live-b
 
 ## Publish the review website (gh-pages)
 
-The site is this repo's `gh-pages` branch: two self-contained viewers
-(`index.html` docx→PDF, `redlines/index.html` redlines vs Word) whose page images load
-from the R2 bucket, plus `_build/<session>/` — the frozen scripts and data of every
-renewal. The checkout is a **linked worktree at `site/`** (git-ignored, so main never
-sees its files):
+The site is this repo's `gh-pages` branch: one page per edition (`edition-<yyyy-mm>/index.html`, written by
+`results/edition_<yymm>/site_page.py`) and a root `index.html` that forwards to the newest edition, plus
+`_build/<session>/`, the frozen scripts and data of every renewal. The checkout is a **linked worktree at
+`site/`** (git-ignored, so main never sees its files):
 
 ```bash
 git worktree list                                  # site/ sits on gh-pages
-cd site && git pull --ff-only                      # refresh before editing
-# …edit / add a case renewal (scripts under _build/<session>/ document each one)
-git add -A && git commit -m "Pages: <what changed>" && git push origin gh-pages
+git -C site pull --ff-only                         # refresh before editing
+uv run python results/edition_2612/site_page.py site   # regenerate the edition page and the root
+cd site && git add -A && git commit -m "Pages: <what changed>" && git push origin gh-pages
 ```
 
 GitHub Pages serves `gh-pages` at
 `https://jandira-tech.github.io/neurotic_docx_bench/` (legacy build type, root of the
-branch). A renewal's page images go to R2 first (prefixes `d2p/`, `redlines/`), then
-the viewer's `const DATA = …` JSON is patched to reference them —
-`site/_build/site_1011/{process.py,patch_site.py}` is the reference implementation of
-the 2026-10-11 renewal; read it before inventing a new one.
+branch). A new edition adds its own `edition-<yyyy-mm>/` page and moves the root's forward to it; the older
+edition pages stay as they are. The 2026-10 viewers (docx→PDF, redlines, speed, cases) were removed in
+December 2026; their history is in the branch's git log.
 
 If `site/` is missing: `git worktree add site gh-pages`.
 

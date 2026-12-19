@@ -1,6 +1,6 @@
 [project]
 name = "neurotic-docx-bench"
-version = "1.0.0"
+version = "1.2.0"
 license = "AGPL-3.0-only"
 description = "A benchmark for manipulating docx files and assessing their fidelity to Microsoft Word(R), the oracle."
 readme = "README.md"
@@ -47,6 +47,7 @@ dependencies = [
     # the PEP 723 inline block of scripts/release_views.py, which builds the
     # pages plus the results/release/ bundle; `bench report` writes only the
     # pages.
+    "psutil>=7.2.2",
 ]
 
 [project.optional-dependencies]

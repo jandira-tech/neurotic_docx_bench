@@ -1,0 +1,50 @@
+{
+  "set_version": "2026-12-02.1",
+  "seed": 20261202,
+  "supersets_of": {
+    "redline_1000": "redline_600",
+    "convert_1000": "convert_860"
+  },
+  "sources": [
+    {
+      "path": "results/sets/redline_600.csv",
+      "sha256": "30dcb7c03d3a9ff64b56a20a26991a7f7826e66ce38b95d627820474ed695970"
+    },
+    {
+      "path": "results/sets/convert_860.csv",
+      "sha256": "739407654563f40c527a59fdbadc3123baf65e0cb0620e0afd3f950203d21665"
+    },
+    {
+      "path": "results/redlines_0929_full/pool_pairs.csv",
+      "sha256": "2c1a41e03914dec270e83da1b70006a821820f62de4cf7b59681867f86f57a54"
+    }
+  ],
+  "counts": {
+    "convert_1000": {
+      "clean": 442,
+      "tracking_without_comments": 436,
+      "with_comments_clean": 26,
+      "with_comments_tracking": 96
+    },
+    "redline_1000": {
+      "clean": 2,
+      "tracking_without_comments": 822,
+      "with_comments_clean": 3,
+      "with_comments_tracking": 173
+    }
+  },
+  "totals": {
+    "convert_1000": 1000,
+    "redline_1000": 1000
+  },
+  "origins": {
+    "redline_1000": {
+      "edition_2612": 400,
+      "jubarte_pro": 234,
+      "sample_0.17.0": 366
+    }
+  },
+  "excluded_ids": [
+    "b1b752d8e6"
+  ]
+}

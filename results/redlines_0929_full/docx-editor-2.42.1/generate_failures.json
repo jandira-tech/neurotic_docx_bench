@@ -1,0 +1,518 @@
+[
+  {
+    "doc": "b9655eda15_97c8e10c724f734b332e40e6250bb36818f77e9503882733__vs__4084024f5f_7e1bd71c23f050e9e42acf3c80c580ebed4128af155febc0_redline_057d1f69a1",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.545
+  },
+  {
+    "doc": "420a528aa0_super_editor__instrtext_angled_brackets_bug_ed56__vs__178804f5ce_super_editor__invalid_list_def_fallback_d7f55451_redline_073a441771",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.237
+  },
+  {
+    "doc": "b18190e946_c15f734eca26465e173c2c9f36ee1113e525ab3dfafb4064__vs__ba2cfffd73_f1c36266d446e07c029f99f20ac9319675eea5d1dfd33823_redline_0bdee164e5",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 1.159
+  },
+  {
+    "doc": "e355cec096_small_font_size_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0cd32d67b2",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.231
+  },
+  {
+    "doc": "f71a12ee23_super_editor__fields_attrs1_83837249__vs__7b076416b0_sectpr_headerref_redline_0d3b1ce858",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.266
+  },
+  {
+    "doc": "4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0dfc906eb1",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.006
+  },
+  {
+    "doc": "d07303cf0c_5a2295e6c3fb70b9f2ebe4b90cf34e04a9158f33c2180506__vs__cbce9c63be_515eefceeac017dd8e56ae9e0b0ab5ab85e1da58199f0d6d_redline_1b651f2fc5",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.38
+  },
+  {
+    "doc": "d7c6d7eb36_green_underline_bullet_list_id_paraid_overflow__vs__c5763a90ce_header_no_rels_redline_1b7bd516c0",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.042
+  },
+  {
+    "doc": "6a65e5219d_24_id_paraid_overflow__vs__8df6dfa8d7_alternate_content_redline_1e11e7a678",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.279
+  },
+  {
+    "doc": "08147dee09_file_195__vs__c09b14fcd7_file_196_redline_1edc0f56f4",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.046
+  },
+  {
+    "doc": "b742aca0d1_839f86bfde5b019768d7fa57ea25f61ff70e1642f87a90fc__vs__f89aaa5382_a6154e64eecf7e61bcc7412e4f00462d11abfb711484a9e8_redline_2405610dc2",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 1.03
+  },
+  {
+    "doc": "a4642f7f90_mcdoc__vs__90e2c33814_meeting_agenda_table_2_redline_26c3aa16a6",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (invalid-name).",
+    "seconds": 0.007
+  },
+  {
+    "doc": "7e4c9416aa_00803e70c3646e42abab322238df606c847686168795a703__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_2b1b7595a9",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.205
+  },
+  {
+    "doc": "8e534b49f0_00a9b37342f07e6b9bd5b8fffbe4dd777d31053171e69da2__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_2b0b9989fe",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.533
+  },
+  {
+    "doc": "81158d928d_sample_document_afterword_repaired_word_repaired__vs__ba3f04f252_sample_document_really_repaired_word_repaired_redline_2c123533f6",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.341
+  },
+  {
+    "doc": "7098537b0d_super_editor__base_custom_544164f9__vs__ee61fb4ab3_super_editor__base_ordered_fdff1fb2_redline_2ca65f90f3",
+    "stage": "generate",
+    "error": "Error undeclared-prefix: undeclared-prefix",
+    "seconds": 0.087
+  },
+  {
+    "doc": "8e534b49f0_00a9b37342f07e6b9bd5b8fffbe4dd777d31053171e69da2__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_2e5338a837",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.738
+  },
+  {
+    "doc": "c5763a90ce_header_no_rels__vs__4dff3f0ab2_heading_1_bold_demo_id_paraid_overflow_redline_2e5b08815c",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.044
+  },
+  {
+    "doc": "24b9811b05_file_22__vs__7226967373_file_23_redline_2fe0dc77f9",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 1.584
+  },
+  {
+    "doc": "510724b627_green_underline_bullet_list_id_paraid_overflow__vs__d560bc7296_header_no_rels_redline_301efcc9d8",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.012
+  },
+  {
+    "doc": "7367931dbf_super_editor__sdt_test_60079f08__vs__89b44c96a7_super_editor__sdts_basic_45263ca5_redline_308e9e47b6",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.129
+  },
+  {
+    "doc": "ece10bd712_4a0f8a0058e714d958dba0708b5a74c40cc30a1ee1b46e5a__vs__41887884bd_2cdd902cb377787234394f4d3ece42c9f318500f242c6077_redline_30a5d2970b",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.481
+  },
+  {
+    "doc": "52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_3313c4449e",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.726
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.003
+  },
+  {
+    "doc": "b51a7a465b_998e62501ae726f2b68ab460f7fad55f18c3bb110bfc07c4__vs__4910ce2060_8cca05f3991d33efca1a8fc83122be4940de0d3743e04244_redline_3b57d40fff",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.322
+  },
+  {
+    "doc": "aeba435bbd_file_133__vs__6f02029e99_file_134_redline_3e4b94de41",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.331
+  },
+  {
+    "doc": "38a1ef5bb6_7a88868c1f29765358247c7848ee3a0c61fe71106fbea68b__vs__f82761a5e5_220ce310386931394e50f26e221c47d9126154a54847a9c4_redline_43e644b1ca",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.475
+  },
+  {
+    "doc": "f601de1855_file_152__vs__746ad2b7f6_file_153_redline_49ed3281ea",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.019
+  },
+  {
+    "doc": "9c6ebd430d_file_185__vs__154fce3ec8_file_186_redline_4d40d1f136",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.005
+  },
+  {
+    "doc": "746ad2b7f6_file_153__vs__b0dd9fa902_file_154_redline_3f18d5ef71",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.077
+  },
+  {
+    "doc": "d560bc7296_header_no_rels__vs__eb82ad6df1_heading_1_bold_demo_id_paraid_overflow_redline_52058c5190",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.096
+  },
+  {
+    "doc": "25e6d4b508_e8dba015e1110e4266d9be9e2d3d0fe5fc700e6e8fc3a2c8__vs__385dba78fe_dab9001fa1a6592e746f2874f49bfb83036add21c90c2534_redline_5173498bab",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 2.12
+  },
+  {
+    "doc": "f71a12ee23_super_editor__fields_attrs1_83837249__vs__8db63962d9_super_editor__fields_attrs2_fonts_ebd792fb_redline_1824b1df94",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.062
+  },
+  {
+    "doc": "8df6dfa8d7_alternate_content__vs__0b1d0278ce_behavior__math_radical_tests_4c1ce187_redline_57b619e3f7",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.244
+  },
+  {
+    "doc": "8db63962d9_super_editor__fields_attrs2_fonts_ebd792fb__vs__5c207ef361_super_editor__font_formatting_runs_8be3565a_redline_57cfa10f33",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.387
+  },
+  {
+    "doc": "18eb110b3b_numwords_fldsimple__vs__60697d46b7_strict01_redline_57dfcda882",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.024
+  },
+  {
+    "doc": "8441c4ae21_sd_2517_localized_heading_styles__vs__7b076416b0_sectpr_headerref_redline_3182a1cb82",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.9
+  },
+  {
+    "doc": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__8df6dfa8d7_alternate_content_redline_5b35efe2bb",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.764
+  },
+  {
+    "doc": "ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.004
+  },
+  {
+    "doc": "9e0990025d_ab2ba6df285c5028ab883fc37c7c79ee8738e9425ef98fdd__vs__d8a845238d_56a26572796fbc6d2df49d9b938ef980a763b004e1afff57_redline_62ea9c3e48",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.099
+  },
+  {
+    "doc": "af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.011
+  },
+  {
+    "doc": "acce1b593c_4bb73d9addf1f02e3a2132dcd33a8feb4dfcbe076d43bb0f__vs__4e2d5a0b0c_4887566b3c4aad8c7f07b4ba2637c0244a1ee0d66c8d0c29_redline_63ea4d3f8d",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 2.422
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.014
+  },
+  {
+    "doc": "52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_6de20376e8",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 1.018
+  },
+  {
+    "doc": "f71a12ee23_super_editor__fields_attrs1_83837249__vs__3539cf2404_cli_legacy__replace_test_0a793f01_redline_7a1d3fbeba",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.136
+  },
+  {
+    "doc": "7c98e8f2b6_f90bb6acf7d2db96913dfdda92798a79e009931c95e5ecec__vs__a53dfa404c_efdf9d0e5a7bcc238f6d83345fe6ee3957610ab31a724db2_redline_7c8558f8ef",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.184
+  },
+  {
+    "doc": "252698e4ea_246f5a1d6059f020824c3b5635741d2d2614efeb6d7ba53c__vs__fa3be61164_1be35f7519c17b6bf1d954855528222e46a1813a939df55e_redline_7cd845f4b0",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.133
+  },
+  {
+    "doc": "0184ed196b_d1e39fbd150188925826317aa801105b2fd447d47d007d25__vs__1fef0faeb8_01e7cd937539623ca99c2064895121fa38c3e2d7312c8725_redline_7ded25754f",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.417
+  },
+  {
+    "doc": "abd0b75d88_file_184__vs__9c6ebd430d_file_185_redline_7f412aa4b4",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.013
+  },
+  {
+    "doc": "e4ccea1362_mcdoc__vs__4d1c5d66f9_meeting_agenda_table_2_redline_8029bc78c5",
+    "stage": "generate",
+    "error": "Error undeclared-prefix: undeclared-prefix",
+    "seconds": 0.011
+  },
+  {
+    "doc": "7f37d78481_18f71536ddf978252ed48b459630b9fe2e7cb17f45595202__vs__4133a501bd_7c2138ea3fc214d17edba377ec48bfca16ae292fce36e3db_redline_920a09cccc",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.057
+  },
+  {
+    "doc": "6ba5bd3ed9_675bc160844acf63f96db9c42125e80653db32667cac018a__vs__40ac206d09_574391833ed2592c3c7602a1392772629c80f5d9b8c61bd3_redline_99002a2953",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.554
+  },
+  {
+    "doc": "970fd9303f_sample_document_word_repair_of_our_output_word_r__vs__8441c4ae21_sd_2517_localized_heading_styles_redline_9c71031b8a",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.395
+  },
+  {
+    "doc": "fe11d14f44_behavior__sd_2447_toc_tab_alignment_8319c14c__vs__8441c4ae21_sd_2517_localized_heading_styles_redline_9dfaecf9a9",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.421
+  },
+  {
+    "doc": "31133aaba3_3bf3b3c4c703e23c69d1f84fccc96b8467b579ad203cb2f9__vs__ddd6e21622_30f0bf4a68aa6d8ae2b2874d1f43fc766b3e4307b673b77e_redline_a752aefea3",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.053
+  },
+  {
+    "doc": "1f22b7b009_153542e701bb134da7aee3bb1c4be1f1458fb401ed835378__vs__524cd290f3_f6e23a442c10a2b2645a49855e3bcb779b2d7bf34b37e612_redline_a7fa1e6bff",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.134
+  },
+  {
+    "doc": "31665191de_a7444d0b8fef75bcdddc03eb540d379d9556f19492f0234b__vs__1a3573b864_bb917ba095edcd48f3cec46016b853f8906c245660277c45_redline_a8b96f68bd",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.384
+  },
+  {
+    "doc": "99ef71ea03_542e3ea40461fc38266dadcfd11cd70e7e73056bfbfe20ba__vs__a3d29116c7_408da7917b268255aeb2819722dec6670c9a85c84bf4cd57_redline_ab8d070a28",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.11
+  },
+  {
+    "doc": "d93f1dafca_sample_document_word_repair_of_our_output_iter2__vs__970fd9303f_sample_document_word_repair_of_our_output_word_r_redline_ace788a217",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.077
+  },
+  {
+    "doc": "8e534b49f0_00a9b37342f07e6b9bd5b8fffbe4dd777d31053171e69da2__vs__2e04202552_000e3e7bd2d6215fc7b469cc3e296c1b2a510bc1abc7e0fd_redline_aeff6a9631",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.212
+  },
+  {
+    "doc": "3c47f1b463_8dcbefa6e9bcf0c292392ca7fda1d9f2260ea724f9ad5f98__vs__f400cafcba_6565bfe1c9b7b19a2feedc7c358db69a32ed064149f2920f_redline_b00e0b4340",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.32
+  },
+  {
+    "doc": "27c9cbd809_b4b5463ef111d72dc319a5ccf52ae7b396c494e99b89c857__vs__7f90ff7f2c_d94124e867cf9e31389cfa780818a638161d676f6b79049f_redline_b14882f3e9",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.116
+  },
+  {
+    "doc": "01d1b3da75_table_bookmark_end__vs__906753e55b_super_editor__table_c70ca973_redline_ba99cf4c8d",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.091
+  },
+  {
+    "doc": "468d82c575_c690df8dcf29bb8af8646ae10768e3ca46e8a9ef5b586428__vs__3a5ed45f0d_3d76420524fd4852ab017e1d57f215e37281e965b3f38b31_redline_bbc3223232",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 1.994
+  },
+  {
+    "doc": "4adc608648_2488d971f129d2ad9ee2746e23daeadffa071001e2686533__vs__279da0a289_a4168b8a3243b602dbbc156765888e0596f9d3e4dac17549_redline_bbfeb633fc",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 3.099
+  },
+  {
+    "doc": "ae7ee72233_cb17d2d61a361074ba2688314d1e8ea44059899c5f74a347__vs__d8da0b6f8f_c3b6c527abcc8736628c2001d09c7d9bd3b53507eeb84774_redline_c6b17b514b",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (invalid-name).",
+    "seconds": 0.102
+  },
+  {
+    "doc": "7e4c9416aa_00803e70c3646e42abab322238df606c847686168795a703__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_c8545d372b",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.194
+  },
+  {
+    "doc": "60f8044583_301293ef2a140a99a53b6c059b90aad9f7437c63551a0618__vs__355857f6ac_1b34db5bf944e7fd70cf87eb4b895571c586e8d6cd402ebb_redline_cca74d99b4",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 1.005
+  },
+  {
+    "doc": "c09b14fcd7_file_196__vs__4e6a261969_file_197_redline_cfb0498eef",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.01
+  },
+  {
+    "doc": "1e7b61c72c_26374192eb4b1f9f9f99fd5bbb0999bb076fb04586371978__vs__d3c5dc1975_028bd6d7835f6384db7e8f465da42fff0b5e05c187c8a02b_redline_d4210ba585",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.568
+  },
+  {
+    "doc": "52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_d525625b0d",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.609
+  },
+  {
+    "doc": "de8054b3bc_super_editor__image_p_spacing_9b211fd7__vs__e8d299e041_super_editor__dropcaps_520cd049_redline_0a268c59fc",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (lockedContent): The documents differ inside a content control that is locked or bound to data. Changes there cannot be accepted or rejected.",
+    "seconds": 0.244
+  },
+  {
+    "doc": "9f6f60f1db_d0a7c31f8535690716639fce8eb4081cb831a0b1c893af9f__vs__8116a767f0_723ae78054da0840fa9f450784fd17e0564865cb53a6bdd5_redline_e633129040",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 1.906
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__8df6dfa8d7_alternate_content_redline_e8fafc3cba",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.19
+  },
+  {
+    "doc": "53775e4d5a_24844d47346ff3b10f19b042180be76c4087d67e8ebcba8a__vs__030c864b67_2c913d23ee4b63d2320f1a131e2b9e2148951743abc5bc09_redline_e8bb80b455",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unverified): The compare result does not reproduce both documents (accept: a section shows other headers or footers).",
+    "seconds": 0.646
+  },
+  {
+    "doc": "a4c38b1bf5_4c17189eb7a543ae96f42443a9f4001a3be8fec6e47f7481__vs__cd63d2dccf_3f2752287dacf8e3e52d649dc467cbab2214df665039ab15_redline_e9ef73a8e4",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.646
+  },
+  {
+    "doc": "b535008087_a1c0c04747ae1fda785d5bd3748890f39c0bc43d28b1d463__vs__813771d860_9e288428882b21a59d50f62a44c24f3fa9c01f8c2be6eb24_redline_eaa985ccbd",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.251
+  },
+  {
+    "doc": "8e8d328cb4_4f0e4693e69502c6d92893ba330618a8e50711e4760e48d9__vs__db5a90d753_1c521aea2a77a591a11c9fa7ed352309eb5bcdfb978a80cb_redline_eec31d3b47",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (unrecordedSettings): The revised document adds section or table settings, such as page borders, that a tracked change cannot restore on reject.",
+    "seconds": 0.206
+  },
+  {
+    "doc": "a30c48b63b_9d38c2b8863775d616563eeb35795e024fb57a99f81ad372__vs__52524565af_815d7d240ddb63bfc8be69c00cf62f4b9d75b494de167de6_redline_ee63b6fa87",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.764
+  },
+  {
+    "doc": "8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 1.227
+  },
+  {
+    "doc": "ffe6488f77_02d34f01cc1f76fda7d8f6f0484f1b62d066916e75fc6767__vs__559dcf675c_03f2673c98f5411065d51ac5c001638f7a8b8c0f9d7a5f06_redline_f19921855c",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (headerFooter): A header or footer of an earlier section differs, and that section has no matching section in the other document that uses the same headers and footers.",
+    "seconds": 0.473
+  },
+  {
+    "doc": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidRevised: The revised document cannot be read (no-main-document).",
+    "seconds": 0.011
+  },
+  {
+    "doc": "8df6dfa8d7_alternate_content__vs__accec0538a_anchor_images_redline_6214092ea0",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.259
+  },
+  {
+    "doc": "6683d1be44_table_bookmark_end__vs__9cef43609a_table_vmerge_colspan_redline_fdde57a985",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.133
+  },
+  {
+    "doc": "b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87",
+    "stage": "generate",
+    "error": "Error: compare refused: invalidOriginal: The original document cannot be read (no-main-document).",
+    "seconds": 0.004
+  },
+  {
+    "doc": "193054264a_127a38d92f96a2a732d0f22d6eaad012191ba6d7525d619a__vs__0a3a0c1a32_36c6d281d1ea6bbef531f8c4ac6f8a3089348db8d85da6c6_redline_ff806d3b39",
+    "stage": "generate",
+    "error": "Error: compare refused: unsupportedContent (untrackedContent): The documents differ in block content that has no tracked-change form, such as an embedded file chunk.",
+    "seconds": 0.159
+  }
+]

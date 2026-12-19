@@ -1,0 +1,1 @@
+{"name":"superdoc-editor-harness","private":true,"type":"module","dependencies":{"@superdoc/fonts":"0.8.0","superdoc":"2.37.0"},"devDependencies":{"vite":"8.4.1"}}

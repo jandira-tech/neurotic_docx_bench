@@ -1,0 +1,45 @@
+{
+  "archived_root": null,
+  "created": "2026-12-17T16:21:14.764523Z",
+  "excludes": [],
+  "files": [
+    {
+      "bytes": 5604612,
+      "path": "release/ndb-v0.0.13/results/release/cases/conversion/cases--release-0.21.0.json",
+      "served": false,
+      "sha256": "610f77a7fd117db178a1aee69f55c80d9b3afc336edb4eed6f9e5bd2eb4f2347"
+    },
+    {
+      "bytes": 850,
+      "path": "release/ndb-v0.0.13/results/release/cases/index.json",
+      "served": false,
+      "sha256": "6f7cb31e2c29a3c2490c8299fcca0dac3ba1fb753e3b34a9e2d264ce86d86993"
+    },
+    {
+      "bytes": 2376787,
+      "path": "release/ndb-v0.0.13/results/release/cases/redline/redlines--release-0.21.0.json",
+      "served": false,
+      "sha256": "4606e93932fa0a7be205518e3b27c38985e50ff713bc4046836b5990de0cf526"
+    },
+    {
+      "bytes": 13470,
+      "path": "release/ndb-v0.0.13/results/release/speed.json",
+      "served": false,
+      "sha256": "47cb715f19e1905742ed22f594b246a47980d8514485809e96da6d13cc2e27ff"
+    },
+    {
+      "bytes": 46424,
+      "path": "release/ndb-v0.0.13/results/scores.json",
+      "served": false,
+      "sha256": "ea17e00d73ec0a4ebf35550acd38f7daeb5bb152efac24ca13fa93d7547a8d6c"
+    }
+  ],
+  "hf": {
+    "repo": "arthrod/neurotic_docx_bench",
+    "revision": "6ad8b00c87eeece2149aef4d16c08179d5d40de6"
+  },
+  "producer": "ndb",
+  "r2_prefix": "ndb-v0.0.13/",
+  "tag": "ndb-v0.0.13",
+  "viewer_version": null
+}

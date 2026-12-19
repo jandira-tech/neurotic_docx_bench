@@ -55,6 +55,8 @@ TOP_KEYS = {
     "method",
 }
 ROW_KEYS = {"rank", "tool", "pin", "median", "mean", "docs", "failed", "note", "ours"}
+# Scored-only figures (failures left out), present when the line carries them.
+SCORED_KEYS = {"mean_scored", "median_scored"}
 
 
 # ---- synthetic rows, built the way the ledger models them ----------------------
@@ -227,6 +229,8 @@ def test_render_scores_shape_rows_and_tie_rank() -> None:
             "failed": 0,
             "note": "[81.13, 83.23]",
             "ours": False,
+            "mean_scored": 82.45,  # the row's scored-only figures, failures left out
+            "median_scored": 82.45,
         },
         {
             "rank": "2=",  # the tie rank renders exactly like the Rank cell
@@ -238,10 +242,12 @@ def test_render_scores_shape_rows_and_tie_rank() -> None:
             "failed": 1,
             "note": "[77.54, 81.89]",
             "ours": True,  # affiliation lives in the flag, never in the name
+            "mean_scored": 79.75,
+            "median_scored": 79.75,
         },
     ]
     row = table["rows"][0]
-    assert set(row) == ROW_KEYS
+    assert set(row) == ROW_KEYS | SCORED_KEYS
     assert isinstance(row["rank"], str)
     assert isinstance(row["tool"], str)
     assert isinstance(row["pin"], str)
@@ -636,7 +642,7 @@ def test_render_scores_redlines_accept_reject_table(tmp_path: Path) -> None:
             "ours": False,
         },
     ]
-    assert set(table["rows"][0]) == ROW_KEYS
+    assert ROW_KEYS <= set(table["rows"][0]) <= ROW_KEYS | SCORED_KEYS
     assert "≥" in text  # ensure_ascii=False keeps the note readable
 
 
@@ -821,11 +827,16 @@ def test_table_ids_are_pinned() -> None:
         "docxide_metrics:le3pages",
         "redlines_vs_word",
         "redlines_accept_reject",
+        "redlines_vs_windows_word",
+        "redline_pdf_vs_windows_word",
     )
-    # every producer id is a benchmark id or one of the two redlines tables
+    # every producer id is a benchmark id, one of the two redlines tables, or
+    # a separate-oracle run's table (tables.SEPARATE_REDLINE_RUNS)
     assert set(sc.TABLE_IDS) - set(tb.TITLES) == {
         "redlines_vs_word",
         "redlines_accept_reject",
+        "redlines_vs_windows_word",
+        "redline_pdf_vs_windows_word",
     }
 
 
@@ -1004,6 +1015,8 @@ MD_SECTION: dict[str, str] = {
     **tb.TITLES,
     sc.REDLINES_VS_WORD_ID: "redlines vs Word's compare",
     sc.REDLINES_TABLE_ID: "redlines accepted or rejected by Word",
+    # a separate-oracle run's sections use the human title as their heading
+    **{tid: text[0] for tid, text in tb.SEPARATE_TABLE_TEXT.items()},
 }
 
 
@@ -1039,19 +1052,31 @@ def _md_tool(cell: str) -> str:
     return cell[:-1].strip() if cell.endswith("†") else cell
 
 
+def _without_scored(row: dict) -> dict:
+    """The row without the scored-only stats (failed documents left out). They are
+    the site's extra and have no RESULTS.md column: optional, but numbers when set."""
+    scored = {k: row[k] for k in ("mean_scored", "median_scored") if k in row}
+    assert all(isinstance(v, float) and 0 <= v <= 100 for v in scored.values()), scored
+    return {k: v for k, v in row.items() if k not in scored}
+
+
 def test_scores_json_matches_results_md_on_the_real_store() -> None:
-    bundle = bd.build(REPO_ROOT)
+    # scores.json is the stores' contract; the published RESULTS.md shows the
+    # edition instead, so compare against the store tables build() renders.
+    bundle = bd.build(REPO_ROOT, edition_pages=False)
     obj = json.loads(bundle.scores_json)
     assert set(obj) == TOP_KEYS
     assert obj["version"] == bundle.provenance.bench_version
-    # The newest row in the stores (a converter line of 2026-11-10, the
-    # jubarte 0.18.0 candidate on the convert_860 set), never now().
-    assert obj["generated"] == "2026-11-10"
+    # The newest row in the stores (a converter line of 2026-12-06, the
+    # edition 2026-12 lanes in results/converters.jsonl), never now().
+    assert obj["generated"] == "2026-12-06"
     assert obj["repo"] == REPO_URL and obj["viewer"] == VIEWER_URL
     assert obj["provenance"] == {
         "docsets": list(bundle.provenance.docsets),
         "scorers": list(bundle.provenance.scorers),
-        "renderers": list(bundle.provenance.renderers),
+        # RESULTS.md's provenance plus the oracle of the separate Word for
+        # Windows run, whose tables scores.json also carries.
+        "renderers": sorted({*bundle.provenance.renderers, "oracle:microsoft_word_windows"}),
     }
 
     sections = _sections(bundle.results_md)
@@ -1060,7 +1085,13 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
     # repo files under results/release_0.17.0_evidence/), then the fidelity
     # tables, then the two redlines tables in RESULTS.md section order.
     assert ids[:2] == ["conversion-sample", "redlines-sample"]
-    assert ids[-2:] == ["redlines_vs_word", "redlines_accept_reject"]
+    # ... then the separate-oracle run's two tables (results/redlines_winword_600).
+    assert ids[-4:] == [
+        "redlines_vs_word",
+        "redlines_accept_reject",
+        "redlines_vs_windows_word",
+        "redline_pdf_vs_windows_word",
+    ]
     fidelity = [t for t in obj["tables"] if t["id"] in tb.TITLES]
     # The same headline tables RESULTS.md renders, in RESULTS.md order.
     assert [t["id"] for t in fidelity] == [
@@ -1087,7 +1118,7 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
             note = md["95% CI"]
             for m in extras:
                 note += f" · {m.split('_')[0]} {md[m]}"
-            assert row == {
+            assert _without_scored(row) == {
                 "rank": md["Rank"],
                 "tool": tool,
                 "pin": md["Pin"],
@@ -1141,7 +1172,7 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
     for row, md in zip(ar["rows"], body, strict=True):
         scored, pairs = (int(x) for x in md["Scored"].split("/"))
         block_rank[md["Action"]] = block_rank.get(md["Action"], 0) + 1
-        assert row == {
+        assert _without_scored(row) == {
             "rank": str(block_rank[md["Action"]]),
             "tool": md["Tool"],
             "pin": f"{md['Version']} · {md['Action'].replace('_', ' ')}",
@@ -1163,13 +1194,26 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
     def _main(cell: str) -> str:
         return cell.split(" (")[0]
 
-    vs = next(t for t in obj["tables"] if t["id"] == "redlines_vs_word")
+    for vs in (
+        t
+        for t in obj["tables"]
+        if t["id"] in ("redlines_vs_word", "redlines_vs_windows_word", "redline_pdf_vs_windows_word")
+    ):
+        _match_action_table(vs, sections, affiliated, _main)
+
+    # And the file is published beside the stores it is built from.
+    files = bd.render_files(REPO_ROOT, bundle)
+    assert REPO_ROOT / "results" / "scores.json" in files
+    assert files[REPO_ROOT / "results" / "scores.json"] == bundle.scores_json
+
+
+def _match_action_table(vs: dict, sections: dict, affiliated: set, _main) -> None:
     header, body = _pipe_table(sections[MD_SECTION[vs["id"]]])
     assert "Action" not in header and "Version" in header
     assert len(vs["rows"]) == len(body)
     for i, (row, md) in enumerate(zip(vs["rows"], body, strict=True)):
         scored, pairs = (int(x) for x in _main(md["Scored"]).split("/"))
-        assert row == {
+        assert _without_scored(row) == {
             "rank": str(i + 1),
             "tool": md["Tool"],
             "pin": md["Version"],
@@ -1184,11 +1228,6 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
             "ours": md["Tool"] in affiliated,
         }, row["tool"]
 
-    # And the file is published beside the stores it is built from.
-    files = bd.render_files(REPO_ROOT, bundle)
-    assert REPO_ROOT / "results" / "scores.json" in files
-    assert files[REPO_ROOT / "results" / "scores.json"] == bundle.scores_json
-
 
 def test_every_results_md_section_with_a_score_table_has_a_json_table() -> None:
     # M5/C1: a section the markdown renders with a pipe table cannot be
@@ -1197,7 +1236,7 @@ def test_every_results_md_section_with_a_score_table_has_a_json_table() -> None:
     # Scores), so the test also asserts the exception is the speed section.
     # The md keeps its own section headings; scores.json titles are the human
     # ones (#133), so the match runs over table ids, not titles.
-    bundle = bd.build(REPO_ROOT)
+    bundle = bd.build(REPO_ROOT, edition_pages=False)
     obj = json.loads(bundle.scores_json)
     md_to_id = {heading: bid for bid, heading in MD_SECTION.items()}
     ids = {t["id"] for t in obj["tables"]}
@@ -1331,3 +1370,115 @@ def test_scores_json_is_written_and_checked(repo: Path) -> None:
     # Drift in the published file is reported like any other page.
     path.write_text('{\n  "drift": true\n}\n', encoding="utf-8")
     assert path in bd.changed_files(repo, bd.build(repo, now=now))
+
+
+def test_a_separate_redline_run_owns_its_tables(tmp_path: Path) -> None:
+    # A run on another oracle (Word for Windows' compare, 2026-11-24) is not
+    # comparable with the Mac-oracle runs: its rows never join
+    # redlines_vs_word, and each of its actions renders as its own table,
+    # after the shared redline tables, ranked by ITT median like them.
+    shared = tmp_path / "redlines_full"
+    shared.mkdir()
+    (shared / "scores.jsonl").write_text(json.dumps(_action_line("tA", "redline")) + "\n")
+    run = tmp_path / "redlines_winword_600"
+    run.mkdir()
+    (run / "scores.jsonl").write_text(
+        "".join(
+            json.dumps(line) + "\n"
+            for line in (
+                _action_line("jubarte-0.20.0", "redline", itt_median=47.98, itt_mean=52.5),
+                _action_line("docxodus-16.1.0", "redline", itt_median=48.73, itt_mean=52.04),
+                _action_line("jubarte-0.20.0", "convert", itt_median=69.44, itt_mean=68.92),
+                _action_line("docxodus-16.1.0", "convert", itt_median=53.89, itt_mean=57.04),
+            )
+        )
+    )
+    (run / "versions.json").write_text(
+        json.dumps({"jubarte-0.20.0": "jubarte 0.20.0", "docxodus-16.1.0": "docxodus 16.1.0"})
+    )
+    row = _row("acme", benchmark="docx_to_pdf")
+    tables = {
+        "docx_to_pdf": _table("docx_to_pdf", _group(), [pol.RankedRow(row=row, rank=1)], n=25)
+    }
+    obj = json.loads(
+        render_scores(
+            tables,
+            row_ci={row.key: (79.0, 81.0)},
+            redline_runs=[shared, run],
+            provenance=_provenance(),
+            generated="2026-11-24",
+            bench_version="1.0.0",
+            affiliated_tools={"jubarte-0.20.0"},
+        )
+    )
+    ids = [t["id"] for t in obj["tables"]]
+    assert ids == [
+        "docx_to_pdf",
+        "redlines_vs_word",
+        "redlines_vs_windows_word",
+        "redline_pdf_vs_windows_word",
+    ]
+    by_id = {t["id"]: t for t in obj["tables"]}
+    assert [r["tool"] for r in by_id["redlines_vs_word"]["rows"]] == ["tA"]
+    winword = by_id["redlines_vs_windows_word"]
+    assert winword["title"] == sc.TABLE_TITLES["redlines_vs_windows_word"]
+    assert winword["desc"] == sc.TABLE_DESCS["redlines_vs_windows_word"]
+    assert [(r["rank"], r["tool"], r["median"], r["ours"]) for r in winword["rows"]] == [
+        ("1", "docxodus-16.1.0", 48.73, False),
+        ("2", "jubarte-0.20.0", 47.98, True),
+    ]
+    convert = by_id["redline_pdf_vs_windows_word"]
+    assert [(r["tool"], r["median"]) for r in convert["rows"]] == [
+        ("jubarte-0.20.0", 69.44),
+        ("docxodus-16.1.0", 53.89),
+    ]
+    for table_id in ("redlines_vs_windows_word", "redline_pdf_vs_windows_word"):
+        assert table_id in sc.TABLE_IDS
+    # The file-wide provenance names every renderer behind its tables: the
+    # separate run's Word for Windows oracle joins the fidelity groups' one.
+    assert obj["provenance"]["renderers"] == [
+        "oracle:microsoft_word",
+        "oracle:microsoft_word_windows",
+    ]
+
+
+def test_every_separate_run_names_its_renderer() -> None:
+    # render_scores looks each emitting run up in SEPARATE_RUN_RENDERERS; a run
+    # added to SEPARATE_REDLINE_RUNS without one would fail the report.
+    assert set(tb.SEPARATE_REDLINE_RUNS) == set(tb.SEPARATE_RUN_RENDERERS)
+
+
+def test_an_empty_separate_run_names_no_renderer(tmp_path: Path) -> None:
+    # The oracle joins the provenance only when its run contributed a table.
+    run = tmp_path / "redlines_winword_600"
+    run.mkdir()
+    (run / "scores.jsonl").write_text("")
+    row = _row("acme", benchmark="docx_to_pdf")
+    tables = {
+        "docx_to_pdf": _table("docx_to_pdf", _group(), [pol.RankedRow(row=row, rank=1)], n=25)
+    }
+    obj = json.loads(
+        render_scores(
+            tables,
+            row_ci={row.key: (79.0, 81.0)},
+            redline_runs=[run],
+            provenance=_provenance(),
+            generated="2026-11-24",
+            bench_version="1.0.0",
+            affiliated_tools=set(),
+        )
+    )
+    assert [t["id"] for t in obj["tables"]] == ["docx_to_pdf"]
+    assert obj["provenance"]["renderers"] == ["oracle:microsoft_word"]
+
+
+def test_a_separate_redline_run_has_its_own_results_section(tmp_path: Path) -> None:
+    run = tmp_path / "redlines_winword_600"
+    run.mkdir()
+    (run / "scores.jsonl").write_text(
+        json.dumps(_action_line("docxodus-16.1.0", "redline", itt_median=48.73)) + "\n"
+    )
+    text = tb.redline_action_section(run)
+    assert "### redlines vs Word's compare" not in text
+    assert f"### {sc.TABLE_TITLES['redlines_vs_windows_word']}" in text
+    assert "docxodus-16.1.0" in text
