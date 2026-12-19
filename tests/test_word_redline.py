@@ -1701,17 +1701,20 @@ def test_redline_folders_trims_long_names_in_both_folders_and_appends_the_manife
     assert (out / f"{stem}__vs__{stem}_byword.docx").exists()
 
     rows = _manifest_rows(out / "manifest.jsonl")
-    assert [r["status"] for r in rows] == ["renamed", "renamed", "ok", "ok", "ok", "ok"]
+    # the renames, then the Word the batch compared with (#214), then the pairs' files
+    assert [r["status"] for r in rows] == ["renamed", "renamed", "ok", "ok", "ok", "ok", "ok"]
+    assert [r["kind"] for r in rows[:3]] == ["rename", "rename", "word_settings"]
+    assert rows[2]["path_origin"] == str(a)
     assert rows[0]["original_filename"] == long_name and rows[0]["path_origin"] == str(a / long_name)
     assert rows[1]["path_origin"] == str(b / long_name)
-    produced = {(r["original_filename"], r["revision_filename"], r["converted_filename"]) for r in rows[2:]}
+    produced = {(r["original_filename"], r["revision_filename"], r["converted_filename"]) for r in rows[3:]}
     assert produced == {
         (trimmed, trimmed, f"{stem}__vs__{stem}_byword.docx"),
         (trimmed, trimmed, f"{stem}__vs__{stem}_byword.pdf"),
         ("nda.docx", "nda.docx", "nda__vs__nda_byword.docx"),
         ("nda.docx", "nda.docx", "nda__vs__nda_byword.pdf"),
     }
-    assert all(r["kind"] == "redline" and r["tool"] == "word" and r["revisions"] == 5 for r in rows[2:])
+    assert all(r["kind"] == "redline" and r["tool"] == "word" and r["revisions"] == 5 for r in rows[3:])
 
 
 def test_redline_limit_is_35_so_a_pair_name_with_byword_stays_near_80(tmp_path: Path) -> None:

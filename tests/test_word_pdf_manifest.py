@@ -251,15 +251,19 @@ def test_convert_folder_trims_long_names_first_and_appends_the_manifest(
     assert (src / trimmed).exists() and not (src / long_name).exists()
     assert (out / f"{Path(trimmed).stem}_byword.pdf").exists() and (out / "b_byword.pdf").exists()
     rows = _lines(out / "manifest.jsonl")
-    assert [r["status"] for r in rows] == ["renamed", "ok", "ok"]
+    # the rename comes first, then the Word the batch ran against (#214), then its documents
+    assert [(r["kind"], r["status"]) for r in rows] == [
+        ("rename", "renamed"), ("word_settings", "ok"), ("pdf", "ok"), ("pdf", "ok")
+    ]
     assert rows[0]["original_filename"] == long_name and rows[0]["converted_filename"] == trimmed
-    assert rows[1]["converted_filename"] == "b_byword.pdf" or rows[2]["converted_filename"] == "b_byword.pdf"
+    assert "b_byword.pdf" in {rows[2]["converted_filename"], rows[3]["converted_filename"]}
 
-    # a second run skips both and appends again rather than rewriting
+    # a second run skips both and appends again rather than rewriting; it asked Word
+    # nothing, so it records no Word
     results = wp.convert_folder(src, out, session=session, one_osascript=True)
     assert all(r.skipped for r in results)
     rows = _lines(out / "manifest.jsonl")
-    assert [r["status"] for r in rows] == ["renamed", "ok", "ok", "skipped", "skipped"]
+    assert [r["status"] for r in rows] == ["renamed", "ok", "ok", "ok", "skipped", "skipped"]
 
 
 def test_manifest_lands_beside_the_sources_when_there_is_no_out_dir(
@@ -275,7 +279,8 @@ def test_manifest_lands_beside_the_sources_when_there_is_no_out_dir(
     wp.convert_folder(src, None, session=session, one_osascript=True)
 
     assert (src / "a_byword.pdf").exists()
-    (row,) = _lines(src / "manifest.jsonl")
+    settings, row = _lines(src / "manifest.jsonl")
+    assert settings["kind"] == "word_settings" and settings["path_origin"] == str(src)
     assert row["path_out"] == str(src / "a_byword.pdf")
 
 

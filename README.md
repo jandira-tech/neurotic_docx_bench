@@ -57,8 +57,9 @@ Ranked today: the newest edition's conversions, redlines (visual and semantic) a
   and shows formatting changes), and those defaults move a redline's score more
   than most tool differences do. The review settings and view the oracle used,
   read from Word 16.115, are in
-  [`word-endpoint/docs/review-view.md`](https://github.com/jandira-tech/neurotic_docx_bench/blob/word-endpoint/mac-review-view/word-endpoint/docs/review-view.md)
-  (PR #193); set them before rendering, and check your setup against the
+  [`word-endpoint/docs/review-view.md`](word-endpoint/docs/review-view.md);
+  set them before rendering (each Word batch now records the ones it ran with
+  in its `manifest.jsonl`, a `word_settings` line), and check your setup against the
   `word-identity` calibration row (Word's own compare re-exported: ITT mean
   85.06 on Word for Mac and 85.08 on Word for Windows, edition 2026-12, where
   Word's per-session author colours cap it below 100). Edition 2026-12 also

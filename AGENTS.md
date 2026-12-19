@@ -459,9 +459,17 @@ See the note in the script.
 **Review settings and view (Word for Mac).** The oracle's redline PDFs were exported inline (revisions in
 line, all markup, final view, no "Formatted:" balloons). A fresh Word for Mac defaults to balloons and shows
 formatting changes, which moves scores more than most tool differences. The full table, read from Word 16.115
-with `mac-review-view.applescript`, is `word-endpoint/docs/review-view.md` on the `word-endpoint/mac-review-view`
-branch (PR #193). `scripts/word_pdf.py --revisions-view inline` sets the inline view before every export; the
-other settings (marks, author colours, `TrackFormatting`) come from Word's profile, so check them before a batch.
+with `word-endpoint/scripts/mac-review-view.applescript`, is `word-endpoint/docs/review-view.md` (PR #193, merged
+2026-12-19). `scripts/word_pdf.py --revisions-view inline` sets the inline view before every export; the other
+settings (marks, author colours, `TrackFormatting`) come from Word's profile, so check them before a batch.
+Every batch of `word_pdf.py` and `word_redline.py` that asks Word for anything records them (#214): one
+`kind: "word_settings"` line in `manifest.jsonl`, ahead of that batch's own lines, with `word_version`,
+`revisions_view` (`word default` without `--revisions-view`), `review_options` (the script's 17 marks and
+colours, run with no document) and the script's sha256. It is read through `run_osascript`, not `osa`, after
+the run and before Word is let go, never starts a Word that is not running, and is written with `status:
+failed` and the reason when a part cannot be read. A run that skips every document records nothing. Readers
+that look documents up by name (`word_outputs.find_output`) never match it. In the tests `no_live_word`
+answers its two scripts with a canned reply; `tests/test_word_pdf_settings.py` covers the real reader.
 Calibrate a new machine with the `word-identity` lane (edition 2026-12: ITT mean 85.06 on Mac, 85.08 on
 Windows; Word's per-session author colours keep it below 100, `results/edition_2612/REPORT.md`).
 
