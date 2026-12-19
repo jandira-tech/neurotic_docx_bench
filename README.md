@@ -177,6 +177,19 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [rdocx-cli 0.17.0 (--revision-view tracked)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
 | [docxide-pdf 0.23.0 (--markup)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
 | [docx2pdf-converter 2.1.1 (npm, Linux: unoconv)](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | LibreOffice 7.4.7 via unoconv (Debian bookworm) |  |  |
+| [docx2pdf-converter c13fb94 (git, Linux: run-libreoffice.js)](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | LibreOffice 7.4.7 (Debian bookworm) |  |  |
+| [rdocx-cli 0.18.0 (--system-fonts)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
+| [rdocx-cli 0.18.0 (--system-fonts, --revision-view tracked)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
+| [docxide-pdf 0.23.2 (--fonts Word's font folders)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
+| [docxide-pdf 0.23.2 (--markup, --fonts Word's font folders)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
+| [GenOffice 0.14.953 (macOS release, CLI)](https://github.com/genspark-ai/genoffice) | converter | GenOffice |  |  |
+| [weavon 0.3.1 (CLI, embedded PDF engine)](https://github.com/weavon/weavon) | converter | weavon 0.3.1 |  |  |
+| [weavon 0.3.1 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.3.1 |  |  |
+| [ibisOffice 0.8.12 (macOS release)](https://github.com/ibisjp/ibis-office) | converter | ibisOffice |  |  |
+| [docx4j 17.3.9 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
+| [gotenberg 9.15.0 (Docker)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
+| [gotenberg 9.15.0 (Docker, showTrackedChanges=true)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
+| [PyMuPDF Office 2.2](https://pymupdf.io/office) | converter | pymupdf-office |  | Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set. Formerly PyMuPDF Pro. |
 | [@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)](https://github.com/matbeedotcom/libreoffice-document-converter) | converter | LibreOffice (WASM, bentopdf 2.8.12) |  |  |
 | [MiniPdf.Cli 0.43.2 (NuGet)](https://github.com/mini-software/MiniPdf) | converter | MiniPdf |  |  |
 | [OfficeIMO.Word.Pdf 3.6.2 (NuGet)](https://github.com/EvotecIT/OfficeIMO) | converter | OfficeIMO |  |  |
