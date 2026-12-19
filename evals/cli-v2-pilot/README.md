@@ -44,8 +44,11 @@ SPDX sidecar. No tests write to the repository's source fixtures.
 
 Each task has independent checks and exact `expected_paragraphs` for its
 text changes; a target paragraph ID alone authorizes no arbitrary edits.
-`comment_updates` authorizes only named comment fields, and
-`settled_revisions` names decisions that may remove original revisions.
+`comment_updates` authorizes only named comment fields (the validator's
+FOREIGN_COMMENT "reworded" finding is licensed for those comments only), and
+`settled_revisions` names decisions that may remove original revisions. A
+settlement licenses an untracked change at the revision's paragraph only when
+the two texts differ by nothing but the settled revisions' own text.
 Task models reject unknown fields, including misspelled selectors.
 
 ## Execution and provenance
@@ -63,7 +66,7 @@ uv run python run.py \
   --margin-unintended 0 --margin-preservation 0
 
 uv run python grade.py \
-  --runs-root /tmp/my-new-pilot --tasks-dir tasks --repo-root ../.. \
+  --runs-root /tmp/my-new-pilot --tasks-dir tasks --repo-root . \
   --grader-binary /absolute/path/to/current-jubarte
 
 uv run python report.py \
@@ -147,8 +150,10 @@ The report lists every scheduled cell, missing runs/grades, right-censored
 runs, inspection errors and unassessed dimensions. The harmful-edit margins
 are fixed in `RunConfig` **before execution**; report-time overrides must
 match them. Missing grades, unassessed, unpaired, censored or ambiguous cells
-make the gate **INCONCLUSIVE**, never PASS. The margin applies only to exposed
-snapshot dimensions. Expand trials where release-relevant uncertainty
+make the gate **INCONCLUSIVE**, never PASS. A verified correct refusal (a
+genuinely unsupported task, no artifact, a refusal claim, not censored) changed
+nothing, so its preservation is assessed at zero edits and zero defects. The
+margin applies only to exposed snapshot dimensions. Expand trials where release-relevant uncertainty
 remains. Human usability needs human evaluation; an LLM rubric needs an
 independent artifact-sample audit. No universal effect-size claim follows
 from the initial 48 runs.
@@ -174,10 +179,10 @@ integration tests with temporary state; pure grading tests use in-memory
 snapshots, and process/version failure paths use fakes. Tests reuse
 `JUBARTE_CLI` and do not launch a second build when it is set.
 
-The governing designs are
-[`jubarte-edit-implementation-plan.md`](../../docs/design/cli-v2/jubarte-edit-implementation-plan.md),
-[`jubarte-template-implementation-plan.md`](../../docs/design/cli-v2/jubarte-template-implementation-plan.md),
-and [`jubarte-cli-evidence-review.md`](../../docs/design/cli-v2/jubarte-cli-evidence-review.md).
+The governing designs, in the jubarte-redlines repository, are
+[`jubarte-edit-implementation-plan.md`](https://github.com/jandira-tech/jubarte-redlines/blob/31440a124584d0ccceb5289263b2c42e60656580/docs/design/cli-v2/jubarte-edit-implementation-plan.md),
+[`jubarte-template-implementation-plan.md`](https://github.com/jandira-tech/jubarte-redlines/blob/31440a124584d0ccceb5289263b2c42e60656580/docs/design/cli-v2/jubarte-template-implementation-plan.md),
+and [`jubarte-cli-evidence-review.md`](https://github.com/jandira-tech/jubarte-redlines/blob/31440a124584d0ccceb5289263b2c42e60656580/docs/design/cli-v2/jubarte-cli-evidence-review.md).
 The CLI owns request/effect fidelity; the agent owns substantive choices;
 the harness owns execution/provenance; the evaluation process owns independent
 requirements and adjudication. Stub success is harness evidence only.

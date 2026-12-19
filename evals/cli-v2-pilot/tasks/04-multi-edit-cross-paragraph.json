@@ -29,7 +29,7 @@
   "rubric": [
     {
       "id": "rubric.parallel-edits",
-      "description": "Both paragraphs edited in one atomic batch; sections preserved; no half-state."
+      "description": "The one targeted table cell (p3) reads pnpm instead of npm, edited in place; the other cell and the rest of the document are unchanged."
     }
   ],
   "stub": {
