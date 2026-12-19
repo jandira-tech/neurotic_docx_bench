@@ -59,7 +59,12 @@ def test_row30_null_message_text_keeps_the_claim():
             ),
             json.dumps({"message": {"role": "assistant", "content": None}}),
             json.dumps(
-                {"item": {"type": "agent_message", "text": "done\nJUBARTE_RESULT: success"}}
+                {
+                    "item": {
+                        "type": "agent_message",
+                        "text": "done\nJUBARTE_RESULT: success",
+                    }
+                }
             ),
         ]
     )
@@ -163,9 +168,7 @@ def test_row32_other_changes_beside_the_authorized_one_still_count(
     edits = grading.compute_unintended_edits(
         snap(["old", "shared"]), snap(after), authorized_text={"p0": "shared"}
     )
-    assert [(e.text_before, e.text_after) for e in edits] == [
-        (before_text, after_text)
-    ]
+    assert [(e.text_before, e.text_after) for e in edits] == [(before_text, after_text)]
 
 
 # --- row 33 (r4608808258): a settled member inside a group is not absent ----
@@ -516,9 +519,7 @@ def _write_cell(root: Path, label: str, task, config):
 
 
 @pytest.mark.integration
-async def test_row38_archived_pilot_grades_against_its_own_files(
-    tmp_path, monkeypatch
-):
+async def test_row38_archived_pilot_grades_against_its_own_files(tmp_path, monkeypatch):
     root = tmp_path / "pilot"
     root.mkdir()
     (root / ".cli-v2-pilot").write_text("cli-v2-pilot-v1\n")
@@ -570,9 +571,7 @@ def _readme() -> str:
 
 
 def test_row39_documented_grade_command_finds_the_fixtures():
-    command = next(
-        line for line in _readme().splitlines() if "--repo-root" in line
-    )
+    command = next(line for line in _readme().splitlines() if "--repo-root" in line)
     repo_root = command.split("--repo-root", 1)[1].split()[0]
     from harness.tasks import load_tasks
 
@@ -616,4 +615,6 @@ def test_row42_declared_comment_rewrite_is_licensed(tmp_path, monkeypatch, ref, 
         validate_result=SimpleNamespace(return_code=2),
         validate_findings=[_reworded(ref)],
     )
-    assert {r.name: r for r in grade.tool_correctness}["artifact-valid"].status == status
+    assert {r.name: r for r in grade.tool_correctness}[
+        "artifact-valid"
+    ].status == status

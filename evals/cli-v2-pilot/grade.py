@@ -36,7 +36,6 @@ from harness.ledger import read_jsonl, write_jsonl_atomic
 from harness.models import GradeRecord, RunConfig, RunRecord, canonical_task_sha256
 from harness.tasks import load_tasks, sha256_file
 
-
 RUN_PATH_FIELDS = (
     "run_dir",
     "prompt_path",

@@ -824,8 +824,10 @@ def grade_one(
                 author=task.required_author if audit_source is not None else None,
             )
             validate_rc = result.return_code
-            if validate_rc != 0 and audit_source is not None and (
-                task.settlement or task.comment_updates
+            if (
+                validate_rc != 0
+                and audit_source is not None
+                and (task.settlement or task.comment_updates)
             ):
                 # The edits audit cannot mark what a settlement task
                 # licenses: removing a `settled_revisions` entry reports
