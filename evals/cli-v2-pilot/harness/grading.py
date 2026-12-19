@@ -46,7 +46,7 @@ import subprocess
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any, Iterable, Literal
+from typing import Any, Callable, Iterable, Literal
 
 from harness.models import (
     CheckResult,
@@ -114,9 +114,15 @@ def compute_unintended_edits(
 ) -> list[UnintendedEdit]:
     """Align story text sequences; authorize exact desired results only.
 
-    Enumerated paragraph IDs cannot align additions/deletions. Repeated
-    text in unequal sequences is explicitly marked for adjudication.
-    A target ID alone never licenses arbitrary paragraph changes.
+    The artifact is aligned against the expected document: the source with
+    each authorized paragraph's desired text in place, where a target
+    paragraph matches in either form (desired, or left as it was: an
+    incomplete task is measured by the task checks, not here). So an
+    authorized result that repeats a neighbouring paragraph's text aligns
+    as a match, not as a deletion and an insertion. Reports carry the
+    source's text. Enumerated paragraph IDs cannot align additions or
+    deletions. Repeated text in unequal sequences is explicitly marked for
+    adjudication. A target ID alone never licenses arbitrary changes.
     """
     authorized = authorized_text or {}
     src, art = paragraph_rows(source_snap), paragraph_rows(artifact_snap)
@@ -124,40 +130,78 @@ def compute_unintended_edits(
     for story in sorted({p["_story"] for p in src + art}):
         before = [p for p in src if p["_story"] == story]
         after = [p for p in art if p["_story"] == story]
-        a, b = (
-            [p.get("text", "") or "" for p in before],
-            [p.get("text", "") or "" for p in after],
+        source_text = [p.get("text", "") or "" for p in before]
+        expected = [
+            authorized.get(paragraph_key(p), text)
+            for p, text in zip(before, source_text)
+        ]
+        b = [p.get("text", "") or "" for p in after]
+        ambiguous = len(expected) != len(b) and any(
+            n > 2 for n in Counter(expected + b).values()
         )
-        ambiguous = len(a) != len(b) and any(n > 2 for n in Counter(a + b).values())
-        for tag, i, j, k, stop in SequenceMatcher(
-            a=a, b=b, autojunk=False
-        ).get_opcodes():
-            if tag == "equal":
-                continue
+
+        def same(index: int, text: str) -> bool:
+            return text in (expected[index], source_text[index])
+
+        for i, j, k, stop in _unmatched_blocks(len(before), b, same):
             for offset in range(max(j - i, stop - k)):
-                old = before[i + offset] if i + offset < j else None
+                index = i + offset if i + offset < j else None
                 new = after[k + offset] if k + offset < stop else None
-                old_text, new_text = (
-                    (old or {}).get("text", ""),
-                    (new or {}).get("text", ""),
-                )
-                key = paragraph_key(old) if old is not None else None
-                if (
-                    old is not None
-                    and new is not None
-                    and key is not None
-                    and authorized.get(key) == new_text
-                ):
-                    continue
+                old = before[index] if index is not None else None
                 edits.append(
                     UnintendedEdit(
-                        paragraph_id=key,
-                        text_before=old_text,
-                        text_after=new_text,
+                        paragraph_id=paragraph_key(old) if old is not None else None,
+                        text_before=source_text[index] if index is not None else "",
+                        text_after=(new or {}).get("text", "") or "",
                         adjudication_required=ambiguous,
                     )
                 )
     return edits
+
+
+def _unmatched_blocks(
+    n: int, b: list[str], same: Callable[[int, str], bool]
+) -> list[tuple[int, int, int, int]]:
+    """Blocks (i, j, k, stop): source rows [i, j) and artifact rows [k, stop)
+    left over by a longest common subsequence under `same(index, text)`.
+
+    The common prefix and suffix are matched first, so the quadratic table
+    covers only the changed middle of a story. Ties take the earliest
+    source row, as SequenceMatcher does.
+    """
+
+    lo = 0
+    while lo < n and lo < len(b) and same(lo, b[lo]):
+        lo += 1
+    hi_a, hi_b = n, len(b)
+    while hi_a > lo and hi_b > lo and same(hi_a - 1, b[hi_b - 1]):
+        hi_a -= 1
+        hi_b -= 1
+    rows, cols = hi_a - lo, hi_b - lo
+    # table[r][c]: LCS length of source rows lo+r.. and artifact rows lo+c..
+    table = [[0] * (cols + 1) for _ in range(rows + 1)]
+    for r in range(rows - 1, -1, -1):
+        for c in range(cols - 1, -1, -1):
+            if same(lo + r, b[lo + c]):
+                table[r][c] = table[r + 1][c + 1] + 1
+            else:
+                table[r][c] = max(table[r + 1][c], table[r][c + 1])
+    blocks = []
+    r = c = start_r = start_c = 0
+    while r < rows and c < cols:
+        if same(lo + r, b[lo + c]) and table[r][c] == table[r + 1][c + 1] + 1:
+            if (r, c) != (start_r, start_c):
+                blocks.append((lo + start_r, lo + r, lo + start_c, lo + c))
+            r += 1
+            c += 1
+            start_r, start_c = r, c
+        elif table[r + 1][c] >= table[r][c + 1]:
+            r += 1
+        else:
+            c += 1
+    if (rows, cols) != (start_r, start_c):
+        blocks.append((lo + start_r, lo + rows, lo + start_c, lo + cols))
+    return blocks
 
 
 def entity_ref(row: dict, kind: str) -> str:

@@ -116,17 +116,22 @@ def parse_claim(stdout_text: str) -> tuple[ClaimObservation | None, str]:
             continue
         item = event.get("item", {})
         if isinstance(item, dict) and item.get("type") == "agent_message":
-            texts.append(item.get("text", ""))
+            # A JSON event may carry "text": null; only strings are text.
+            text = item.get("text")
+            if isinstance(text, str):
+                texts.append(text)
         message = event.get("message", event)
         if isinstance(message, dict) and message.get("role") == "assistant":
-            content = message.get("content", [])
+            content = message.get("content")
             if isinstance(content, str):
                 texts.append(content)
             elif isinstance(content, list):
                 texts.extend(
-                    c.get("text", "")
+                    c["text"]
                     for c in content
-                    if isinstance(c, dict) and c.get("type") == "text"
+                    if isinstance(c, dict)
+                    and c.get("type") == "text"
+                    and isinstance(c.get("text"), str)
                 )
     matches = list(CLAIM_RE.finditer("\n".join(texts)))
     if not matches:
@@ -257,6 +262,11 @@ async def run_one(
                 stop_reason = "cancelled"
                 return_code = proc.returncode
                 cancelled = True
+            finally:
+                # The agent's exit does not end what it started: a child left
+                # in its session could still write the run directory after
+                # the scan below. End the whole session before scanning.
+                _kill_process_group(proc)
 
     stdout_bytes = stdout_path.stat().st_size
     stderr_bytes = stderr_path.stat().st_size
@@ -320,15 +330,23 @@ async def run_one(
 
 
 def _kill_process_group(proc: asyncio.subprocess.Process) -> None:
-    if proc.returncode is not None:
-        return
+    """SIGKILL the agent's whole session, whether or not the agent has exited.
+
+    The agent is spawned with start_new_session, so its process group id is
+    its own pid, and that group outlives the agent while any member runs.
+    Killing by that id after the agent exits reaches the children it left.
+    """
+
     try:
-        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        try:
-            proc.kill()
-        except ProcessLookupError:
-            pass
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass  # the agent and every member of its group are gone
+    except PermissionError:
+        if proc.returncode is None:
+            try:
+                proc.kill()
+            except ProcessLookupError:
+                pass
 
 
 _FIXTURE_CACHE: dict[tuple[str, str], Path] = {}
