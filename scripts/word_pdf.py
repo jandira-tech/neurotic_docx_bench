@@ -401,6 +401,138 @@ def manifest_line(
     }
 
 
+# ─── Word's review settings, once per batch (#214) ───────────────────────────
+
+# Word's revision options (marks and colours of insertions, deletions, format
+# changes, moves, changed lines, comments and table cells) come from Word's
+# profile, not from the driver, and they move scores more than most tool
+# differences. Each batch records them in its manifest, read by the one script
+# that documents them (word-endpoint/docs/review-view.md), run as it is, with no
+# document: given none, it prints only the options line.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+REVIEW_VIEW_SCRIPT = REPO_ROOT / "word-endpoint" / "scripts" / "mac-review-view.applescript"
+# `is running` first: asking a Word that is not running for its version would launch it.
+WORD_VERSION_SCRIPT = (
+    'if application "Microsoft Word" is running then\n'
+    '  return version of application "Microsoft Word"\n'
+    "end if\n"
+    'return ""'
+)
+_OPTIONS_PREFIX = "options: "
+
+
+class _NotRunning(Exception):
+    """Word is not running, so nothing about it is read."""
+
+
+def parse_review_options(text: str) -> dict[str, str]:
+    """The `options:` line of mac-review-view.applescript as {Word's name: value}, in its order.
+
+    The script prints `options: <name>=<value>; <name>=<value>; ` and a linefeed,
+    each value named from Word's dictionary ("?" when no enumerator matched).
+    Anything else is refused: a half-read profile is worse than none.
+    """
+    line = next((ln for ln in text.splitlines() if ln.startswith(_OPTIONS_PREFIX)), None)
+    if line is None:
+        raise ValueError(f"no options line in the review-view script's output: {text[:80]!r}")
+    options: dict[str, str] = {}
+    for part in line.removeprefix(_OPTIONS_PREFIX).split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        name, sep, value = part.partition("=")
+        if not sep or not name.strip():
+            raise ValueError(f"review-view option without a value: {part!r}")
+        options[name.strip()] = value.strip()
+    if not options:
+        raise ValueError(f"the review-view script's options line is empty: {line!r}")
+    return options
+
+
+def word_settings_line(source_dir: Path) -> dict[str, object]:
+    """One `manifest.jsonl` record of the Word a batch runs against. Never raises.
+
+    It runs its two scripts through `run_osascript`, not `osa`: a record about
+    the batch is not a step of it, and a fake Word that answers `osa` in order
+    must not lose an answer to it.
+
+    `kind` is "word_settings" and the file fields are empty, so the readers that
+    look documents up by name or kind (`word_outputs.find_output`) never match
+    it. `status` is "failed" when any part could not be read; what was read is
+    kept, and `error` says what was not.
+    """
+    started = time.monotonic()
+    errors: list[str] = []
+    version = ""
+    options: dict[str, str] = {}
+    script_sha = ""
+    try:
+        rc, out, err = run_osascript(WORD_VERSION_SCRIPT, timeout=30.0)
+        if rc == 0 and out:
+            version = out
+        elif rc == 0:
+            # Not running: the options are not read either, since that would start it.
+            raise _NotRunning
+        else:
+            errors.append(f"Word version: {err or f'osascript returned {rc} and nothing'}")
+        try:
+            raw = REVIEW_VIEW_SCRIPT.read_bytes()
+        except OSError as exc:
+            errors.append(f"review options: cannot read {REVIEW_VIEW_SCRIPT}: {exc}")
+        else:
+            script_sha = hashlib.sha256(raw).hexdigest()
+            rc, out, err = run_osascript(raw.decode("utf-8"), timeout=60.0)
+            if rc == 0:
+                options = parse_review_options(out)
+            else:
+                errors.append(f"review options: {err or f'osascript returned {rc}'}")
+    except _NotRunning:
+        errors.append("Word was not running when the batch ended; nothing read")
+    except Exception as exc:  # noqa: BLE001 - a record about Word must never stop the batch it describes
+        errors.append(f"{type(exc).__name__}: {exc}")
+    try:
+        script_name = REVIEW_VIEW_SCRIPT.relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        script_name = str(REVIEW_VIEW_SCRIPT)
+    return {
+        "original_filename": "",
+        "path_origin": str(source_dir),
+        "converted_filename": "",
+        "path_out": "",
+        "status": "failed" if errors else "ok",
+        "kind": "word_settings",
+        "tool": TOOL,
+        "error": "; ".join(errors),
+        "seconds": round(time.monotonic() - started, 3),
+        "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "word_version": version,
+        "revisions_view": _revisions_view.get() or "word default",
+        "review_options": options,
+        "review_view_script": script_name,
+        "review_view_script_sha256": script_sha,
+    }
+
+
+def settings_lines(attempted: bool, source_dir: Path) -> list[dict[str, object]]:
+    """The batch's `word_settings` line, logged, when it ran anything in Word; else none.
+
+    A run whose every output already existed never asks Word for anything, so it
+    has no Word to describe. The line is read while the batch still holds Word and
+    goes ahead of the batch's own lines in the manifest.
+    """
+    if not attempted:
+        return []
+    line = word_settings_line(source_dir)
+    if line["status"] == "ok":
+        logger.info(
+            f"[manifest] Word {line['word_version']}, {len(line['review_options'])} review options, "  # type: ignore[arg-type]
+            f"revisions view {line['revisions_view']}"
+        )
+    else:
+        logger.warning(f"[manifest] Word's review settings only partly read: {line['error']}")
+    return [line]
+
+
 def manifest_lines(results: list[Result], *, kind: str) -> list[dict[str, object]]:
     """A record per file each result produced (or one, empty, for a failure)."""
     lines: list[dict[str, object]] = []
@@ -457,6 +589,15 @@ class Result:
 
 
 def osa(script: str, *args: str, timeout: float = 60.0) -> tuple[int | None, str, str]:
+    """Run AppleScript with arguments passed as argv. Never raises. See `run_osascript`.
+
+    Every batch, export and recovery step goes through this name, which is what
+    the tests replace with a fake Word.
+    """
+    return run_osascript(script, *args, timeout=timeout)
+
+
+def run_osascript(script: str, *args: str, timeout: float = 60.0) -> tuple[int | None, str, str]:
     """Run AppleScript with arguments passed as argv. Never raises.
 
     Arguments reach the script through `on run argv`, so nothing is interpolated
@@ -2752,7 +2893,8 @@ def convert_folder(
             crash_limit=crash_limit,
         )
         kind = "reject_all" if reject else "accept_all" if accept_suffix else "pdf"
-        n = append_manifest(manifest, manifest_lines(results, kind=kind))
+        attempted = any(not r.skipped for r in results)
+        n = append_manifest(manifest, [*settings_lines(attempted, src), *manifest_lines(results, kind=kind)])
         logger.info(f"[manifest] appended {n} line(s) to {manifest}")
         return results
     finally:

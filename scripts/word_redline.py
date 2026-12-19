@@ -124,6 +124,7 @@ from word_pdf import (  # must follow the sys.path guard above
     require_positive_seconds,
     run_batch_with_resume,
     safe_stage_name,
+    settings_lines,
     trim_long_names,
 )
 
@@ -873,7 +874,8 @@ def redline_folders(
                 close_documents=close_documents,
                 crash_limit=crash_limit,
             )
-            n = append_manifest(manifest, pair_manifest_lines(results))
+            attempted = any(not r.skipped for r in results)
+            n = append_manifest(manifest, [*settings_lines(attempted, folder_a), *pair_manifest_lines(results)])
             logger.info(f"[manifest] appended {n} line(s) to {manifest}")
             return results
         finally:

@@ -6,6 +6,7 @@ The bench accepts (rejects) every change of the lane's redline with its own neut
 
 | lane | accept ok % | reject ok % | both ok % | both strict % | missing | errors |
 |---|---|---|---|---|---|---|
+| rdocx-0.18.0-best-effort | 95.2 | 92.9 | 92.6 | 92.5 | 43 | 0 |
 | jubarte-js-0.2.0-ast-browser | 93.5 | 90.8 | 88.4 | 84.0 | 0 | 1 |
 | jubarte-js-0.2.0-ast | 93.5 | 90.8 | 88.4 | 84.0 | 0 | 1 |
 | word-identity | 93.6 | 89.8 | 88.3 | 78.2 | 0 | 0 |
@@ -27,7 +28,9 @@ The bench accepts (rejects) every change of the lane's redline with its own neut
 | docxodus-csharp-17.1.0 | 98.7 | 64.1 | 63.9 | 61.0 | 0 | 1 |
 | python-redlines-3.0.0-docxodus | 98.6 | 64.3 | 63.9 | 61.0 | 0 | 1 |
 | wordcraft-0.19.1 | 92.1 | 62.1 | 58.4 | 57.8 | 0 | 0 |
+| weavon-0.3.1 | 90.8 | 56.6 | 54.3 | 33.6 | 0 | 0 |
 | folio-0.89.0-emit | 76.2 | 57.3 | 53.2 | 52.5 | 100 | 14 |
+| genoffice-0.14.953 | 95.2 | 51.0 | 48.9 | 48.2 | 0 | 1 |
 | weavon-0.2.0 | 78.5 | 55.2 | 45.7 | 33.4 | 0 | 0 |
 | unoserver-3.7 | 71.9 | 47.0 | 42.4 | 41.7 | 171 | 10 |
 | safe-docx-0.26.1 | 50.3 | 42.2 | 42.2 | 42.1 | 482 | 4 |
@@ -38,6 +41,7 @@ The bench accepts (rejects) every change of the lane's redline with its own neut
 | stemma-0.9.0 | 26.7 | 24.2 | 24.1 | 24.1 | 724 | 0 |
 | adeu-4.2.1 | 27.7 | 48.2 | 23.9 | 23.0 | 389 | 0 |
 | genoffice-0.14.96 | 29.0 | 27.0 | 23.4 | 23.2 | 0 | 637 |
+| rdocx-0.18.0 | 19.6 | 17.3 | 17.3 | 17.3 | 794 | 0 |
 | superdoc-2.34.0 | 13.2 | 12.3 | 12.2 | 12.2 | 857 | 0 |
 | superdoc-node-2.34.0 | 13.2 | 12.3 | 12.2 | 12.2 | 857 | 0 |
 | superdoc-rust-2.34.0 | 13.2 | 12.3 | 12.2 | 12.2 | 857 | 0 |

@@ -3629,7 +3629,11 @@ def fixtures_get_cmd(
 def fixtures_build_set_cmd(
     name: str = typer.Argument(..., help="the set to write, e.g. v1"),
     revision: str = typer.Option(..., "--revision", help="the fixtures dataset commit (40 hex) the set is pinned to"),
-    word: Path = typer.Option(Path("corpus/word"), "--word", help="the corpus/word checkout whose tables name the files"),
+    word: Path = typer.Option(None, "--word", show_default=False,
+                              help="the corpus folder whose tables name the files "
+                                   "(default corpus/word, or corpus/word_windows with --oracle windows)"),
+    oracle: str = typer.Option("mac", "--oracle",
+                               help="mac: corpus/word, every test; windows: corpus/word_windows, docx_to_pdf"),
     out: Path = typer.Option(Path("src/neurotic_docx_bench/data/fixture_sets"), "--out", help="where the manifest goes"),
 ) -> None:
     """Rebuild a set's manifest from the corpus tables and the hub listing at --revision (maintainers)."""
@@ -3640,11 +3644,22 @@ def fixtures_build_set_cmd(
 
     if not _re.fullmatch(r"[0-9a-f]{40}", revision):
         raise typer.BadParameter("--revision must be a full commit id: a set is pinned to one commit")
-    remote = hub_get.remote_files(hub.default_api(), hub.FIXTURES_REPO, revision, hub.WORD_CORPUS)
+    if oracle not in ("mac", "windows"):
+        raise typer.BadParameter("--oracle is mac or windows")
+    windows = oracle == "windows"
+    path = fs.WINDOWS_PATH if windows else hub.WORD_CORPUS
+    folder = word if word is not None else Path("corpus") / path
+    remote = hub_get.remote_files(hub.default_api(), hub.FIXTURES_REPO, revision, path)
     listing = {f.rel: (f.size, f.blob_id or "", f.sha256) for f in remote}
-    built = fs.build(word, listing)
-    meta = fs.FixtureSet(name=name, repo_id=hub.FIXTURES_REPO, revision=revision, path=hub.WORD_CORPUS,
-                         about="every file whose oracle Microsoft Word made, for every test")
+    try:
+        built = fs.build_windows(folder, listing) if windows else fs.build(folder, listing)
+    except fs.FixtureSetError as exc:
+        console.print(Text.assemble(("refused ", "red"), str(exc)), soft_wrap=True)
+        raise typer.Exit(code=1) from exc
+    meta = fs.FixtureSet(name=name, repo_id=hub.FIXTURES_REPO, revision=revision, path=path,
+                         tests=("docx_to_pdf",) if windows else fs.TESTS,
+                         about=fs.WINDOWS_ABOUT if windows
+                         else "every file whose oracle Microsoft Word made, for every test")
     paths = fs.write(name, out, built, meta)
     console.print(Text(f"{len(built)} rows → {', '.join(map(str, paths))}"), soft_wrap=True)
 

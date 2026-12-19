@@ -91,6 +91,15 @@
    "n": 989,
    "reject_ok": 57.33
   },
+  "genoffice-0.14.953": {
+   "accept_ok": 95.25,
+   "both_ok": 48.94,
+   "both_strict": 48.23,
+   "errors": 1,
+   "missing": 0,
+   "n": 989,
+   "reject_ok": 50.96
+  },
   "genoffice-0.14.96": {
    "accept_ok": 29.02,
    "both_ok": 23.36,
@@ -244,6 +253,24 @@
    "n": 989,
    "reject_ok": 85.64
   },
+  "rdocx-0.18.0": {
+   "accept_ok": 19.62,
+   "both_ok": 17.29,
+   "both_strict": 17.29,
+   "errors": 0,
+   "missing": 794,
+   "n": 989,
+   "reject_ok": 17.29
+  },
+  "rdocx-0.18.0-best-effort": {
+   "accept_ok": 95.25,
+   "both_ok": 92.62,
+   "both_strict": 92.52,
+   "errors": 0,
+   "missing": 43,
+   "n": 989,
+   "reject_ok": 92.92
+  },
   "redlines-0.6.2": {
    "accept_ok": 58.04,
    "both_ok": 33.27,
@@ -324,6 +351,15 @@
    "missing": 0,
    "n": 989,
    "reject_ok": 55.21
+  },
+  "weavon-0.3.1": {
+   "accept_ok": 90.8,
+   "both_ok": 54.3,
+   "both_strict": 33.57,
+   "errors": 0,
+   "missing": 0,
+   "n": 989,
+   "reject_ok": 56.62
   },
   "word-identity": {
    "accept_ok": 93.63,

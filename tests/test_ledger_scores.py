@@ -1069,7 +1069,7 @@ def test_scores_json_matches_results_md_on_the_real_store() -> None:
     assert obj["version"] == bundle.provenance.bench_version
     # The newest row in the stores (a converter line of 2026-12-06, the
     # edition 2026-12 lanes in results/converters.jsonl), never now().
-    assert obj["generated"] == "2026-12-06"
+    assert obj["generated"] == "2026-12-18"
     assert obj["repo"] == REPO_URL and obj["viewer"] == VIEWER_URL
     assert obj["provenance"] == {
         "docsets": list(bundle.provenance.docsets),

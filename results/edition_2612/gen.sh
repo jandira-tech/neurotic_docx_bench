@@ -121,6 +121,8 @@ for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(
     node $E/lanes_docx_editor.mjs redline >>$log 2>&1 ;;
   genoffice-0.14.96)  # GenOffice 0.14.96 (macOS arm64 release, sha256 055bfd89…): its CLI `genoffice docs compare <original> <revised> --out <out.docx>`, defaults (author GenOffice, word granularity)
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 3 --timeout 300 -- $E/bin/genoffice-0.14.96/app/GenOffice.app/Contents/Resources/cli/genoffice docs compare @BASE@ @NEXT@ --out @OUT@ >>$log 2>&1 ;;
+  genoffice-0.14.953)  # the current release (genoffice#3114: compare fixes shipped in v0.14.625 and v0.14.835, "rerun on a current version"); same CLI and defaults
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 3 --timeout 300 -- $E/bin/genoffice-0.14.953/app/GenOffice.app/Contents/Resources/cli/genoffice docs compare @BASE@ @NEXT@ --out @OUT@ >>$log 2>&1 ;;
   adeu-4.2.1)  # PyPI adeu 4.2.1: its CLI `adeu diff <base> <next> -o <out.docx>`, defaults (compare-clean); author fixed to 'adeu'
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/adeu-4.2.1/bin/adeu diff --author adeu @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
   unoserver-3.7)  # PyPI unoserver 3.7 `unocompare` on LibreOffice 26.8.3 in Docker (unoserver_lane.py), defaults
@@ -133,10 +135,18 @@ for r in csv.DictReader(open('$R/set-redline_1000_pairs.csv')): shutil.copyfile(
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.2.0/weavon-v0.2.0-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
   weavon-0.3.0)  # github.com/weavon/weavon v0.3.0 release: its CLI `weavon diff OLD NEW -o out.docx` (tracked changes), defaults
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.3.0/weavon-v0.3.0-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
+  weavon-0.3.1)  # v0.3.1 release (weavon#22: `weavon diff` now keeps images from both inputs), same CLI and defaults as 0.3.0
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/weavon-0.3.1/weavon-v0.3.1-aarch64-apple-darwin/weavon diff @BASE@ @NEXT@ -o @OUT@ >>$log 2>&1 ;;
   paper-docx-0.2.1)  # PyPI paper-docx 0.2.1 (own venv: it ships a `docx` package): its README's
     # `from docx.package import compare; compare(a, b, author=...).document.save(out)`, word granularity, materialize='accept'
     .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/paper-docx-0.2.1/bin/python -I \
       $E/paper_docx_one.py @BASE@ @NEXT@ @OUT@ >>$log 2>&1 ;;
+  rdocx-0.18.0|rdocx-0.18.0-best-effort)  # crates.io rdocx-cli 0.18.0 `rdocx compare`, its defaults (run granularity, strict custody); the two
+    # required flags fixed: author "rdocx", one RFC 3339 timestamp for every pair (rdocx#456 asked for a redline score)
+    # -best-effort adds --best-effort (body-level fallback when strict custody refuses; strict refused 8 of the first 10)
+    be=(); [[ $lane == *-best-effort ]] && be=(--best-effort)
+    .venv/bin/python $E/cli_lanes.py redline $lane --jobs 4 --timeout 300 -- $E/bin/cargo/rdocx-cli-0.18.0/bin/rdocx compare $be \
+      --author rdocx --timestamp 2026-12-18T00:00:00Z --output @OUT@ @BASE@ @NEXT@ >>$log 2>&1 ;;
   *) echo "unknown lane $lane" >&2; exit 2 ;;
 esac
 rc=$?

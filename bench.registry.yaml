@@ -575,6 +575,112 @@ tools:
     configuration: npm-2.1.1-linux-unoconv
     converter_tools: [docx2pdf-converter-2.1.1-linux]
     url: https://github.com/Bansnetsajak007/docx2pdf-converter
+  # ---- 2026-12-16 maintainer requests (docs/REQUESTS_20261216.md): new lanes beside the old ones ----
+  - id: docx2pdf-converter-c13fb94-linux
+    vendor: docx2pdf-converter
+    display: "docx2pdf-converter c13fb94 (git, Linux: run-libreoffice.js)"
+    role: converter
+    engine: "LibreOffice 7.4.7 (Debian bookworm)"
+    configuration: git-c13fb949-linux
+    converter_tools: [docx2pdf-converter-c13fb94-linux]
+    url: https://github.com/Bansnetsajak007/docx2pdf-converter
+  - id: rdocx-0.18.0-sysfonts
+    vendor: rdocx
+    display: "rdocx-cli 0.18.0 (--system-fonts)"
+    role: converter
+    engine: "rdocx"
+    configuration: crates-0.18.0-system-fonts
+    converter_tools: [rdocx-0.18.0-sysfonts]
+    url: https://github.com/tensorbee/rdocx
+  - id: rdocx-0.18.0-sysfonts-markup
+    vendor: rdocx
+    display: "rdocx-cli 0.18.0 (--system-fonts, --revision-view tracked)"
+    role: converter
+    engine: "rdocx"
+    configuration: crates-0.18.0-system-fonts-revision-view-tracked
+    converter_tools: [rdocx-0.18.0-sysfonts-markup]
+    url: https://github.com/tensorbee/rdocx
+  - id: docxide-pdf-0.23.2-fonts
+    vendor: docxide-pdf
+    display: "docxide-pdf 0.23.2 (--fonts Word's font folders)"
+    role: converter
+    engine: "docxide-pdf"
+    configuration: crates-0.23.2-fonts-word
+    converter_tools: [docxide-pdf-0.23.2-fonts]
+    url: https://github.com/sverrejb/docxide-pdf
+  - id: docxide-pdf-0.23.2-fonts-markup
+    vendor: docxide-pdf
+    display: "docxide-pdf 0.23.2 (--markup, --fonts Word's font folders)"
+    role: converter
+    engine: "docxide-pdf"
+    configuration: crates-0.23.2-markup-fonts-word
+    converter_tools: [docxide-pdf-0.23.2-fonts-markup]
+    url: https://github.com/sverrejb/docxide-pdf
+  - id: genoffice-0.14.953
+    vendor: genoffice
+    display: "GenOffice 0.14.953 (macOS release, CLI)"
+    role: converter
+    engine: "GenOffice"
+    configuration: electron-0.14.953
+    converter_tools: [genoffice-0.14.953]
+    url: https://github.com/genspark-ai/genoffice
+  - id: weavon-0.3.1
+    vendor: weavon
+    display: "weavon 0.3.1 (CLI, embedded PDF engine)"
+    role: converter
+    engine: "weavon 0.3.1"
+    configuration: github-release-weavon-0.3.1-aarch64-apple-darwin-pdf-engine-embedded
+    converter_tools: [weavon-0.3.1]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.3.1-mcp
+    vendor: weavon
+    display: "weavon 0.3.1 (weavon mcp)"
+    role: converter
+    engine: "weavon 0.3.1"
+    configuration: github-release-weavon-0.3.1-mcp-convert-pdf
+    converter_tools: [weavon-0.3.1-mcp]
+    url: https://github.com/weavon/weavon
+  - id: ibisoffice-0.8.12
+    vendor: ibisoffice
+    display: "ibisOffice 0.8.12 (macOS release)"
+    role: converter
+    engine: "ibisOffice"
+    configuration: native-0.8.12
+    converter_tools: [ibisoffice-0.8.12]
+    url: https://github.com/ibisjp/ibis-office
+  - id: docx4j-17.3.9
+    vendor: docx4j
+    display: "docx4j 17.3.9 (Maven Central)"
+    role: converter
+    engine: "docx4j"
+    configuration: java-17.3.9
+    converter_tools: [docx4j-17.3.9]
+    url: https://github.com/plutext/docx4j
+  - id: gotenberg-9.15.0
+    vendor: gotenberg
+    display: "gotenberg 9.15.0 (Docker)"
+    role: converter
+    engine: "LibreOffice (gotenberg 9.15.0 image)"
+    configuration: docker-9.15.0
+    converter_tools: [gotenberg-9.15.0]
+    url: https://github.com/gotenberg/gotenberg
+  - id: gotenberg-9.15.0-markup
+    vendor: gotenberg
+    display: "gotenberg 9.15.0 (Docker, showTrackedChanges=true)"
+    role: converter
+    engine: "LibreOffice (gotenberg 9.15.0 image)"
+    configuration: docker-9.15.0-showTrackedChanges
+    converter_tools: [gotenberg-9.15.0-markup]
+    url: https://github.com/gotenberg/gotenberg
+  - id: pymupdf-office-2.2
+    vendor: pymupdf-office
+    display: "PyMuPDF Office 2.2"
+    role: converter
+    engine: "pymupdf-office"
+    configuration: official-release-2.2
+    converter_tools: [pymupdf-office-2.2]
+    url: https://pymupdf.io/office
+    note: "Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set. Formerly PyMuPDF Pro."
   - id: libreoffice-wasm-2.7.2
     vendor: libreoffice-converter
     display: "@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)"

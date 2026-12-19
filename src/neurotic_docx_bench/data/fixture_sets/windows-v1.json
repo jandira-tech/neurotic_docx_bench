@@ -1,0 +1,15 @@
+{
+ "name": "windows-v1",
+ "repo_id": "arthrod/neurotic_docx_bench-fixtures",
+ "revision": "eca24929304bc2194fa3bc8db66e63cf3fefa2a0",
+ "path": "word_windows",
+ "tests": [
+  "docx_to_pdf"
+ ],
+ "cases": {
+  "docx_to_pdf": 1000
+ },
+ "files": 2003,
+ "bytes": 436204071,
+ "about": "Word for Windows (Microsoft 365, Word 16.0.20625, Windows 11) PDFs of the convert_1000 documents, edition 2026-12; the documents are corpus/word's bytes"
+}

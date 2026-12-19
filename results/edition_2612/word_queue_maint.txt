@@ -1,0 +1,11 @@
+rdocx-0.18.0-best-effort
+weavon-0.3.1
+genoffice-0.14.953
+accept:rdocx-0.18.0
+reject:rdocx-0.18.0
+accept:rdocx-0.18.0-best-effort
+reject:rdocx-0.18.0-best-effort
+accept:weavon-0.3.1
+reject:weavon-0.3.1
+accept:genoffice-0.14.953
+reject:genoffice-0.14.953

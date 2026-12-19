@@ -1,0 +1,794 @@
+[
+  {
+    "doc": "e355cec096_small_font_size_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0cd32d67b2",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-w_y3mxgc/e355cec096_small_font_size_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0cd32d67b2_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/e355cec096_small_font_size_demo_id_paraid_overflow.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx"
+    ]
+  },
+  {
+    "doc": "4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0dfc906eb1",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-na05g8el/4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0dfc906eb1_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx"
+    ]
+  },
+  {
+    "doc": "d87d0dd9a8_file_76__vs__68526de79b_file_77_redline_133a1a1e42",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-zyt0nq0g/d87d0dd9a8_file_76__vs__68526de79b_file_77_redline_133a1a1e42_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/d87d0dd9a8_file_76.docx",
+      "corpus/word/clean/docx/68526de79b_file_77.docx"
+    ]
+  },
+  {
+    "doc": "3f9e7fe8a5_1909bbbfb6abdc12d641a5e88b1b98b8f68e11a3666816f9__vs__2604267933_77c0c55589e54ae1ef618a5d395870cdfa0db0500c90dc17_redline_172d60276a",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-97bf63js/3f9e7fe8a5_1909bbbfb6abdc12d641a5e88b1b98b8f68e11a3666816f9__vs__2604267933_77c0c55589e54ae1ef618a5d395870cdfa0db0500c90dc17_redline_172d60276a_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/3f9e7fe8a5_1909bbbfb6abdc12d641a5e88b1b98b8f68e11a3666816f9.docx",
+      "corpus/word/clean/docx/2604267933_77c0c55589e54ae1ef618a5d395870cdfa0db0500c90dc17.docx"
+    ]
+  },
+  {
+    "doc": "08147dee09_file_195__vs__c09b14fcd7_file_196_redline_1edc0f56f4",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-1ra034c1/08147dee09_file_195__vs__c09b14fcd7_file_196_redline_1edc0f56f4_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/08147dee09_file_195.docx",
+      "corpus/word/with_comments_tracking/docx/c09b14fcd7_file_196.docx"
+    ]
+  },
+  {
+    "doc": "c492c95bb9_file_76__vs__cf977017dd_file_77_redline_21710455cc",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-1jcwxsc8/c492c95bb9_file_76__vs__cf977017dd_file_77_redline_21710455cc_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/c492c95bb9_file_76.docx",
+      "corpus/word/clean/docx/cf977017dd_file_77.docx"
+    ]
+  },
+  {
+    "doc": "19a25c21ea_file_58__vs__bdafce6d1d_file_59_redline_1b84039c39",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-6b99ohi1/19a25c21ea_file_58__vs__bdafce6d1d_file_59_redline_1b84039c39_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/19a25c21ea_file_58.docx",
+      "corpus/word/clean/docx/bdafce6d1d_file_59.docx"
+    ]
+  },
+  {
+    "doc": "ece10bd712_4a0f8a0058e714d958dba0708b5a74c40cc30a1ee1b46e5a__vs__41887884bd_2cdd902cb377787234394f4d3ece42c9f318500f242c6077_redline_30a5d2970b",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-uctbj5mw/ece10bd712_4a0f8a0058e714d958dba0708b5a74c40cc30a1ee1b46e5a__vs__41887884bd_2cdd902cb377787234394f4d3ece42c9f318500f242c6077_redline_30a5d2970b_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/ece10bd712_4a0f8a0058e714d958dba0708b5a74c40cc30a1ee1b46e5a.docx",
+      "corpus/word/clean/docx/41887884bd_2cdd902cb377787234394f4d3ece42c9f318500f242c6077.docx"
+    ]
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-o4e80nzd/60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx"
+    ]
+  },
+  {
+    "doc": "2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_397d177f69",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-489l1cnn/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_397d177f69_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191.docx",
+      "corpus/word/clean/docx/1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b.docx"
+    ]
+  },
+  {
+    "doc": "fcc5e086dc_d38dd05c8c808a25b353ce7cb5fd8c30d6e32030eec8807b__vs__ba0e5d3d86_cd9a78ddbb58fe7243f12aed561becbe8b00c1777ba93709_redline_40291033f2",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-dmg93v3h/fcc5e086dc_d38dd05c8c808a25b353ce7cb5fd8c30d6e32030eec8807b__vs__ba0e5d3d86_cd9a78ddbb58fe7243f12aed561becbe8b00c1777ba93709_redline_40291033f2_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/fcc5e086dc_d38dd05c8c808a25b353ce7cb5fd8c30d6e32030eec8807b.docx",
+      "corpus/word/clean/docx/ba0e5d3d86_cd9a78ddbb58fe7243f12aed561becbe8b00c1777ba93709.docx"
+    ]
+  },
+  {
+    "doc": "a4ebc0e89c_0016d88a731db087feb2e28e8bfc163c1fe94df0ee048d55__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_46f67bb6e3",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-o8g69o6y/a4ebc0e89c_0016d88a731db087feb2e28e8bfc163c1fe94df0ee048d55__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_46f67bb6e3_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/a4ebc0e89c_0016d88a731db087feb2e28e8bfc163c1fe94df0ee048d55.docx",
+      "corpus/word/clean/docx/deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3.docx"
+    ]
+  },
+  {
+    "doc": "2ba392cdd2_super_editor__broken_list_missing_items_36b4199e__vs__97b2e714de_super_editor__broken_list_7e9b9bf7_redline_443c2cc494",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-q3tppis2/2ba392cdd2_super_editor__broken_list_missing_items_36b4199e__vs__97b2e714de_super_editor__broken_list_7e9b9bf7_redline_443c2cc494_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/2ba392cdd2_super_editor__broken_list_missing_items_36b4199e.docx",
+      "corpus/word/clean/docx/97b2e714de_super_editor__broken_list_7e9b9bf7.docx"
+    ]
+  },
+  {
+    "doc": "9c6ebd430d_file_185__vs__154fce3ec8_file_186_redline_4d40d1f136",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-sr7stmr3/9c6ebd430d_file_185__vs__154fce3ec8_file_186_redline_4d40d1f136_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/9c6ebd430d_file_185.docx",
+      "corpus/word/clean/docx/154fce3ec8_file_186.docx"
+    ]
+  },
+  {
+    "doc": "18eb110b3b_numwords_fldsimple__vs__60697d46b7_strict01_redline_57dfcda882",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-8qkse2wl/18eb110b3b_numwords_fldsimple__vs__60697d46b7_strict01_redline_57dfcda882_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/18eb110b3b_numwords_fldsimple.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx"
+    ]
+  },
+  {
+    "doc": "ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-pwlfje7m/ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/ab85c77154_file_115.docx",
+      "corpus/word/clean/docx/b7219494de_file_116.docx"
+    ]
+  },
+  {
+    "doc": "af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-pcrcrj7a/af4645ebd0_file_99__vs__b8115d0dab_file_100_redline_65aa483982_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/af4645ebd0_file_99.docx",
+      "corpus/word/with_comments_tracking/docx/b8115d0dab_file_100.docx"
+    ]
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-yo7ub_gh/60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/60697d46b7_strict01.docx",
+      "corpus/word/clean/docx/a04e2d2749_ooxml_style_link.docx"
+    ]
+  },
+  {
+    "doc": "68526de79b_file_77__vs__7476f5fbb1_file_78_redline_7cc19c9376",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-lwfynnf7/68526de79b_file_77__vs__7476f5fbb1_file_78_redline_7cc19c9376_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/68526de79b_file_77.docx",
+      "corpus/word/with_comments_tracking/docx/7476f5fbb1_file_78.docx"
+    ]
+  },
+  {
+    "doc": "abd0b75d88_file_184__vs__9c6ebd430d_file_185_redline_7f412aa4b4",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-kso8m6l7/abd0b75d88_file_184__vs__9c6ebd430d_file_185_redline_7f412aa4b4_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/abd0b75d88_file_184.docx",
+      "corpus/word/with_comments_tracking/docx/9c6ebd430d_file_185.docx"
+    ]
+  },
+  {
+    "doc": "0184ed196b_d1e39fbd150188925826317aa801105b2fd447d47d007d25__vs__1fef0faeb8_01e7cd937539623ca99c2064895121fa38c3e2d7312c8725_redline_7ded25754f",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-jqhzij08/0184ed196b_d1e39fbd150188925826317aa801105b2fd447d47d007d25__vs__1fef0faeb8_01e7cd937539623ca99c2064895121fa38c3e2d7312c8725_redline_7ded25754f_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/0184ed196b_d1e39fbd150188925826317aa801105b2fd447d47d007d25.docx",
+      "corpus/word/clean/docx/1fef0faeb8_01e7cd937539623ca99c2064895121fa38c3e2d7312c8725.docx"
+    ]
+  },
+  {
+    "doc": "2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_945512cfa2",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-wswa0_nk/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_945512cfa2_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191.docx",
+      "corpus/word/clean/docx/2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252.docx"
+    ]
+  },
+  {
+    "doc": "fa4d5010d8_layout_engine__basic_vector_shapes_e5f0ef49__vs__ad43500302_super_editor__list_numbering_reimport_d788d573_redline_9d682fe39d",
+    "stage": "generate",
+    "error": "exit 1: Error: cannot scan identifiers in XML part /word/numbering.xml: duplicate numbering instance id 2 in imported or preserved XML",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-4qcxinn0/fa4d5010d8_layout_engine__basic_vector_shapes_e5f0ef49__vs__ad43500302_super_editor__list_numbering_reimport_d788d573_redline_9d682fe39d_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/fa4d5010d8_layout_engine__basic_vector_shapes_e5f0ef49.docx",
+      "corpus/word/clean/docx/ad43500302_super_editor__list_numbering_reimport_d788d573.docx"
+    ]
+  },
+  {
+    "doc": "3f5209785f_c405690532b8164445c4ef36520e25c360527bb0b152e800__vs__bb248c1757_be8ee0b53234a1f931fe02d91dc18938960e4eea05ad606f_redline_a2c9c7b925",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-1jvklusx/3f5209785f_c405690532b8164445c4ef36520e25c360527bb0b152e800__vs__bb248c1757_be8ee0b53234a1f931fe02d91dc18938960e4eea05ad606f_redline_a2c9c7b925_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/3f5209785f_c405690532b8164445c4ef36520e25c360527bb0b152e800.docx",
+      "corpus/word/clean/docx/bb248c1757_be8ee0b53234a1f931fe02d91dc18938960e4eea05ad606f.docx"
+    ]
+  },
+  {
+    "doc": "33822e6e1c_381ca14cd2a65660af8edbab73edc6172c9b9a894e5a6074__vs__62780fc256_2dc03df21f0f42c5592971da4147d367e0dcd3b99e8b3f26_redline_a2fa2445c6",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-twj54sh9/33822e6e1c_381ca14cd2a65660af8edbab73edc6172c9b9a894e5a6074__vs__62780fc256_2dc03df21f0f42c5592971da4147d367e0dcd3b99e8b3f26_redline_a2fa2445c6_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/33822e6e1c_381ca14cd2a65660af8edbab73edc6172c9b9a894e5a6074.docx",
+      "corpus/word/clean/docx/62780fc256_2dc03df21f0f42c5592971da4147d367e0dcd3b99e8b3f26.docx"
+    ]
+  },
+  {
+    "doc": "38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_a622521bf9",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-ytzh57zp/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_a622521bf9_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d.docx",
+      "corpus/word/clean/docx/342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08.docx"
+    ]
+  },
+  {
+    "doc": "3c47f1b463_8dcbefa6e9bcf0c292392ca7fda1d9f2260ea724f9ad5f98__vs__f400cafcba_6565bfe1c9b7b19a2feedc7c358db69a32ed064149f2920f_redline_b00e0b4340",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-s6qh2i0t/3c47f1b463_8dcbefa6e9bcf0c292392ca7fda1d9f2260ea724f9ad5f98__vs__f400cafcba_6565bfe1c9b7b19a2feedc7c358db69a32ed064149f2920f_redline_b00e0b4340_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/3c47f1b463_8dcbefa6e9bcf0c292392ca7fda1d9f2260ea724f9ad5f98.docx",
+      "corpus/word/clean/docx/f400cafcba_6565bfe1c9b7b19a2feedc7c358db69a32ed064149f2920f.docx"
+    ]
+  },
+  {
+    "doc": "498a050671_super_editor__custom_list1_77f82bd7__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_b29b698adb",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-3mdyelok/498a050671_super_editor__custom_list1_77f82bd7__vs__4ba01802a7_super_editor__diff_after_10f1912e_redline_b29b698adb_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/498a050671_super_editor__custom_list1_77f82bd7.docx",
+      "corpus/word/clean/docx/4ba01802a7_super_editor__diff_after_10f1912e.docx"
+    ]
+  },
+  {
+    "doc": "ad43500302_super_editor__list_numbering_reimport_d788d573__vs__ca44eef662_super_editor__list_spacer1_06383c66_redline_0e31ba5d43",
+    "stage": "generate",
+    "error": "exit 1: Error: cannot scan identifiers in XML part /word/numbering.xml: duplicate numbering instance id 2 in imported or preserved XML",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-kik8nkrh/ad43500302_super_editor__list_numbering_reimport_d788d573__vs__ca44eef662_super_editor__list_spacer1_06383c66_redline_0e31ba5d43_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/ad43500302_super_editor__list_numbering_reimport_d788d573.docx",
+      "corpus/word/clean/docx/ca44eef662_super_editor__list_spacer1_06383c66.docx"
+    ]
+  },
+  {
+    "doc": "2ba392cdd2_super_editor__broken_list_missing_items_36b4199e__vs__1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2_redline_b88ba7adc8",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-o86ce3qh/2ba392cdd2_super_editor__broken_list_missing_items_36b4199e__vs__1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2_redline_b88ba7adc8_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/2ba392cdd2_super_editor__broken_list_missing_items_36b4199e.docx",
+      "corpus/word/clean/docx/1c5bd81def_super_editor__multiple_nodes_in_list_79d915a2.docx"
+    ]
+  },
+  {
+    "doc": "cdc99394fd_8c45b767190482b7a94ce3492e9d5fcbfe743f72502c9169__vs__e3f5a2a35c_e03589ba2d798e04b15f136145db0af574edb4a886f65050_redline_b956ebc218",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-hhk34oth/cdc99394fd_8c45b767190482b7a94ce3492e9d5fcbfe743f72502c9169__vs__e3f5a2a35c_e03589ba2d798e04b15f136145db0af574edb4a886f65050_redline_b956ebc218_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/cdc99394fd_8c45b767190482b7a94ce3492e9d5fcbfe743f72502c9169.docx",
+      "corpus/word/clean/docx/e3f5a2a35c_e03589ba2d798e04b15f136145db0af574edb4a886f65050.docx"
+    ]
+  },
+  {
+    "doc": "38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_c1ab70efd1",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-8eghtorz/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_c1ab70efd1_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d.docx",
+      "corpus/word/clean/docx/a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12.docx"
+    ]
+  },
+  {
+    "doc": "ab859711f4_super_editor__custom_list_numbering1_7eb9fda4__vs__498a050671_super_editor__custom_list1_77f82bd7_redline_c277edafd3",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-h3zsz_cl/ab859711f4_super_editor__custom_list_numbering1_7eb9fda4__vs__498a050671_super_editor__custom_list1_77f82bd7_redline_c277edafd3_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/ab859711f4_super_editor__custom_list_numbering1_7eb9fda4.docx",
+      "corpus/word/clean/docx/498a050671_super_editor__custom_list1_77f82bd7.docx"
+    ]
+  },
+  {
+    "doc": "60f8044583_301293ef2a140a99a53b6c059b90aad9f7437c63551a0618__vs__355857f6ac_1b34db5bf944e7fd70cf87eb4b895571c586e8d6cd402ebb_redline_cca74d99b4",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-g567dpnj/60f8044583_301293ef2a140a99a53b6c059b90aad9f7437c63551a0618__vs__355857f6ac_1b34db5bf944e7fd70cf87eb4b895571c586e8d6cd402ebb_redline_cca74d99b4_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/60f8044583_301293ef2a140a99a53b6c059b90aad9f7437c63551a0618.docx",
+      "corpus/word/clean/docx/355857f6ac_1b34db5bf944e7fd70cf87eb4b895571c586e8d6cd402ebb.docx"
+    ]
+  },
+  {
+    "doc": "c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_ce0d116e9d",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-ny81ppeh/c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_ce0d116e9d_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65.docx",
+      "corpus/word/clean/docx/deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3.docx"
+    ]
+  },
+  {
+    "doc": "c09b14fcd7_file_196__vs__4e6a261969_file_197_redline_cfb0498eef",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-41bwyvog/c09b14fcd7_file_196__vs__4e6a261969_file_197_redline_cfb0498eef_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/c09b14fcd7_file_196.docx",
+      "corpus/word/clean/docx/4e6a261969_file_197.docx"
+    ]
+  },
+  {
+    "doc": "2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_da64554015",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-reqsd9jw/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_da64554015_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/2e7f1e6637_0120556a0553eb1ba39978d5911b7ce62be10a9bdc7c9191.docx",
+      "corpus/word/clean/docx/a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12.docx"
+    ]
+  },
+  {
+    "doc": "38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_e545a33fde",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-1tp5asgj/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_e545a33fde_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d.docx",
+      "corpus/word/clean/docx/2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252.docx"
+    ]
+  },
+  {
+    "doc": "a4c38b1bf5_4c17189eb7a543ae96f42443a9f4001a3be8fec6e47f7481__vs__cd63d2dccf_3f2752287dacf8e3e52d649dc467cbab2214df665039ab15_redline_e9ef73a8e4",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-spd2neri/a4c38b1bf5_4c17189eb7a543ae96f42443a9f4001a3be8fec6e47f7481__vs__cd63d2dccf_3f2752287dacf8e3e52d649dc467cbab2214df665039ab15_redline_e9ef73a8e4_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/a4c38b1bf5_4c17189eb7a543ae96f42443a9f4001a3be8fec6e47f7481.docx",
+      "corpus/word/clean/docx/cd63d2dccf_3f2752287dacf8e3e52d649dc467cbab2214df665039ab15.docx"
+    ]
+  },
+  {
+    "doc": "a30c48b63b_9d38c2b8863775d616563eeb35795e024fb57a99f81ad372__vs__52524565af_815d7d240ddb63bfc8be69c00cf62f4b9d75b494de167de6_redline_ee63b6fa87",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-kqs_5ibh/a30c48b63b_9d38c2b8863775d616563eeb35795e024fb57a99f81ad372__vs__52524565af_815d7d240ddb63bfc8be69c00cf62f4b9d75b494de167de6_redline_ee63b6fa87_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/a30c48b63b_9d38c2b8863775d616563eeb35795e024fb57a99f81ad372.docx",
+      "corpus/word/clean/docx/52524565af_815d7d240ddb63bfc8be69c00cf62f4b9d75b494de167de6.docx"
+    ]
+  },
+  {
+    "doc": "8e8d328cb4_4f0e4693e69502c6d92893ba330618a8e50711e4760e48d9__vs__db5a90d753_1c521aea2a77a591a11c9fa7ed352309eb5bcdfb978a80cb_redline_eec31d3b47",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-eq912xrn/8e8d328cb4_4f0e4693e69502c6d92893ba330618a8e50711e4760e48d9__vs__db5a90d753_1c521aea2a77a591a11c9fa7ed352309eb5bcdfb978a80cb_redline_eec31d3b47_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/8e8d328cb4_4f0e4693e69502c6d92893ba330618a8e50711e4760e48d9.docx",
+      "corpus/word/clean/docx/db5a90d753_1c521aea2a77a591a11c9fa7ed352309eb5bcdfb978a80cb.docx"
+    ]
+  },
+  {
+    "doc": "c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_ef77d2a7c6",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: ordinary raw section sibling has unavailable original output bindings",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-zs2hq97d/c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_ef77d2a7c6_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/c280ce0f40_019d92d986c5ba33a57df54db0056f3731e3254fcbe8ac65.docx",
+      "corpus/word/clean/docx/1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b.docx"
+    ]
+  },
+  {
+    "doc": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-g3ofxct2/0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/clean/docx/0aa6426932_file_114.docx",
+      "corpus/word/with_comments_tracking/docx/ab85c77154_file_115.docx"
+    ]
+  },
+  {
+    "doc": "b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87",
+    "stage": "generate",
+    "error": "exit 1: Error: OXML parsing error: invalid value: retained raw XML namespace meaning would change",
+    "cmd": [
+      "results/edition_2612/bin/cargo/rdocx-cli-0.18.0/bin/rdocx",
+      "compare",
+      "--best-effort",
+      "--author",
+      "rdocx",
+      "--timestamp",
+      "2026-12-18T00:00:00Z",
+      "--output",
+      "/var/folders/0x/l1xnz6416wsf517fpkbtw5nc0000gn/T/cli-lane-wy3oamlh/b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87_rdocx-0.18.0-best-effort.docx",
+      "corpus/word/with_comments_tracking/docx/b8115d0dab_file_100.docx",
+      "corpus/word/clean/docx/c500e0081f_file_101.docx"
+    ]
+  }
+]

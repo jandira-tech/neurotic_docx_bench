@@ -456,6 +456,23 @@ See the note in the script.
 **sticky**: Word reuses whatever you last chose in the GUI Export dialog, so set it once by hand
 (File → Export... → PDF → **"Best for printing"**) before a batch.
 
+**Review settings and view (Word for Mac).** The oracle's redline PDFs were exported inline (revisions in
+line, all markup, final view, no "Formatted:" balloons). A fresh Word for Mac defaults to balloons and shows
+formatting changes, which moves scores more than most tool differences. The full table, read from Word 16.115
+with `word-endpoint/scripts/mac-review-view.applescript`, is `word-endpoint/docs/review-view.md` (PR #193, merged
+2026-12-19). `scripts/word_pdf.py --revisions-view inline` sets the inline view before every export; the other
+settings (marks, author colours, `TrackFormatting`) come from Word's profile, so check them before a batch.
+Every batch of `word_pdf.py` and `word_redline.py` that asks Word for anything records them (#214): one
+`kind: "word_settings"` line in `manifest.jsonl`, ahead of that batch's own lines, with `word_version`,
+`revisions_view` (`word default` without `--revisions-view`), `review_options` (the script's 17 marks and
+colours, run with no document) and the script's sha256. It is read through `run_osascript`, not `osa`, after
+the run and before Word is let go, never starts a Word that is not running, and is written with `status:
+failed` and the reason when a part cannot be read. A run that skips every document records nothing. Readers
+that look documents up by name (`word_outputs.find_output`) never match it. In the tests `no_live_word`
+answers its two scripts with a canned reply; `tests/test_word_pdf_settings.py` covers the real reader.
+Calibrate a new machine with the `word-identity` lane (edition 2026-12: ITT mean 85.06 on Mac, 85.08 on
+Windows; Word's per-session author colours keep it below 100, `results/edition_2612/REPORT.md`).
+
 **Rules to avoid the permission-prompt nightmare:**
 1. **One `osascript` call, all files inside.** Never loop `osascript` per-file.
 2. **Run in foreground** (`osascript ...` directly, not backgrounded). Background mode
@@ -485,6 +502,18 @@ checks the hub listing at that commit against the manifest, downloads through `h
   fails it.
 - The sdist is the package only (`only-include` in `pyproject.toml`); scripts, results, the
   corpus and the harnesses stay in git.
+- **`windows-v1` is the Windows oracle, not a successor of v1** (2026-12-18). It holds the
+  `docx_to_pdf` cases of convert_1000 under `word_windows/` of the same dataset. Each case is a
+  document and the PDF that Word for Microsoft 365 on Windows 11 made of it (Word 16.0.20625 in Parallels,
+  `scripts/word_windows.py`, edition 2026-12).
+  - The inputs are byte for byte `corpus/word`'s, and a test checks that.
+  - Its tables are `corpus/word_windows/documents.csv` (id, kind document|comparison, state, docx, pdf,
+    sha256, producer), `README.md` and `MANIFEST.sha256.json`.
+  - `fixture_sets.build_windows` builds it, with the same refusals as `build`. Rebuild it with
+    `bench fixtures build-set NAME --revision <40hex> --oracle windows`.
+  - `v2` stays reserved for the next version of the Mac set.
+  - The upload added `word_windows/**` and the root manifest's new keys in one commit with the previous
+    `main` as parent, never through `hf_fixtures.py upload`, which replaces the whole tree.
 
 ## Everything else on the hub: `bench hub list|get` (2026-10-26, #79)
 

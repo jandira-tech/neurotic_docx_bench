@@ -61,6 +61,22 @@ def _auto_renders_with_soffice(monkeypatch: pytest.MonkeyPatch) -> None:
 _LIVE_WORD_PROGRAMS = frozenset({"osascript", "open", "pkill", "pgrep"})
 
 
+# What the fence answers for the two scripts each Word batch runs once to record
+# Word's version and review options in its manifest (#214). They go through
+# `word_pdf.run_osascript`, below every test's fake `osa`, so they reach here.
+_SETTINGS_REPLIES = (
+    ('version of application "Microsoft Word"', "16.0-stub"),
+    ('"options: " & "inserted text mark="', "options: inserted text mark=stub; \n"),
+)
+
+
+def _settings_reply(argv: list[str]) -> str | None:
+    """The canned answer when `argv` runs one of the two settings scripts, else None."""
+    if len(argv) < 3 or Path(argv[0]).name != "osascript" or argv[1] != "-e":
+        return None
+    return next((reply for marker, reply in _SETTINGS_REPLIES if marker in argv[2]), None)
+
+
 @pytest.fixture
 def no_live_word(monkeypatch: pytest.MonkeyPatch):
     """Fail any test that reaches the real Word instead of a stub.
@@ -80,6 +96,9 @@ def no_live_word(monkeypatch: pytest.MonkeyPatch):
     @functools.wraps(real_run)
     def fenced_run(cmd, *args, **kwargs):
         argv = [str(part) for part in cmd] if isinstance(cmd, (list, tuple)) else [str(cmd)]
+        reply = _settings_reply(argv)
+        if reply is not None:
+            return subprocess.CompletedProcess(argv, 0, stdout=reply, stderr="")
         if argv and Path(argv[0]).name in _LIVE_WORD_PROGRAMS:
             reached.append(argv[:2])
             # Fail at the call, not at teardown: a leak inside a polling loop

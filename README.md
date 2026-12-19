@@ -52,7 +52,19 @@ Ranked today: the newest edition's conversions, redlines (visual and semantic) a
   catches that case, but it reads text only, so it cannot see formatting changes
   (the 11 formatting-only pairs are excluded from it).
 - The oracle is one build of Word for Mac. Word-rendered rows can only be
-  reproduced on a machine with Word; CI cannot regenerate them.
+  reproduced on a machine with Word; CI cannot regenerate them. A fresh Word
+  for Mac does not export the way the oracle did (it puts revisions in balloons
+  and shows formatting changes), and those defaults move a redline's score more
+  than most tool differences do. The review settings and view the oracle used,
+  read from Word 16.115, are in
+  [`word-endpoint/docs/review-view.md`](word-endpoint/docs/review-view.md);
+  set them before rendering (each Word batch now records the ones it ran with
+  in its `manifest.jsonl`, a `word_settings` line), and check your setup against the
+  `word-identity` calibration row (Word's own compare re-exported: ITT mean
+  85.06 on Word for Mac and 85.08 on Word for Windows, edition 2026-12, where
+  Word's per-session author colours cap it below 100). Edition 2026-12 also
+  scores every lane against Word for Windows:
+  [`results/edition_2612_winword/REPORT.md`](results/edition_2612_winword/REPORT.md).
 - Adapters for other tools are written by the Jubarte author. A low score can be
   the adapter's fault; [`docs/VENDOR_NOTES.md`](docs/VENDOR_NOTES.md) records
   the known cases, including adapter failures first found by a tool's maintainer.
@@ -165,6 +177,19 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [rdocx-cli 0.17.0 (--revision-view tracked)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
 | [docxide-pdf 0.23.0 (--markup)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
 | [docx2pdf-converter 2.1.1 (npm, Linux: unoconv)](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | LibreOffice 7.4.7 via unoconv (Debian bookworm) |  |  |
+| [docx2pdf-converter c13fb94 (git, Linux: run-libreoffice.js)](https://github.com/Bansnetsajak007/docx2pdf-converter) | converter | LibreOffice 7.4.7 (Debian bookworm) |  |  |
+| [rdocx-cli 0.18.0 (--system-fonts)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
+| [rdocx-cli 0.18.0 (--system-fonts, --revision-view tracked)](https://github.com/tensorbee/rdocx) | converter | rdocx |  |  |
+| [docxide-pdf 0.23.2 (--fonts Word's font folders)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
+| [docxide-pdf 0.23.2 (--markup, --fonts Word's font folders)](https://github.com/sverrejb/docxide-pdf) | converter | docxide-pdf |  |  |
+| [GenOffice 0.14.953 (macOS release, CLI)](https://github.com/genspark-ai/genoffice) | converter | GenOffice |  |  |
+| [weavon 0.3.1 (CLI, embedded PDF engine)](https://github.com/weavon/weavon) | converter | weavon 0.3.1 |  |  |
+| [weavon 0.3.1 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.3.1 |  |  |
+| [ibisOffice 0.8.12 (macOS release)](https://github.com/ibisjp/ibis-office) | converter | ibisOffice |  |  |
+| [docx4j 17.3.9 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
+| [gotenberg 9.15.0 (Docker)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
+| [gotenberg 9.15.0 (Docker, showTrackedChanges=true)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
+| [PyMuPDF Office 2.2](https://pymupdf.io/office) | converter | pymupdf-office |  | Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set. Formerly PyMuPDF Pro. |
 | [@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)](https://github.com/matbeedotcom/libreoffice-document-converter) | converter | LibreOffice (WASM, bentopdf 2.8.12) |  |  |
 | [MiniPdf.Cli 0.43.2 (NuGet)](https://github.com/mini-software/MiniPdf) | converter | MiniPdf |  |  |
 | [OfficeIMO.Word.Pdf 3.6.2 (NuGet)](https://github.com/EvotecIT/OfficeIMO) | converter | OfficeIMO |  |  |
@@ -247,6 +272,12 @@ and every downloaded file against its sha256 after. From Python: `neurotic_docx_
 (`load`, `rows`, `files`, `get`). LibreOffice renders, superseded Word renders and the one compare
 Word left without a PDF are not in v1. Generators for the competitor tools are the `competitors`
 extra (`pip install 'neurotic-docx-bench[competitors]'`).
+
+A second set, **`windows-v1`**, holds the Windows oracle of edition 2026-12. It covers the 1,000
+`docx_to_pdf` cases of convert_1000: the same documents as v1, each with the PDF that Word for
+Microsoft 365 on Windows 11 made of it. They live under `word_windows/` of the same dataset, and
+`bench fixtures get windows-v1` puts them in `corpus/word_windows`. The scores against this oracle are in
+[`results/edition_2612_winword/REPORT.md`](results/edition_2612_winword/REPORT.md), beside the Mac scores.
 
 ## Quick start (from a checkout)
 
