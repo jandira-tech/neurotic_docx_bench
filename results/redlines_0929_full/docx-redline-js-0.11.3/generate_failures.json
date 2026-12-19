@@ -1,0 +1,682 @@
+[
+  {
+    "doc": "18eb110b3b_numwords_fldsimple__vs__a04e2d2749_ooxml_style_link_redline_0454ea7580",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "420a528aa0_super_editor__instrtext_angled_brackets_bug_ed56__vs__178804f5ce_super_editor__invalid_list_def_fallback_d7f55451_redline_073a441771",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "2b6c7be6bd_super_editor__nested_comments_84f214bb__vs__671ff91b1d_behavior__sd_2750_borderbox_7cd3768d_redline_0858ee25d5",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1, 2"
+  },
+  {
+    "doc": "d6229441a5_0022208cff905cd74261067032c22afa148e0f63496c7f66__vs__aa5340125d_00a4b0b91e9b5b072dc3771391c2d608518690eccf44eae8_redline_0cbbcaa7f0",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "f71a12ee23_super_editor__fields_attrs1_83837249__vs__7b076416b0_sectpr_headerref_redline_0d3b1ce858",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "81f7cad226_009fa3f6b717df4d0e9371d67f305110d5096bc9178134b0__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_0dadb2386e",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "e70f1134dd_super_editor__diff_before8_ba5faa9e__vs__671ff91b1d_behavior__sd_2750_borderbox_7cd3768d_redline_0e6cc23727",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "6b2515b2e1_c0be5f1c808dfc28139ea2d7bbf34d3bf7e15237a63f7474__vs__3fe23ce412_a5b49e91304cf881ab4b07cd810e62ed6f68ac9c0d529815_redline_0e9c762eba",
+    "stage": "generate",
+    "error": "[XML parse error] [Content_Types].xml: processing instruction at position 1 is an xml declaration which is only at the start of the document"
+  },
+  {
+    "doc": "2523714a7f_166230a5d0c1ffc0b39476f0358811a3ae000db31e399eeb__vs__fa99066c51_19d1ea39b560e3746c8fdebc84dfc3dfbb74c345dd5e3f35_redline_0f8eb45f51",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "b389f55091_super_editor__comment_23ee5ec1__vs__ea7427b18a_super_editor__complex_list_def_issue_326369f9_redline_108332354e",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "85692b483f_file_123__vs__0086695f46_file_124_redline_1108cc4aae",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "bffb81f86c_file_192__vs__878549f8f2_file_193_redline_11675a8de2",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "3f9e7fe8a5_1909bbbfb6abdc12d641a5e88b1b98b8f68e11a3666816f9__vs__2604267933_77c0c55589e54ae1ef618a5d395870cdfa0db0500c90dc17_redline_172d60276a",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "63f2ae8323_00d7e931786f09113a59daafeb4c51113fbd97f3f09d93c2__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_17ec0f1a38",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "7cf8462738_font_size_12_demo_id_paraid_overflow__vs__976e7588ea_font_size_18_demo_style_default_missing_redline_190d8596bf",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "23536e24d2_5ddba7ca1e7abc522e338baa1f7afc84bf0051381d8dd6e8__vs__66396a2dff_5cb08eac0fbc63f2dc66c9020486fde76b78b3b56e6cc368_redline_1a6df64b8c",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "d6229441a5_0022208cff905cd74261067032c22afa148e0f63496c7f66__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_1c2ae7a3f0",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "adc9f524d1_comments__vs__5d17fd43a9_complex_style_attr_redline_2061218d44",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 2"
+  },
+  {
+    "doc": "1d137d70ee_005bf179b17b3d109d473d5bb10a968731ba985c4bff3743__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_221577c35b",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "838af02d11_file_173__vs__13ea153d22_file_174_redline_23e03057e6",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "52dab5bc1c_super_editor__sdt_node_comment_ec887683__vs__7367931dbf_super_editor__sdt_test_60079f08_redline_23e5ec96c0",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "9f6091a4ac_super_editor__threaded_comment_27bda0ba__vs__b3028f2d5b_super_editor__super_basic_table_86d8d916_redline_254bc964f4",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 2"
+  },
+  {
+    "doc": "a4642f7f90_mcdoc__vs__90e2c33814_meeting_agenda_table_2_redline_26c3aa16a6",
+    "stage": "generate",
+    "error": "extractReplacementNodesFromOoxml returned no replacementNodes (sourceType=fragment)"
+  },
+  {
+    "doc": "ee628c2f6a_file_146__vs__7d92b42353_file_147_redline_279f46cf54",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "5d185fb0dd_006ab612b3ae2e0b1915746c660d9ea64842d89c434e0a09__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_282a41181b",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "1f02d511fb_fe8c7e6b792e6c10db9d99ceb9a9ea53a6ed624e36854c9b__vs__8b4d609c24_ee3810f61d97827915faf6804936016c14236248e15c47af_redline_288304a7b6",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "9be7e36de4_00c3fd2d23e8acf016f9b2fb44f4ee84789abc39c820e7ab__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_2ad6f86fb3",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "6a8a9e859c_e38f976d3258562dfa09cecb9a34e94403098d5b8a0cd338__vs__1c96e575f8_f907e44f658eab72c9fec3635a6a64fb051c7fb2142a0d03_redline_327c9f02a2",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "e3d152989b_behavior__math_eqarr_tests_40a1adb0__vs__89b44c96a7_super_editor__sdts_basic_45263ca5_redline_331221556e",
+    "stage": "generate",
+    "error": "extractReplacementNodesFromOoxml returned no replacementNodes (sourceType=fragment)"
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  },
+  {
+    "doc": "b389f55091_super_editor__comment_23ee5ec1__vs__3e50084c2e_super_editor__diff_after16_2a48697a_redline_371ef9feed",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "cbb3bab843_word_tolerated_orphan_comment__vs__cefef4e4f5_yellow_highlight_demo_id_paraid_overflow_redline_3796807136",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 2"
+  },
+  {
+    "doc": "db58606d21_ea89a0fd6027d4b8e4d9e2700565ab56eea566e56c37b709__vs__f674383583_0a13797c389da172501896a9b68dd7d748a608831c242794_redline_3a4ab865d1",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "bb35ae41ba_evals__comments_doc_79800b37__vs__3ad13eed3d_evals__document_9bff7e1b_redline_3b0aa9cb14",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "8fb278cb36_word_tolerated_duplicate_ppr__vs__a04e2d2749_ooxml_style_link_redline_3cc33aad1b",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "72c4f191ff_a59554eb84b008eb3386b08ba3ea8bc91dcf242645478bcb__vs__11334445c8_8de4768ac8c9565247c3fc03009e8f40ff51d14f2953b999_redline_3cc7d10af7",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "0f5a806b4c_file_141__vs__dccd972179_file_142_redline_3d22ad3c37",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "60dfd517a9_00f0e7f365a34acc5911a38c89776a4bdd2ba1685edcd0cc__vs__aa5340125d_00a4b0b91e9b5b072dc3771391c2d608518690eccf44eae8_redline_3f3f2b03b1",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "08286ffbfb_super_editor__basic_resolved_comment_cac5a1b0__vs__5fa01813d3_super_editor__basic_table_shading_d3212ffd_redline_3fdab4ace6",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "41f0a98a46_numbered_list_demo_id_paraid_overflow__vs__b27d48be08_numbered_list_italic_demo_id_paraid_overflow_redline_41f2600c49",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "382497a0a8_super_editor__python_docx_comment_test_501f21cb__vs__3d8acd6139_super_editor__restart_numbering_sub_list_85ddcb7_redline_43aedaf43e",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "6519f4775c_441c987c442115b1a8bc359967972df76603557cbe2c51c4__vs__636ef078e7_692dc2f71b1935c6899976836178fa654a5a71716bb636f4_redline_4593be0320",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "2ad8d15e88_00e901c5aa86bd93002ce801375c57e44c2c78a0e5b308d3__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_47af564670",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "1e0254763b_strict01__vs__1e0254763b_strict01_redline_4822d35f9f",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "2b6c7be6bd_super_editor__nested_comments_84f214bb__vs__18eb110b3b_numwords_fldsimple_redline_4a8b3c676a",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1, 2"
+  },
+  {
+    "doc": "382497a0a8_super_editor__python_docx_comment_test_501f21cb__vs__bcc7379f64_super_editor__paragraph_spacing_missing_de418c38_redline_4b140ffdfc",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__2dc3e97d2a_super_editor__hyperlink_node_52b7695b_redline_4ce07ffaec",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "9c6ebd430d_file_185__vs__154fce3ec8_file_186_redline_4d40d1f136",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  },
+  {
+    "doc": "902a69f0e4_super_editor__line_space_table_9b1ee54b__vs__735c372b41_super_editor__diff_after8_58e5c288_redline_4d5de07b0e",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "6224dfcb8b_2d7b815409b79ddc3ea9c52dc6aa856770ee6499e1110934__vs__2a79eebeca_ce5848f5c0c3c529d63050f39d5186f8ea29859af3eb5d82_redline_4f54cef23c",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "60dfd517a9_00f0e7f365a34acc5911a38c89776a4bdd2ba1685edcd0cc__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_5095f45581",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "bdd82b239b_numbered_list_demo_id_paraid_overflow__vs__f6de76cc94_numbered_list_italic_demo_id_paraid_overflow_redline_52d9251560",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "7ac6653045_file_176__vs__421479c1e2_file_177_redline_53014ff7b1",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "d3b73b5ecf_534f02b4ceb3be8720d64c2c9de45e7b41f6f232c07177fa__vs__b464bb2f28_53fae2563e6bafcd40cf05ce3f1d6b2d66f0d965f9b5c8e2_redline_548d133393",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "2ad8d15e88_00e901c5aa86bd93002ce801375c57e44c2c78a0e5b308d3__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_5666a8b6aa",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "9be7e36de4_00c3fd2d23e8acf016f9b2fb44f4ee84789abc39c820e7ab__vs__bd3824dd1e_000ee64ef7226d353297888f59a251e24ce5d776fea000fa_redline_56bca4966f",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "8db63962d9_super_editor__fields_attrs2_fonts_ebd792fb__vs__5c207ef361_super_editor__font_formatting_runs_8be3565a_redline_57cfa10f33",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "799980e6af_file_12__vs__2bd5ae6064_file_13_redline_612a3c24fa",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  },
+  {
+    "doc": "9e0990025d_ab2ba6df285c5028ab883fc37c7c79ee8738e9425ef98fdd__vs__d8a845238d_56a26572796fbc6d2df49d9b938ef980a763b004e1afff57_redline_62ea9c3e48",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_62f0f8ee91",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "32997dd3c9_potpourritest__vs__8cd252fa94_product_roadmap_2026_suggesting_insertions_redline_6427e840c3",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "9f6091a4ac_super_editor__threaded_comment_27bda0ba__vs__5fa01813d3_super_editor__basic_table_shading_d3212ffd_redline_67d0b6f3e8",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 2"
+  },
+  {
+    "doc": "ef7218d9e8_001893584bf94ff30c98db48cb8a0ea0ea5abc048f3e1a4d__vs__bd3824dd1e_000ee64ef7226d353297888f59a251e24ce5d776fea000fa_redline_67da4b412e",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "8061e5912f_file_159__vs__8f8f5a3e4d_file_160_redline_69a4d71d6f",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "4edcbf241a_behavior__math_groupchr_tests_4a4970fc__vs__f7ece685ff_behavior__math_limit_tests_6dc07867_redline_3e47bc2c89",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  },
+  {
+    "doc": "9be7e36de4_00c3fd2d23e8acf016f9b2fb44f4ee84789abc39c820e7ab__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_6d5eb2adbe",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "75b13139d1_01424129e67ac16566c504bbb091d985cb6316a08abf5730__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_6eae0d41a0",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "b8783e46c5_file_6__vs__84617b8b4d_file_7_redline_703530e684",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "d6229441a5_0022208cff905cd74261067032c22afa148e0f63496c7f66__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_708c1113a2",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "60dfd517a9_00f0e7f365a34acc5911a38c89776a4bdd2ba1685edcd0cc__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_72cc9f4ac6",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "f4fa801783_sample_document_really_repaired_word_repaired__vs__451b3b3460_sample_document_word_repair_of_our_output_iter2_redline_72fecbe1f5",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "ef7218d9e8_001893584bf94ff30c98db48cb8a0ea0ea5abc048f3e1a4d__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_75dfed19c8",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "3d9b31338f_evals__memorandum_258c774a__vs__f89ff5989b_evals__nda_7f304918_redline_28cc200bf7",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "f71a12ee23_super_editor__fields_attrs1_83837249__vs__3539cf2404_cli_legacy__replace_test_0a793f01_redline_7a1d3fbeba",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "e4ccea1362_mcdoc__vs__4d1c5d66f9_meeting_agenda_table_2_redline_8029bc78c5",
+    "stage": "generate",
+    "error": "extractReplacementNodesFromOoxml returned no replacementNodes (sourceType=fragment)"
+  },
+  {
+    "doc": "9be7e36de4_00c3fd2d23e8acf016f9b2fb44f4ee84789abc39c820e7ab__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_8157e7cb08",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "f901587291_docx_lots_of_comments_addition_redline_addition__vs__c9822f1008_docx_lots_of_comments_addition_redline_redline_82e22bbec6",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "1d137d70ee_005bf179b17b3d109d473d5bb10a968731ba985c4bff3743__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_82ed5aa85c",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "57ff9e1b30_file_89__vs__9c8272b1e2_file_90_redline_849e0cb7c4",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "fbe14959b0_000f5278175aa01c2b9517b07e8a087014e4a05ab3e24f41__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_85aa26adba",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "8cd372b814_0193e5015be906eb45df5f7b3ceb682c7ff53cb52f15a0bf__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_86dd7a85be",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "0c49f018d3_eigenpal_docx_editor_suggesting_mixed_edits__vs__e8d333644e_employee_directory_table_2_redline_8d15c0c1f8",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "e70f1134dd_super_editor__diff_before8_ba5faa9e__vs__a5903a7c15_super_editor__pci_table_dc840852_redline_8d775d42d1",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "9d67577d29_d418019d56e0e8331a07403e7903d264f84e3d506ac68a92__vs__5e6a6796ab_cc0025260d3c0d8ef9778f39227d5ec1bf597041cedd43e3_redline_8f47bedea1",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "f17e96512e_001cb345cc8d6b799aa725514eb368005048b80f4b4c07a5__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_96442dbf47",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "25ed848ec0_75044418ff56083d58cd273fa0dd2272f8add205d2f52f9f__vs__f99040e107_cd25271e4da94feba51015a01ead22c207c363c7e247b988_redline_96734562d7",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "70d7086845_db8b0b605ae2c08e9cf62d5cbb24bdf31ab9bd58896590f4__vs__a7ec7d9594_e0dd35e75e8e3ecb4adfc5ce29c921d634bcee666ae65035_redline_986b2229a1",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "6ba5bd3ed9_675bc160844acf63f96db9c42125e80653db32667cac018a__vs__40ac206d09_574391833ed2592c3c7602a1392772629c80f5d9b8c61bd3_redline_99002a2953",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "d5a56cdeb3_super_editor__gdocs_single_comment_ac5db87f__vs__bc78614a22_super_editor__gdocs_tracked_changes_3c1de315_redline_99740a096f",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__3539cf2404_cli_legacy__replace_test_0a793f01_redline_a15dd224a7",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "60dfd517a9_00f0e7f365a34acc5911a38c89776a4bdd2ba1685edcd0cc__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_a27125cb58",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "b5b9533ef2_vfdsdfcacawesd_suggesting_mixed_edits__vs__79702d7c2a_yellow_highlight_demo_id_paraid_overflow_redline_a28144f9d6",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "33822e6e1c_381ca14cd2a65660af8edbab73edc6172c9b9a894e5a6074__vs__62780fc256_2dc03df21f0f42c5592971da4147d367e0dcd3b99e8b3f26_redline_a2fa2445c6",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "1d137d70ee_005bf179b17b3d109d473d5bb10a968731ba985c4bff3743__vs__aa5340125d_00a4b0b91e9b5b072dc3771391c2d608518690eccf44eae8_redline_a43b9acb83",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "fca2e2d2fb_c7bc478bbf437dc674b15660baec7dc84871ae9fb72f59c7__vs__7da4c0927e_b9794019a3a163817e9882b71d9a9b70083625440919c6e3_redline_a72825a276",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "63f2ae8323_00d7e931786f09113a59daafeb4c51113fbd97f3f09d93c2__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_a7b35571b9",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "bcae83f080_docx_lots_of_comments_addition_removal__vs__07fce8e954_docx_lots_of_comments_addition_redline_a7cd72afd8",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "1f22b7b009_153542e701bb134da7aee3bb1c4be1f1458fb401ed835378__vs__524cd290f3_f6e23a442c10a2b2645a49855e3bcb779b2d7bf34b37e612_redline_a7fa1e6bff",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "2b6c7be6bd_super_editor__nested_comments_84f214bb__vs__6c0ad6c8ef_behavior__math_matrix_tests_a3b17e15_redline_a9272f69c1",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1, 2"
+  },
+  {
+    "doc": "9f6091a4ac_super_editor__threaded_comment_27bda0ba__vs__776a437291_behavior__two_column_simple_e77be963_redline_a954a57308",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 2"
+  },
+  {
+    "doc": "99ef71ea03_542e3ea40461fc38266dadcfd11cd70e7e73056bfbfe20ba__vs__a3d29116c7_408da7917b268255aeb2819722dec6670c9a85c84bf4cd57_redline_ab8d070a28",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "9d3fa84f9f_bullet_list_demo_id_paraid_overflow__vs__8b3bfdf247_calibri_bold_italic_demo_id_paraid_overflow_redline_1e0afa5923",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "82348eef4b_multi_section__vs__756fb54224_potpourritest_redline_ae9547abd2",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__5fa01813d3_super_editor__basic_table_shading_d3212ffd_redline_b2704631d9",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "2b731c913c_501debf5c8863bc05111d2e058dae1e2f2e5d000e1340ee0__vs__f1372ad5b6_c8d1d38a8fcbfbeaae0f7f8cec424b65c5560a31b286edd6_redline_b338de1957",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "a0738533be_gdocs_comments_export__vs__2a69e1ce5c_green_bold_text_demo_id_paraid_overflow_redline_b4c606bf91",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0, 1"
+  },
+  {
+    "doc": "ad43500302_super_editor__list_numbering_reimport_d788d573__vs__ca44eef662_super_editor__list_spacer1_06383c66_redline_0e31ba5d43",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "2d7122af0a_file_159__vs__06a3b2e973_file_160_redline_b7fcec8cf4",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "97ec0fecd2_bdfddb39d04de4c189c85b353faf57d3bd637b8a74322c41__vs__52545bbf00_c6209bb293e3d902b2de2e9b20a2e0e29d2f82dd7dab17df_redline_ba86b047dd",
+    "stage": "generate",
+    "error": "[XML parse error] [Content_Types].xml: processing instruction at position 1 is an xml declaration which is only at the start of the document"
+  },
+  {
+    "doc": "1d137d70ee_005bf179b17b3d109d473d5bb10a968731ba985c4bff3743__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_bf007373d6",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "75b13139d1_01424129e67ac16566c504bbb091d985cb6316a08abf5730__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_c0f0e89fef",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "bd7b6b2bd0_super_editor__pagination_with_hard_break_8ce8c15__vs__8ab3f01cdd_super_editor__paragraph_indent_normal_styles_85f_redline_064fdf1a12",
+    "stage": "generate",
+    "error": "extractReplacementNodesFromOoxml returned no replacementNodes (sourceType=fragment)"
+  },
+  {
+    "doc": "38694026fb_0003b3ae2b115676d918e72f694790ddb64563721bb4a48d__vs__a5f2b9318d_002aa60c2ae1187417b4b157c5ec6450324cc056ec551a12_redline_c1ab70efd1",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "c09b14fcd7_file_196__vs__4e6a261969_file_197_redline_cfb0498eef",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  },
+  {
+    "doc": "32328b55db_docx_lots_of_comments_addition_removal_redline_r__vs__d996bef4c8_docx_lots_of_comments_addition_removal_redline_redline_d23d9c8cc7",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "1e7b61c72c_26374192eb4b1f9f9f99fd5bbb0999bb076fb04586371978__vs__d3c5dc1975_028bd6d7835f6384db7e8f465da42fff0b5e05c187c8a02b_redline_d4210ba585",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "eb6c0a6b3d_6e887b917bd3d9b6517240ec5fff92e2e80df2355f0b2c0d__vs__dd8f5157a7_44fde829656a31e42c997f295e47c96040150a4a122c6d6a_redline_d68996f643",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 1, abstractNum 2, num 1, num 2 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "ef7218d9e8_001893584bf94ff30c98db48cb8a0ea0ea5abc048f3e1a4d__vs__5203829c7a_001cc92b88566d5f930fe57f25813c0bf52a7bdc72c217d0_redline_d7962d3334",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "ef7218d9e8_001893584bf94ff30c98db48cb8a0ea0ea5abc048f3e1a4d__vs__1424386e9b_017447de83753a0e3b7afc659df038ef56972925336c6a5b_redline_d7ea5ec958",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "75b13139d1_01424129e67ac16566c504bbb091d985cb6316a08abf5730__vs__342f364d46_001342333d45627868f4dc5282abbba4598a91b4a7584b08_redline_d9cfcf4633",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "0dc1cffa18_multi_section__vs__32997dd3c9_potpourritest_redline_db11975aa4",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "8a706e9ba8_87098dc38df4aa38725b2fe3224f12b8ad96894827edd678__vs__da322326ad_47d343d46e76cdd4208b85cbc55cb51b769c1c184d7e62f8_redline_db1fd3730e",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "fbe14959b0_000f5278175aa01c2b9517b07e8a087014e4a05ab3e24f41__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_dde913904e",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "c9822f1008_docx_lots_of_comments_addition_redline__vs__32328b55db_docx_lots_of_comments_addition_removal_redline_r_redline_e6e61fc33f",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "47af6b09d0_file_173__vs__8e2e4a07f5_file_174_redline_e87c599d1d",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__8df6dfa8d7_alternate_content_redline_e8fafc3cba",
+    "stage": "generate",
+    "error": "Validation failed: comment definition has no document reference for id(s): 0"
+  },
+  {
+    "doc": "87f3bff234_meeting_minutes_id_paraid_overflow__vs__af73bfcc05_meeting_minutes_suggesting_insertions_redline_1511c9537d",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "0a0b6470c3_00051beee50076d47db468069cab455933b72d9df9165e1f__vs__deff0e697a_00b5defcad6e58038eac35472a2d48c89905068e5ece0cc3_redline_ee3b23ab22",
+    "stage": "generate",
+    "error": "Validation failed: numbering used but part missing"
+  },
+  {
+    "doc": "e1c745d784_008243ee20adecbf2ae39c9e6809b022076aa166a4a4f9ec__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_ef88f5b119",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "19313bb0d2_013bfd9bed003f93622f5b45095bb7471499aea576b0e48e__vs__333bfe069a_003416d620331122b93b434dad901db5836f60d2cad4b533_redline_efa9bdd06a",
+    "stage": "generate",
+    "error": "Numbering id conflict: abstractNum 0, abstractNum 1, abstractNum 2, num 1, num 2, num 3 already exist with different content. Generated list numbering must be allocated from the document's own numbering state (pass the current numbering part to the operation runner)."
+  },
+  {
+    "doc": "9be7e36de4_00c3fd2d23e8acf016f9b2fb44f4ee84789abc39c820e7ab__vs__2773adf157_0004c94ca2a8684d47449bb0e7abf87de1df71a7e6543252_redline_f1257ca7ea",
+    "stage": "generate",
+    "error": "Validation failed: comments rel missing"
+  },
+  {
+    "doc": "048aab732f_4bec88f88424107024aff883b5838333fbae149ecfa95e3e__vs__f9fd30aee1_1c7818800c02640e8e44b03151617024d45b0d6e3d7de49b_redline_f43143bbb5",
+    "stage": "generate",
+    "error": "Validation failed: commentsExtended part exists but comments part is missing"
+  },
+  {
+    "doc": "b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87",
+    "stage": "generate",
+    "error": "Validation failed: numbering rel missing"
+  }
+]

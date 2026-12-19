@@ -205,6 +205,536 @@ tools:
     converter_tools: [pymupdf-pro-1.28.2]
     url: https://pymupdf.io/pro
     note: "Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set."
+  # ---- edition 2612 (results/edition_2612/RUN.md): conversion lanes scored with --score-only ----
+  - id: soffice-26.8.3
+    vendor: soffice
+    display: "LibreOffice 26.8.3"
+    role: converter
+    engine: LibreOffice
+    configuration: official-release-26.8.3
+    converter_tools: [soffice-26.8.3]
+    url: https://www.libreoffice.org/
+  - id: wordcraft-cli-0.19.1
+    vendor: wordcraft
+    display: "Wordcraft CLI 0.19.1"
+    role: converter
+    engine: wordcraft-cli
+    configuration: official-release-0.19.1
+    converter_tools: [wordcraft-cli-0.19.1]
+    url: https://github.com/storytold/wordcraft
+  - id: jubarte-0.21.0-python
+    vendor: jubarte
+    display: "jubarte 0.21.0 (Python)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: pypi-jubarte-docx-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-python]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-wasm-node
+    vendor: jubarte
+    display: "jubarte 0.21.0 (WASM, Node)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: npm-jubarte-wasm-0.21.0-node
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-wasm-node]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-wasm-browser
+    vendor: jubarte
+    display: "jubarte 0.21.0 (WASM, browser)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: npm-jubarte-wasm-0.21.0-web-chromium
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-wasm-browser]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-mcp-python
+    vendor: jubarte
+    display: "jubarte 0.21.0 (MCP, Python)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: pypi-jubarte-docx-mcp-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-mcp-python]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-0.21.0-mcp-rust
+    vendor: jubarte
+    display: "jubarte 0.21.0 (MCP, Rust)"
+    role: converter
+    engine: jubarte-redlines
+    configuration: cli-mcp-feature-0.21.0
+    affiliated: true
+    converter_tools: [jubarte-0.21.0-mcp-rust]
+    url: https://github.com/jandira-tech/jubarte-redlines
+  - id: jubarte-js-0.2.0
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (Node)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-node
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0]
+    url: https://github.com/arthrod/jubarte-first
+  - id: jubarte-js-0.2.0-browser
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (browser)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-browser-chromium
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0-browser]
+    url: https://github.com/arthrod/jubarte-first
+  - id: jubarte-js-0.2.0-mcp
+    vendor: jubarte
+    display: "jubarte-js 0.2.0 (MCP)"
+    role: converter
+    engine: jubarte-js
+    configuration: git-1b3a4614-mcp
+    affiliated: true
+    converter_tools: [jubarte-js-0.2.0-mcp]
+    url: https://github.com/arthrod/jubarte-first
+  - id: superdoc-editor-2.37.0
+    vendor: superdoc
+    display: "SuperDoc editor 2.37.0 (browser, markup shown)"
+    role: editor
+    engine: superdoc
+    configuration: npm-superdoc-2.37.0-markup
+    converter_tools: [superdoc-editor-2.37.0]
+    url: https://github.com/Harbour-Enterprises/SuperDoc
+  - id: superdoc-editor-2.37.0-default
+    vendor: superdoc
+    display: "SuperDoc editor 2.37.0 (browser, default view)"
+    role: editor
+    engine: superdoc
+    configuration: npm-superdoc-2.37.0-default
+    converter_tools: [superdoc-editor-2.37.0-default]
+    url: https://github.com/Harbour-Enterprises/SuperDoc
+  - id: folio-react-0.42.8
+    vendor: folio
+    display: "folio-react 0.42.8 (browser)"
+    role: editor
+    engine: "@stll/folio-react"
+    configuration: npm-folio-react-0.42.8
+    converter_tools: [folio-react-0.42.8]
+    url: https://github.com/stella/folio
+  - id: docxodus-viewer-0.8.0
+    vendor: docxodus
+    display: "react-docxodus-viewer 0.8.0 (browser, markup shown)"
+    role: editor
+    engine: react-docxodus-viewer
+    configuration: npm-0.8.0-docxodus-17.1.0-markup
+    converter_tools: [docxodus-viewer-0.8.0]
+    url: https://github.com/JSv4/react-docxodus-viewer
+  - id: docxodus-viewer-0.8.0-default
+    vendor: docxodus
+    display: "react-docxodus-viewer 0.8.0 (browser, default view)"
+    role: editor
+    engine: react-docxodus-viewer
+    configuration: npm-0.8.0-docxodus-17.1.0-default
+    converter_tools: [docxodus-viewer-0.8.0-default]
+    url: https://github.com/JSv4/react-docxodus-viewer
+  - id: moalhaddar-docx-to-pdf-b532f3a
+    vendor: moalhaddar
+    display: "moalhaddar/docx-to-pdf b532f3a"
+    role: converter
+    engine: "LibreOffice 7.4.7"
+    configuration: docker-sha256-279d0b47
+    converter_tools: [moalhaddar-docx-to-pdf-b532f3a]
+    url: https://github.com/moalhaddar/docx-to-pdf
+  - id: docx2pdf-converter-2.1.1
+    vendor: docx2pdf-converter
+    display: "docx2pdf-converter 2.1.1"
+    role: converter
+    engine: "textutil (macOS)"
+    configuration: npm-2.1.1
+    converter_tools: [docx2pdf-converter-2.1.1]
+    url: https://github.com/Bansnetsajak007/docx2pdf-converter
+  - id: docx-editor-2.42.1
+    vendor: docx-editor
+    display: "docx-editor 2.42.1 (exportPdf, strict default)"
+    role: converter
+    engine: "@docx-editor.dev/docx-to-pdf"
+    configuration: npm-2.42.1-strict
+    converter_tools: [docx-editor-2.42.1]
+    url: https://github.com/eigenpal/docx-editor
+  - id: docx-editor-2.42.1-best-effort
+    vendor: docx-editor
+    display: "docx-editor 2.42.1 (exportPdf, best-effort)"
+    role: converter
+    engine: "@docx-editor.dev/docx-to-pdf"
+    configuration: npm-2.42.1-best-effort
+    converter_tools: [docx-editor-2.42.1-best-effort]
+    url: https://github.com/eigenpal/docx-editor
+  - id: ranuts-document-0.0.9
+    vendor: ranuts
+    display: "ranuts/document 0.0.9 (browser, OnlyOffice)"
+    role: editor
+    engine: "OnlyOffice x2t (WASM)"
+    configuration: ghcr-sha256-fd71a0a4
+    converter_tools: [ranuts-document-0.0.9]
+    url: https://github.com/ranuts/document
+  # ---- edition 2026-12 conversion lanes scored from their own PDFs (--score-only) ----
+  - id: ibisoffice-0.8.10
+    vendor: ibisoffice
+    display: "ibisOffice 0.8.10 (macOS release)"
+    role: converter
+    engine: "ibisOffice"
+    configuration: native-0.8.10
+    converter_tools: [ibisoffice-0.8.10]
+    url: https://github.com/ibisjp/ibis-office
+  - id: calibre-9.19.0
+    vendor: calibre
+    display: "calibre 9.19.0 (ebook-convert, macOS)"
+    role: converter
+    engine: "calibre (DOCX input -> Qt WebEngine PDF output)"
+    configuration: dmg-9.19.0-docpage-nocover-norescale-minlh0
+    converter_tools: [calibre-9.19.0]
+    url: https://github.com/kovidgoyal/calibre
+  - id: calibre-9.19.0-default
+    vendor: calibre
+    display: "calibre 9.19.0 (ebook-convert, macOS, defaults)"
+    role: converter
+    engine: "calibre (DOCX input -> Qt WebEngine PDF output)"
+    configuration: dmg-9.19.0-defaults
+    converter_tools: [calibre-9.19.0-default]
+    url: https://github.com/kovidgoyal/calibre
+  - id: phpword-1.4.0-mpdf
+    vendor: phpword
+    display: "PHPWord 1.4.0 (Docker, mPDF renderer)"
+    role: converter
+    engine: "PHPWord HTML writer -> mPDF 8.3.2"
+    configuration: docker-php8.4.28-mpdf-8.3.2
+    converter_tools: [phpword-1.4.0-mpdf]
+    url: https://github.com/PHPOffice/PHPWord
+  - id: shiva-1.4.9
+    vendor: shiva
+    display: "shiva 1.4.9 (Rust CLI)"
+    role: converter
+    engine: "shiva DOCX parser -> Typst 0.11"
+    configuration: git-2ef25a52-cli
+    converter_tools: [shiva-1.4.9]
+    url: https://github.com/igumnoff/shiva
+  - id: edentext-0.16.0
+    vendor: edentext
+    display: "EdenText 0.16.0 (embed API, raster PDF)"
+    role: converter
+    engine: "EdenText"
+    configuration: browser-0.16.0-raster
+    converter_tools: [edentext-0.16.0]
+    url: https://github.com/stffnb/edentext
+  - id: edentext-0.16.0-vector
+    vendor: edentext
+    display: "EdenText 0.16.0 (desktop app, Vector PDF beta)"
+    role: converter
+    engine: "EdenText"
+    configuration: electron-0.16.0-vector
+    converter_tools: [edentext-0.16.0-vector]
+    url: https://github.com/stffnb/edentext
+  - id: vibeoffice-2026.11.22
+    vendor: vibeoffice
+    display: "VibeOffice Quire v2026.11.22 (web app, Export to PDF)"
+    role: converter
+    engine: "VibeOffice Quire"
+    configuration: browser-2026.11.22
+    converter_tools: [vibeoffice-2026.11.22]
+    url: https://github.com/tcchen2026/VibeOffice
+  - id: abiword-3.0.8
+    vendor: abiword
+    display: "AbiWord 3.0.8 (Alpine package, Docker)"
+    role: converter
+    engine: "AbiWord"
+    configuration: docker-alpine-3.0.8-to-pdf
+    converter_tools: [abiword-3.0.8]
+    url: https://gitlab.gnome.org/World/AbiWord
+  - id: calligra-26.08.3
+    vendor: calligra
+    display: "Calligra 26.08.3 (Alpine package, Docker)"
+    role: converter
+    engine: "Calligra Words"
+    configuration: docker-alpine-26.08.3-calligraconverter-pdf
+    converter_tools: [calligra-26.08.3]
+    url: https://invent.kde.org/office/calligra
+  - id: stirling-pdf-3.5.0
+    vendor: stirling-pdf
+    display: "Stirling-PDF 3.5.0 (Docker)"
+    role: converter
+    engine: "Stirling Office Convert 0.5.0 (Stirling-PDF 3.5.0-fat image)"
+    configuration: docker-3.5.0-fat
+    converter_tools: [stirling-pdf-3.5.0]
+    url: https://github.com/Stirling-Tools/Stirling-PDF
+  - id: convertx-0.20.0
+    vendor: convertx
+    display: "ConvertX 0.20.0 (Docker)"
+    role: converter
+    engine: "LibreOffice 26.8.1.1 (ConvertX 0.20.0 image)"
+    configuration: docker-v0.20.0
+    converter_tools: [convertx-0.20.0]
+    url: https://github.com/C4illin/ConvertX
+  - id: carbone-5.18.0
+    vendor: carbone
+    display: "Carbone 5.18.0 CE (Docker, LibreOffice)"
+    role: converter
+    engine: "LibreOffice 26.2.7.1 (Carbone build, carbone-ee full-5.18.0 image)"
+    configuration: docker-full-5.18.0-converter-L
+    converter_tools: [carbone-5.18.0]
+    url: https://github.com/carboneio/carbone
+  - id: carbone-5.18.0-ice
+    vendor: carbone
+    display: "Carbone 5.18.0 CE (Docker, Carbone ICE)"
+    role: converter
+    engine: "Carbone ICE (carbone-ee full-5.18.0 image)"
+    configuration: docker-full-5.18.0-converter-I
+    converter_tools: [carbone-5.18.0-ice]
+    url: https://github.com/carboneio/carbone
+  - id: carbone-5.18.0-onlyoffice
+    vendor: carbone
+    display: "Carbone 5.18.0 CE (Docker, OnlyOffice)"
+    role: converter
+    engine: "OnlyOffice 9.0.4 (carbone-ee full-5.18.0 image)"
+    configuration: docker-full-5.18.0-converter-O
+    converter_tools: [carbone-5.18.0-onlyoffice]
+    url: https://github.com/carboneio/carbone
+  - id: jodconverter-5.1.1
+    vendor: jodconverter
+    display: "jodconverter-cli 5.1.1 (Docker)"
+    role: converter
+    engine: "LibreOffice 26.8.3.1 (Debian trixie, ndb/jodconverter:5.1.1 image)"
+    configuration: docker-cli-5.1.1
+    converter_tools: [jodconverter-5.1.1]
+    url: https://github.com/jodconverter/jodconverter
+  - id: onlyoffice-docs-10.0.0.1
+    vendor: onlyoffice
+    display: "ONLYOFFICE Docs Community 10.0.0.1 (Docker)"
+    role: converter
+    engine: "ONLYOFFICE x2t 10.0.0.169 (onlyoffice/documentserver:10.0.0.1 image)"
+    configuration: docker-10.0.0.1-conversion-api
+    converter_tools: [onlyoffice-docs-10.0.0.1]
+    url: https://github.com/ONLYOFFICE/DocumentServer
+  - id: collabora-code-26.04.6.2
+    vendor: collabora
+    display: "Collabora Online CODE 26.04.6.2 (Docker)"
+    role: converter
+    engine: "Collabora Office 26.04.6.2 (collabora/code image)"
+    configuration: docker-code-convert-to
+    converter_tools: [collabora-code-26.04.6.2]
+    url: https://github.com/CollaboraOnline/online
+  - id: euro-office-9.3.8
+    vendor: euro-office
+    display: "Euro-Office DocumentServer 9.3.8 (Docker)"
+    role: converter
+    engine: "Euro-Office x2t 2.5.565.0 (ghcr.io/euro-office/documentserver image)"
+    configuration: docker-9.3.8-conversion-api
+    converter_tools: [euro-office-9.3.8]
+    url: https://github.com/Euro-Office/DocumentServer
+  - id: docboss-0.3.0
+    vendor: docboss
+    display: "docboss 0.3.0 (PyPI)"
+    role: converter
+    engine: "docboss"
+    configuration: pypi-0.3.0-render-pages-scale-2
+    converter_tools: [docboss-0.3.0]
+    url: https://github.com/4thel00z/docboss
+  - id: gotenberg-9.11.1
+    vendor: gotenberg
+    display: "gotenberg 9.11.1 (Docker)"
+    role: converter
+    engine: "LibreOffice (gotenberg 9.11.1 image)"
+    configuration: docker-9.11.1
+    converter_tools: [gotenberg-9.11.1]
+    url: https://github.com/gotenberg/gotenberg
+  - id: gotenberg-9.11.1-markup
+    vendor: gotenberg
+    display: "gotenberg 9.11.1 (Docker, showTrackedChanges=true)"
+    role: converter
+    engine: "LibreOffice (gotenberg 9.11.1 image)"
+    configuration: docker-9.11.1-showTrackedChanges
+    converter_tools: [gotenberg-9.11.1-markup]
+    url: https://github.com/gotenberg/gotenberg
+  - id: rdocx-0.17.0-markup
+    vendor: rdocx
+    display: "rdocx-cli 0.17.0 (--revision-view tracked)"
+    role: converter
+    engine: rdocx
+    configuration: crates-0.17.0-revision-view-tracked
+    converter_tools: [rdocx-0.17.0-markup]
+    url: https://github.com/tensorbee/rdocx
+  - id: docxide-pdf-0.23.0-markup
+    vendor: docxide-pdf
+    display: "docxide-pdf 0.23.0 (--markup)"
+    role: converter
+    engine: docxide-pdf
+    configuration: crates-0.23.0-markup
+    converter_tools: [docxide-pdf-0.23.0-markup]
+    url: https://github.com/sverrejb/docxide-pdf
+  - id: docx2pdf-converter-2.1.1-linux
+    vendor: docx2pdf-converter
+    display: "docx2pdf-converter 2.1.1 (npm, Linux: unoconv)"
+    role: converter
+    engine: "LibreOffice 7.4.7 via unoconv (Debian bookworm)"
+    configuration: npm-2.1.1-linux-unoconv
+    converter_tools: [docx2pdf-converter-2.1.1-linux]
+    url: https://github.com/Bansnetsajak007/docx2pdf-converter
+  - id: libreoffice-wasm-2.7.2
+    vendor: libreoffice-converter
+    display: "@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)"
+    role: converter
+    engine: "LibreOffice (WASM, bentopdf 2.8.12)"
+    configuration: node-2.7.2
+    converter_tools: [libreoffice-wasm-2.7.2]
+    url: https://github.com/matbeedotcom/libreoffice-document-converter
+  - id: minipdf-0.43.2
+    vendor: minipdf
+    display: "MiniPdf.Cli 0.43.2 (NuGet)"
+    role: converter
+    engine: "MiniPdf"
+    configuration: dotnet-0.43.2
+    converter_tools: [minipdf-0.43.2]
+    url: https://github.com/mini-software/MiniPdf
+  - id: officeimo-3.6.2
+    vendor: officeimo
+    display: "OfficeIMO.Word.Pdf 3.6.2 (NuGet)"
+    role: converter
+    engine: "OfficeIMO"
+    configuration: dotnet-3.6.2
+    converter_tools: [officeimo-3.6.2]
+    url: https://github.com/EvotecIT/OfficeIMO
+  - id: docx4j-17.3.7
+    vendor: docx4j
+    display: "docx4j 17.3.7 (Maven Central)"
+    role: converter
+    engine: "docx4j"
+    configuration: java-17.3.7
+    converter_tools: [docx4j-17.3.7]
+    url: https://github.com/plutext/docx4j
+  - id: xdocreport-2.2.0
+    vendor: xdocreport
+    display: "fr.opensagres.poi.xwpf.converter.pdf 2.2.0 (Maven Central)"
+    role: converter
+    engine: "XDocReport"
+    configuration: java-2.2.0
+    converter_tools: [xdocreport-2.2.0]
+    url: https://github.com/opensagres/xdocreport
+  - id: pandoc-3.14
+    vendor: pandoc
+    display: "pandoc 3.14 + typst 0.15.1"
+    role: converter
+    engine: "pandoc 3.14 + typst 0.15.1"
+    configuration: brew-pandoc-3.14-typst-0.15.1
+    converter_tools: [pandoc-3.14]
+    url: https://github.com/jgm/pandoc
+  - id: pandoc-3.14-tectonic
+    vendor: pandoc
+    display: "pandoc 3.14 + Tectonic 0.17.0"
+    role: converter
+    engine: "pandoc 3.14 + Tectonic 0.17.0"
+    configuration: brew-pandoc-3.14-tectonic-0.17.0
+    converter_tools: [pandoc-3.14-tectonic]
+    url: https://github.com/jgm/pandoc
+  - id: pandoc-3.14-weasyprint
+    vendor: pandoc
+    display: "pandoc 3.14 + WeasyPrint 70.0"
+    role: converter
+    engine: "pandoc 3.14 + WeasyPrint 70.0"
+    configuration: brew-pandoc-3.14-weasyprint-70.0
+    converter_tools: [pandoc-3.14-weasyprint]
+    url: https://github.com/jgm/pandoc
+  - id: f-office-0.4.2
+    vendor: f-office
+    display: "f-office 0.4.2 (foffice CLI)"
+    role: converter
+    engine: "f-office 0.4.2"
+    configuration: github-release-foffice-0.4.2-aarch64-apple-darwin
+    converter_tools: [f-office-0.4.2]
+    url: https://github.com/osolmaz/f-office
+  - id: f-office-0.4.2-mcp
+    vendor: f-office
+    display: "f-office 0.4.2 (foffice mcp)"
+    role: converter
+    engine: "f-office 0.4.2"
+    configuration: github-release-foffice-0.4.2-mcp
+    converter_tools: [f-office-0.4.2-mcp]
+    url: https://github.com/osolmaz/f-office
+  - id: f-office-core-0.4.2-node
+    vendor: f-office
+    display: "@f-office/core 0.4.2 (WebAssembly, Node)"
+    role: converter
+    engine: "f-office 0.4.2"
+    configuration: npm-f-office-core-0.4.2-compatifont-0.2.2
+    converter_tools: [f-office-core-0.4.2-node]
+    url: https://github.com/osolmaz/f-office
+  - id: f-office-core-0.4.2-browser
+    vendor: f-office
+    display: "@f-office/core 0.4.2 (WebAssembly, Chromium)"
+    role: converter
+    engine: "f-office 0.4.2"
+    configuration: npm-f-office-core-0.4.2-compatifont-0.2.2-chromium
+    converter_tools: [f-office-core-0.4.2-browser]
+    url: https://github.com/osolmaz/f-office
+  - id: weavon-0.2.0
+    vendor: weavon
+    display: "weavon 0.2.0 (CLI, embedded PDF engine)"
+    role: converter
+    engine: "weavon 0.2.0"
+    configuration: github-release-weavon-0.2.0-aarch64-apple-darwin-pdf-engine-embedded
+    converter_tools: [weavon-0.2.0]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.2.0-mcp
+    vendor: weavon
+    display: "weavon 0.2.0 (weavon mcp)"
+    role: converter
+    engine: "weavon 0.2.0"
+    configuration: github-release-weavon-0.2.0-mcp-convert-pdf
+    converter_tools: [weavon-0.2.0-mcp]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.3.0
+    vendor: weavon
+    display: "weavon 0.3.0 (CLI, embedded PDF engine)"
+    role: converter
+    engine: "weavon 0.3.0"
+    configuration: github-release-weavon-0.3.0-aarch64-apple-darwin-pdf-engine-embedded
+    converter_tools: [weavon-0.3.0]
+    url: https://github.com/weavon/weavon
+  - id: weavon-0.3.0-mcp
+    vendor: weavon
+    display: "weavon 0.3.0 (weavon mcp)"
+    role: converter
+    engine: "weavon 0.3.0"
+    configuration: github-release-weavon-0.3.0-mcp-convert-pdf
+    converter_tools: [weavon-0.3.0-mcp]
+    url: https://github.com/weavon/weavon
+  - id: genoffice-0.14.96
+    vendor: genoffice
+    display: "GenOffice 0.14.96 (macOS release, CLI)"
+    role: converter
+    engine: "GenOffice"
+    configuration: electron-0.14.96
+    converter_tools: [genoffice-0.14.96]
+    url: https://github.com/genspark-ai/genoffice
+  - id: docxodus-17.1.0-docxodus-style
+    vendor: docxodus
+    display: "docxodus 17.1.0 (npm, docxodus style)"
+    role: converter
+    engine: "docxodus (WASM)"
+    configuration: npm-17.1.0-docxodus-style
+    converter_tools: [docxodus-17.1.0-docxodus-style]
+    url: https://github.com/JSv4/Docxodus
+  - id: docx-preview-0.4.1
+    vendor: docx-preview
+    display: "docx-preview 0.4.1 (npm, browser)"
+    role: editor
+    engine: "docx-preview"
+    configuration: browser-0.4.1
+    converter_tools: [docx-preview-0.4.1]
+    url: https://github.com/VolodymyrBaydalka/docxjs
+  - id: doc-ops-mcp-0.3.8
+    vendor: doc-ops-mcp
+    display: "doc-ops-mcp 0.3.8 (npm MCP; HTML printed by Chromium)"
+    role: converter
+    engine: "doc-ops-mcp HTML, printed by Chromium"
+    configuration: node-0.3.8
+    converter_tools: [doc-ops-mcp-0.3.8]
+    url: https://github.com/Tele-AI/doc-ops-mcp
   # ---- redline generators (author-affiliated) ----
   - id: jubarte-lossless
     vendor: jubarte

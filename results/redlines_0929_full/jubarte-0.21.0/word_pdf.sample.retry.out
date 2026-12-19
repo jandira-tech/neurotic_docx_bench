@@ -1,0 +1,59 @@
+▸ PDF quality is sticky: `save as … file format format PDF` inherits whatever 
+'Optimize for' you last chose in Word's own Save As dialog.
+  Open any document in Word once, File > Save As > PDF, and pick the SECOND 
+option, Best for printing.
+  That choice persists; this script cannot set it. Pass --no-check-preset to 
+stop seeing this.
+2026-11-30 17:59:57.405 -05:00 | INFO     | __main__:preflight:3053 - [word] preflight: word_pid=96740 open_documents=1 started_clean=False launched_by_us=False close_documents=False
+Word has 1 document(s) open. --do-not-close keeps them, and keeping them means a
+failed document is never recovered by a Word restart, so a wedged Word ends the 
+run. Close them, or pass --allow-open-docs to accept that.
+▸ PDF quality is sticky: `save as … file format format PDF` inherits whatever 
+'Optimize for' you last chose in Word's own Save As dialog.
+  Open any document in Word once, File > Save As > PDF, and pick the SECOND 
+option, Best for printing.
+  That choice persists; this script cannot set it. Pass --no-check-preset to 
+stop seeing this.
+2026-11-30 19:52:20.178 -05:00 | INFO     | __main__:preflight:3053 - [word] preflight: word_pid=37993 open_documents=0 started_clean=True launched_by_us=False close_documents=False
+2026-11-30 19:52:20.189 -05:00 | WARNING  | __main__:__enter__:1359 - [word] Word is in use by Word native accept 249ef3e059 candidate; waiting up to 900 s more
+2026-11-30 19:52:50.250 -05:00 | WARNING  | __main__:__enter__:1359 - [word] Word is in use by pid 29278 word_redline.py /Users/arthrod/_projects/codex_worktrees/word-redline-handoff/jubarte-first/.scratch/score-loop/native-provenance-26/a vs /Users/arthrod/_projects/codex_worktrees/word-redline-handoff/jubarte-first/.scratch/score-loop/native-provenance-26/b since 2026-11-30 19:52:46; waiting up to 870 s more
+2026-11-30 19:53:20.306 -05:00 | WARNING  | __main__:__enter__:1359 - [word] Word is in use by pid 29278 word_redline.py /Users/arthrod/_projects/codex_worktrees/word-redline-handoff/jubarte-first/.scratch/score-loop/native-provenance-26/a vs /Users/arthrod/_projects/codex_worktrees/word-redline-handoff/jubarte-first/.scratch/score-loop/native-provenance-26/b since 2026-11-30 19:52:46; waiting up to 840 s more
+2026-11-30 19:53:44.345 -05:00 | INFO     | __main__:convert_folder:2707 - [word] export: one_osascript=False documents=600 accept_all=False reject_all=False
+2026-11-30 19:53:46.009 -05:00 | ERROR    | __main__:_convert_serial:2789 - [188/600] FAIL: 52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__5_72bb22cc.docx — 2123:2178: execution error: Microsoft Word got an error: Connection is invalid. (-609)
+2026-11-30 19:54:07.028 -05:00 | WARNING  | __main__:recover_after_failure:1845 - [word] after the failure: --do-not-close keeps the other documents, so closing only 'jubarte__52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__5_72bb22cc.docx', running: osascript -e 'on run argv tell application "Microsoft Word" repeat with i from (count documents) to 1 by -1 if name of document i is (item 1 of argv) then close document i saving no end repeat end tell end run' jubarte__52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__5_72bb22cc.docx
+2026-11-30 19:54:09.869 -05:00 | INFO     | __main__:_run_logged:1652 - [word] after the failure: returned rc=0 in 2.8 s, no output
+2026-11-30 19:54:11.760 -05:00 | ERROR    | __main__:_convert_serial:2789 - [227/600] FAIL: 628ec1cb76_00a9d81709806bc220522f9b062f226e19ba256e436493b1__vs__2_9950bca9.docx — 2123:2178: execution error: Microsoft Word got an error: Connection is invalid. (-609)
+2026-11-30 19:54:19.351 -05:00 | WARNING  | __main__:recover_after_failure:1845 - [word] after the failure: --do-not-close keeps the other documents, so closing only 'jubarte__628ec1cb76_00a9d81709806bc220522f9b062f226e19ba256e436493b1__vs__2_9950bca9.docx', running: osascript -e 'on run argv tell application "Microsoft Word" repeat with i from (count documents) to 1 by -1 if name of document i is (item 1 of argv) then close document i saving no end repeat end tell end run' jubarte__628ec1cb76_00a9d81709806bc220522f9b062f226e19ba256e436493b1__vs__2_9950bca9.docx
+2026-11-30 19:54:20.934 -05:00 | INFO     | __main__:_run_logged:1652 - [word] after the failure: returned rc=0 in 1.6 s, no output
+2026-11-30 19:54:20.958 -05:00 | INFO     | __main__:convert_folder:2726 - [manifest] appended 600 line(s) to results/redlines_0929_full/jubarte-0.21.0/pdf_by_word/manifest.jsonl
+2026-11-30 19:54:22.492 -05:00 | INFO     | __main__:stop:1280 - [watchdog] tally: declined=0 dismissed=0 granted=0 forwarded=0 alerts_seen=0
+        DOCX → PDF:         
+results/redlines_0929_full/j
+     ubarte-0.21.0/docx     
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ outcome          ┃ count ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ converted        │     0 │
+│ skipped (exists) │   598 │
+│ failed           │     2 │
+└──────────────────┴───────┘
+  FAIL 
+52220b20c3_00a54bff7e15af78fe7cfc20219c28cb208fde807bd28d44__vs__5_72bb22cc.docx
+: 2123:2178: execution error: Microsoft Word got an error: Connection is 
+invalid. (-609)
+  FAIL 
+628ec1cb76_00a9d81709806bc220522f9b062f226e19ba256e436493b1__vs__2_9950bca9.docx
+: 2123:2178: execution error: Microsoft Word got an error: Connection is 
+invalid. (-609)
+▸ PDF quality is sticky: `save as … file format format PDF` inherits whatever 
+'Optimize for' you last chose in Word's own Save As dialog.
+  Open any document in Word once, File > Save As > PDF, and pick the SECOND 
+option, Best for printing.
+  That choice persists; this script cannot set it. Pass --no-check-preset to 
+stop seeing this.
+2026-11-30 19:58:26.462 -05:00 | INFO     | __main__:warm:1482 - [word] launching Word in the background, running: open -g -a '/Applications/Microsoft Word.app'
+2026-11-30 19:58:27.425 -05:00 | INFO     | __main__:warm:1489 - [word] Word answered after 1 s; alerts off
+2026-11-30 19:58:28.162 -05:00 | INFO     | __main__:preflight:3053 - [word] preflight: word_pid=44354 open_documents=1 started_clean=False launched_by_us=True close_documents=False
+Word has 1 document(s) open. --do-not-close keeps them, and keeping them means a
+failed document is never recovered by a Word restart, so a wedged Word ends the 
+run. Close them, or pass --allow-open-docs to accept that.

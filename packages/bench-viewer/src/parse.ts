@@ -102,6 +102,8 @@ function parseRow(value: unknown, path: string): Row {
     "failed",
     "note",
     "ours",
+    "mean_scored",
+    "median_scored",
   ]);
   const row: Row = {
     rank: str(o.rank, `${path}.rank`),
@@ -115,6 +117,9 @@ function parseRow(value: unknown, path: string): Row {
   };
   const ours = optionalBool(o.ours, `${path}.ours`);
   if (ours !== undefined) row.ours = ours;
+  if (o.mean_scored !== undefined) row.mean_scored = score(o.mean_scored, `${path}.mean_scored`);
+  if (o.median_scored !== undefined)
+    row.median_scored = score(o.median_scored, `${path}.median_scored`);
   return row;
 }
 

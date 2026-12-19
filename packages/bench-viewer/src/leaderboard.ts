@@ -17,6 +17,7 @@ import { esc } from "./esc.ts";
 import { requireHttpUrl } from "./parse.ts";
 import {
   inlineCode,
+  isPaired,
   renderBadge,
   renderMethod,
   renderProvenance,
@@ -63,6 +64,8 @@ function neutralRow(row: Row): Row {
     docs: row.docs,
     failed: row.failed,
     note: row.note,
+    ...(row.mean_scored !== undefined ? { mean_scored: row.mean_scored } : {}),
+    ...(row.median_scored !== undefined ? { median_scored: row.median_scored } : {}),
   };
 }
 
@@ -122,8 +125,8 @@ function renderLeaderboardTable(table: Table): string {
 <p class="note mt-12">${inlineCode(table.desc)}</p>
 ${renderLeader(table)}
 <div class="scroll-x"><div class="bench-table" role="table" aria-labelledby="${id}-title">
-${renderTableHead()}
-${table.rows.map((row) => renderRow(neutralRow(row), { ranked: table.rows.length > 1 })).join("\n")}
+${renderTableHead(isPaired(table.rows))}
+${table.rows.map((row) => renderRow(neutralRow(row), { ranked: table.rows.length > 1, paired: isPaired(table.rows) })).join("\n")}
 </div></div>
 </section>`;
 }

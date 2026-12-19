@@ -1,0 +1,452 @@
+[
+  {
+    "doc": "26ce1d6300_super_editor__diff_after5_9fb9d5b4__vs__b389f55091_super_editor__comment_23ee5ec1_redline_01fa32ec8b",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "5c207ef361_super_editor__font_formatting_runs_8be3565a__vs__e6fdfb6f2f_behavior__math_phantom_tests_263131a8_redline_03528d6f20",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "18d1a4ad46_super_editor__sd_2534_collab_export_f3c7fdf7__vs__52dab5bc1c_super_editor__sdt_node_comment_ec887683_redline_07ab69d450",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "2b6c7be6bd_super_editor__nested_comments_84f214bb__vs__671ff91b1d_behavior__sd_2750_borderbox_7cd3768d_redline_0858ee25d5",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "1072677c3a_file_6__vs__1b8ec2a8cd_file_7_redline_0b033b1c23",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "dccd972179_file_142__vs__0483e899af_file_143_redline_0c5aa7e2b1",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "e9d5410452_file_191__vs__bffb81f86c_file_192_redline_0cbac1d96f",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "e355cec096_small_font_size_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0cd32d67b2",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "4f0a3847e3_verdana_italic_centered_demo_id_paraid_overflow__vs__60697d46b7_strict01_redline_0dfc906eb1",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "b175a00954_file_27__vs__f32428a03a_file_28_redline_0f031c23c3",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "b389f55091_super_editor__comment_23ee5ec1__vs__ea7427b18a_super_editor__complex_list_def_issue_326369f9_redline_108332354e",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "bffb81f86c_file_192__vs__878549f8f2_file_193_redline_11675a8de2",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "735c372b41_super_editor__diff_after8_58e5c288__vs__de3c6fded9_super_editor__doc_with_spacing_e3d47bd7_redline_12fca96084",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "c2d49e9ede_super_editor__sd_978_remove_table_borders_47f7ed__vs__f782ae23ec_super_editor__wordoriginatedcomments_c146be65_redline_18380da4e0",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__3b639ef236_super_editor__sdpr_8cc15994_redline_1b5dd9fc3f",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "42d59beb40_super_editor__diff_after10_ac257741__vs__a0e6a09304_super_editor__diff_after11_1d5b767f_redline_1c89a9e553",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "e70f1134dd_super_editor__diff_before8_ba5faa9e__vs__420a528aa0_super_editor__instrtext_angled_brackets_bug_ed56_redline_2200a538c5",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "7166fa4199_document_100_ultimate_demo_id_paraid_overflow__vs__97c3dd2e86_docx_lots_of_comments_addition_redline_addition_redline_2288f27be1",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "838af02d11_file_173__vs__13ea153d22_file_174_redline_23e03057e6",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "9f6091a4ac_super_editor__threaded_comment_27bda0ba__vs__b3028f2d5b_super_editor__super_basic_table_86d8d916_redline_254bc964f4",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "84f5fb598b_super_editor__diff_before11_1b953eaf__vs__7962b06671_super_editor__bookmark_use_cases_d20f31f6_redline_29d3f492fb",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "ed6c82cead_word_tolerated_broken_media_rel__vs__8fb278cb36_word_tolerated_duplicate_ppr_redline_2ebbfc18b4",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "13ea153d22_file_174__vs__66dcec3e49_file_175_redline_301e236134",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "3fcadf4761_docx_lots_of_comments_addition_removal_redline__vs__24ad1aa6e5_docx_lots_of_comments_addition_removal_redline_30f20e787b",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "f782ae23ec_super_editor__wordoriginatedcomments_c146be65__vs__3539cf2404_cli_legacy__replace_test_0a793f01_redline_3303e707c8",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__60697d46b7_strict01_redline_34ffddfe47",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "cbb3bab843_word_tolerated_orphan_comment__vs__cefef4e4f5_yellow_highlight_demo_id_paraid_overflow_redline_3796807136",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "2b328caeee_0ddd11a4c4cfd99b77de17348a8ddc30ae5e5c80a101c84e__vs__882e251894_c41a01217b430717fbacf9cd114aed87b99db718803e1801_redline_3866f441cc",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "7476f5fbb1_file_78__vs__fa962f4b9d_file_79_redline_3a7ca36d5f",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "3cf3093270_super_editor__diff_after7_b998213e__vs__735c372b41_super_editor__diff_after8_58e5c288_redline_3cddbcb812",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "bd768e6c17_file_74__vs__8c79860f8d_file_75_redline_3d39f0120d",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "08286ffbfb_super_editor__basic_resolved_comment_cac5a1b0__vs__5fa01813d3_super_editor__basic_table_shading_d3212ffd_redline_3fdab4ace6",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "e137a3db25_file_140__vs__0f5a806b4c_file_141_redline_421d863d4e",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "0483e899af_file_143__vs__cc82deb093_file_144_redline_428f3f3022",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "faa7c6b110_file_88__vs__57ff9e1b30_file_89_redline_4319e3d7c7",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "66dcec3e49_file_175__vs__8f47b1dc90_file_176_redline_485599b4e9",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "2b6c7be6bd_super_editor__nested_comments_84f214bb__vs__18eb110b3b_numwords_fldsimple_redline_4a8b3c676a",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "382497a0a8_super_editor__python_docx_comment_test_501f21cb__vs__bcc7379f64_super_editor__paragraph_spacing_missing_de418c38_redline_4b140ffdfc",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "43dd6753e6_super_editor__diff_before7_5bad2542__vs__e70f1134dd_super_editor__diff_before8_ba5faa9e_redline_4ca4e25a83",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "df097720f7_file_131__vs__3c60cce945_file_132_redline_4eff11f045",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "f49b3b0ec2_super_editor__sd_1919_word_table_74726d6c__vs__a0738533be_gdocs_comments_export_redline_515c0aa8ab",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "7367931dbf_super_editor__sdt_test_60079f08__vs__b389f55091_super_editor__comment_23ee5ec1_redline_541790cd56",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "18eb110b3b_numwords_fldsimple__vs__60697d46b7_strict01_redline_57dfcda882",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "3f91c8f0cd_file_9__vs__e3d833aef0_file_10_redline_581907f19c",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "2dc3e97d2a_super_editor__hyperlink_node_52b7695b__vs__d48e02b548_super_editor__google_docs_originated_comments_redline_58b3bd3cbc",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "ee9bfc2650_docx_lots_of_comments_addition_removal_redline_r__vs__3fcadf4761_docx_lots_of_comments_addition_removal_redline_redline_58cd08049b",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "2c0a2ac35f_double_spacing_bold_demo_id_paraid_overflow__vs__90cef57bac_eigenpal_docx_editor_suggesting_mixed_edits_redline_5d3a04d9a6",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "ef1e1c68e9_super_editor__basic_paragraph_1774f4e4__vs__08286ffbfb_super_editor__basic_resolved_comment_cac5a1b0_redline_603ef0419b",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "799980e6af_file_12__vs__2bd5ae6064_file_13_redline_612a3c24fa",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "ab85c77154_file_115__vs__b7219494de_file_116_redline_61959b1953",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "9f6091a4ac_super_editor__threaded_comment_27bda0ba__vs__84f5fb598b_super_editor__diff_before11_1b953eaf_redline_621637d747",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "3faf9e000d_super_editor__text_color_highlight_36cb4c90__vs__9f6091a4ac_super_editor__threaded_comment_27bda0ba_redline_64e3ba9c22",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "70a28a8258_file_15__vs__be5bf990cb_file_16_redline_699cc8bd70",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "26ccb443f6_file_11__vs__799980e6af_file_12_redline_69e44ac125",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "60697d46b7_strict01__vs__a04e2d2749_ooxml_style_link_redline_6b74ac1ae6",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "a0738533be_gdocs_comments_export__vs__199cb211b5_super_editor__basic_footnotes_5be96945_redline_6b7f035223",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "22060e7141_40b72d8c37011f35d914c2f44868286d89717c9efd10ac04__vs__71c67c168f_37d74eebe6fd69b7f6041f8ecda8e9857d885b23dab561b0_redline_72341d8ac1",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "a0738533be_gdocs_comments_export__vs__d5a56cdeb3_super_editor__gdocs_single_comment_ac5db87f_redline_745218f254",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "68526de79b_file_77__vs__7476f5fbb1_file_78_redline_7cc19c9376",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "f43929f70c_verdana_bold_large_font_id_paraid_overflow__vs__3413da1703_verdana_font_demo_id_paraid_overflow_2_redline_7da45f822a",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "756fb54224_potpourritest__vs__f7d8cdf9a9_product_roadmap_2026_suggesting_insertions_redline_8358846f3a",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "8ef32902e8_file_158__vs__8061e5912f_file_159_redline_8de55978f2",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "eb2f3c86b5_vfdsdfcacawesd_suggesting_mixed_edits__vs__cefef4e4f5_yellow_highlight_demo_id_paraid_overflow_redline_913d076e79",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "e57ad0eaa4_docx_lots_of_comments_addition__vs__6e2576a091_docx_lots_of_comments_redline_92075b7449",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "1fda7fa6e2_file_187__vs__66e70631fb_file_188_redline_92ec8417eb",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "6e2576a091_docx_lots_of_comments__vs__2c0a2ac35f_double_spacing_bold_demo_id_paraid_overflow_redline_9382e03243",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "d5a56cdeb3_super_editor__gdocs_single_comment_ac5db87f__vs__bc78614a22_super_editor__gdocs_tracked_changes_3c1de315_redline_99740a096f",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "ac0bcc10fe_file_146__vs__9c0dd6b3f6_file_147_redline_9c8876c6d7",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "e70f1134dd_super_editor__diff_before8_ba5faa9e__vs__f6e1c253ff_super_editor__diff_before9_9818a85f_redline_a33b8e810a",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "0a1badc333_super_editor__missing_sectpr_967a402d__vs__84f5fb598b_super_editor__diff_before11_1b953eaf_redline_a78b94020d",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "d93f1dafca_sample_document_word_repair_of_our_output_iter2__vs__970fd9303f_sample_document_word_repair_of_our_output_word_r_redline_ace788a217",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "82348eef4b_multi_section__vs__756fb54224_potpourritest_redline_ae9547abd2",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "b389f55091_super_editor__comment_23ee5ec1__vs__6d773ca294_super_editor__annot2_03ae6b74_redline_b0d09c67a7",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "f529133cd5_super_editor__basic_comment_d3ba5f1e__vs__5fa01813d3_super_editor__basic_table_shading_d3212ffd_redline_b2704631d9",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "e11fc429b2_29540ef11ec3fc04ba1bca353f5140559c4b03e76516c7a7__vs__0f6e71381a_7057d180ffd30c96a71aa95e32993d39bf2e59a1eff850b7_redline_b461d6f797",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "d03da97287_super_editor__nested_comments_gdocs_0c8668e1__vs__2b6c7be6bd_super_editor__nested_comments_84f214bb_redline_ba3b77bee3",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "be5bf990cb_file_16__vs__d6ba4fabd2_file_17_redline_cbf73c2d81",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__bb35ae41ba_evals__comments_doc_79800b37_redline_ce73379cca",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "cf02e0407e_file_26__vs__b175a00954_file_27_redline_cee8601521",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "3e43d24c46_clear_formatting_demo_id_paraid_overflow__vs__adc9f524d1_comments_redline_d484b575c0",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "2ad2fc5ab0_super_editor__diff_before10_2f84ca55__vs__84f5fb598b_super_editor__diff_before11_1b953eaf_redline_da86d0513e",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "bb35ae41ba_evals__comments_doc_79800b37__vs__9322444a3f_behavior__sd_2888_hyperlink_with_ampersand_aaaac_redline_e11f5f1915",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "d48e02b548_super_editor__google_docs_originated_comments__vs__e70f1134dd_super_editor__diff_before8_ba5faa9e_redline_e4569d0756",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "a4c38b1bf5_4c17189eb7a543ae96f42443a9f4001a3be8fec6e47f7481__vs__cd63d2dccf_3f2752287dacf8e3e52d649dc467cbab2214df665039ab15_redline_e9ef73a8e4",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "8441c4ae21_sd_2517_localized_heading_styles__vs__7e685cbab1_super_editor__ooxml_underline_rstyle_linked_comb_redline_9bd3b882f8",
+    "stage": "generate",
+    "error": "timeout after 300 s"
+  },
+  {
+    "doc": "3539cf2404_cli_legacy__replace_test_0a793f01__vs__d48e02b548_super_editor__google_docs_originated_comments_redline_f194709881",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "92589c3e37_super_editor__pre_separated_list_bd330d28__vs__382497a0a8_super_editor__python_docx_comment_test_501f21cb_redline_f70e805c70",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "d16179a60b_c3cb50c9620520f54d70a4f079a12e94bf94f54f507eff8d__vs__1aaca1d5af_ef31e540797c67a78c662cc2e5ecb21bf446e3d696ce26ad_redline_f72cd71154",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  },
+  {
+    "doc": "0aa6426932_file_114__vs__ab85c77154_file_115_redline_f7bbf6e831",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'unoserver.comparer.com.sun.star.lang.DisposedException'>:Binary URP bridge disposed during call\">"
+  },
+  {
+    "doc": "b8115d0dab_file_100__vs__c500e0081f_file_101_redline_ff24600d87",
+    "stage": "generate",
+    "error": "xmlrpc.client.Fault: <Fault 1: \"<class 'uno.com.sun.star.uno.RuntimeException'>:illegal object given!\">"
+  }
+]

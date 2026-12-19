@@ -474,6 +474,15 @@ def _add_pagefair(result: dict, oracle_pages: list[Path], cand_pages: list[Path]
     result["average_score_pagefair"] = float(avg)
     result["min_score_pagefair"] = float(min_pf)
     result["overall_score_pagefair"] = float(overall)
+    # Colour-blind companion (secondary): the same page-fair folding over the colour-blind pages.
+    if "overall_score_nocolor" in result:
+        if not unmatched:
+            nc_avg = float(result["average_score_nocolor"])
+            nc_min = float(result["min_score_nocolor"])
+        else:
+            nc_avg = sum(p["score_nocolor"] * w for p, w in zip(result["pages"], matched_w, strict=True)) / total_w
+            nc_min = float(result["min_score_nocolor"]) * matched_share
+        result["overall_score_pagefair_nocolor"] = float(0.7 * nc_avg + 0.3 * nc_min)
 
 
 def _add_v2(
@@ -517,6 +526,14 @@ def overall_from_result(result: Mapping[str, object]) -> float:
     else the raw ``overall_score`` (legacy dicts)."""
     value = result.get("overall_score_pagefair", result["overall_score"])
     return float(value)  # type: ignore[arg-type]
+
+
+def overall_nocolor_from_result(result: Mapping[str, object]) -> float | None:
+    """The colour-free companion of :func:`overall_from_result` (secondary score, 2026-12):
+    the same decisions with the colour term taken out of every page score. ``None`` for a result
+    scored before the companion existed."""
+    value = result.get("overall_score_pagefair_nocolor", result.get("overall_score_nocolor"))
+    return None if value is None else float(value)  # type: ignore[arg-type]
 
 
 def raw_overall_from_result(result: Mapping[str, object]) -> float:

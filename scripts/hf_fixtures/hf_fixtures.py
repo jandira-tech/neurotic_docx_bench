@@ -1,5 +1,6 @@
 """Publish corpus/ to the public HF dataset arthrod/neurotic_docx_bench-fixtures (2026-10-11).
 
+    uv run --with polars --with huggingface_hub python scripts/hf_fixtures/hf_fixtures.py stage    # editions/2026-12/: the edition's two sets + oracle PDFs
     uv run --with polars --with huggingface_hub python scripts/hf_fixtures/hf_fixtures.py build    # data/*.parquet, README.md, MANIFEST
     uv run --with polars --with huggingface_hub python scripts/hf_fixtures/hf_fixtures.py upload   # one commit, replaces the old layout
     uv run --with polars --with huggingface_hub python scripts/hf_fixtures/hf_fixtures.py verify   # every local sha256 against the hub's LFS sha256
@@ -23,7 +24,7 @@ BENCH = Path(__file__).resolve().parents[2]
 CORPUS = BENCH / "corpus"
 H = Path(__file__).parent
 REPO = "arthrod/neurotic_docx_bench-fixtures"
-SKIP_NAMES = {".DS_Store"}
+SKIP_NAMES = {".DS_Store", ".gitattributes"}  # the hub rewrites its own .gitattributes
 SKIP_SUFFIXES = {".log", ".lock"}
 
 
@@ -52,6 +53,51 @@ def with_repo_paths(df: pl.DataFrame, prefix: str, cols: list[str]) -> pl.DataFr
         for c in cols if c in df.columns])
 
 
+EDITION = "2026-12"
+
+
+def stage() -> None:
+    """Copy edition 2026-12's two sets into corpus/editions/2026-12/ with *_repo_path columns. The redline oracle is
+    Word's PDF of each redline; 193 of the 1000 are a later Word print kept under results/, copied here so the set
+    resolves inside this repo alone. Tool outputs (docxodus_pdf, jubarte_*) stay in the results dataset."""
+    import shutil
+    out = CORPUS / "editions" / EDITION
+    (out / "oracle_pdf").mkdir(parents=True, exist_ok=True)
+
+    def rp(path: str | None) -> str | None:
+        return path.removeprefix("corpus/") if path and path.startswith("corpus/") else None
+
+    conv = table(BENCH / "results/sets/convert_1000.csv")
+    conv = conv.with_columns(pl.col("docx").map_elements(rp, return_dtype=pl.String).alias("docx_repo_path"),
+                             pl.col("word_pdf").map_elements(rp, return_dtype=pl.String).alias("word_pdf_repo_path"))
+    red = table(BENCH / "results/sets/redline_1000.csv").drop(
+        [c for c in table(BENCH / "results/sets/redline_1000.csv").columns if c.startswith(("docxodus_pdf", "jubarte_"))])
+    oracle = []
+    for r in red.iter_rows(named=True):
+        if r["oracle_pdf"].startswith("corpus/"):
+            oracle.append(rp(r["oracle_pdf"]))
+        elif r["oracle_pdf_sha256"] == r["pdf_sha256"]:
+            oracle.append(rp(r["pdf"]))  # byte-identical to the corpus PDF of the redline
+        else:
+            src = BENCH / r["oracle_pdf"]
+            if sha256(src) != r["oracle_pdf_sha256"]:
+                raise SystemExit(f"sha256 mismatch: {src}")
+            dst = out / "oracle_pdf" / src.name
+            shutil.copyfile(src, dst)
+            oracle.append(dst.relative_to(CORPUS).as_posix())
+    red = red.with_columns(*[pl.col(c).map_elements(rp, return_dtype=pl.String).alias(f"{c}_repo_path")
+                             for c in ("base", "next", "docx", "pdf")],
+                           pl.Series("oracle_pdf_repo_path", oracle))
+    conv.write_csv(out / "convert_1000.csv")
+    red.write_csv(out / "redline_1000.csv")
+    n_copied = len(list((out / "oracle_pdf").glob("*.pdf")))
+    missing = [x for df in (conv, red) for c in df.columns if c.endswith("_repo_path")
+               for x in df[c] if x and not (CORPUS / x).is_file()]
+    if missing:
+        raise SystemExit(f"{len(missing)} repo paths do not resolve (e.g. {missing[0]})")
+    print(f"editions/{EDITION}: {len(conv)} convert rows, {len(red)} redline rows, {n_copied} oracle PDFs copied")
+
+
 def build() -> None:
     data = CORPUS / "data"
     data.mkdir(exist_ok=True)
@@ -68,7 +114,12 @@ def build() -> None:
                          .otherwise(pl.lit("word/") + pl.col("word_pdf")).alias("word_pdf_repo_path"))
     un = table(CORPUS / "word_unindexed/sources.tsv", "\t").drop("origin_path")
     un = un.with_columns((pl.lit("word_unindexed/") + pl.col("path")).alias("repo_path"))
-    for name, df in {"documents": docs, "comparisons": cmps, "accept_reject": acc, "libreoffice": lo, "word_unindexed": un}.items():
+    tables = {"documents": docs, "comparisons": cmps, "accept_reject": acc, "libreoffice": lo, "word_unindexed": un}
+    ed = CORPUS / "editions" / EDITION
+    if ed.is_dir():
+        tables["edition_2612_convert"] = table(ed / "convert_1000.csv")
+        tables["edition_2612_redline"] = table(ed / "redline_1000.csv")
+    for name, df in tables.items():
         df.write_parquet(data / f"{name}.parquet")
     card = CORPUS / "README.md"
     card.write_text(render_card(docs, cmps, acc, lo, un))
@@ -145,6 +196,14 @@ configs:
   data_files:
   - split: train
     path: data/word_unindexed.parquet
+- config_name: edition_2612_convert
+  data_files:
+  - split: train
+    path: data/edition_2612_convert.parquet
+- config_name: edition_2612_redline
+  data_files:
+  - split: train
+    path: data/edition_2612_redline.parquet
 ---
 
 # neurotic_docx_bench fixtures
@@ -213,8 +272,16 @@ word_unindexed/            Word-made DOCX/PDF gathered before the working folder
 mutation_probes/           one seed DOCX and 13 single-edit mutations (insert, delete, move, split, merge, format)
 canary_expected.json       canary hashes a bench run must reproduce
 holdout_combined.txt       the sealed holdout list
+editions/2026-12/          the sets of the 2026-12 edition: convert_1000.csv, redline_1000.csv, oracle_pdf/
 data/*.parquet             the tables above as viewer configs (derived; the CSVs are the originals)
 ```
+### Edition 2026-12 sets
+The 2026-12 edition of the bench scores every converter on **1,000 documents** (`editions/2026-12/convert_1000.csv`,
+config `edition_2612_convert`) and every redline engine on **1,000 Word compares**
+(`editions/2026-12/redline_1000.csv`, config `edition_2612_redline`). Each row carries `*_repo_path` columns into this
+repo and the sha256 of every file. The redline oracle is Word's PDF of Word's own redline; for 193 pairs it is a later
+Word print than the one under `word/`, kept in `editions/2026-12/oracle_pdf/` (`oracle_pdf_repo_path` points to the
+one the edition scored against).
 
 ### States
 
@@ -246,6 +313,8 @@ An **id** is the first 10 hex digits of the sha256 of the DOCX bytes.
 | `accept_reject` | {len(acc):,} | Accept All / Reject All of a redline | `key`, `operation`, `status`, `docx_repo_path`, `pdf_repo_path`, `source_docx_repo_path` |
 | `libreoffice` | {len(lo):,} | LibreOffice render | `libreoffice_pdf_repo_path`, `word_docx_repo_path`, `word_pdf_repo_path`, `set`, `used_as` |
 | `word_unindexed` | {len(un):,} | unindexed Word file | `repo_path`, `sha256`, `bytes`, `producer` |
+| `edition_2612_convert` | 1,000 | document of the 2026-12 convert set | `docx_repo_path`, `word_pdf_repo_path`, `docx_sha256`, `word_pdf_sha256`, `pages` |
+| `edition_2612_redline` | 1,000 | pair of the 2026-12 redline set | `base_repo_path`, `next_repo_path`, `docx_repo_path`, `oracle_pdf_repo_path`, `state` |
 
 `*_repo_path` columns are paths in this repo (pass them to `hf_hub_download`); the plain path columns are
 relative to the folder of their CSV, as in the original tables.
@@ -340,7 +409,7 @@ def upload() -> None:
     api.upload_folder(repo_id=REPO, repo_type="dataset", folder_path=CORPUS,
                       ignore_patterns=["*.log", "*.lock", ".DS_Store", "**/.DS_Store", ".cache/**"],
                       delete_patterns=["*"],  # remote files not in corpus/ go; the old layout stays at the tag
-                      commit_message=f"corpus/ by state and id: {n} files, dataset card, viewer configs (2026-10-11)")
+                      commit_message=f"edition 2026-12: convert_1000 and redline_1000 sets, 193 later Word oracle PDFs, refreshed holdout PDFs ({n} files)")
     print("uploaded", n)
 
 
@@ -372,4 +441,4 @@ def verify() -> None:
 
 
 if __name__ == "__main__":
-    {"build": build, "upload": upload, "verify": verify}[sys.argv[1]]()
+    {"stage": stage, "build": build, "upload": upload, "verify": verify}[sys.argv[1]]()

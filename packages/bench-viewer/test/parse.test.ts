@@ -150,3 +150,20 @@ describe("parseScores", () => {
     expect(state.table).toBe("conversion-sample");
   });
 });
+
+describe("scored-only row figures", () => {
+  test("keeps mean_scored and median_scored when present", () => {
+    const scores = cloneFixture();
+    setField(scores.tables[0].rows[0], "mean_scored", 81.25);
+    setField(scores.tables[0].rows[0], "median_scored", 90);
+    const row = parseScores(scores).tables[0].rows[0];
+    expect(row.mean_scored).toBe(81.25);
+    expect(row.median_scored).toBe(90);
+  });
+
+  test("rejects an out-of-range scored median and names the path", () => {
+    const scores = cloneFixture();
+    setField(scores.tables[0].rows[0], "median_scored", 140);
+    expectRejected(scores, /tables\[0\]\.rows\[0\]\.median_scored/);
+  });
+});

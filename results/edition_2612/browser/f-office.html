@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>@f-office/core 0.4.2 in the browser</title>
+<script type="module">
+  // npm @f-office/core 0.4.2, its `browser` entry, loaded the way a page loads it (fetch + instantiate the .wasm),
+  // with the README Quickstart: loadFontsFor + openDocx(word-win) + writePdf. Fonts: @compatifont/fonts 0.2.2's
+  // fontFetcher with `baseUrl` at a same-origin mirror made by its own `sync` CLI (the README's "Self-hosting
+  // fonts"), SHA-256 verified on load. A fresh Renderer per document, freed after, as the Node lane does.
+  const pin = "/results/edition_2612/bin/f-office-core-0.4.2";
+  const { init, Renderer, loadFontsFor } = await import(`${pin}/node_modules/@f-office/core/dist/browser.js`);
+  const { fontFetcher } = await import(`${pin}/node_modules/@compatifont/fonts/dist/index.js`);
+  await init();
+  const fetchFont = fontFetcher({ baseUrl: `${pin}/fonts` });
+  window.__engine = {
+    pdf: async (bytes) => {
+      const renderer = new Renderer();
+      try {
+        await loadFontsFor(renderer, bytes, fetchFont);
+        const doc = renderer.openDocx(bytes, { target: "word-win" });
+        try { return doc.writePdf(); } finally { doc.free(); }
+      } finally {
+        renderer.free();
+      }
+    },
+  };
+  window.__ready = true;
+</script>

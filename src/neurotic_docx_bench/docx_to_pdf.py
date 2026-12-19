@@ -368,9 +368,11 @@ def convert_command(tool: str, src: Path, dest: Path, *, binary: Path) -> list[s
     if tool == "docxodus":
         # Tracked changes and comments as Word's All Markup print draws them (the
         # oracle is Word's Save as PDF); its timeout is the same per-document budget.
+        # Word draws revisions inline (formatting changes get no "Formatted:" balloon);
+        # docxodus's default --markup-mode is mixed, which adds those balloons.
         return [
             str(binary), "convert", str(src), "--to", "pdf", "--output", str(dest),
-            "--review-profile", "markup", "--markup-presentation", "word",
+            "--review-profile", "markup", "--markup-presentation", "word", "--markup-mode", "inline",
             "--comments", "margin", "--comment-column-placement", "balloons",
             "--timeout", str(int(CONVERT_TIMEOUT_S * 1000)),
             "--font-directory", str(docxodus_font_dir()),
@@ -676,7 +678,22 @@ def tool_version(binary: Path | None) -> str | None:
         text = (proc.stdout or "").strip()
         if text:
             return text.splitlines()[0]
-    return _version_from_cargo_install_list(binary_name)
+    return _version_from_cargo_root(Path(binary)) or _version_from_cargo_install_list(binary_name)
+
+
+def _version_from_cargo_root(binary: Path) -> str | None:
+    """``<name> <version>`` from the ``.crates2.json`` of the cargo install root the binary sits in
+    (``cargo install --root R`` puts it in ``R/bin``); ``cargo install --list`` sees only the default root."""
+    record = binary.parent.parent / ".crates2.json"
+    try:
+        installs = json.loads(record.read_text()).get("installs", {})
+    except (OSError, ValueError, AttributeError):
+        return None
+    for key, info in installs.items():
+        if binary.name in (info or {}).get("bins", []):
+            parts = key.split()
+            return " ".join(parts[:2]) if len(parts) >= 2 else None
+    return None
 
 
 def _docxodus_export_version(node_modules: Path) -> str | None:

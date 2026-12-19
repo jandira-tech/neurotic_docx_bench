@@ -74,6 +74,7 @@ export {
 } from "./leaderboard.ts";
 export { parseScores } from "./parse.ts";
 export {
+  isPaired,
   renderBadge,
   renderBars,
   renderHeadlines,

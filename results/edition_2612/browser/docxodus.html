@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>docxodus 17.1.0 in the browser</title>
+<script type="module">
+  // npm docxodus 17.1.0 (the root pin tree), its browser entry: the .NET runtime in WebAssembly
+  const dox = await import("/node_modules/docxodus/dist/index.js");
+  if (dox.initialize) await dox.initialize();
+  window.__engine = {
+    redline: async (a, b) => dox.compareDocuments(a, b),
+  };
+  window.__ready = true;
+</script>

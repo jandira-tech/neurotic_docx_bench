@@ -2,5 +2,5 @@ export { applyInlineCss, caseFilesUrl, caseHash, defaultComparisonLane, defaultO
 export { esc } from "./esc.js";
 export { buildLeaderboardPage, SAMPLES_HEADING, SAMPLES_HEADING_ID, stripAffiliation, } from "./leaderboard.js";
 export { parseScores } from "./parse.js";
-export { renderBadge, renderBars, renderHeadlines, renderLegend, renderMethod, renderProvenance, renderRow, renderStates, renderTable, renderTableHead, stateLabel, } from "./render.js";
+export { isPaired, renderBadge, renderBars, renderHeadlines, renderLegend, renderMethod, renderProvenance, renderRow, renderStates, renderTable, renderTableHead, stateLabel, } from "./render.js";
 export { formatMs, inlineCode, mountSpeedPage, parseSpeed, renderCoverage, renderSampleNote, renderSpeed, renderSpeedNote, renderSpeedPage, renderSpeedTable, renderSpeedTask, } from "./speed.js";

@@ -487,3 +487,71 @@ def test_write_corrects_a_scores_json_whose_generated_date_is_wrong(repo: Path) 
     assert path in bd.changed_files(repo, bundle)
     assert path in bd.write(repo, bundle)
     assert bd.changed_files(repo, bundle) == []
+
+
+# ---- edition pages: RESULTS.md / RESULTS_DETAILED.md show the newest edition alone ----
+
+
+def _edition(root, *, folder="edition_2612", lane="tool-1.0", sem=91.25):
+    e = root / "results" / folder
+    e.mkdir(parents=True)
+    rep = {
+        "generated": "2026-12-06 16:13 UTC",
+        "redlines": [
+            {"lane": lane, "calibration": False, "redlines": 1000, "scored": 990, "itt_mean": 70.0,
+             "itt_median": 71.0, "nocolor_itt_mean": 80.0, "semantic_both_ok": sem,
+             "semantic_accept_ok": 95.0, "semantic_reject_ok": 92.0},
+            {"lane": "jubarte-9.9.9-cli", "calibration": False, "redlines": 1000, "scored": 1000,
+             "itt_mean": 60.0, "itt_median": 61.0},
+            {"lane": "word-identity", "calibration": True, "redlines": 1000, "scored": 1000,
+             "itt_mean": 99.0, "itt_median": 99.5},
+        ],
+        "tracks": [],
+        "conversions": [
+            {"lane": "conv-2.0", "version": "Conv 2.0", "scored": 999, "failures": 1,
+             "itt_mean": 55.5, "itt_median": 56.6, "mean": 55.6},
+        ],
+        "identity": [],
+    }
+    (e / "report.json").write_text(json.dumps(rep), encoding="utf-8")
+    (e / "REPORT.md").write_text("# Edition\n\nSee [RUN.md](RUN.md) and [site](https://x.example/).\n",
+                                 encoding="utf-8")
+    return e
+
+
+def test_edition_newest_picks_the_latest_folder(tmp_path) -> None:
+    from neurotic_docx_bench.ledger import edition
+
+    assert edition.newest(tmp_path) is None
+    _edition(tmp_path, folder="edition_2611")
+    _edition(tmp_path, folder="edition_2612")
+    ed = edition.newest(tmp_path)
+    assert ed is not None and ed.slug == "2026-12" and ed.folder.as_posix() == "results/edition_2612"
+
+
+def test_edition_results_md_shows_only_the_edition(tmp_path) -> None:
+    from neurotic_docx_bench.ledger import edition
+
+    _edition(tmp_path)
+    ed = edition.newest(tmp_path)
+    md = edition.results_md(ed, note="<!-- n -->", stamp="Generated now.", bench_version="9.9.9")
+    # the provenance line stays parseable, so freeze() reads the version
+    prov = bd.provenance(md)
+    assert prov is not None and prov.bench_version == "9.9.9"
+    assert "# Benchmark results: edition 2026-12" in md
+    assert "| `tool-1.0` | 1000 | 990 | 70.00 | 71.00 | 80.00 | 91.2 | 95.0 | 92.0 |" in md
+    assert "`jubarte-9.9.9-cli` †" in md
+    assert "`word-identity` (calibration)" in md
+    assert "| `conv-2.0` | Conv 2.0 | 999 | 1 | 55.50 | 56.60 | 55.60 |" in md
+    # calibration rows sort after the tools
+    assert md.index("jubarte-9.9.9-cli") < md.index("word-identity")
+
+
+def test_edition_detailed_md_roots_relative_links(tmp_path) -> None:
+    from neurotic_docx_bench.ledger import edition
+
+    _edition(tmp_path)
+    md = edition.detailed_md(edition.newest(tmp_path), note="<!-- n -->", stamp="Generated now.")
+    assert "[RUN.md](results/edition_2612/RUN.md)" in md
+    assert "(https://x.example/)" in md
+    assert "\n## Edition\n" in md

@@ -1,0 +1,1 @@
+{"name":"docx-preview-harness","private":true,"type":"module","dependencies":{"docx-preview":"0.4.1"},"devDependencies":{"vite":"8.4.1"}}

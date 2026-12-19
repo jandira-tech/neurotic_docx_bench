@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>jubarte-js (../jubarte-first) in the browser</title>
+<script type="module">
+  // the package's browser builds (exports "default" condition), bundled by esbuild as a web app
+  // would bundle them (bundle/, built from ../jubarte-first/dist at HEAD), the calls its MCP server makes
+  const J = "/results/edition_2612/browser/bundle/jubarte-js-";
+  const engine = new URLSearchParams(location.search).get("engine") ?? "lossless";
+  let redline, pdf;
+  if (engine === "ast") {
+    const { compareDocx } = await import(J + "browser.js");
+    // the browser build's own input type (BrowserDocxInput: { arrayBuffer }) and output (a Blob)
+    const ab = (u) => u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
+    redline = async (a, b) => new Uint8Array(await (await compareDocx({ arrayBuffer: ab(a) }, { arrayBuffer: ab(b) },
+      { authorForRevisions: "jubarte" })).arrayBuffer());
+  } else if (engine === "lossless") {
+    const L = await import(J + "lossless.browser.js");
+    // the two wire calls the MCP server makes, where the browser build exports them
+    for (const w of ["wireLosslessNodeAdapter", "wireWmlComparerNodeAdapter"]) {
+      try { L[w]?.(); } catch (e) { console.warn(w, String(e)); }
+    }
+    redline = async (a, b) => {
+      const s = new L.WmlComparerSettings();
+      s.AuthorForRevisions = "jubarte";
+      return L.WmlComparer.Compare(new L.WmlDocument(a), new L.WmlDocument(b), s).DocumentByteArray;
+    };
+  } else if (engine === "pdf") {
+    const { docxToPdf } = await import(J + "pdf.browser.js");
+    pdf = async (a) => docxToPdf({ buffer: a });
+  }
+  window.__engine = { redline, pdf };
+  window.__ready = true;
+</script>

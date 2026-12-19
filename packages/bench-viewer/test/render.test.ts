@@ -212,3 +212,27 @@ describe("polish round: what a reader sees", () => {
     expect(plain).not.toContain("title=");
   });
 });
+
+describe("scored-only figures beside the ITT ones", () => {
+  const base: Row = { ...fixture.tables[0].rows[0], median: 70, mean: 60, failed: 3 };
+
+  test("a paired table shows scored first and ITT in brackets, and says so in its head", () => {
+    const row: Row = { ...base, median_scored: 90, mean_scored: 80.5 };
+    const table: Table = { ...fixture.tables[0], rows: [row, { ...base, rank: "2" }] };
+    const html = renderTable(table);
+    expect(html).toContain('90.00 <span class="muted">(70.00)</span>');
+    expect(html).toContain('80.50 <span class="muted">(60.00)</span>');
+    expect(html).toContain("Median: scored (fail = 0)");
+    expect(html).toContain("Mean: scored (fail = 0)");
+  });
+
+  test("a row without scored-only figures keeps its ITT figure alone", () => {
+    expect(renderRow(base, { paired: true })).toContain('role="cell">70.00</span>');
+  });
+
+  test("a table with no scored-only figures renders as before", () => {
+    const html = renderTable({ ...fixture.tables[0], rows: [base] });
+    expect(html).toContain("Median (fail = 0)");
+    expect(html).not.toContain("scored (fail = 0)");
+  });
+});

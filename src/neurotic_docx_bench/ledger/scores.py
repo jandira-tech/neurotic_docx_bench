@@ -215,6 +215,17 @@ def _md_float(value: object, *, tool: str, table: str, stat: str) -> float:
     return float(tb.fmt(float(value)))
 
 
+def _scored_stats(mean: object, median: object) -> dict[str, float]:
+    """The scored-only mean and median (failed documents left out), shown on the
+    site beside the ITT figures as ``scored (fail = 0)``. Omitted, not invented,
+    when the line does not carry them."""
+    out: dict[str, float] = {}
+    for key, value in (("mean_scored", mean), ("median_scored", median)):
+        if isinstance(value, int | float) and not isinstance(value, bool):
+            out[key] = float(tb.fmt(float(value)))
+    return out
+
+
 def _metric_label(metric: str) -> str:
     """How a metric is spelled inside a note: ``text_boundary`` → ``text``."""
     return metric.split("_")[0]
@@ -249,6 +260,7 @@ def _fidelity_rows(
                 "note": note,
                 "ours": r.row.affiliated,
             }
+            | (_scored_stats(r.row.mean, r.row.median) if r.row.n_scored else {})
         )
     return out
 
@@ -341,6 +353,10 @@ def _action_rows(
                     "note": _action_note(line),
                     "ours": tool in affiliated_tools,
                 }
+                | _scored_stats(
+                    (line.get("overall") or {}).get("mean"),
+                    (line.get("overall") or {}).get("median"),
+                )
             )
     return rows
 

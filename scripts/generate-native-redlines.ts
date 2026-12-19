@@ -696,11 +696,28 @@ export async function loadEngine(
 				`safe-docx: compareDocuments missing from ${entry}`,
 			);
 		}
+		// safe-docx >= 0.26 refuses the `engine` option ("Unsupported comparison option:
+		// engine. Comparison now always publishes the revised-based tagged result"): it
+		// has one engine. Ask with the pinned engine first; on that exact refusal, drop
+		// the option for this and every later pair, so an older build keeps its pin.
+		let withEngine = true;
 		return async (base, next) => {
-			const result = await cmp.compareDocuments(base, next, {
-				engine: "atomizer",
-				author: "safe-docx",
-			});
+			const call = () =>
+				cmp.compareDocuments(
+					base,
+					next,
+					withEngine
+						? { engine: "atomizer", author: "safe-docx" }
+						: { author: "safe-docx" },
+				);
+			let result: { document: Uint8Array };
+			try {
+				result = await call();
+			} catch (err) {
+				if (!withEngine || !/Unsupported comparison option: engine/.test(String(err))) throw err;
+				withEngine = false;
+				result = await call();
+			}
 			const doc = result?.document;
 			const bytes =
 				doc instanceof Uint8Array ? doc : new Uint8Array(doc ?? []);

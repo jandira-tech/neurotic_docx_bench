@@ -171,6 +171,24 @@ def test_trim_long_names_folds_a_regenerated_copy_into_the_trimmed_name(tmp_path
     assert row["converted_filename"] == trimmed.name
 
 
+def test_a_folded_copy_is_listed_once_when_the_folder_holds_both_names(tmp_path: Path) -> None:
+    """The folder listing (iter_docx) holds the long name and last run's trimmed copy.
+
+    Folding the long one into the trimmed name must not leave that document twice in the
+    list: the batch would export it twice (docxodus-17.1.0, 2026-12-03: 1992 items for 1000).
+    """
+    src = tmp_path / "src"
+    long_name = "contract_" + "z" * 90 + ".docx"
+    long_doc = _touch(src / long_name, b"PK same")
+    trimmed = _touch(src / wp.trim_name(long_name), b"PK same")
+    other = _touch(src / "other.docx", b"PK other")
+
+    docs = wp.trim_long_names(wp.iter_docx(src), None)
+
+    assert sorted(docs) == sorted([trimmed, other])
+    assert not long_doc.exists()
+
+
 # ─── manifest.jsonl ──────────────────────────────────────────────────────────
 
 

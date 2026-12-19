@@ -1,0 +1,7 @@
+{"lane": "folio-0.89.0", "started": "2026-12-02T23:12:08Z", "ended": "2026-12-02T23:22:09Z", "before": "6 timeouts moved", "after": "448 strict / 899 emit redlines", "load": "31.89 31.24 33.80"}
+{"lane": "jubarte-0.21.0-inproc", "started": "2026-12-02T23:22:09Z", "ended": "2026-12-02T23:22:21Z", "before": "3 3", "after": "0 0", "load": "30.04 30.87 33.62"}
+{"lane": "jubarte-js-0.2.0-mcp", "started": "2026-12-02T23:22:21Z", "ended": "2026-12-02T23:23:34Z", "before": "1 1", "after": "0 0", "load": "31.09 30.74 33.34"}
+{"lane": "python-redlines-3.0.0-ooxmlpowertools", "started": "2026-12-02T23:23:34Z", "ended": "2026-12-02T23:28:38Z", "before": "20 2", "after": "20 2", "load": "35.09 32.51 33.20"}
+{"lane": "safe-docx-0.26.1", "started": "2026-12-02T23:28:38Z", "ended": "2026-12-02T23:43:21Z", "before": "483 5", "after": "483 4", "load": "30.05 39.52 38.04"}
+{"lane": "superdoc-2.34.0", "started": "2026-12-02T23:43:21Z", "ended": "2026-12-02T23:53:23Z", "before": "868 30", "after": "864 6", "load": "42.60 49.05 44.55"}
+{"lane": "superdoc-node-2.34.0", "started": "2026-12-02T23:53:23Z", "ended": "2026-12-03T01:52:02Z", "before": "864 6", "after": "864 16", "load": "40.91 40.27 37.33"}
