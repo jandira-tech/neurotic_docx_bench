@@ -41,7 +41,8 @@ try {
 	let refuse;
 	const refused = new Promise((_, reject) => { refuse = reject; });
 	refused.catch(() => {});
-	const FATAL = /^(Not a valid|Maximum call stack)|error/i;
+	// A refusal starts with one of the two phrases, or names an error anywhere (a JS "TypeError: ...").
+	const FATAL = /(?:^(?:Not a valid|Maximum call stack))|(?:error)/i;
 	page.on("dialog", (d) => {
 		const m = d.message();
 		console.error(`[dialog] ${m.slice(0, 300)}`);

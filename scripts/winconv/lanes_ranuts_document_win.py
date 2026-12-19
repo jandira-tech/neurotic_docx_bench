@@ -41,7 +41,6 @@ import json
 import os
 import socket
 import subprocess
-import sys
 import threading
 import queue
 import time
@@ -479,4 +478,4 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main()
