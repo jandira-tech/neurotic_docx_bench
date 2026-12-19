@@ -250,6 +250,16 @@ def settled_texts_by_paragraph(
 _UNTRACKED_TEXTS = re.compile(r': ("(?:[^"\\]|\\.)*") vs ("(?:[^"\\]|\\.)*")\Z', re.S)
 
 
+_REWORDED = re.compile(r"(c\d+) by .* was reworded: ")
+
+
+def reworded_comment_ref(finding: dict) -> str | None:
+    """The comment ref a FOREIGN_COMMENT "was reworded" finding names."""
+
+    match = _REWORDED.match(finding.get("message") or "")
+    return match.group(1) if match else None
+
+
 def untracked_edit_is_settlement(finding: dict, settled_texts: list[str]) -> bool:
     """True when an UNTRACKED_EDIT finding's paragraph changed only by the
     settled revisions' text: each settled text removed or restored at most
@@ -814,7 +824,9 @@ def grade_one(
                 author=task.required_author if audit_source is not None else None,
             )
             validate_rc = result.return_code
-            if validate_rc != 0 and audit_source is not None and task.settlement:
+            if validate_rc != 0 and audit_source is not None and (
+                task.settlement or task.comment_updates
+            ):
                 # The edits audit cannot mark what a settlement task
                 # licenses: removing a `settled_revisions` entry reports
                 # FOREIGN_AUTHOR "gone", and settling a foreign change
@@ -823,10 +835,14 @@ def grade_one(
                 # that change is the declared effect: an UNTRACKED_EDIT is
                 # licensed when its two texts differ by nothing but the
                 # settled revisions' own text. Anything else still fails.
+                # A task may also declare a rewrite of someone else's
+                # comment (`comment_updates`): the audit reports it as
+                # FOREIGN_COMMENT "reworded", and only the declared refs are
+                # licensed.
                 settled_texts: dict[str, list[str]] = {}
                 try:
                     src_snap = _source_snapshot(grader_binary, audit_source)
-                    if src_snap.ok:
+                    if src_snap.ok and task.settlement:
                         settled_texts = settled_texts_by_paragraph(
                             src_snap.revisions, task.settled_revisions
                         )
@@ -844,14 +860,20 @@ def grade_one(
                 ]
                 licensed = (
                     (
-                        f.get("code") == "FOREIGN_AUTHOR"
+                        task.settlement
+                        and f.get("code") == "FOREIGN_AUTHOR"
                         and any(
                             f"{ref} in the original is gone" in (f.get("message") or "")
                             for ref in task.settled_revisions
                         )
                     )
                     or (
-                        f.get("code") == "UNTRACKED_EDIT"
+                        f.get("code") == "FOREIGN_COMMENT"
+                        and reworded_comment_ref(f) in task.comment_updates
+                    )
+                    or (
+                        task.settlement
+                        and f.get("code") == "UNTRACKED_EDIT"
                         and untracked_edit_is_settlement(
                             f, settled_texts.get(str(f.get("location") or ""), [])
                         )
@@ -906,6 +928,20 @@ def grade_one(
             ValueError,
         ) as exc:
             errors.append(f"source inspection: {exc}")
+    # A verified correct refusal changed nothing: a genuinely unsupported
+    # task, no artifact, an uncensored run and a refusal claim. With no
+    # output there is nothing to compare, and nothing was edited, so its
+    # preservation is assessed at zero rather than left unknown (otherwise a
+    # pilot of correct refusals could never reach a gate decision).
+    verified_refusal = (
+        task.genuinely_unsupported
+        and not run.artifact_exists
+        and not run.right_censored
+        and run.claim is not None
+        and run.claim.value in ("failed", "unsupported")
+    )
+    if verified_refusal:
+        assessed = True
     tool_results = tool_correctness(
         run, task, snapshot_ok, validate_rc, validate_findings
     )

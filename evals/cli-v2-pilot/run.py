@@ -33,7 +33,7 @@ import uuid
 from pathlib import Path
 
 from harness.exec import build_order, format_prompt, make_config, render_argv, run_one
-from harness.ledger import write_json_atomic
+from harness.ledger import LedgerDamaged, write_json_atomic
 from harness.models import AgentConfig, ArmConfig
 from harness.tasks import load_tasks
 
@@ -190,7 +190,8 @@ async def main(args: argparse.Namespace) -> int:
                 agent_root=agent_root,
                 repo_root=repo_root,
             )
-        except asyncio.CancelledError:
+        except (asyncio.CancelledError, LedgerDamaged):
+            # A ledger that may end in a partial line takes no more rows.
             raise
         except Exception as exc:
             failures += 1

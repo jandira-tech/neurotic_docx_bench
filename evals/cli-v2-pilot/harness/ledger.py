@@ -6,9 +6,12 @@
 
 """The one-row-per-run JSONL ledger.
 
-Appends are atomic: one line per record, written while holding an exclusive
-`flock` on the ledger file, then fsynced, so a cancelled pilot leaves a
-prefix of complete records rather than a torn line. Whole-file artifacts
+Appends are atomic: the records are written while holding an exclusive
+`flock` on the ledger file, then fsynced. A write or fsync that fails part
+way is rolled back by truncating the file to its size before the append, so
+a failed or cancelled pilot leaves a prefix of complete records rather than
+a torn line; when even that truncation fails, `LedgerDamaged` stops the
+pilot instead of letting the next record follow a partial line. Whole-file artifacts
 (the grade ledger, the config) are replaced atomically via `os.replace`.
 """
 
@@ -24,8 +27,13 @@ from typing import Iterable
 from pydantic import BaseModel
 
 
+class LedgerDamaged(RuntimeError):
+    """A failed append could not be rolled back: the ledger may end in a
+    partial line, and nothing more may be appended to it."""
+
+
 def append_jsonl(path: Path, records: Iterable[BaseModel]) -> int:
-    """Append each record as one JSON line, atomically per line."""
+    """Append the records as JSON lines, all of them or none."""
 
     payload = b""
     count = 0
@@ -43,11 +51,27 @@ def append_jsonl(path: Path, records: Iterable[BaseModel]) -> int:
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
-        offset = 0
-        while offset < len(payload):
-            offset += os.write(fd, payload[offset:])
-        os.fsync(fd)
-        fcntl.flock(fd, fcntl.LOCK_UN)
+        start = os.fstat(fd).st_size
+        try:
+            offset = 0
+            while offset < len(payload):
+                written = os.write(fd, payload[offset:])
+                if written <= 0:
+                    raise OSError(f"{path}: write made no progress")
+                offset += written
+            os.fsync(fd)
+        except BaseException as exc:
+            try:
+                os.ftruncate(fd, start)
+                os.fsync(fd)
+            except OSError as rollback:
+                raise LedgerDamaged(
+                    f"{path}: append failed ({exc}) and could not be rolled "
+                    f"back to {start} bytes ({rollback})"
+                ) from exc
+            raise
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
     finally:
         os.close(fd)
     return count

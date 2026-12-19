@@ -37,6 +37,42 @@ from harness.models import GradeRecord, RunConfig, RunRecord, canonical_task_sha
 from harness.tasks import load_tasks, sha256_file
 
 
+RUN_PATH_FIELDS = (
+    "run_dir",
+    "prompt_path",
+    "input_path",
+    "stdout_path",
+    "stderr_path",
+    "declared_output_path",
+    "artifact_path",
+)
+
+
+def relocate(run: RunRecord, runs_root: Path) -> RunRecord:
+    """Read a run's files under the pilot root being graded.
+
+    Records hold absolute paths, and `run.py --replace` archives a pilot by
+    renaming its root, so an archived pilot's records still name the
+    original root, where a newer pilot may have written a cell with the
+    same directory name. A path under the root the record was written in
+    (`run_dir`'s grandparent: <root>/runs/<cell>) is read under this root
+    instead; the hash checks then verify the archived bytes themselves.
+    """
+
+    run_dir = Path(run.run_dir)
+    if run_dir.parent.name != "runs":
+        return run  # not the <root>/runs/<cell> layout run.py writes
+    recorded_root = run_dir.parent.parent
+    if recorded_root == runs_root:
+        return run
+    moved = {}
+    for field in RUN_PATH_FIELDS:
+        path = Path(getattr(run, field))
+        if path.is_relative_to(recorded_root):
+            moved[field] = str(runs_root / path.relative_to(recorded_root))
+    return run.model_copy(update=moved)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="grade.py")
     parser.add_argument("--runs-root", type=Path, required=True)
@@ -62,7 +98,8 @@ def main(argv: list[str]) -> int:
     config = RunConfig.model_validate_json(config_path.read_text(encoding="utf-8"))
 
     runs = [
-        RunRecord.model_validate(row) for row in read_jsonl(runs_root / "runs.jsonl")
+        relocate(RunRecord.model_validate(row), runs_root)
+        for row in read_jsonl(runs_root / "runs.jsonl")
     ]
     # Verify the complete join before inspecting or publishing any grade.
     try:
