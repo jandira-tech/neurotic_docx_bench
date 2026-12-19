@@ -1,4 +1,4 @@
-# Edition 2026-12 against Word for Windows (2026-12-18 20:40 UTC)
+# Edition 2026-12 against Word for Windows (2026-12-19 00:51 UTC)
 
 The same tool outputs as the Mac edition ([REPORT.md](../edition_2612/REPORT.md)), scored against **Microsoft Word for Microsoft 365 on Windows 11** (Parallels VM, Word 16.0.20625) instead of Word for Mac. Only Word's work was redone: its PDFs of the convert set, its compares of the redline set, its PDFs of every lane's redline and its Accept/Reject All. The Mac scores are unchanged and stay the primary publication; this page offers both side by side. Δ is Windows minus Mac.
 
@@ -8,7 +8,7 @@ Fonts: every font embedded in the Windows PDFs is the VM's own (Arial 7.07, Cali
 
 ## DOCX → PDF (convert_1000)
 
-Where the tool ran: **Windows** = the tool's Windows build of the same version, run on the VM (docs/WINCONVERT.md); **Linux container** = no Windows build exists, so the PDFs are the Mac-hosted container's, whose fonts come from its image; **macOS** = no Windows build, the Mac's run. "Windows run pending" marks a lane still waiting for its VM run, scored meanwhile from its Mac PDFs.
+Where the tool ran: **Windows** = the tool's Windows build of the same version, run on the VM (docs/WINCONVERT.md); **Linux container** = no Windows build exists, so the PDFs are the Mac-hosted container's, whose fonts come from its image.
 
 85 of 85 lanes scored: 69 Windows; 16 Linux container.
 

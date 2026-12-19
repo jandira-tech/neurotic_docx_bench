@@ -119,11 +119,17 @@ def main() -> None:
          "7.13, Segoe UI; Office cloud fonts such as Aptos 2.01 from the VM's Office font cache), against the Mac's "
          "Arial 5.01, Calibri 6.20 and no Segoe UI. All fonts are embedded, so scoring on the Mac never substitutes "
          "a Mac font.", ""]
+    # the legend explains only the places some lane actually ran
+    legend = {
+        "Windows": "**Windows** = the tool's Windows build of the same version, run on the VM (docs/WINCONVERT.md)",
+        "Linux container": "**Linux container** = no Windows build exists, so the PDFs are the Mac-hosted "
+                           "container's, whose fonts come from its image",
+        "macOS": "**macOS** = no Windows build, the Mac's run",
+        "macOS, Windows run pending": "**macOS, Windows run pending** = a lane still waiting for its VM run, "
+                                      "scored meanwhile from its Mac PDFs",
+    }
     L += ["## DOCX → PDF (convert_1000)", "",
-          "Where the tool ran: **Windows** = the tool's Windows build of the same version, run on the VM "
-          "(docs/WINCONVERT.md); **Linux container** = no Windows build exists, so the PDFs are the Mac-hosted "
-          "container's, whose fonts come from its image; **macOS** = no Windows build, the Mac's run. "
-          "\"Windows run pending\" marks a lane still waiting for its VM run, scored meanwhile from its Mac PDFs.", "",
+          "Where the tool ran: " + "; ".join(text for k, text in legend.items() if where.get(k)) + ".", "",
           f"{len(conv)} of {len(convert_lanes())} lanes scored: " + "; ".join(f"{n} {k}" for k, n in where.items() if n) + ".", "",
           "| lane | tool ran on | Windows-oracle mean | median | scored | Mac-oracle mean | median | scored | Δ mean | scorer |",
           "|---|---|---|---|---|---|---|---|---|---|", *conv, ""]
