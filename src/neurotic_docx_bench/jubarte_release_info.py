@@ -144,8 +144,14 @@ SCORER_JOBS_CEILING = 12
 
 
 def default_jobs(cpus: int | None = None) -> int:
-    """The scorer jobs for this machine: every core, at most 12."""
-    return max(1, min(SCORER_JOBS_CEILING, cpus if cpus is not None else (os.cpu_count() or 4)))
+    """The scorer jobs for this process: every core it may use, at most 12.
+
+    os.process_cpu_count() honours the affinity mask (taskset, a container's
+    cpuset); os.cpu_count() counts every CPU of the host.
+    """
+    if cpus is None:
+        cpus = os.process_cpu_count() or 4
+    return max(1, min(SCORER_JOBS_CEILING, cpus))
 
 
 DEFAULT_JOBS = default_jobs()
