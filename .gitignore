@@ -269,3 +269,6 @@ results/edition_2612/advisories/
 /results/bombs_2612/RESULTS.full.md
 /results/bombs_2612/scores.full.json
 /BOMBS_HANDOFF.md
+
+# Agent scratch work (probes, worktrees, staged inputs); never committed.
+.scratch/

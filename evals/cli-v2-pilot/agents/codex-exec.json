@@ -1,0 +1,22 @@
+{
+  "name": "codex-exec",
+  "argv": [
+    "codex",
+    "exec",
+    "--json",
+    "--model",
+    "{model}",
+    "-c",
+    "model_provider=\"{provider}\"",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "{prompt}"
+  ],
+  "model": "gpt-5.1-codex",
+  "provider": "openai",
+  "version_argv": [
+    "codex",
+    "--version"
+  ]
+}
