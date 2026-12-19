@@ -2016,3 +2016,18 @@ def test_scorer_jobs_default_is_every_core_up_to_twelve():
     assert jri.default_jobs(1) == 1
     assert jri.default_jobs(0) == 1
     assert 1 <= jri.DEFAULT_JOBS <= 12
+
+
+def test_scorer_jobs_default_counts_the_cpus_this_process_may_use(monkeypatch):
+    # A 16-CPU host that pins the process to two CPUs (taskset, a container's
+    # cpuset) gets two jobs, not twelve: os.process_cpu_count() honours the
+    # affinity mask, os.cpu_count() does not.
+    monkeypatch.setattr(jri.os, 'cpu_count', lambda: 16)
+    monkeypatch.setattr(jri.os, 'process_cpu_count', lambda: 2)
+    assert jri.default_jobs() == 2
+
+
+def test_scorer_jobs_default_falls_back_to_four_when_the_count_is_unknown(monkeypatch):
+    monkeypatch.setattr(jri.os, 'cpu_count', lambda: None)
+    monkeypatch.setattr(jri.os, 'process_cpu_count', lambda: None)
+    assert jri.default_jobs() == 4
