@@ -1,4 +1,4 @@
-# Edition 2026-12: every tool, its newest release, every interface (2026-12-18 20:30 UTC)
+# Edition 2026-12: every tool, its newest release, every interface (2026-12-19 04:13 UTC)
 
 Sets: redline_1000 (Word for Mac compares; Word renders both sides) and convert_1000 (Word's own PDFs).
 Method, versions and rules: [RUN.md](RUN.md). ITT counts every missing redline, Word export or PDF as 0;
@@ -104,7 +104,7 @@ Against Word's own compare accepted (107 compares) / rejected (105) by Word.
 | docxodus-csharp-17.1.0-readme-api | 90.31 | 99.12 | 107/107 | 82.81 | 93.83 | 105/105 | 94.15 / 87.33 |
 | weavon-0.2.0 | 49.41 | 48.05 | 107/107 | 50.35 | 48.20 | 105/105 | 58.13 / 59.05 |
 | rdocx-0.18.0 | 16.49 | 0.00 | 19/107 | 19.60 | 0.00 | 21/105 | 16.85 / 19.83 |
-| rdocx-0.18.0-best-effort | 46.36 | 47.24 | 86/107 | 50.45 | 47.81 | 76/105 | 50.99 / 54.20 |
+| rdocx-0.18.0-best-effort | 48.77 | 47.44 | 91/107 | 62.82 | 56.05 | 95/105 | 53.78 / 67.80 |
 | weavon-0.3.1 | 50.07 | 48.18 | 107/107 | 51.13 | 48.20 | 105/105 | 58.86 / 59.81 |
 | genoffice-0.14.953 | 75.19 | 80.64 | 107/107 | 58.48 | 48.23 | 105/105 | 80.79 / 64.40 |
 

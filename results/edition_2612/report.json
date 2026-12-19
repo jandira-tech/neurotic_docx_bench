@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 20:30 UTC",
+ "generated": "2026-12-19 04:13 UTC",
  "redlines": [
   {
    "lane": "jubarte-0.21.0-cli",
@@ -2402,33 +2402,33 @@
    "lane": "rdocx-0.18.0-best-effort",
    "accepted": {
     "n": 107,
-    "n_scored": 86,
-    "mean": 57.6761,
-    "median": 48.3037,
-    "itt_mean": 46.3565,
-    "itt_median": 47.2442,
+    "n_scored": 91,
+    "mean": 57.3475,
+    "median": 48.2796,
+    "itt_mean": 48.7722,
+    "itt_median": 47.4434,
     "exact_100": 8,
     "at_least_90": 22,
-    "below_50": 51
+    "below_50": 54
    },
    "accepted_nocolor": {
-    "itt_mean": 50.988776954665724,
-    "itt_median": 55.58135514604087
+    "itt_mean": 53.781343823339895,
+    "itt_median": 55.81573094535764
    },
    "rejected": {
     "n": 105,
-    "n_scored": 76,
-    "mean": 69.6952,
-    "median": 67.6019,
-    "itt_mean": 50.4461,
-    "itt_median": 47.8119,
-    "exact_100": 7,
-    "at_least_90": 29,
-    "below_50": 28
+    "n_scored": 95,
+    "mean": 69.438,
+    "median": 67.8245,
+    "itt_mean": 62.8249,
+    "itt_median": 56.0507,
+    "exact_100": 8,
+    "at_least_90": 36,
+    "below_50": 34
    },
    "rejected_nocolor": {
-    "itt_mean": 54.20091477848463,
-    "itt_median": 56.11170558702901
+    "itt_mean": 67.79590374212653,
+    "itt_median": 65.94205137358546
    }
   },
   {

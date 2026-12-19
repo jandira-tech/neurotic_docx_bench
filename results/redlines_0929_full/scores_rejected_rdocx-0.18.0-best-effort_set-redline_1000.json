@@ -3,41 +3,41 @@
  "track": "rejected",
  "summary": {
   "n": 105,
-  "n_scored": 76,
-  "mean": 69.6952,
-  "median": 67.6019,
-  "itt_mean": 50.4461,
-  "itt_median": 47.8119,
-  "exact_100": 7,
-  "at_least_90": 29,
-  "below_50": 28
+  "n_scored": 95,
+  "mean": 69.438,
+  "median": 67.8245,
+  "itt_mean": 62.8249,
+  "itt_median": 56.0507,
+  "exact_100": 8,
+  "at_least_90": 36,
+  "below_50": 34
  },
  "scores": {
   "0188af32a4": null,
-  "01fa32ec8b": null,
-  "022de5dc91": null,
-  "0313f0be86": null,
-  "06bfdc32c8": null,
-  "07ab69d450": null,
-  "08f3c75cf7": null,
-  "0b033b1c23": null,
-  "0d3b1ce858": null,
-  "108332354e": null,
+  "01fa32ec8b": 78.59531282499206,
+  "022de5dc91": 56.05074366754762,
+  "0313f0be86": 67.99239778172533,
+  "06bfdc32c8": 100.00000000000003,
+  "07ab69d450": 55.70981154916611,
+  "08f3c75cf7": 90.52179071033838,
+  "0b033b1c23": 31.453720689606655,
+  "0d3b1ce858": 92.47308742293177,
+  "108332354e": 42.050828686956365,
   "1345ecae1e": 99.81583783461858,
   "1779634f9b": 98.67430959674427,
   "17c822fbe5": 67.82452245383045,
   "181e3e3ec7": 50.62459261203914,
   "1825689107": null,
-  "1c89a9e553": null,
-  "1d045a4304": null,
-  "20a82256a2": null,
-  "22702d4c54": null,
-  "22b83e022d": null,
-  "23e03057e6": null,
-  "23e5ec96c0": null,
-  "2693af7e81": null,
-  "2b5cfb2225": null,
-  "2d65e392ab": null,
+  "1c89a9e553": 99.24684073192043,
+  "1d045a4304": 40.97512485116626,
+  "20a82256a2": 99.94260003355852,
+  "22702d4c54": 95.12130780816719,
+  "22b83e022d": 52.238396586084924,
+  "23e03057e6": 47.93148111245193,
+  "23e5ec96c0": 48.479880949380345,
+  "2693af7e81": 99.48408235396545,
+  "2b5cfb2225": 68.73388502409912,
+  "2d65e392ab": 32.77557270232251,
   "2eb4edf103": null,
   "2fe0dc77f9": 35.76333717908494,
   "34e52d37ea": 41.63311108577422,
@@ -120,6 +120,285 @@
   "ff24600d87": null
  },
  "rows": {
+  "01fa32ec8b": {
+   "overall_score": 78.59531282499206,
+   "overall_score_strict": 78.59531282499206,
+   "overall_score_drift": 78.59038322348977,
+   "page_count": 1,
+   "average_score": 78.59531282499206,
+   "average_score_strict": 78.59531282499206,
+   "average_score_drift": 78.59038322348977,
+   "min_score": 78.59531282499206,
+   "min_score_strict": 78.59531282499206,
+   "min_score_drift": 78.59038322348975,
+   "overall_score_nocolor": 92.46507391175537,
+   "average_score_nocolor": 92.46507391175537,
+   "min_score_nocolor": 92.46507391175537,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 78.59531282499206,
+   "min_score_pagefair": 78.59531282499206,
+   "overall_score_pagefair": 78.59531282499206,
+   "overall_score_pagefair_nocolor": 92.46507391175537,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.6904977375565611,
+   "ssim": 0.7928089920233725,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 52650708,
+   "score_ns": 2719699875
+  },
+  "022de5dc91": {
+   "overall_score": 56.05074366754762,
+   "overall_score_strict": 56.05074366754762,
+   "overall_score_drift": 56.4564592993286,
+   "page_count": 1,
+   "average_score": 56.05074366754763,
+   "average_score_strict": 56.05074366754763,
+   "average_score_drift": 56.4564592993286,
+   "min_score": 56.05074366754763,
+   "min_score_strict": 56.05074366754763,
+   "min_score_drift": 56.4564592993286,
+   "overall_score_nocolor": 65.94205137358546,
+   "average_score_nocolor": 65.94205137358546,
+   "min_score_nocolor": 65.94205137358546,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 56.05074366754763,
+   "min_score_pagefair": 56.05074366754763,
+   "overall_score_pagefair": 56.05074366754762,
+   "overall_score_pagefair_nocolor": 65.94205137358546,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.0610588452315071,
+   "ssim": 0.2333676470120357,
+   "text_boundary": 0.25,
+   "max_break_drift": 0,
+   "raster_ns": 56865041,
+   "score_ns": 2356565375
+  },
+  "0313f0be86": {
+   "overall_score": 67.99239778172533,
+   "overall_score_strict": 67.99239778172533,
+   "overall_score_drift": 54.73108253331949,
+   "page_count": 2,
+   "average_score": 68.85475617017649,
+   "average_score_strict": 68.85475617017649,
+   "average_score_drift": 54.93638343979403,
+   "min_score": 65.98022820867264,
+   "min_score_strict": 65.98022820867264,
+   "min_score_drift": 54.252047084878896,
+   "overall_score_nocolor": 79.64093109530484,
+   "average_score_nocolor": 80.50541675362575,
+   "min_score_nocolor": 77.62379789255606,
+   "page_count_oracle": 2,
+   "page_count_candidate": 2,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 68.85475617017649,
+   "min_score_pagefair": 65.98022820867264,
+   "overall_score_pagefair": 67.99239778172533,
+   "overall_score_pagefair_nocolor": 79.64093109530484,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.5307707806519018,
+   "ssim": 0.822442931290088,
+   "text_boundary": null,
+   "max_break_drift": -30,
+   "raster_ns": 108106708,
+   "score_ns": 7218756917
+  },
+  "06bfdc32c8": {
+   "overall_score": 100.00000000000003,
+   "overall_score_strict": 100.00000000000003,
+   "overall_score_drift": 100.00000000000003,
+   "page_count": 1,
+   "average_score": 100.00000000000003,
+   "average_score_strict": 100.00000000000003,
+   "average_score_drift": 100.00000000000003,
+   "min_score": 100.00000000000003,
+   "min_score_strict": 100.00000000000003,
+   "min_score_drift": 100.00000000000003,
+   "overall_score_nocolor": 100.00000000000003,
+   "average_score_nocolor": 100.00000000000003,
+   "min_score_nocolor": 100.00000000000003,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 100.00000000000003,
+   "min_score_pagefair": 100.00000000000003,
+   "overall_score_pagefair": 100.00000000000003,
+   "overall_score_pagefair_nocolor": 100.00000000000003,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 1.0,
+   "ssim": 1.0,
+   "text_boundary": null,
+   "max_break_drift": 0,
+   "raster_ns": 46256375,
+   "score_ns": 1016023625
+  },
+  "07ab69d450": {
+   "overall_score": 55.70981154916611,
+   "overall_score_strict": 55.70981154916611,
+   "overall_score_drift": 56.7020716399932,
+   "page_count": 1,
+   "average_score": 55.70981154916612,
+   "average_score_strict": 55.70981154916612,
+   "average_score_drift": 56.7020716399932,
+   "min_score": 55.70981154916612,
+   "min_score_strict": 55.70981154916612,
+   "min_score_drift": 56.7020716399932,
+   "overall_score_nocolor": 65.54095476372484,
+   "average_score_nocolor": 65.54095476372484,
+   "min_score_nocolor": 65.54095476372484,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 55.70981154916612,
+   "min_score_pagefair": 55.70981154916612,
+   "overall_score_pagefair": 55.70981154916611,
+   "overall_score_pagefair_nocolor": 65.54095476372484,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.3228596002468074,
+   "ssim": 0.7109125593315349,
+   "text_boundary": 0.0,
+   "max_break_drift": 0,
+   "raster_ns": 57073209,
+   "score_ns": 2801299875
+  },
+  "08f3c75cf7": {
+   "overall_score": 90.52179071033838,
+   "overall_score_strict": 60.521790710338394,
+   "overall_score_drift": 95.68235697679782,
+   "page_count": 1,
+   "average_score": 90.52179071033838,
+   "average_score_strict": 60.521790710338394,
+   "average_score_drift": 95.68235697679782,
+   "min_score": 90.5217907103384,
+   "min_score_strict": 60.521790710338394,
+   "min_score_drift": 95.68235697679782,
+   "overall_score_nocolor": 98.69297324831653,
+   "average_score_nocolor": 98.69297324831653,
+   "min_score_nocolor": 98.69297324831653,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 90.52179071033838,
+   "min_score_pagefair": 90.5217907103384,
+   "overall_score_pagefair": 90.52179071033838,
+   "overall_score_pagefair_nocolor": 98.69297324831653,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.35717381881231036,
+   "ssim": 0.4816137973898111,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 51642000,
+   "score_ns": 2781805916
+  },
+  "0b033b1c23": {
+   "overall_score": 34.518844750178836,
+   "overall_score_strict": 34.518844750178836,
+   "overall_score_drift": 33.995339914704914,
+   "page_count": 9,
+   "average_score": 35.62853528121731,
+   "average_score_strict": 35.62853528121731,
+   "average_score_drift": 37.11966185609708,
+   "min_score": 31.929566844422407,
+   "min_score_strict": 31.929566844422407,
+   "min_score_drift": 26.705255384789854,
+   "overall_score_nocolor": 40.61040558844569,
+   "average_score_nocolor": 41.91592386025565,
+   "min_score_nocolor": 37.564196287555774,
+   "page_count_oracle": 11,
+   "page_count_candidate": 9,
+   "page_count_mismatch": true,
+   "average_score_pagefair": 32.46487550280487,
+   "min_score_pagefair": 29.094359458810814,
+   "overall_score_pagefair": 31.453720689606655,
+   "overall_score_pagefair_nocolor": 37.004377281890186,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": null,
+   "ssim": null,
+   "text_boundary": 0.0,
+   "max_break_drift": 555,
+   "raster_ns": 879242042,
+   "score_ns": 27662530166
+  },
+  "0d3b1ce858": {
+   "overall_score": 92.47308742293177,
+   "overall_score_strict": 92.47308742293177,
+   "overall_score_drift": 81.22070446055974,
+   "page_count": 1,
+   "average_score": 92.47308742293177,
+   "average_score_strict": 92.47308742293177,
+   "average_score_drift": 81.22070446055974,
+   "min_score": 92.47308742293178,
+   "min_score_strict": 92.47308742293178,
+   "min_score_drift": 81.22070446055974,
+   "overall_score_nocolor": 97.69086879010833,
+   "average_score_nocolor": 97.69086879010833,
+   "min_score_nocolor": 97.69086879010833,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 92.47308742293177,
+   "min_score_pagefair": 92.47308742293178,
+   "overall_score_pagefair": 92.47308742293177,
+   "overall_score_pagefair_nocolor": 97.69086879010833,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.9220155968806238,
+   "ssim": 1.0,
+   "text_boundary": null,
+   "max_break_drift": 0,
+   "raster_ns": 49972708,
+   "score_ns": 2726602625
+  },
+  "108332354e": {
+   "overall_score": 42.050828686956365,
+   "overall_score_strict": 42.050828686956365,
+   "overall_score_drift": 46.94567670623136,
+   "page_count": 1,
+   "average_score": 42.05082868695637,
+   "average_score_strict": 42.05082868695637,
+   "average_score_drift": 46.94567670623136,
+   "min_score": 42.05082868695637,
+   "min_score_strict": 42.05082868695637,
+   "min_score_drift": 46.94567670623137,
+   "overall_score_nocolor": 49.47156316112514,
+   "average_score_nocolor": 49.47156316112514,
+   "min_score_nocolor": 49.47156316112514,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 42.05082868695637,
+   "min_score_pagefair": 42.05082868695637,
+   "overall_score_pagefair": 42.050828686956365,
+   "overall_score_pagefair_nocolor": 49.47156316112514,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.0,
+   "ssim": 0.0872437507093607,
+   "text_boundary": 0.0,
+   "max_break_drift": 0,
+   "raster_ns": 61848666,
+   "score_ns": 2624967292
+  },
   "1345ecae1e": {
    "overall_score": 99.81583783461858,
    "overall_score_strict": 99.81583783461858,
@@ -148,8 +427,8 @@
    "ssim": 0.99878632890671,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 45658792,
-   "score_ns": 2215046250
+   "raster_ns": 61364209,
+   "score_ns": 4903066541
   },
   "1779634f9b": {
    "overall_score": 98.67430959674427,
@@ -179,8 +458,8 @@
    "ssim": 0.9950588806339922,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 42492458,
-   "score_ns": 2172234208
+   "raster_ns": 49660834,
+   "score_ns": 2856571166
   },
   "17c822fbe5": {
    "overall_score": 67.82452245383045,
@@ -210,8 +489,8 @@
    "ssim": 0.3522093880843432,
    "text_boundary": 0.3333333333333333,
    "max_break_drift": 0,
-   "raster_ns": 40838084,
-   "score_ns": 2126188250
+   "raster_ns": 61247375,
+   "score_ns": 4712618792
   },
   "181e3e3ec7": {
    "overall_score": 50.62459261203914,
@@ -241,8 +520,318 @@
    "ssim": 0.39350382011301654,
    "text_boundary": 1.0,
    "max_break_drift": 129,
-   "raster_ns": 210786667,
-   "score_ns": 8636682875
+   "raster_ns": 450359792,
+   "score_ns": 9495043083
+  },
+  "1c89a9e553": {
+   "overall_score": 99.24684073192043,
+   "overall_score_strict": 99.24684073192043,
+   "overall_score_drift": 99.12067408251089,
+   "page_count": 1,
+   "average_score": 99.24684073192043,
+   "average_score_strict": 99.24684073192043,
+   "average_score_drift": 99.12067408251089,
+   "min_score": 99.24684073192043,
+   "min_score_strict": 99.24684073192043,
+   "min_score_drift": 99.1206740825109,
+   "overall_score_nocolor": 99.8705181673714,
+   "average_score_nocolor": 99.87051816737142,
+   "min_score_nocolor": 99.87051816737142,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 99.24684073192043,
+   "min_score_pagefair": 99.24684073192043,
+   "overall_score_pagefair": 99.24684073192043,
+   "overall_score_pagefair_nocolor": 99.8705181673714,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.9887640449438202,
+   "ssim": 0.9944920748721546,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 50750417,
+   "score_ns": 2510290625
+  },
+  "1d045a4304": {
+   "overall_score": 40.98315070173227,
+   "overall_score_strict": 40.98315070173227,
+   "overall_score_drift": 41.579236403141934,
+   "page_count": 3,
+   "average_score": 41.53712227995572,
+   "average_score_strict": 41.53712227995572,
+   "average_score_drift": 42.2161297289503,
+   "min_score": 39.69055035254422,
+   "min_score_strict": 39.69055035254422,
+   "min_score_drift": 40.093151976255754,
+   "overall_score_nocolor": 48.215471413802675,
+   "average_score_nocolor": 48.86720268230085,
+   "min_score_nocolor": 46.69476512064026,
+   "page_count_oracle": 4,
+   "page_count_candidate": 3,
+   "page_count_mismatch": true,
+   "average_score_pagefair": 41.52898794351128,
+   "min_score_pagefair": 39.68277763569455,
+   "overall_score_pagefair": 40.97512485116626,
+   "overall_score_pagefair_nocolor": 48.20602923666619,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.02971196387270694,
+   "ssim": 0.12521149929972072,
+   "text_boundary": 0.0,
+   "max_break_drift": 58,
+   "raster_ns": 600856375,
+   "score_ns": 8685557208
+  },
+  "20a82256a2": {
+   "overall_score": 99.94260003355852,
+   "overall_score_strict": 99.94260003355852,
+   "overall_score_drift": 95.26107732459262,
+   "page_count": 1,
+   "average_score": 99.94260003355852,
+   "average_score_strict": 99.94260003355852,
+   "average_score_drift": 95.26107732459263,
+   "min_score": 99.94260003355852,
+   "min_score_strict": 99.94260003355852,
+   "min_score_drift": 95.26107732459263,
+   "overall_score_nocolor": 99.99289986988155,
+   "average_score_nocolor": 99.99289986988155,
+   "min_score_nocolor": 99.99289986988155,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 99.94260003355852,
+   "min_score_pagefair": 99.94260003355852,
+   "overall_score_pagefair": 99.94260003355852,
+   "overall_score_pagefair_nocolor": 99.99289986988155,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.9994735456699131,
+   "ssim": 0.9997588241869321,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 104758875,
+   "score_ns": 2596054666
+  },
+  "22702d4c54": {
+   "overall_score": 95.12130780816719,
+   "overall_score_strict": 65.1213078081672,
+   "overall_score_drift": 97.40341433774906,
+   "page_count": 1,
+   "average_score": 95.1213078081672,
+   "average_score_strict": 65.1213078081672,
+   "average_score_drift": 97.40341433774906,
+   "min_score": 95.1213078081672,
+   "min_score_strict": 65.1213078081672,
+   "min_score_drift": 97.40341433774906,
+   "overall_score_nocolor": 98.76067038717781,
+   "average_score_nocolor": 98.76067038717781,
+   "min_score_nocolor": 98.76067038717781,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 95.1213078081672,
+   "min_score_pagefair": 95.1213078081672,
+   "overall_score_pagefair": 95.12130780816719,
+   "overall_score_pagefair_nocolor": 98.76067038717781,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.22049514699676467,
+   "ssim": 0.3023805116919541,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 111570500,
+   "score_ns": 2579750917
+  },
+  "22b83e022d": {
+   "overall_score": 52.238396586084924,
+   "overall_score_strict": 52.238396586084924,
+   "overall_score_drift": 51.86949920276743,
+   "page_count": 1,
+   "average_score": 52.23839658608493,
+   "average_score_strict": 52.23839658608493,
+   "average_score_drift": 51.86949920276743,
+   "min_score": 52.23839658608493,
+   "min_score_strict": 52.23839658608493,
+   "min_score_drift": 51.869499202767436,
+   "overall_score_nocolor": 61.456937160099926,
+   "average_score_nocolor": 61.45693716009993,
+   "min_score_nocolor": 61.456937160099926,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 52.23839658608493,
+   "min_score_pagefair": 52.23839658608493,
+   "overall_score_pagefair": 52.238396586084924,
+   "overall_score_pagefair_nocolor": 61.456937160099926,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.03968449593295539,
+   "ssim": 0.07925488048696487,
+   "text_boundary": null,
+   "max_break_drift": 0,
+   "raster_ns": 94860792,
+   "score_ns": 2669166333
+  },
+  "23e03057e6": {
+   "overall_score": 47.93148111245193,
+   "overall_score_strict": 47.93148111245193,
+   "overall_score_drift": 58.24800341696579,
+   "page_count": 1,
+   "average_score": 47.93148111245193,
+   "average_score_strict": 47.93148111245193,
+   "average_score_drift": 58.24800341696579,
+   "min_score": 47.93148111245193,
+   "min_score_strict": 47.93148111245193,
+   "min_score_drift": 58.24800341696579,
+   "overall_score_nocolor": 56.389977779355206,
+   "average_score_nocolor": 56.389977779355206,
+   "min_score_nocolor": 56.389977779355206,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 47.93148111245193,
+   "min_score_pagefair": 47.93148111245193,
+   "overall_score_pagefair": 47.93148111245193,
+   "overall_score_pagefair_nocolor": 56.389977779355206,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.003990548700446311,
+   "ssim": 0.04052740570690975,
+   "text_boundary": 0.75,
+   "max_break_drift": 0,
+   "raster_ns": 107408583,
+   "score_ns": 2712289667
+  },
+  "23e5ec96c0": {
+   "overall_score": 48.479880949380345,
+   "overall_score_strict": 48.479880949380345,
+   "overall_score_drift": 59.12802041989581,
+   "page_count": 1,
+   "average_score": 48.47988094938035,
+   "average_score_strict": 48.47988094938035,
+   "average_score_drift": 59.12802041989582,
+   "min_score": 48.47988094938035,
+   "min_score_strict": 48.47988094938035,
+   "min_score_drift": 59.12802041989582,
+   "overall_score_nocolor": 57.03515405809453,
+   "average_score_nocolor": 57.03515405809453,
+   "min_score_nocolor": 57.03515405809453,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 48.47988094938035,
+   "min_score_pagefair": 48.47988094938035,
+   "overall_score_pagefair": 48.479880949380345,
+   "overall_score_pagefair_nocolor": 57.03515405809453,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.0,
+   "ssim": 0.06365828391502196,
+   "text_boundary": 0.0,
+   "max_break_drift": 0,
+   "raster_ns": 129000042,
+   "score_ns": 2754754541
+  },
+  "2693af7e81": {
+   "overall_score": 99.48408235396545,
+   "overall_score_strict": 99.48408235396545,
+   "overall_score_drift": 99.04811983767064,
+   "page_count": 1,
+   "average_score": 99.48408235396545,
+   "average_score_strict": 99.48408235396545,
+   "average_score_drift": 99.04811983767064,
+   "min_score": 99.48408235396545,
+   "min_score_strict": 99.48408235396545,
+   "min_score_drift": 99.04811983767064,
+   "overall_score_nocolor": 99.88996945509257,
+   "average_score_nocolor": 99.88996945509258,
+   "min_score_nocolor": 99.88996945509258,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 99.48408235396545,
+   "min_score_pagefair": 99.48408235396545,
+   "overall_score_pagefair": 99.48408235396545,
+   "overall_score_pagefair_nocolor": 99.88996945509257,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.9864619448571901,
+   "ssim": 0.9966275374554106,
+   "text_boundary": 1.0,
+   "max_break_drift": 0,
+   "raster_ns": 86672333,
+   "score_ns": 2849281459
+  },
+  "2b5cfb2225": {
+   "overall_score": 68.73388502409912,
+   "overall_score_strict": 68.73388502409912,
+   "overall_score_drift": 59.18442405360811,
+   "page_count": 1,
+   "average_score": 68.73388502409912,
+   "average_score_strict": 68.73388502409912,
+   "average_score_drift": 59.18442405360811,
+   "min_score": 68.73388502409912,
+   "min_score_strict": 68.73388502409912,
+   "min_score_drift": 59.18442405360811,
+   "overall_score_nocolor": 80.86339414599897,
+   "average_score_nocolor": 80.86339414599897,
+   "min_score_nocolor": 80.86339414599897,
+   "page_count_oracle": 1,
+   "page_count_candidate": 1,
+   "page_count_mismatch": false,
+   "average_score_pagefair": 68.73388502409912,
+   "min_score_pagefair": 68.73388502409912,
+   "overall_score_pagefair": 68.73388502409912,
+   "overall_score_pagefair_nocolor": 80.86339414599897,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": 0.26373626373626374,
+   "ssim": 0.3853919085339761,
+   "text_boundary": null,
+   "max_break_drift": 0,
+   "raster_ns": 102839791,
+   "score_ns": 2693433959
+  },
+  "2d65e392ab": {
+   "overall_score": 36.177901060834024,
+   "overall_score_strict": 36.177901060834024,
+   "overall_score_drift": 32.783784544147515,
+   "page_count": 9,
+   "average_score": 37.126958792851624,
+   "average_score_strict": 37.126958792851624,
+   "average_score_drift": 35.92542200070349,
+   "min_score": 33.963433019459636,
+   "min_score_strict": 33.963433019459636,
+   "min_score_drift": 25.453297145516917,
+   "overall_score_nocolor": 42.56223654215768,
+   "average_score_nocolor": 43.67877505041368,
+   "min_score_nocolor": 39.95698002289369,
+   "page_count_oracle": 11,
+   "page_count_candidate": 9,
+   "page_count_mismatch": true,
+   "average_score_pagefair": 33.6353768861567,
+   "min_score_pagefair": 30.769362940042765,
+   "overall_score_pagefair": 32.77557270232251,
+   "overall_score_pagefair_nocolor": 38.55949729685001,
+   "null_score": null,
+   "skill_score": null,
+   "score_v2": null,
+   "ink_jaccard": null,
+   "ssim": null,
+   "text_boundary": 0.0,
+   "max_break_drift": 354,
+   "raster_ns": 1424836500,
+   "score_ns": 26214355916
   },
   "2fe0dc77f9": {
    "overall_score": 40.201612151995306,
@@ -272,8 +861,8 @@
    "ssim": 0.270468988713425,
    "text_boundary": 0.002635740643120717,
    "max_break_drift": 7187,
-   "raster_ns": 9498869291,
-   "score_ns": 131395208542
+   "raster_ns": 11204020833,
+   "score_ns": 142034395167
   },
   "34e52d37ea": {
    "overall_score": 41.641827759002965,
@@ -303,8 +892,8 @@
    "ssim": 0.13335157697918948,
    "text_boundary": 0.0,
    "max_break_drift": 72,
-   "raster_ns": 242900958,
-   "score_ns": 8881608125
+   "raster_ns": 600647458,
+   "score_ns": 8152150167
   },
   "384dfbe9f5": {
    "overall_score": 99.32132835191534,
@@ -334,8 +923,8 @@
    "ssim": 0.9951046930721584,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 41806084,
-   "score_ns": 2338133791
+   "raster_ns": 76053416,
+   "score_ns": 2584227584
   },
   "3a4b48cd02": {
    "overall_score": 51.14826984105944,
@@ -365,8 +954,8 @@
    "ssim": 0.1652096391003775,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 38208916,
-   "score_ns": 2563518417
+   "raster_ns": 114264250,
+   "score_ns": 2626646042
   },
   "3c2c9cda82": {
    "overall_score": 42.648109940697076,
@@ -396,8 +985,8 @@
    "ssim": 0.2986240324322204,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 44181417,
-   "score_ns": 2207625208
+   "raster_ns": 144826416,
+   "score_ns": 2541054917
   },
   "3cc33aad1b": {
    "overall_score": 52.99174795309429,
@@ -427,8 +1016,8 @@
    "ssim": 0.18205998187522063,
    "text_boundary": 0.25,
    "max_break_drift": 0,
-   "raster_ns": 39345250,
-   "score_ns": 1944627958
+   "raster_ns": 70648416,
+   "score_ns": 2468533417
   },
   "3d39f0120d": {
    "overall_score": 34.312239961750464,
@@ -458,8 +1047,8 @@
    "ssim": null,
    "text_boundary": 0.0,
    "max_break_drift": 555,
-   "raster_ns": 774695917,
-   "score_ns": 24447315042
+   "raster_ns": 1216638666,
+   "score_ns": 24760820917
   },
   "3df58b148e": {
    "overall_score": 99.20539710282733,
@@ -489,8 +1078,8 @@
    "ssim": 0.991597283575368,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 39560791,
-   "score_ns": 2228124500
+   "raster_ns": 97778250,
+   "score_ns": 2566588875
   },
   "3fdab4ace6": {
    "overall_score": 42.077821756748946,
@@ -520,8 +1109,8 @@
    "ssim": 0.11073687635225897,
    "text_boundary": 0.0,
    "max_break_drift": 0,
-   "raster_ns": 74785333,
-   "score_ns": 1915032625
+   "raster_ns": 88331583,
+   "score_ns": 2403203334
   },
   "4319e3d7c7": {
    "overall_score": 100.00000000000003,
@@ -551,8 +1140,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 56631500,
-   "score_ns": 2203025875
+   "raster_ns": 73634250,
+   "score_ns": 2480344333
   },
   "4a8b3c676a": {
    "overall_score": 47.69494974897465,
@@ -582,8 +1171,8 @@
    "ssim": 0.041714372744071644,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 58136458,
-   "score_ns": 2068975625
+   "raster_ns": 93008709,
+   "score_ns": 2407816541
   },
   "4ce07ffaec": {
    "overall_score": 40.46117503120571,
@@ -613,8 +1202,8 @@
    "ssim": 0.10222878141657016,
    "text_boundary": 0.0,
    "max_break_drift": 0,
-   "raster_ns": 50391084,
-   "score_ns": 2034947458
+   "raster_ns": 94914792,
+   "score_ns": 2343796000
   },
   "4f2cc27f3b": {
    "overall_score": 100.00000000000003,
@@ -644,8 +1233,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 59091875,
-   "score_ns": 2080859667
+   "raster_ns": 72436250,
+   "score_ns": 2551734334
   },
   "504be025b7": {
    "overall_score": 100.00000000000003,
@@ -675,8 +1264,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 121665083,
-   "score_ns": 2072326250
+   "raster_ns": 207259708,
+   "score_ns": 2319439333
   },
   "581907f19c": {
    "overall_score": 35.237651773647485,
@@ -706,8 +1295,8 @@
    "ssim": null,
    "text_boundary": null,
    "max_break_drift": 693,
-   "raster_ns": 883551250,
-   "score_ns": 22801502334
+   "raster_ns": 1036271541,
+   "score_ns": 23331955209
   },
   "58b3bd3cbc": {
    "overall_score": 52.305072229374474,
@@ -737,8 +1326,8 @@
    "ssim": 0.19231987514660134,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 71740459,
-   "score_ns": 2354957291
+   "raster_ns": 59737833,
+   "score_ns": 2665497583
   },
   "5af67335fe": {
    "overall_score": 50.881971444320996,
@@ -768,8 +1357,8 @@
    "ssim": 0.07680440440241028,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 91715542,
-   "score_ns": 2401590083
+   "raster_ns": 98906292,
+   "score_ns": 2346409917
   },
   "5baa576488": {
    "overall_score": 100.00000000000003,
@@ -799,8 +1388,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 61074208,
-   "score_ns": 2372433833
+   "raster_ns": 73051334,
+   "score_ns": 2352775791
   },
   "613c950c41": {
    "overall_score": 99.9957307186173,
@@ -830,8 +1419,8 @@
    "ssim": 0.9998261311952673,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 53286042,
-   "score_ns": 2552591042
+   "raster_ns": 125217333,
+   "score_ns": 2704480917
   },
   "61a3912d74": {
    "overall_score": 84.81259201684773,
@@ -861,8 +1450,8 @@
    "ssim": 0.884827151979423,
    "text_boundary": 0.875,
    "max_break_drift": 0,
-   "raster_ns": 290438375,
-   "score_ns": 5801356542
+   "raster_ns": 323560291,
+   "score_ns": 6516601292
   },
   "621637d747": {
    "overall_score": 47.1025844855748,
@@ -892,8 +1481,8 @@
    "ssim": 0.0495820145156594,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 73896083,
-   "score_ns": 2557901292
+   "raster_ns": 92289583,
+   "score_ns": 2326295500
   },
   "67d0b6f3e8": {
    "overall_score": 47.1025844855748,
@@ -923,8 +1512,8 @@
    "ssim": 0.0495820145156594,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 94162333,
-   "score_ns": 2556408333
+   "raster_ns": 95579208,
+   "score_ns": 2502113667
   },
   "699cc8bd70": {
    "overall_score": 76.14504203280939,
@@ -954,8 +1543,8 @@
    "ssim": 0.6874861349929239,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 182909833,
-   "score_ns": 2739951333
+   "raster_ns": 214558250,
+   "score_ns": 2741190333
   },
   "69dadc11a4": {
    "overall_score": 99.97042828548516,
@@ -985,8 +1574,8 @@
    "ssim": 0.9993179219638562,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 91731584,
-   "score_ns": 2291684583
+   "raster_ns": 88958625,
+   "score_ns": 2498182333
   },
   "6dee5896b8": {
    "overall_score": 43.17215001050748,
@@ -1016,8 +1605,8 @@
    "ssim": 0.09730193960544267,
    "text_boundary": 0.2808988764044944,
    "max_break_drift": 56,
-   "raster_ns": 508407417,
-   "score_ns": 12674364083
+   "raster_ns": 587867167,
+   "score_ns": 13717710708
   },
   "70f229e446": {
    "overall_score": 50.00418076562199,
@@ -1047,8 +1636,8 @@
    "ssim": 0.37713377353969235,
    "text_boundary": 1.0,
    "max_break_drift": -21,
-   "raster_ns": 185070209,
-   "score_ns": 5014518041
+   "raster_ns": 288118167,
+   "score_ns": 5781513833
   },
   "70f8737437": {
    "overall_score": 98.65798989040252,
@@ -1078,8 +1667,8 @@
    "ssim": 0.9954502395815784,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 60016584,
-   "score_ns": 2299539333
+   "raster_ns": 114113792,
+   "score_ns": 2435685541
   },
   "73e6a51032": {
    "overall_score": 99.4523914701903,
@@ -1109,8 +1698,8 @@
    "ssim": 0.9981467010561627,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 63667875,
-   "score_ns": 2392562833
+   "raster_ns": 97385042,
+   "score_ns": 2819669250
   },
   "745218f254": {
    "overall_score": 47.51658878969342,
@@ -1140,8 +1729,8 @@
    "ssim": 0.10034715273644915,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 60027792,
-   "score_ns": 2271492125
+   "raster_ns": 75058125,
+   "score_ns": 2863974166
   },
   "7809e61d82": {
    "overall_score": 90.7059564829717,
@@ -1171,8 +1760,8 @@
    "ssim": 0.9979379328597744,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 145437792,
-   "score_ns": 2609587875
+   "raster_ns": 150732542,
+   "score_ns": 2992225667
   },
   "7a1d3fbeba": {
    "overall_score": 67.41153058018821,
@@ -1202,8 +1791,8 @@
    "ssim": 0.36909071096989826,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 168516709,
-   "score_ns": 2311716708
+   "raster_ns": 160316958,
+   "score_ns": 2823565084
   },
   "7b637208fb": {
    "overall_score": 99.69578403317513,
@@ -1233,8 +1822,8 @@
    "ssim": 0.9986573018810974,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 74782000,
-   "score_ns": 2421849500
+   "raster_ns": 112602125,
+   "score_ns": 2682182666
   },
   "7fd2b78918": {
    "overall_score": 100.00000000000003,
@@ -1264,8 +1853,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 62123750,
-   "score_ns": 2247660333
+   "raster_ns": 94514875,
+   "score_ns": 2670377042
   },
   "81e9a63aac": {
    "overall_score": 81.8018907908257,
@@ -1295,8 +1884,8 @@
    "ssim": 0.7423860186647907,
    "text_boundary": 0.42857142857142855,
    "max_break_drift": 0,
-   "raster_ns": 225366958,
-   "score_ns": 2469270667
+   "raster_ns": 180464667,
+   "score_ns": 3202476791
   },
   "8358846f3a": {
    "overall_score": 41.39608380238383,
@@ -1326,8 +1915,8 @@
    "ssim": 0.1446754321934415,
    "text_boundary": 0.0547945205479452,
    "max_break_drift": -24,
-   "raster_ns": 382721750,
-   "score_ns": 8456278541
+   "raster_ns": 439821667,
+   "score_ns": 8663382333
   },
   "849e0cb7c4": {
    "overall_score": 48.29219910382116,
@@ -1357,8 +1946,8 @@
    "ssim": 0.11089970225370469,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 82747375,
-   "score_ns": 2256047458
+   "raster_ns": 96332625,
+   "score_ns": 2360736708
   },
   "84b1a5774e": {
    "overall_score": 73.24366267521522,
@@ -1388,8 +1977,8 @@
    "ssim": 0.11643371152179086,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 130112917,
-   "score_ns": 3731090083
+   "raster_ns": 153119000,
+   "score_ns": 4134669083
   },
   "84eec18240": {
    "overall_score": 93.32532305561689,
@@ -1419,8 +2008,8 @@
    "ssim": 0.998047949805163,
    "text_boundary": 0.75,
    "max_break_drift": 0,
-   "raster_ns": 73323042,
-   "score_ns": 2643966333
+   "raster_ns": 84230791,
+   "score_ns": 2538515584
   },
   "8694636a78": {
    "overall_score": 99.92316885140448,
@@ -1450,8 +2039,8 @@
    "ssim": 0.9997925346777514,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 167629708,
-   "score_ns": 2583720792
+   "raster_ns": 145140542,
+   "score_ns": 2614961583
   },
   "898635595b": {
    "overall_score": 51.397659805767006,
@@ -1481,8 +2070,8 @@
    "ssim": 0.20128477713821882,
    "text_boundary": 0.10810810810810811,
    "max_break_drift": 13,
-   "raster_ns": 296104709,
-   "score_ns": 8165302041
+   "raster_ns": 340318708,
+   "score_ns": 7828486500
   },
   "90fd5a464a": {
    "overall_score": 47.29225400649453,
@@ -1512,8 +2101,8 @@
    "ssim": 0.0811071924748708,
    "text_boundary": 0.0,
    "max_break_drift": 0,
-   "raster_ns": 79761167,
-   "score_ns": 2687246416
+   "raster_ns": 126206458,
+   "score_ns": 2627359250
   },
   "92ec8417eb": {
    "overall_score": 56.957574230995434,
@@ -1543,8 +2132,8 @@
    "ssim": 0.4592774107513174,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 122602417,
-   "score_ns": 2881787958
+   "raster_ns": 94432791,
+   "score_ns": 2706887834
   },
   "9382e03243": {
    "overall_score": 34.76961746690906,
@@ -1574,8 +2163,8 @@
    "ssim": null,
    "text_boundary": 0.0,
    "max_break_drift": 555,
-   "raster_ns": 905810791,
-   "score_ns": 17276617917
+   "raster_ns": 1081348250,
+   "score_ns": 17064164250
   },
   "99740a096f": {
    "overall_score": 48.29184940846912,
@@ -1605,8 +2194,8 @@
    "ssim": 0.06396248799918192,
    "text_boundary": 0.0,
    "max_break_drift": 0,
-   "raster_ns": 60586792,
-   "score_ns": 2745175000
+   "raster_ns": 88406333,
+   "score_ns": 2491895667
   },
   "9974d0551e": {
    "overall_score": 99.62095424802826,
@@ -1636,8 +2225,8 @@
    "ssim": 0.9985300968652172,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 71486625,
-   "score_ns": 2733893666
+   "raster_ns": 68625500,
+   "score_ns": 2395947584
   },
   "9c71031b8a": {
    "overall_score": 39.35927918588754,
@@ -1667,8 +2256,8 @@
    "ssim": 0.08068474949013059,
    "text_boundary": 0.43333333333333335,
    "max_break_drift": -214,
-   "raster_ns": 1374849083,
-   "score_ns": 9207278000
+   "raster_ns": 989224334,
+   "score_ns": 8893715833
   },
   "9cc1e255a4": {
    "overall_score": 99.96356952974172,
@@ -1698,8 +2287,8 @@
    "ssim": 0.9993763658724412,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 153163750,
-   "score_ns": 2654954209
+   "raster_ns": 99684250,
+   "score_ns": 2303007542
   },
   "9e2f695098": {
    "overall_score": 100.00000000000003,
@@ -1729,8 +2318,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 110399791,
-   "score_ns": 2555787292
+   "raster_ns": 75906584,
+   "score_ns": 2276406916
   },
   "a15dd224a7": {
    "overall_score": 48.333943673782244,
@@ -1760,8 +2349,8 @@
    "ssim": 0.10008214582177716,
    "text_boundary": 0.0,
    "max_break_drift": 0,
-   "raster_ns": 159307166,
-   "score_ns": 2867930375
+   "raster_ns": 122753292,
+   "score_ns": 2330164041
   },
   "a2ccdc3c91": {
    "overall_score": 57.19962053206402,
@@ -1791,8 +2380,8 @@
    "ssim": 0.25595496755042574,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 88066250,
-   "score_ns": 2532085709
+   "raster_ns": 82177833,
+   "score_ns": 2142137459
   },
   "a9272f69c1": {
    "overall_score": 47.69494974897465,
@@ -1822,8 +2411,8 @@
    "ssim": 0.041714372744071644,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 73027417,
-   "score_ns": 2602902750
+   "raster_ns": 64131584,
+   "score_ns": 2155698208
   },
   "ab9eccbcab": {
    "overall_score": 87.70352845371144,
@@ -1853,8 +2442,8 @@
    "ssim": 0.49121526650682024,
    "text_boundary": 0.9565217391304348,
    "max_break_drift": 0,
-   "raster_ns": 161473833,
-   "score_ns": 3230614292
+   "raster_ns": 132514875,
+   "score_ns": 2633495708
   },
   "ace788a217": {
    "overall_score": 40.293006481884,
@@ -1884,8 +2473,8 @@
    "ssim": 0.16058095560449545,
    "text_boundary": 0.7037037037037037,
    "max_break_drift": -10,
-   "raster_ns": 592888167,
-   "score_ns": 7933796750
+   "raster_ns": 442555958,
+   "score_ns": 7836045083
   },
   "ada34cd34e": {
    "overall_score": 100.00000000000003,
@@ -1915,8 +2504,8 @@
    "ssim": 1.0,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 124160584,
-   "score_ns": 2287273333
+   "raster_ns": 62276667,
+   "score_ns": 2310111208
   },
   "ae9c8592e8": {
    "overall_score": 49.73221779946748,
@@ -1946,8 +2535,8 @@
    "ssim": 0.14339625507111295,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 110159125,
-   "score_ns": 2676143167
+   "raster_ns": 89209000,
+   "score_ns": 2433651667
   },
   "afad9d8d2c": {
    "overall_score": 97.13387777526188,
@@ -1977,8 +2566,8 @@
    "ssim": 0.9874229618277808,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 100288458,
-   "score_ns": 2449863833
+   "raster_ns": 82573708,
+   "score_ns": 2367954583
   },
   "b48d4e9226": {
    "overall_score": 73.74762302865645,
@@ -2008,8 +2597,8 @@
    "ssim": 0.7818818671010335,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 105020458,
-   "score_ns": 2479253083
+   "raster_ns": 69148875,
+   "score_ns": 2399144042
   },
   "b4bafdd04d": {
    "overall_score": 80.10729888677203,
@@ -2039,8 +2628,8 @@
    "ssim": 0.5087957483569143,
    "text_boundary": 1.0,
    "max_break_drift": 18,
-   "raster_ns": 267834167,
-   "score_ns": 3947185208
+   "raster_ns": 231741625,
+   "score_ns": 4069455958
   },
   "b543a8162b": {
    "overall_score": 46.39201449475086,
@@ -2070,8 +2659,8 @@
    "ssim": 0.6614145299782208,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 71573041,
-   "score_ns": 2073097042
+   "raster_ns": 64848666,
+   "score_ns": 2208432459
   },
   "b8478b7ac6": {
    "overall_score": 100.0,
@@ -2101,8 +2690,8 @@
    "ssim": 0.7531527823501664,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 55518083,
-   "score_ns": 2061593959
+   "raster_ns": 57950333,
+   "score_ns": 2253306958
   },
   "bf527b6048": {
    "overall_score": 99.96312483757323,
@@ -2132,8 +2721,8 @@
    "ssim": 0.9999048916601723,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 1929638500,
-   "score_ns": 30055556292
+   "raster_ns": 2128760875,
+   "score_ns": 32342638208
   },
   "c2380a4677": {
    "overall_score": 34.526483146097675,
@@ -2163,8 +2752,8 @@
    "ssim": null,
    "text_boundary": 0.0,
    "max_break_drift": 555,
-   "raster_ns": 1012219541,
-   "score_ns": 16832640959
+   "raster_ns": 1113354416,
+   "score_ns": 17832699917
   },
   "c5995bc106": {
    "overall_score": 99.19868796128763,
@@ -2194,8 +2783,8 @@
    "ssim": 0.99512399234053,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 62270708,
-   "score_ns": 2183746750
+   "raster_ns": 64561875,
+   "score_ns": 2393220417
   },
   "d132040c7c": {
    "overall_score": 43.111486421756894,
@@ -2225,8 +2814,8 @@
    "ssim": 0.26290544172471414,
    "text_boundary": 0.0735042735042735,
    "max_break_drift": 1515,
-   "raster_ns": 1835554250,
-   "score_ns": 26383804875
+   "raster_ns": 1941308333,
+   "score_ns": 28417136708
   },
   "d39726180d": {
    "overall_score": 87.15139564612946,
@@ -2256,8 +2845,8 @@
    "ssim": 0.8452873148734698,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 75977459,
-   "score_ns": 2392769208
+   "raster_ns": 83149125,
+   "score_ns": 2798791750
   },
   "e0305725c1": {
    "overall_score": 99.41842022921963,
@@ -2287,8 +2876,8 @@
    "ssim": 0.9957877502187186,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 71535542,
-   "score_ns": 2331640500
+   "raster_ns": 76469958,
+   "score_ns": 2452416750
   },
   "e11f5f1915": {
    "overall_score": 47.811923644280085,
@@ -2318,8 +2907,8 @@
    "ssim": 0.043045589468333485,
    "text_boundary": null,
    "max_break_drift": 0,
-   "raster_ns": 78870625,
-   "score_ns": 2221012042
+   "raster_ns": 78674833,
+   "score_ns": 2258396833
   },
   "eae3f5c09f": {
    "overall_score": 99.7950553625409,
@@ -2349,8 +2938,8 @@
    "ssim": 0.9990226083339588,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 66607916,
-   "score_ns": 2334882917
+   "raster_ns": 99499291,
+   "score_ns": 2624301459
   },
   "f194709881": {
    "overall_score": 41.08345138462403,
@@ -2380,8 +2969,8 @@
    "ssim": 0.11740681487204892,
    "text_boundary": 0.0,
    "max_break_drift": 72,
-   "raster_ns": 341912000,
-   "score_ns": 6528534125
+   "raster_ns": 388606667,
+   "score_ns": 6510183208
   },
   "f29ade9532": {
    "overall_score": 97.90416992678479,
@@ -2411,8 +3000,8 @@
    "ssim": 0.9681469596284875,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 64170167,
-   "score_ns": 2514978083
+   "raster_ns": 76850083,
+   "score_ns": 3183394917
   },
   "f4654cac31": {
    "overall_score": 66.94377280734807,
@@ -2442,8 +3031,8 @@
    "ssim": 0.6577920899721628,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 84039916,
-   "score_ns": 2253388834
+   "raster_ns": 149568625,
+   "score_ns": 2293592750
   },
   "f7930ddb20": {
    "overall_score": 99.95036139976366,
@@ -2473,8 +3062,8 @@
    "ssim": 0.9998446049309516,
    "text_boundary": 1.0,
    "max_break_drift": 0,
-   "raster_ns": 103278916,
-   "score_ns": 2091384167
+   "raster_ns": 116456292,
+   "score_ns": 2226284083
   }
  },
  "keys": [
