@@ -2,7 +2,7 @@
 <!-- provenance: bench_version=1.2.0; docsets=edition-2026-12:convert_1000,edition-2026-12:redline_1000; scorers=v1; renderers=oracle:microsoft_word -->
 # Benchmark results: edition 2026-12
 
-Generated 2026-12-19 04:27 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
+Generated 2026-12-19 04:34 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
 
 Every tool at its newest release, every interface as its own lane, on 1000 conversions and 1000 redline pairs. Microsoft Word is the oracle. ITT: a failed document counts as 0. Calibration rows are not tools. † jubarte and jubarte-js are made by the bench's author; same rules, no awards.
 
@@ -51,14 +51,14 @@ Visual: the tool's redline printed by Word against Word's own compare, per page 
 | `docx-editor-2.42.1` | 914 | 888 | 53.86 | 51.43 | 62.37 | 86.2 | 90.7 | 87.0 |
 | `jubarte-js-0.2.0-ast-browser` † | 1000 | 828 | 52.96 | 53.19 | 60.99 | 88.4 | 93.5 | 90.8 |
 | `jubarte-js-0.2.0-ast` † | 1000 | 818 | 52.16 | 52.66 | 60.13 | 88.4 | 93.5 | 90.8 |
-| `genoffice-0.14.953` | 1000 | 999 | 51.24 | 47.10 | 59.96 |  |  |  |
+| `genoffice-0.14.953` | 1000 | 999 | 51.24 | 47.10 | 59.96 | 48.9 | 95.2 | 51.0 |
 | `wordcraft-0.19.1` | 1000 | 966 | 46.13 | 42.43 | 54.06 | 58.4 | 92.1 | 62.1 |
 | `python-redlines-3.0.0-ooxmlpowertools` | 980 | 965 | 45.59 | 41.78 | 53.32 | 83.3 | 94.1 | 85.6 |
 | `folio-0.89.0-emit` | 899 | 866 | 44.05 | 42.90 | 51.38 | 53.2 | 76.2 | 57.3 |
 | `unoserver-3.7` | 823 | 801 | 42.56 | 44.74 | 49.75 | 42.4 | 71.9 | 47.0 |
-| `weavon-0.3.1` | 1000 | 996 | 41.76 | 40.17 | 49.12 |  |  |  |
+| `weavon-0.3.1` | 1000 | 996 | 41.76 | 40.17 | 49.12 | 54.3 | 90.8 | 56.6 |
 | `weavon-0.2.0` | 1000 | 989 | 41.18 | 40.11 | 48.45 | 45.7 | 78.5 | 55.2 |
-| `rdocx-0.18.0-best-effort` | 956 | 923 | 40.77 | 39.48 | 47.84 |  |  |  |
+| `rdocx-0.18.0-best-effort` | 956 | 923 | 40.77 | 39.48 | 47.84 | 92.6 | 95.2 | 92.9 |
 | `redlines-0.6.2` | 986 | 986 | 39.03 | 39.24 | 45.90 | 33.3 | 58.0 | 49.5 |
 | `docx-redline-js-0.11.3` | 864 | 864 | 36.07 | 38.12 | 42.37 | 25.4 | 33.5 | 59.7 |
 | `adeu-4.2.1` | 608 | 606 | 29.14 | 33.37 | 34.22 | 23.9 | 27.7 | 48.2 |
@@ -67,7 +67,7 @@ Visual: the tool's redline printed by Word against Word's own compare, per page 
 | `safe-docx-0.26.1-mcp` | 457 | 416 | 24.51 | 0.00 | 28.67 | 37.7 | 44.2 | 37.7 |
 | `stemma-0.9.0` | 269 | 269 | 19.39 | 0.00 | 22.60 | 24.1 | 26.7 | 24.2 |
 | `genoffice-0.14.96` | 1000 | 290 | 18.28 | 0.00 | 21.30 | 23.4 | 29.0 | 27.0 |
-| `rdocx-0.18.0` | 200 | 176 | 10.98 | 0.00 | 12.84 |  |  |  |
+| `rdocx-0.18.0` | 200 | 176 | 10.98 | 0.00 | 12.84 | 17.3 | 19.6 | 17.3 |
 | `superdoc-node-2.34.0` | 136 | 136 | 8.84 | 0.00 | 10.29 | 12.2 | 13.2 | 12.3 |
 | `superdoc-2.34.0` | 136 | 136 | 8.82 | 0.00 | 10.28 | 12.2 | 13.2 | 12.3 |
 | `superdoc-rust-2.34.0` | 136 | 136 | 8.82 | 0.00 | 10.28 | 12.2 | 13.2 | 12.3 |

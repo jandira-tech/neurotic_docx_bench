@@ -1,4 +1,4 @@
-# Edition 2026-12 against Word for Windows (2026-12-19 04:13 UTC)
+# Edition 2026-12 against Word for Windows (2026-12-19 04:34 UTC)
 
 The same tool outputs as the Mac edition ([REPORT.md](../edition_2612/REPORT.md)), scored against **Microsoft Word for Microsoft 365 on Windows 11** (Parallels VM, Word 16.0.20625) instead of Word for Mac. Only Word's work was redone: its PDFs of the convert set, its compares of the redline set, its PDFs of every lane's redline and its Accept/Reject All. The Mac scores are unchanged and stay the primary publication; this page offers both side by side. Δ is Windows minus Mac.
 

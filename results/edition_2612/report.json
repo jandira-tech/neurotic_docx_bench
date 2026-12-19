@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 04:13 UTC",
+ "generated": "2026-12-19 04:34 UTC",
  "redlines": [
   {
    "lane": "jubarte-0.21.0-cli",
@@ -1050,9 +1050,9 @@
    "nocolor_itt_median": 0.0,
    "gen_median_s": 0.06843102051061578,
    "status": "scored",
-   "semantic_both_ok": null,
-   "semantic_accept_ok": null,
-   "semantic_reject_ok": null
+   "semantic_both_ok": 17.29,
+   "semantic_accept_ok": 19.62,
+   "semantic_reject_ok": 17.29
   },
   {
    "lane": "rdocx-0.18.0-best-effort",
@@ -1077,9 +1077,9 @@
    "nocolor_itt_median": 46.44671498496373,
    "gen_median_s": 0.20874331251252443,
    "status": "scored",
-   "semantic_both_ok": null,
-   "semantic_accept_ok": null,
-   "semantic_reject_ok": null
+   "semantic_both_ok": 92.62,
+   "semantic_accept_ok": 95.25,
+   "semantic_reject_ok": 92.92
   },
   {
    "lane": "weavon-0.3.1",
@@ -1104,9 +1104,9 @@
    "nocolor_itt_median": 47.25464668693062,
    "gen_median_s": 0.016511770518263802,
    "status": "scored",
-   "semantic_both_ok": null,
-   "semantic_accept_ok": null,
-   "semantic_reject_ok": null
+   "semantic_both_ok": 54.3,
+   "semantic_accept_ok": 90.8,
+   "semantic_reject_ok": 56.62
   },
   {
    "lane": "genoffice-0.14.953",
@@ -1131,9 +1131,9 @@
    "nocolor_itt_median": 55.379657186230446,
    "gen_median_s": 0.6912557909963652,
    "status": "scored",
-   "semantic_both_ok": null,
-   "semantic_accept_ok": null,
-   "semantic_reject_ok": null
+   "semantic_both_ok": 48.94,
+   "semantic_accept_ok": 95.25,
+   "semantic_reject_ok": 50.96
   }
  ],
  "tracks": [

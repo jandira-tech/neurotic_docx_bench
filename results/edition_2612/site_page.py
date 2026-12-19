@@ -165,16 +165,20 @@ def main(site: Path) -> None:
          'Word’s own output: visually, page by page, and semantically, by accepting and rejecting every tracked change. CLIs, MCP servers, Node, browser, WASM, Python, Rust and .NET packages are '
          'separate lanes; a tool is ranked by its best lane. The headline figure is the ITT mean: a document a tool '
          'failed counts as 0. A new hostile-input track runs 55 malformed or malicious packages against every tool in '
-         'a disposable sandbox.</p>'),
+         'a disposable sandbox. Every lane is also scored against Word for Windows (Word for Microsoft 365 on '
+         'Windows 11), beside the Word for Mac scores this page shows.</p>'),
         (f'<p class="note mt-12">Method and versions: <a href="{blob}/results/edition_2612/RUN.md">RUN.md</a> · full tables: '
-         f'<a href="{blob}/results/edition_2612/REPORT.md">REPORT.md</a> · hostile inputs: '
+         f'<a href="{blob}/results/edition_2612/REPORT.md">REPORT.md</a> · against Word for Windows: '
+         f'<a href="{blob}/results/edition_2612_winword/REPORT.md">edition_2612_winword/REPORT.md</a> · hostile inputs: '
          f'<a href="{blob}/docs/bombs.md">docs/bombs.md</a> · fixtures: <a href="{HF}">Hugging Face</a> · '
          f'reproduce a lane: <span class="mono">uv run python scripts/reproduce/reproduce.py --lane &lt;lane&gt;</span>'
          '</p>'),
         f'<p class="badges mt-12">{benched}</p>',
         '</header>',
         section('awards', 'Awards', 'Ten categories, decided on the ITT mean of the tool’s best eligible lane. '
-                'jubarte and jubarte-js (made by the bench’s authors) and calibration lanes are not eligible.',
+                'jubarte and jubarte-js (made by the bench’s authors) and calibration lanes are not eligible. '
+                'Awards and stars were given on 2026-12-07; the versions maintainers asked for afterwards '
+                '(docs/REQUESTS_20261216.md) are scored in the tables below and leave them unchanged.',
                 awards_html(awards, out)),
         section('stars', 'Stars', 'Per track, jubarte included: the top three tools get three stars; of the rest the '
                 f'upper half gets two and the lower half one.</p><p class="badges mt-12">{star_imgs}',
