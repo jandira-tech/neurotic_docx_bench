@@ -152,10 +152,12 @@ results/**
 # Work trees are never synced, whatever their files are called.
 results/**/work/
 results/**/*_work/
-# Build output of the tools under test (.NET obj/ and bin/, bundled browser JS).
+# Build output of the tools under test (.NET obj/ and bin/, bundled browser JS in
+# bundle/ and Vite-style dist/).
 results/**/obj/
 results/**/bin/
 results/**/bundle/
+results/**/dist/
 results/redline_speed_bench/**/fixtures_bytes/
 **/**/fixtures_bytes/**
 
