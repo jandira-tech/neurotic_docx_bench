@@ -125,6 +125,39 @@ src/neurotic_docx_bench/utils/safe-docx-compare/node_modules/
 # jubarte-wasm is a symlink into the canonical crate at jubarte-redlines/jubarte-wasm.
 # Regenerate the crate + pkg there ("here"), never vendor a copy into this repo.
 src/neurotic_docx_bench/utils/jubarte/jubarte-wasm
+# results/ is an allowlist: only these kinds of files are synced to git.
+#   records and score stores  .json .jsonl .json.gz .csv .tsv
+#   reports and notes         .md .txt
+#   checksums                 .sha256
+#   the scripts that made them .py .sh .mjs .js .ts
+# Everything else under results/ (work trees, PDFs, DOCX, rasters, jars, logs,
+# locks, tool binaries) stays on this machine. The rules after this block still
+# win: they keep work folders, release bundles and embargoed files out even when
+# their extension is on the list. Files already tracked stay tracked either way.
+results/**
+!results/**/
+!results/**/*.json
+!results/**/*.jsonl
+!results/**/*.json.gz
+!results/**/*.csv
+!results/**/*.tsv
+!results/**/*.md
+!results/**/*.txt
+!results/**/*.sha256
+!results/**/*.py
+!results/**/*.sh
+!results/**/*.mjs
+!results/**/*.js
+!results/**/*.ts
+# Work trees are never synced, whatever their files are called.
+results/**/work/
+results/**/*_work/
+# Build output of the tools under test (.NET obj/ and bin/, bundled browser JS in
+# bundle/ and Vite-style dist/).
+results/**/obj/
+results/**/bin/
+results/**/bundle/
+results/**/dist/
 results/redline_speed_bench/**/fixtures_bytes/
 **/**/fixtures_bytes/**
 
