@@ -339,6 +339,21 @@ if (( ${external:-0} )); then
     docx4j-17.3.9)  ver="docx4j 17.3.9 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27)"
       mkdir -p $P; .venv/bin/python -c "import csv;[print(r['stem']+chr(9)+r['docx']) for r in csv.DictReader(open('results/sets/convert_1000.csv'))]" > $P/../list.tsv
       /opt/homebrew/opt/openjdk/bin/java -cp "$E/docx4j-17.3.9/target/docx4j-lane-1.jar:$E/docx4j-17.3.9/target/lib/*" Lane $P/../list.tsv $P $P/.. >> $log 2>&1 ;;
+    docx4j-17.3.9-configured)  # the maintainer's ask (plutext/docx4j#709): the same lane program, with docx4j's settings for
+      # Word for Mac's output in a docx4j.properties that stays out of the lane jar and goes first on -cp (docx4j reads the
+      # first one it finds): Word for Mac's layout rules, the comment pane, each author's revision ink, and Word's font
+      # folders, as the docxide-pdf --fonts lanes pass them (Word.app's DFonts, then the Office cloud-font cache). Written
+      # here, so the home folder is this Mac's. Each run starts with a new font cache. install_requests_20261216.sh
+      # docx4j-configured builds the jar, which adds docx4j-export-fo-fonts-theme2023.
+      ver="docx4j 17.3.9 (export-fo via the docx4j FO renderer 2.12-docx4j.5, Docx4J.toPDF; docx4j.properties: target=mac, comments=balloons, revisions.colour=byAuthor, Word.app DFonts + Office CloudFonts; fonts-theme2023; OpenJDK 27)"
+      mkdir -p $P $P/../conf; .venv/bin/python -c "import csv;[print(r['stem']+chr(9)+r['docx']) for r in csv.DictReader(open('results/sets/convert_1000.csv'))]" > $P/../list.tsv
+      fd=("/Applications/Microsoft Word.app/Contents/Resources/DFonts" $HOME/Library/Group\ Containers/UBF8T346G9.Office/FontCache/*/CloudFonts(N/))
+      print -rl -- docx4j.convert.out.fo.target=mac docx4j.convert.out.fo.comments=balloons docx4j.convert.out.fo.revisions.colour=byAuthor \
+        "docx4j.fonts.PhysicalFonts.additionalDirectories=${(j.:.)fd}" > $P/../conf/docx4j.properties
+      rm -f $P/../fonts.cache
+      /opt/homebrew/opt/openjdk/bin/java -Ddocx4j.fonts.fontcache=$P/../fonts.cache \
+        -cp "$P/../conf:$E/docx4j-17.3.9-configured/target/docx4j-lane-1.jar:$E/docx4j-17.3.9-configured/target/lib/*" \
+        Lane $P/../list.tsv $P $P/.. >> $log 2>&1 ;;
     gotenberg-9.15.0|gotenberg-9.15.0-markup)  # as the 9.11.1 lanes, on the 9.15.0 image (B8 fixed in 9.13.0)
       gx=(); ver="gotenberg 9.15.0 (docker, /forms/libreoffice/convert defaults)"
       [[ $lane == *-markup ]] && { gx=(showTrackedChanges=true); ver="gotenberg 9.15.0 (docker, /forms/libreoffice/convert showTrackedChanges=true)"; }

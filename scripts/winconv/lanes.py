@@ -98,11 +98,12 @@ def mcp(client_args, server, exes=(), version=None, timeout=None):
             "exes": [str(x) for x in exes], "version": version, "timeout": timeout}
 
 
-def script(argv, env=None, exes=(), version=None, list_tsv=False, limit_arg=None):
+def script(argv, env=None, exes=(), version=None, list_tsv=False, limit_arg=None, files=None, clear=()):
     """The lane's own driver run as is from C:\ndbwin\root. limit_arg: how the driver takes a trial limit
-    (None: it has no limit, so a trial runs it over a 10-row copy of the set)."""
+    (None: it has no limit, so a trial runs it over a 10-row copy of the set). files: {path under the lane's work
+    folder: text} written before every run; clear: paths under it deleted before every run."""
     return {"kind": "script", "argv": [str(a) for a in argv], "env": env or {}, "exes": [str(x) for x in exes],
-            "version": version, "list_tsv": list_tsv, "limit_arg": limit_arg}
+            "version": version, "list_tsv": list_tsv, "limit_arg": limit_arg, "files": files or {}, "clear": list(clear)}
 
 
 def path_with(*dirs):
@@ -115,6 +116,17 @@ RD18 = CB / r"rdocx-cli-0.18.0\bin\rdocx.exe"
 DX232 = CB / r"docxide-pdf-0.23.2\bin\docxide-pdf.exe"
 WORD_FONTS = ["--fonts", r"C:\Windows\Fonts", "--fonts", r"C:\Program Files\Microsoft Office\root\vfs\Fonts\private",
               "--fonts", r"C:\Users\arthrod\AppData\Local\Microsoft\FontCache\4\CloudFonts"]
+# docx4j 17.3.9 with its settings for Word for Windows' output (plutext/docx4j#709), as the docx4j.properties the
+# configured lane puts first on -cp, kept out of the lane jar. target stays at its default, Windows. docx4j finds
+# C:\Windows\Fonts and the per-user font folder itself, so the font list adds the docxide --fonts lanes' other two
+# folders (Office's private fonts and its cloud-font cache), joined with ';', docx4j's separator on Windows. Forward
+# slashes, because a backslash is an escape character in a .properties file.
+DOCX4J_WIN_PROPERTIES = "".join(f"{k}={v}\n" for k, v in (
+    ("docx4j.convert.out.fo.comments", "balloons"),
+    ("docx4j.convert.out.fo.revisions.colour", "byAuthor"),
+    ("docx4j.fonts.PhysicalFonts.additionalDirectories",
+     ";".join(d.replace("\\", "/") for d in WORD_FONTS[1::2] if d != r"C:\Windows\Fonts")),
+))
 
 
 LANES = {
@@ -284,6 +296,15 @@ LANES = {
     # by install_requests_win.ps1 (63 jars on the VM, 2026-12-17)
     "docx4j-17.3.9": script([JAVA, "-cp", f"{E}\\docx4j-17.3.9\\target\\docx4j-lane-1.jar;{E}\\docx4j-17.3.9\\target\\lib\\*",
                              "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA], version=[JAVA, "-version"]),
+    # asked for on plutext/docx4j#709 (2026-12-22): the same lane program, 17.3.9 plus docx4j-export-fo-fonts-theme2023
+    # (install_requests_20261216.sh docx4j-configured, jars copied by install_requests_win.ps1), configured by
+    # DOCX4J_WIN_PROPERTIES in conf\ first on -cp, with a new font cache each run
+    "docx4j-17.3.9-configured": script([JAVA, "-Ddocx4j.fonts.fontcache=@W@\\fonts.cache", "-cp",
+                                        (f"@W@\\conf;{E}\\docx4j-17.3.9-configured\\target\\docx4j-lane-1.jar;"
+                                         f"{E}\\docx4j-17.3.9-configured\\target\\lib\\*"),
+                                        "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA],
+                                       version=[JAVA, "-version"], files={r"conf\docx4j.properties": DOCX4J_WIN_PROPERTIES},
+                                       clear=["fonts.cache"]),
     "xdocreport-2.2.0": script([JAVA, "-cp",
                                 f"{E}\\xdocreport-2.2.0\\target\\xdocreport-lane-1.jar;{E}\\xdocreport-2.2.0\\target\\lib\\*",
                                 "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA], version=[JAVA, "-version"]),
@@ -355,6 +376,11 @@ def main() -> None:
             rows = rows[:o.limit]
         if spec["list_tsv"]:  # the JVM/.NET lanes' input list, as convert.sh writes it: stem<TAB>docx
             (local / "list.tsv").write_text("".join(f"{r['stem']}\t{r['docx']}\n" for r in rows), newline="\n", encoding="utf-8")
+        for name in spec.get("clear", ()):
+            (local / name).unlink(missing_ok=True)
+        for name, text in spec.get("files", {}).items():
+            (local / name).parent.mkdir(parents=True, exist_ok=True)
+            (local / name).write_text(text, newline="\n", encoding="utf-8")
         cmd = [a.replace("@LANE@", o.lane).replace("@P@", str(local / "pdf")).replace("@W@", str(local))
                for a in spec["argv"]]
         if o.retry_failures:

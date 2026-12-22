@@ -656,6 +656,14 @@ tools:
     configuration: java-17.3.9
     converter_tools: [docx4j-17.3.9]
     url: https://github.com/plutext/docx4j
+  - id: docx4j-17.3.9-configured
+    vendor: docx4j
+    display: "docx4j 17.3.9 (docx4j.properties for each Word, Word's font folders)"
+    role: converter
+    engine: "docx4j"
+    configuration: java-17.3.9-configured
+    converter_tools: [docx4j-17.3.9-configured]
+    url: https://github.com/plutext/docx4j
   - id: gotenberg-9.15.0
     vendor: gotenberg
     display: "gotenberg 9.15.0 (Docker)"
