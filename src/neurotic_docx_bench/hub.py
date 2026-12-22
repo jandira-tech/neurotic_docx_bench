@@ -25,6 +25,7 @@ import os
 import shutil
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from importlib import resources
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -279,15 +280,12 @@ def _dataset_card(kind: str) -> str:
             "that does not match it.\n"
         )
     else:
-        body = (
-            "# neurotic-docx-bench results\n\n"
-            "Per bench version (`v<version>/`): the result stores (`bench.jsonl`,\n"
-            "`converters.jsonl`, `docsets.json`, `detail/`, `archive/`), the published pages,\n"
-            "the tool registry and `fixtures-used.json`, which lists every oracle file each\n"
-            "document set was scored against with its sha256. Those oracle files are under\n"
-            "`fixtures/`; raw run outputs, when uploaded, are under `outputs/v<version>/`.\n"
-            f"Each version folder carries a `{MANIFEST_NAME}` covering the files uploaded with it.\n"
-        )
+        # The results card is written by hand (what is measured, the two Word references, the
+        # author's own tools, licence, citation) and kept with the package, so a results upload
+        # republishes it instead of a stub.
+        return (
+            resources.files("neurotic_docx_bench") / "data" / "hf_results_card.md"
+        ).read_text(encoding="utf-8")
     return f"---\nlicense: {LICENSE_ID}\npretty_name: neurotic-docx-bench {kind}\n---\n\n{body}"
 
 
@@ -415,7 +413,9 @@ def fetch_compare_regen(
     """
     dest = Path(dest)
     staging = dest / ".hub"
-    shutil.rmtree(staging, ignore_errors=True)  # a killed run's files are not the hub's now
+    shutil.rmtree(
+        staging, ignore_errors=True
+    )  # a killed run's files are not the hub's now
     api.snapshot_download(
         repo_id,
         repo_type=REPO_TYPE,
@@ -427,7 +427,9 @@ def fetch_compare_regen(
     files = sorted(p for p in got.iterdir() if p.is_file()) if got.is_dir() else []
     try:
         if not files:
-            raise ManifestError(f"{repo_id}@{revision or 'main'} has nothing under {FRESH_COMPARES}")
+            raise ManifestError(
+                f"{repo_id}@{revision or 'main'} has nothing under {FRESH_COMPARES}"
+            )
         ids = tuple(sorted({_compare_id(p.stem) for p in files}))
     except ManifestError:
         shutil.rmtree(staging, ignore_errors=True)
