@@ -854,6 +854,20 @@
   "calibration": false
  },
  {
+  "lane": "docx4j-17.3.9-configured",
+  "track": "convert",
+  "tool": "docx4j",
+  "package": "docx4j 17.3.9 (Maven Central; docx4j.properties for each Word, Word's font folders)",
+  "repo": "plutext/docx4j",
+  "stars": 2387,
+  "runtime": "java",
+  "lang": "java",
+  "wasm": false,
+  "engine": "own",
+  "jubarte": false,
+  "calibration": false
+ },
+ {
   "lane": "weavon-0.3.0",
   "track": "convert",
   "tool": "Weavon",

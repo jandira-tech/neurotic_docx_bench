@@ -33,6 +33,15 @@ one() {
                 rm -rf $E/docx4j-17.3.9 && mkdir -p $E/docx4j-17.3.9 && cp -R $E/docx4j-17.3.7/pom.xml $E/docx4j-17.3.7/src $E/docx4j-17.3.9/ \
                   && sed -i '' 's#<version>17.3.7</version>#<version>17.3.9</version>#g' $E/docx4j-17.3.9/pom.xml \
                   && (cd $E/docx4j-17.3.9 && mvn -q -B package dependency:copy-dependencies -DoutputDirectory=target/lib) ;;
+    docx4j-configured)  # asked for on plutext/docx4j#709 (2026-12-22): the 17.3.9 lane's Maven project plus
+                # docx4j-export-fo-fonts-theme2023 (Intos Display, metric-compatible with Aptos Display); Lane.java unchanged.
+                # Its settings are not in the jar: convert.sh and scripts/winconv/lanes.py write the docx4j.properties.
+                rm -rf $E/docx4j-17.3.9-configured && mkdir -p $E/docx4j-17.3.9-configured \
+                  && cp -R $E/docx4j-17.3.7/pom.xml $E/docx4j-17.3.7/src $E/docx4j-17.3.9-configured/ \
+                  && sed -i '' -e 's#<version>17.3.7</version>#<version>17.3.9</version>#g' \
+                       -e 's#</dependencies>#<dependency><groupId>org.docx4j</groupId><artifactId>docx4j-export-fo-fonts-theme2023</artifactId><version>17.3.9</version></dependency></dependencies>#' \
+                       $E/docx4j-17.3.9-configured/pom.xml \
+                  && (cd $E/docx4j-17.3.9-configured && mvn -q -B package dependency:copy-dependencies -DoutputDirectory=target/lib) ;;
     pymupdf-office) uv venv -q --python 3.14 --allow-existing $B/pymupdf-office-2.2 && uv pip install -q --python $B/pymupdf-office-2.2/bin/python pymupdf-office==2.2 ;;
     gotenberg)  docker pull gotenberg/gotenberg:9.15.0 ;;
     *) echo "unknown: $1"; return 2 ;;

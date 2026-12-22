@@ -34,6 +34,9 @@ foreach ($c in @(@("docxide-pdf","0.23.2"), @("rdocx-cli","0.18.0"))) {
 $S = "\\Mac\ndb\results\edition_2612"; $E = "C:\ndbwin\root\results\edition_2612"
 if (-not (Test-Path "$E\docx4j-17.3.9\target")) { New-Item -ItemType Directory -Force "$E\docx4j-17.3.9" | Out-Null; Copy-Item -Recurse "$S\docx4j-17.3.9\target" "$E\docx4j-17.3.9\target" }
 Log "docx4j-17.3.9 jars: $((Get-ChildItem -Recurse "$E\docx4j-17.3.9\target" -Filter *.jar).Count)"
+# the configured lane's jars (plutext/docx4j#709): 17.3.9 plus docx4j-export-fo-fonts-theme2023, built on the Mac
+if (-not (Test-Path "$E\docx4j-17.3.9-configured\target")) { New-Item -ItemType Directory -Force "$E\docx4j-17.3.9-configured" | Out-Null; Copy-Item -Recurse "$S\docx4j-17.3.9-configured\target" "$E\docx4j-17.3.9-configured\target" }
+Log "docx4j-17.3.9-configured jars: $((Get-ChildItem -Recurse "$E\docx4j-17.3.9-configured\target" -Filter *.jar).Count)"
 Copy-Item "$S\pymupdf_office_one.py" "$E\pymupdf_office_one.py" -Force
 Copy-Item "\\Mac\ndb\scripts\winconv\ibisoffice_one_win.py" "$E\ibisoffice_one_win.py" -Force
 $uv = "C:\Users\arthrod\.local\bin\uv.exe"; $V = "$E\bin\pymupdf-office-2.2"

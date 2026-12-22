@@ -117,6 +117,7 @@ L = [
     ('gotenberg-9.15.0-markup', C, 'gotenberg', 'gotenberg 9.15.0 (Docker; showTrackedChanges=true)', 'gotenberg/gotenberg', 'docker', 'cpp', False, 'libreoffice'),
     ('docx2pdf-converter-c13fb94-linux', C, 'docx2pdf-converter', 'docx2pdf-converter c13fb94 (git, Linux: run-libreoffice.js)', 'Bansnetsajak007/docx2pdf-converter', 'node', 'ts', False, 'libreoffice'),
     ('docx4j-17.3.9', C, 'docx4j', 'docx4j 17.3.9 (Maven Central)', 'plutext/docx4j', 'java', 'java', False, 'own'),
+    ('docx4j-17.3.9-configured', C, 'docx4j', "docx4j 17.3.9 (Maven Central; docx4j.properties for each Word, Word's font folders)", 'plutext/docx4j', 'java', 'java', False, 'own'),
     ('weavon-0.3.0', C, 'Weavon', 'weavon 0.3.0 (CLI, GitHub release, embedded PDF engine)', 'weavon/weavon', 'native', 'rust', False, 'own'),
     ('weavon-0.3.1', C, 'Weavon', 'weavon 0.3.1 (CLI, GitHub release, embedded PDF engine)', 'weavon/weavon', 'native', 'rust', False, 'own'),
     ('weavon-0.3.1-mcp', C, 'Weavon', 'weavon 0.3.1 (weavon mcp, GitHub release)', 'weavon/weavon', 'native', 'rust', False, 'own'),
