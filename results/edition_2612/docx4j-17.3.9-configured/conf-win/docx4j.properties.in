@@ -1,0 +1,3 @@
+docx4j.convert.out.fo.comments=balloons
+docx4j.convert.out.fo.revisions.colour=byAuthor
+docx4j.fonts.PhysicalFonts.additionalDirectories=@HOME@/AppData/Local/Microsoft/FontCache/4/CloudFonts
