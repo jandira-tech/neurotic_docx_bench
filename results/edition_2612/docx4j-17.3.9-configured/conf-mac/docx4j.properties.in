@@ -1,0 +1,4 @@
+docx4j.convert.out.fo.target=mac
+docx4j.convert.out.fo.comments=balloons
+docx4j.convert.out.fo.revisions.colour=byAuthor
+docx4j.fonts.PhysicalFonts.additionalDirectories=/Applications/Microsoft Word.app/Contents/Resources/DFonts:@HOME@/Library/Group Containers/UBF8T346G9.Office/FontCache/4/CloudFonts
