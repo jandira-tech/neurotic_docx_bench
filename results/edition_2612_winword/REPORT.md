@@ -1,4 +1,4 @@
-# Edition 2026-12 against Word for Windows (2026-12-19 04:34 UTC)
+# Edition 2026-12 against Word for Windows (2026-12-23 03:30 UTC)
 
 The same tool outputs as the Mac edition ([REPORT.md](../edition_2612/REPORT.md)), scored against **Microsoft Word for Microsoft 365 on Windows 11** (Parallels VM, Word 16.0.20625) instead of Word for Mac. Only Word's work was redone: its PDFs of the convert set, its compares of the redline set, its PDFs of every lane's redline and its Accept/Reject All. The Mac scores are unchanged and stay the primary publication; this page offers both side by side. Δ is Windows minus Mac.
 
@@ -10,14 +10,16 @@ Fonts: every font embedded in the Windows PDFs is the VM's own (Arial 7.07, Cali
 
 Where the tool ran: **Windows** = the tool's Windows build of the same version, run on the VM (docs/WINCONVERT.md); **Linux container** = no Windows build exists, so the PDFs are the Mac-hosted container's, whose fonts come from its image.
 
-85 of 85 lanes scored: 69 Windows; 16 Linux container.
+91 of 91 lanes scored: 71 Windows; 20 Linux container.
 
 | lane | tool ran on | Windows-oracle mean | median | scored | Mac-oracle mean | median | scored | Δ mean | scorer |
 |---|---|---|---|---|---|---|---|---|---|
+| docx4j-17.3.9-configured | Windows | 77.25 | 82.16 | 1000 | 78.52 | 83.15 | 1000 | -1.27 | torch-mps |
 | docxide-pdf-0.23.2-fonts-markup | Windows | 74.76 | 81.98 | 1000 | 72.73 | 79.98 | 1000 | +2.03 | torch-mps |
 | docxide-pdf-0.23.0-markup | Windows | 73.09 | 81.17 | 1000 | 62.21 | 60.93 | 1000 | +10.88 | torch-mps |
 | docx-editor-2.42.1-best-effort | Windows | 72.75 | 80.21 | 999 | 79.43 | 84.19 | 996 | -6.68 | torch-mps |
 | docx4j-17.3.9 | Windows | 72.01 | 81.23 | 1000 | 70.46 | 77.79 | 1000 | +1.55 | torch-mps |
+| officeimo-4.0.1 | Windows | 67.56 | 68.60 | 999 | 70.58 | 74.83 | 1000 | -3.02 | torch-mps |
 | wordcraft-cli-0.19.1 | Windows | 67.44 | 73.27 | 1000 | 61.14 | 58.86 | 1000 | +6.31 | torch-mps |
 | f-office-0.4.2 | Windows | 67.20 | 67.01 | 1000 | 59.45 | 60.29 | 1000 | +7.75 | torch-mps |
 | f-office-0.4.2-mcp | Windows | 67.20 | 67.01 | 1000 | 59.45 | 60.29 | 1000 | +7.75 | torch-mps |
@@ -27,6 +29,7 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | jubarte-0.21.0-python | Windows | 66.91 | 66.66 | 1000 | 78.35 | 81.88 | 1000 | -11.45 | torch-mps |
 | onlyoffice-docs-10.0.0.1 | Linux container | 66.11 | 69.84 | 1000 | 66.01 | 67.94 | 1000 | +0.11 | torch-mps |
 | ibisoffice-0.8.12 | Windows | 66.05 | 67.36 | 999 | 62.66 | 60.81 | 999 | +3.39 | torch-mps |
+| carbone-5.20.0-onlyoffice | Linux container | 65.54 | 68.58 | 1000 | 65.85 | 67.58 | 1000 | -0.30 | torch-mps |
 | carbone-5.18.0-onlyoffice | Linux container | 65.54 | 68.58 | 1000 | 65.85 | 67.58 | 1000 | -0.30 | torch-cuda |
 | docx4j-17.3.7 | Windows | 65.19 | 66.45 | 993 | 63.62 | 62.73 | 998 | +1.57 | torch-mps |
 | libreoffice_convert_rust-0.1.0 | Windows | 64.66 | 68.25 | 1000 | 58.80 | 57.04 | 1000 | +5.86 | torch-mps |
@@ -40,6 +43,7 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | ranuts-document-0.0.9 | Windows | 62.63 | 63.80 | 1000 | 62.64 | 62.37 | 1000 | -0.02 | torch-mps |
 | ibisoffice-0.8.10 | Windows | 61.96 | 58.17 | 999 | 60.64 | 56.80 | 999 | +1.32 | torch-mps |
 | carbone-5.18.0 | Linux container | 61.52 | 59.31 | 1000 | 61.84 | 59.04 | 1000 | -0.32 | torch-mps |
+| carbone-5.20.0 | Linux container | 61.52 | 59.31 | 1000 | 61.84 | 59.04 | 1000 | -0.32 | torch-mps |
 | docxide-pdf-0.23.2-fonts | Windows | 60.94 | 62.76 | 1000 | 59.03 | 61.83 | 1000 | +1.91 | torch-mps |
 | stirling-pdf-3.5.0 | Windows | 60.78 | 61.21 | 1000 | 59.03 | 59.84 | 1000 | +1.75 | torch-mps |
 | collabora-code-26.04.6.2 | Linux container | 59.79 | 56.28 | 1000 | 59.91 | 56.50 | 1000 | -0.12 | torch-mps |
@@ -48,6 +52,8 @@ Where the tool ran: **Windows** = the tool's Windows build of the same version, 
 | rdocx-0.18.0-sysfonts-markup | Windows | 59.13 | 54.23 | 999 | 60.75 | 59.11 | 999 | -1.63 | torch-mps |
 | gotenberg-9.11.1-markup | Linux container | 58.98 | 54.73 | 1000 | 59.18 | 55.24 | 1000 | -0.20 | torch-mps |
 | libreoffice-wasm-2.7.2 | Windows | 58.73 | 54.13 | 999 | 58.97 | 53.47 | 999 | -0.24 | torch-mps |
+| carbone-5.20.0-ice-fonts | Linux container | 58.36 | 53.78 | 1000 | 59.30 | 55.14 | 1000 | -0.95 | torch-mps |
+| carbone-5.20.0-ice | Linux container | 58.26 | 53.82 | 1000 | 59.05 | 54.65 | 1000 | -0.79 | torch-mps |
 | docx2pdf-converter-c13fb94-linux | Linux container | 58.01 | 53.37 | 1000 | 57.98 | 53.41 | 1000 | +0.03 | torch-mps |
 | convertx-0.20.0 | Linux container | 56.30 | 53.20 | 1000 | 56.42 | 53.34 | 1000 | -0.13 | torch-mps |
 | docxodus-17.1.0 | Windows | 56.14 | 52.44 | 993 | 58.82 | 55.42 | 993 | -2.68 | torch-mps |

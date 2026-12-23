@@ -284,6 +284,12 @@ LANES = {
     # by install_requests_win.ps1 (63 jars on the VM, 2026-12-17)
     "docx4j-17.3.9": script([JAVA, "-cp", f"{E}\\docx4j-17.3.9\\target\\docx4j-lane-1.jar;{E}\\docx4j-17.3.9\\target\\lib\\*",
                              "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA], version=[JAVA, "-version"]),
+    # plutext/docx4j#709 (2026-12-19): its maintainer's settings for the Word for Windows oracle, docx4j.properties first on
+    # -cp and never in a jar, a new font cache per run (install_requests_20261222_win.ps1)
+    "docx4j-17.3.9-configured": script([JAVA, "-Ddocx4j.fonts.fontcache=@W@\\fonts.cache", "-cp",
+                                        f"{E}\\docx4j-17.3.9-configured\\conf;{E}\\docx4j-17.3.9-configured\\target\\docx4j-lane-1.jar;"
+                                        f"{E}\\docx4j-17.3.9-configured\\target\\lib\\*",
+                                        "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA], version=[JAVA, "-version"]),
     "xdocreport-2.2.0": script([JAVA, "-cp",
                                 f"{E}\\xdocreport-2.2.0\\target\\xdocreport-lane-1.jar;{E}\\xdocreport-2.2.0\\target\\lib\\*",
                                 "Lane", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True, exes=[JAVA], version=[JAVA, "-version"]),
@@ -291,6 +297,8 @@ LANES = {
                           env={"DOTNET_ROOT": str(DOTNET)}, exes=[B / r"minipdf-0.43.2\minipdf.exe"]),
     "officeimo-3.6.2": script([B / r"officeimo-3.6.2\officeimo.exe", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True,
                               env={"DOTNET_ROOT": str(DOTNET)}, exes=[B / r"officeimo-3.6.2\officeimo.exe"]),
+    "officeimo-4.0.1": script([B / r"officeimo-4.0.1\officeimo.exe", "@W@\\list.tsv", "@P@", "@W@"], list_tsv=True,
+                              env={"DOTNET_ROOT": str(DOTNET)}, exes=[B / r"officeimo-4.0.1\officeimo.exe"]),
 }
 
 

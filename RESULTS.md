@@ -2,7 +2,7 @@
 <!-- provenance: bench_version=1.2.0; docsets=edition-2026-12:convert_1000,edition-2026-12:redline_1000; scorers=v1; renderers=oracle:microsoft_word -->
 # Benchmark results: edition 2026-12
 
-Generated 2026-12-19 04:34 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
+Generated 2026-12-23 03:30 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
 
 Every tool at its newest release, every interface as its own lane, on 1000 conversions and 1000 redline pairs. Microsoft Word is the oracle. ITT: a failed document counts as 0. Calibration rows are not tools. † jubarte and jubarte-js are made by the bench's author; same rules, no awards.
 
@@ -129,22 +129,26 @@ Word accepts (rejects) every change of the lane's redline; the result is scored 
 | Lane | Version | Scored | Failures | ITT mean | ITT median | Mean (scored) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `docx-editor-2.42.1-best-effort` | @docx-editor.dev/docx-to-pdf 2.42.1 (fidelityPolicy best-effort) | 996 | 4 | 79.43 | 84.19 | 79.75 |
+| `docx4j-17.3.9-configured` | docx4j 17.3.9 (Docx4J.toPDF, configured by its maintainer for Word for Mac: target=mac, comment balloons, byAuthor colours, Word's font folders) | 1000 | 0 | 78.52 | 83.15 | 78.52 |
 | `jubarte-0.21.0-mcp-rust` † | jubarte 0.21.0 (jubarte mcp, docx_convert to pdf, revisions word) | 1000 | 0 | 78.35 | 81.88 | 78.35 |
 | `jubarte-0.21.0-python` † | jubarte-docx 0.21.0 (PyPI), jubarte.docx_to_pdf | 1000 | 0 | 78.35 | 81.88 | 78.35 |
 | `jubarte-0.21.0` † | jubarte 0.21.0+e90681c | 1000 | 0 | 78.29 | 81.88 | 78.29 |
 | `jubarte-0.21.0-mcp-python` † | jubarte-docx[mcp] 0.21.0 (jubarte-mcp, docx_render pdf) | 1000 | 0 | 76.80 | 80.82 | 76.80 |
 | `docxide-pdf-0.23.2-fonts-markup` | docxide-pdf 0.23.2 (crates.io), --markup, --fonts Word.app DFonts + Office CloudFonts | 1000 | 0 | 72.73 | 79.98 | 72.73 |
+| `officeimo-4.0.1` | OfficeIMO.Word.Pdf 4.0.1 (.NET 10, WordDocument.Load + SaveAsPdf, defaults) | 1000 | 0 | 70.58 | 74.83 | 70.58 |
 | `docx4j-17.3.9` | docx4j 17.3.9 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27) | 1000 | 0 | 70.46 | 77.79 | 70.46 |
 | `jubarte-0.21.0-wasm-browser` † | jubarte-wasm 0.21.0 (npm), web target in Chromium | 1000 | 0 | 66.43 | 68.58 | 66.43 |
 | `jubarte-0.21.0-wasm-node` † | jubarte-wasm 0.21.0 (npm), node target | 1000 | 0 | 66.43 | 68.58 | 66.43 |
 | `onlyoffice-docs-10.0.0.1` | ONLYOFFICE Docs Community 10.0.0.1 (docker onlyoffice/documentserver:10.0.0.1 sha256:ca17889f, Conversion API docx -> pdf defaults) | 1000 | 0 | 66.01 | 67.94 | 66.01 |
 | `carbone-5.18.0-onlyoffice` | Carbone 5.18.0 CE (docker full-5.18.0-L26.2-O9.0-C156, converter O: OnlyOffice 9.0.4, /render/template convertTo pdf) | 1000 | 0 | 65.85 | 67.58 | 65.85 |
+| `carbone-5.20.0-onlyoffice` | Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter O: OnlyOffice 9.0, /render/template convertTo pdf) | 1000 | 0 | 65.85 | 67.58 | 65.85 |
 | `docx4j-17.3.7` | docx4j 17.3.7 (export-fo via Apache FOP, Docx4J.toPDF defaults, OpenJDK 27) | 998 | 2 | 63.62 | 62.73 | 63.75 |
 | `euro-office-9.3.8` | Euro-Office DocumentServer 9.3.8 (docker ghcr.io/euro-office/documentserver sha256:0f19cb67, x2t 2.5.565.0, Conversion API docx -> pdf defaults) | 1000 | 0 | 62.96 | 62.33 | 62.96 |
 | `ibisoffice-0.8.12` | ibisOffice 0.8.12 (macOS release, --export pdf) | 999 | 1 | 62.66 | 60.81 | 62.72 |
 | `ranuts-document-0.0.9` | ranuts/document 0.0.9 (ghcr image sha256:fd71a0a4; OnlyOffice 2.5.565.0) | 1000 | 0 | 62.64 | 62.37 | 62.64 |
 | `docxide-pdf-0.23.0-markup` | docxide-pdf 0.23.0 (crates.io), --markup | 1000 | 0 | 62.21 | 60.93 | 62.21 |
 | `carbone-5.18.0` | Carbone 5.18.0 CE (docker full-5.18.0-L26.2-O9.0-C156, converter L: LibreOffice 26.2.7.1 (Carbone build), /render/template convertTo pdf) | 1000 | 0 | 61.84 | 59.04 | 61.84 |
+| `carbone-5.20.0` | Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter L: LibreOffice (Carbone build), /render/template convertTo pdf) | 1000 | 0 | 61.84 | 59.04 | 61.84 |
 | `wordcraft-cli-0.19.1` | wordcraft-cli 0.19.1 | 1000 | 0 | 61.14 | 58.86 | 61.14 |
 | `rdocx-0.18.0-sysfonts-markup` | rdocx-cli 0.18.0 (crates.io), convert --to pdf --system-fonts --revision-view tracked | 999 | 1 | 60.75 | 59.11 | 60.82 |
 | `ibisoffice-0.8.10` | ibisOffice 0.8.10 (macOS release, --export pdf) | 999 | 1 | 60.64 | 56.80 | 60.70 |
@@ -154,7 +158,9 @@ Word accepts (rejects) every change of the lane's redline; the result is scored 
 | `gotenberg-9.15.0-markup` | gotenberg 9.15.0 (docker, /forms/libreoffice/convert showTrackedChanges=true), LibreOffice 26.8.3.1 680(Build:1) | 999 | 1 | 59.49 | 55.53 | 59.55 |
 | `f-office-0.4.2-mcp` | f-office 0.4.2 (foffice mcp, tool convert to pdf, defaults) | 1000 | 0 | 59.45 | 60.29 | 59.45 |
 | `f-office-0.4.2` | f-office 0.4.2 (foffice CLI, GitHub release, convert --to pdf, defaults) | 1000 | 0 | 59.45 | 60.29 | 59.45 |
+| `carbone-5.20.0-ice-fonts` | Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156-fonts, converter I: Carbone ICE, /render/template convertTo pdf) | 1000 | 0 | 59.30 | 55.14 | 59.30 |
 | `gotenberg-9.11.1-markup` | gotenberg 9.11.1 (docker, LibreOffice 26.8.3.1, /forms/libreoffice/convert showTrackedChanges=true) | 1000 | 0 | 59.18 | 55.24 | 59.18 |
+| `carbone-5.20.0-ice` | Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter I: Carbone ICE, /render/template convertTo pdf) | 1000 | 0 | 59.05 | 54.65 | 59.05 |
 | `stirling-pdf-3.5.0` | Stirling-PDF 3.5.0 (docker 3.5.0-fat, Stirling Office Convert 0.5.0, /api/v1/convert/file/pdf defaults) | 1000 | 0 | 59.03 | 59.84 | 59.03 |
 | `docxide-pdf-0.23.2-fonts` | docxide-pdf 0.23.2 (crates.io), --fonts Word.app DFonts + Office CloudFonts | 1000 | 0 | 59.03 | 61.83 | 59.03 |
 | `libreoffice-wasm-2.7.2` | @matbee/libreoffice-converter 2.7.2 (LibreOffice WASM, bentopdf 2.8.12's Word-to-PDF engine; Node worker, defaults) | 999 | 1 | 58.97 | 53.47 | 59.03 |

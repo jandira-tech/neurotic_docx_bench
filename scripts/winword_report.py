@@ -33,6 +33,7 @@ def _d(a, b) -> str:
 # Convert lanes whose tool has no Windows build of the edition's version (docs/WINCONVERT.md): their PDFs are the
 # Mac-hosted run's, scored against the Windows oracle. A Linux container takes its fonts from its image, not the host.
 LINUX_CONTAINER = {"abiword-3.0.8", "calligra-26.08.3", "carbone-5.18.0", "carbone-5.18.0-ice", "carbone-5.18.0-onlyoffice",
+                   "carbone-5.20.0", "carbone-5.20.0-ice", "carbone-5.20.0-ice-fonts", "carbone-5.20.0-onlyoffice",
                    "collabora-code-26.04.6.2", "convertx-0.20.0", "gotenberg-9.11.1", "gotenberg-9.11.1-markup",
                    "euro-office-9.3.8", "moalhaddar-docx-to-pdf-b532f3a", "docx2pdf-converter-2.1.1-linux",
                    "onlyoffice-docs-10.0.0.1", "docx2pdf-converter-c13fb94-linux",

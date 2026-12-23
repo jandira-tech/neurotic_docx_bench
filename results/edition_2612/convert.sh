@@ -352,6 +352,32 @@ if (( ${external:-0} )); then
       uv run python $E/lanes_docx2pdf_c13fb94.py run $lane >> $log 2>&1 ;;
     pymupdf-office-2.2)  ver="PyMuPDF Office 2.2 (PyPI pymupdf-office, unlicensed)"
       .venv/bin/python $E/cli_lanes.py convert $lane --jobs 4 --timeout 300 -- $B/pymupdf-office-2.2/bin/python $E/pymupdf_office_one.py {input} @OUT@ >> $log 2>&1 ;;
+    # ---- versions promised to maintainers on 2026-12-22; each beside the old lane ----
+    officeimo-4.0.1)  # as the 3.6.2 lane (officeimo-4.0.1/Program.cs): WordDocument.Load(path).SaveAsPdf(out), defaults
+      # (4.x draws comments and tracked changes by default, WordPdfMarkupView.AllMarkup)
+      ver="OfficeIMO.Word.Pdf 4.0.1 (.NET 10, WordDocument.Load + SaveAsPdf, defaults)"
+      mkdir -p $P; .venv/bin/python -c "import csv;[print(r['stem']+chr(9)+r['docx']) for r in csv.DictReader(open('results/sets/convert_1000.csv'))]" > $P/../list.tsv
+      PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet $B/officeimo-4.0.1/officeimo $P/../list.tsv $P $P/.. >> $log 2>&1 ;;
+    docx4j-17.3.9-configured)  # plutext's settings for the Word for Mac oracle (plutext/docx4j#709, 2026-12-19): docx4j.properties
+      # first on -cp, never in a jar; a new font cache per run; plus docx4j-export-fo-fonts-theme2023 and fop-hyph 2.0
+      ver="docx4j 17.3.9 (Docx4J.toPDF, configured by its maintainer for Word for Mac: target=mac, comment balloons, byAuthor colours, Word's font folders)"
+      mkdir -p $P $P/../conf; .venv/bin/python -c "import csv;[print(r['stem']+chr(9)+r['docx']) for r in csv.DictReader(open('results/sets/convert_1000.csv'))]" > $P/../list.tsv
+      sed "s#@HOME@#$HOME#" $E/docx4j-17.3.9-configured/conf-mac/docx4j.properties.in > $P/../conf/docx4j.properties
+      rm -f $P/../fonts.cache
+      /opt/homebrew/opt/openjdk/bin/java -Ddocx4j.fonts.fontcache=$P/../fonts.cache \
+        -cp "$P/../conf:$E/docx4j-17.3.9-configured/target/docx4j-lane-1.jar:$E/docx4j-17.3.9-configured/target/lib/*" Lane $P/../list.tsv $P $P/.. >> $log 2>&1 ;;
+    carbone-5.20.0|carbone-5.20.0-ice|carbone-5.20.0-onlyoffice|carbone-5.20.0-ice-fonts)  # as the 5.18.0 lanes, on the 5.20.0 image;
+      # -ice-fonts: the same release's own `-fonts` image (Carbone's point about fonts, carboneio/carbone#267)
+      img=carbone/carbone-ee:full-5.20.0-L26.2-O9.0-C156
+      case $lane in carbone-5.20.0) conv=L; eng="LibreOffice (Carbone build)";; carbone-5.20.0-onlyoffice) conv=O; eng="OnlyOffice 9.0";; *) conv=I; eng="Carbone ICE";; esac
+      [[ $lane == *-fonts ]] && img=$img-fonts
+      ver="Carbone 5.20.0 CE (docker ${img#*:}, converter $conv: $eng, /render/template convertTo pdf)"
+      docker rm -f ndb-carbone ndb-carbone-client >/dev/null 2>&1; docker network create --internal ndb-carbone-net >/dev/null 2>&1
+      docker run -d --rm --name ndb-carbone --network ndb-carbone-net --cpus 2 -e CARBONE_MAX_GENERATION_TIME=300000 $img >/dev/null
+      docker run -d --rm --name ndb-carbone-client --network ndb-carbone-net node:24.14.0-bookworm sleep infinity >/dev/null
+      docker exec ndb-carbone-client curl -s -o /dev/null --retry 30 --retry-connrefused --retry-delay 2 http://ndb-carbone:4000/status
+      .venv/bin/python $E/cli_lanes.py convert $lane --jobs 1 --timeout 330 -- $E/carbone_one.sh {input} @OUT@ $conv >> $log 2>&1
+      docker rm -f ndb-carbone ndb-carbone-client >/dev/null 2>&1; docker network rm ndb-carbone-net >/dev/null 2>&1 ;;
     *) echo "unknown lane $lane" >&2; exit 2 ;;
   esac
   uv run bench docx-to-pdf --score-only --tool $lane --tool-version "$ver" --location-to-score $P \
