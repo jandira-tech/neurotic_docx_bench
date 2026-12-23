@@ -495,6 +495,38 @@ tools:
     configuration: docker-full-5.18.0-converter-O
     converter_tools: [carbone-5.18.0-onlyoffice]
     url: https://github.com/carboneio/carbone
+  - id: carbone-5.20.0
+    vendor: carbone
+    display: "Carbone 5.20.0 CE (Docker, LibreOffice)"
+    role: converter
+    engine: "LibreOffice (carbone-ee full-5.20.0 image)"
+    configuration: docker-full-5.20.0-converter-L
+    converter_tools: [carbone-5.20.0]
+    url: https://github.com/carboneio/carbone
+  - id: carbone-5.20.0-ice
+    vendor: carbone
+    display: "Carbone 5.20.0 CE (Docker, Carbone ICE)"
+    role: converter
+    engine: "Carbone ICE (carbone-ee full-5.20.0 image)"
+    configuration: docker-full-5.20.0-converter-I
+    converter_tools: [carbone-5.20.0-ice]
+    url: https://github.com/carboneio/carbone
+  - id: carbone-5.20.0-ice-fonts
+    vendor: carbone
+    display: "Carbone 5.20.0 CE (Docker -fonts image, Carbone ICE)"
+    role: converter
+    engine: "Carbone ICE (carbone-ee full-5.20.0-fonts image)"
+    configuration: docker-full-5.20.0-fonts-converter-I
+    converter_tools: [carbone-5.20.0-ice-fonts]
+    url: https://github.com/carboneio/carbone
+  - id: carbone-5.20.0-onlyoffice
+    vendor: carbone
+    display: "Carbone 5.20.0 CE (Docker, OnlyOffice)"
+    role: converter
+    engine: "OnlyOffice (carbone-ee full-5.20.0 image)"
+    configuration: docker-full-5.20.0-converter-O
+    converter_tools: [carbone-5.20.0-onlyoffice]
+    url: https://github.com/carboneio/carbone
   - id: jodconverter-5.1.1
     vendor: jodconverter
     display: "jodconverter-cli 5.1.1 (Docker)"
@@ -656,6 +688,14 @@ tools:
     configuration: java-17.3.9
     converter_tools: [docx4j-17.3.9]
     url: https://github.com/plutext/docx4j
+  - id: docx4j-17.3.9-configured
+    vendor: docx4j
+    display: "docx4j 17.3.9 (configured by its maintainer)"
+    role: converter
+    engine: "docx4j"
+    configuration: java-17.3.9-configured
+    converter_tools: [docx4j-17.3.9-configured]
+    url: https://github.com/plutext/docx4j
   - id: gotenberg-9.15.0
     vendor: gotenberg
     display: "gotenberg 9.15.0 (Docker)"
@@ -704,6 +744,14 @@ tools:
     engine: "OfficeIMO"
     configuration: dotnet-3.6.2
     converter_tools: [officeimo-3.6.2]
+    url: https://github.com/EvotecIT/OfficeIMO
+  - id: officeimo-4.0.1
+    vendor: officeimo
+    display: "OfficeIMO.Word.Pdf 4.0.1 (NuGet)"
+    role: converter
+    engine: "OfficeIMO"
+    configuration: dotnet-4.0.1
+    converter_tools: [officeimo-4.0.1]
     url: https://github.com/EvotecIT/OfficeIMO
   - id: docx4j-17.3.7
     vendor: docx4j

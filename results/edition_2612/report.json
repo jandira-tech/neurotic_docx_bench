@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 04:34 UTC",
+ "generated": "2026-12-23 03:30 UTC",
  "redlines": [
   {
    "lane": "jubarte-0.21.0-cli",
@@ -2598,6 +2598,62 @@
    "backend": "torch-mps"
   },
   {
+   "lane": "carbone-5.20.0-ice-fonts",
+   "label": "carbone-5.20.0-ice-fonts",
+   "version": "Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156-fonts, converter I: Carbone ICE, /render/template convertTo pdf)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 59.3042,
+   "itt_median": 55.1376,
+   "perfect": 1,
+   "mean": 59.3042,
+   "median": 55.1376,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "carbone-5.20.0-ice",
+   "label": "carbone-5.20.0-ice",
+   "version": "Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter I: Carbone ICE, /render/template convertTo pdf)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 59.0548,
+   "itt_median": 54.6497,
+   "perfect": 1,
+   "mean": 59.0548,
+   "median": 54.6497,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "carbone-5.20.0-onlyoffice",
+   "label": "carbone-5.20.0-onlyoffice",
+   "version": "Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter O: OnlyOffice 9.0, /render/template convertTo pdf)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 65.8474,
+   "itt_median": 67.578,
+   "perfect": 0,
+   "mean": 65.8474,
+   "median": 67.578,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "carbone-5.20.0",
+   "label": "carbone-5.20.0",
+   "version": "Carbone 5.20.0 CE (docker full-5.20.0-L26.2-O9.0-C156, converter L: LibreOffice (Carbone build), /render/template convertTo pdf)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 61.8373,
+   "itt_median": 59.0364,
+   "perfect": 0,
+   "mean": 61.8373,
+   "median": 59.0364,
+   "backend": "torch-mps"
+  },
+  {
    "lane": "collabora-code-26.04.6.2",
    "label": "collabora-code-26.04.6.2",
    "version": "Collabora Online CODE 26.04.6.2 (docker collabora/code sha256:a2f5d4e8, Collabora Office 26.04.6.2, /cool/convert-to/pdf defaults)",
@@ -2735,6 +2791,20 @@
    "perfect": 0,
    "mean": 63.7477,
    "median": 62.8543,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "docx4j-17.3.9-configured",
+   "label": "docx4j-17.3.9-configured",
+   "version": "docx4j 17.3.9 (Docx4J.toPDF, configured by its maintainer for Word for Mac: target=mac, comment balloons, byAuthor colours, Word's font folders)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 78.5167,
+   "itt_median": 83.1522,
+   "perfect": 2,
+   "mean": 78.5167,
+   "median": 83.1522,
    "backend": "torch-mps"
   },
   {
@@ -3337,6 +3407,20 @@
    "perfect": 0,
    "mean": 54.5942,
    "median": 48.7886,
+   "backend": "torch-mps"
+  },
+  {
+   "lane": "officeimo-4.0.1",
+   "label": "officeimo-4.0.1",
+   "version": "OfficeIMO.Word.Pdf 4.0.1 (.NET 10, WordDocument.Load + SaveAsPdf, defaults)",
+   "n": 1000,
+   "scored": 1000,
+   "failures": 0,
+   "itt_mean": 70.5759,
+   "itt_median": 74.8306,
+   "perfect": 1,
+   "mean": 70.5759,
+   "median": 74.8306,
    "backend": "torch-mps"
   },
   {

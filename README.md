@@ -167,6 +167,10 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [Carbone 5.18.0 CE (Docker, LibreOffice)](https://github.com/carboneio/carbone) | converter | LibreOffice 26.2.7.1 (Carbone build, carbone-ee full-5.18.0 image) |  |  |
 | [Carbone 5.18.0 CE (Docker, Carbone ICE)](https://github.com/carboneio/carbone) | converter | Carbone ICE (carbone-ee full-5.18.0 image) |  |  |
 | [Carbone 5.18.0 CE (Docker, OnlyOffice)](https://github.com/carboneio/carbone) | converter | OnlyOffice 9.0.4 (carbone-ee full-5.18.0 image) |  |  |
+| [Carbone 5.20.0 CE (Docker, LibreOffice)](https://github.com/carboneio/carbone) | converter | LibreOffice (carbone-ee full-5.20.0 image) |  |  |
+| [Carbone 5.20.0 CE (Docker, Carbone ICE)](https://github.com/carboneio/carbone) | converter | Carbone ICE (carbone-ee full-5.20.0 image) |  |  |
+| [Carbone 5.20.0 CE (Docker -fonts image, Carbone ICE)](https://github.com/carboneio/carbone) | converter | Carbone ICE (carbone-ee full-5.20.0-fonts image) |  |  |
+| [Carbone 5.20.0 CE (Docker, OnlyOffice)](https://github.com/carboneio/carbone) | converter | OnlyOffice (carbone-ee full-5.20.0 image) |  |  |
 | [jodconverter-cli 5.1.1 (Docker)](https://github.com/jodconverter/jodconverter) | converter | LibreOffice 26.8.3.1 (Debian trixie, ndb/jodconverter:5.1.1 image) |  |  |
 | [ONLYOFFICE Docs Community 10.0.0.1 (Docker)](https://github.com/ONLYOFFICE/DocumentServer) | converter | ONLYOFFICE x2t 10.0.0.169 (onlyoffice/documentserver:10.0.0.1 image) |  |  |
 | [Collabora Online CODE 26.04.6.2 (Docker)](https://github.com/CollaboraOnline/online) | converter | Collabora Office 26.04.6.2 (collabora/code image) |  |  |
@@ -187,12 +191,14 @@ Pins: [`bench.yaml`](bench.yaml). Tool identities: [`bench.registry.yaml`](bench
 | [weavon 0.3.1 (weavon mcp)](https://github.com/weavon/weavon) | converter | weavon 0.3.1 |  |  |
 | [ibisOffice 0.8.12 (macOS release)](https://github.com/ibisjp/ibis-office) | converter | ibisOffice |  |  |
 | [docx4j 17.3.9 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
+| [docx4j 17.3.9 (configured by its maintainer)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
 | [gotenberg 9.15.0 (Docker)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
 | [gotenberg 9.15.0 (Docker, showTrackedChanges=true)](https://github.com/gotenberg/gotenberg) | converter | LibreOffice (gotenberg 9.15.0 image) |  |  |
 | [PyMuPDF Office 2.2](https://pymupdf.io/office) | converter | pymupdf-office |  | Unlicensed (Restricted Mode): converts only the first 3 pages, so it is scored on the at-most-3-page set. Formerly PyMuPDF Pro. |
 | [@matbee/libreoffice-converter 2.7.2 (npm; bentopdf 2.8.12 engine)](https://github.com/matbeedotcom/libreoffice-document-converter) | converter | LibreOffice (WASM, bentopdf 2.8.12) |  |  |
 | [MiniPdf.Cli 0.43.2 (NuGet)](https://github.com/mini-software/MiniPdf) | converter | MiniPdf |  |  |
 | [OfficeIMO.Word.Pdf 3.6.2 (NuGet)](https://github.com/EvotecIT/OfficeIMO) | converter | OfficeIMO |  |  |
+| [OfficeIMO.Word.Pdf 4.0.1 (NuGet)](https://github.com/EvotecIT/OfficeIMO) | converter | OfficeIMO |  |  |
 | [docx4j 17.3.7 (Maven Central)](https://github.com/plutext/docx4j) | converter | docx4j |  |  |
 | [fr.opensagres.poi.xwpf.converter.pdf 2.2.0 (Maven Central)](https://github.com/opensagres/xdocreport) | converter | XDocReport |  |  |
 | [pandoc 3.14 + typst 0.15.1](https://github.com/jgm/pandoc) | converter | pandoc 3.14 + typst 0.15.1 |  |  |

@@ -117,6 +117,13 @@ L = [
     ('gotenberg-9.15.0-markup', C, 'gotenberg', 'gotenberg 9.15.0 (Docker; showTrackedChanges=true)', 'gotenberg/gotenberg', 'docker', 'cpp', False, 'libreoffice'),
     ('docx2pdf-converter-c13fb94-linux', C, 'docx2pdf-converter', 'docx2pdf-converter c13fb94 (git, Linux: run-libreoffice.js)', 'Bansnetsajak007/docx2pdf-converter', 'node', 'ts', False, 'libreoffice'),
     ('docx4j-17.3.9', C, 'docx4j', 'docx4j 17.3.9 (Maven Central)', 'plutext/docx4j', 'java', 'java', False, 'own'),
+    # promised in the replies of 2026-12-22 (officeimo#4317, carbone#267, docx4j#709)
+    ('docx4j-17.3.9-configured', C, 'docx4j', "docx4j 17.3.9 (its maintainer's settings)", 'plutext/docx4j', 'java', 'java', False, 'own'),
+    ('officeimo-4.0.1', C, 'OfficeIMO', 'OfficeIMO.Word.Pdf 4.0.1 (NuGet)', 'EvotecIT/OfficeIMO', 'dotnet', 'csharp', False, 'own'),
+    ('carbone-5.20.0', C, 'Carbone', 'Carbone 5.20.0 CE (Docker, LibreOffice)', 'carboneio/carbone', 'docker', 'cpp', False, 'libreoffice'),
+    ('carbone-5.20.0-ice', C, 'Carbone', 'Carbone 5.20.0 CE (Docker, Carbone ICE)', 'carboneio/carbone', 'docker', 'closed', False, 'own'),
+    ('carbone-5.20.0-ice-fonts', C, 'Carbone', 'Carbone 5.20.0 CE (Docker, Carbone ICE, -fonts image)', 'carboneio/carbone', 'docker', 'closed', False, 'own'),
+    ('carbone-5.20.0-onlyoffice', C, 'Carbone', 'Carbone 5.20.0 CE (Docker, OnlyOffice)', 'carboneio/carbone', 'docker', 'cpp', False, 'onlyoffice'),
     ('weavon-0.3.0', C, 'Weavon', 'weavon 0.3.0 (CLI, GitHub release, embedded PDF engine)', 'weavon/weavon', 'native', 'rust', False, 'own'),
     ('weavon-0.3.1', C, 'Weavon', 'weavon 0.3.1 (CLI, GitHub release, embedded PDF engine)', 'weavon/weavon', 'native', 'rust', False, 'own'),
     ('weavon-0.3.1-mcp', C, 'Weavon', 'weavon 0.3.1 (weavon mcp, GitHub release)', 'weavon/weavon', 'native', 'rust', False, 'own'),
