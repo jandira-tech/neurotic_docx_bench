@@ -88,6 +88,18 @@ def test_deletion_inside_an_insertion_goes_with_it_on_reject(tmp_path):
     assert extract_body_text(accept_changes.reject_all(src, tmp_path / "r.docx")) == ["keep"]
 
 
+def test_deleted_field_instruction_in_a_hyperlink_is_live_again_on_reject(tmp_path):
+    field = (
+        f'<w:p {W}><w:hyperlink w:anchor="x">{KEEP}<w:del w:id="1" w:author="A"><w:r>'
+        '<w:delInstrText xml:space="preserve"> REF y </w:delInstrText></w:r></w:del></w:hyperlink></w:p>'
+    )
+    src = _write(tmp_path / "redline.docx", field)
+    rejected = _document_xml(accept_changes.reject_all(src, tmp_path / "r.docx"))
+    assert '<w:instrText xml:space="preserve"> REF y </w:instrText>' in rejected
+    assert "delInstrText" not in rejected
+    assert "nstrText" not in _document_xml(accept_changes.accept_all(src, tmp_path / "a.docx"))
+
+
 def test_paragraph_and_row_marks_are_stripped_and_text_stays(tmp_path):
     marked = (
         f'<w:p {W}><w:pPr><w:rPr><w:ins w:id="3" w:author="A"/></w:rPr></w:pPr>{KEEP}</w:p>',

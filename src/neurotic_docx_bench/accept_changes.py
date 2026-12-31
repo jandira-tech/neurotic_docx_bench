@@ -73,8 +73,9 @@ def _resolve_revisions(root, *, accept: bool) -> None:
             parent.insert(at + offset, child)
         parent.remove(el)
     if not accept:
-        for text in list(root.iter(qn("w:delText"))):
-            text.tag = qn("w:t")
+        for deleted, live in (("w:delText", "w:t"), ("w:delInstrText", "w:instrText")):
+            for text in list(root.iter(qn(deleted))):
+                text.tag = qn(live)
 
 
 @dataclass(frozen=True)

@@ -72,3 +72,12 @@ def test_force_keeps_the_stored_score_when_a_scored_redline_is_gone(edition, mon
     _run(edition, monkeypatch, "--force")
     assert (edition / "functional/tool-1.json").read_text() == before
     assert "NOT rescored: 1 redlines" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("name", ["b", "n"])
+def test_force_keeps_the_stored_score_when_a_corpus_document_is_gone(edition, monkeypatch, capsys, name):
+    before = (edition / "functional/tool-1.json").read_text()
+    (edition.parents[1] / f"corpus/word/{name}.docx").unlink()
+    _run(edition, monkeypatch, "--force")
+    assert (edition / "functional/tool-1.json").read_text() == before
+    assert "NOT rescored: 1 pairs" in capsys.readouterr().out

@@ -5,7 +5,7 @@ the text must equal the next document; reject every change: it must equal the ba
 set-redline_1000: a missing redline or a machinery error is a fail. Pairs whose base and next carry identical
 text (formatting-only, "blind") are excluded, as the lens defines. Writes functional/<lane>.json, FUNCTIONAL.md and functional_summary.json (read by report.py).
 A lane that already has functional/<lane>.json is skipped; --force scores it again (needed after a scorer change).
---force leaves a lane alone when a redline scored before is no longer on this machine: the score would count it as missing.
+--force leaves a lane alone when a redline scored before, or a base or next document, is not on this machine: the pair would count as a fail.
 Usage: .venv/bin/python results/edition_2612/functional_scores.py [--jobs 7] [--force] [lane ...]
 """
 import csv, json, sys, tempfile
@@ -42,6 +42,10 @@ def main():
             gone = set(missing) - set(json.loads(out.read_text())['missing']) if out.exists() else set()
             if gone:
                 print(lane, 'NOT rescored:', len(gone), 'redlines scored before are not in', R / lane / 'docx', flush=True)
+                continue
+            absent = [t[0] for t in tasks if not (t[2].exists() and t[3].exists())] if out.exists() else []
+            if absent:
+                print(lane, 'NOT rescored:', len(absent), 'pairs have no base or next document in', W, flush=True)
                 continue
             verdicts = {k: asdict(v) for k, v in check_folder(tasks, jobs=jobs).items()}
         out.write_text(json.dumps({'lane': lane, 'pairs': len(pairs), 'missing': missing, 'verdicts': verdicts}) + '\n')
