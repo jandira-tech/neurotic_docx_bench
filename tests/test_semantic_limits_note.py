@@ -43,17 +43,18 @@ def _make_edition(tmp_path: Path) -> edition.Edition:
 
 def test_semantic_limits_note_covers_remaining_limits() -> None:
     note = edition.SEMANTIC_LIMITS_NOTE
-    for token in (
-        "w:ins",
-        "w:del",
-        "w:moveFrom/w:moveTo",
-        "table rows",
-        "paragraphs",
-        "formatting changes",
-        "word/document.xml",
-        "whitespace",
+    for phrase in (
+        "cover w:ins and w:del in word/document.xml only",
+        "do not resolve moves (w:moveFrom/w:moveTo), inserted or deleted table rows, "
+        "merged or split paragraphs, or formatting changes",
+        "Parts outside word/document.xml (headers, footers, notes, comments) are not scored",
+        "may be wrong even when body-text redlines pass",
+        "Headline semantic *_ok scores collapse whitespace",
+        "only strict comparison preserves boundary whitespace",
+        "whitespace-only differences at run or paragraph boundaries pass *_ok, "
+        "whereas missing separators still fail",
     ):
-        assert token in note
+        assert phrase in note
 
 
 def test_results_md_places_limits_note_beside_semantic_column(tmp_path: Path) -> None:
