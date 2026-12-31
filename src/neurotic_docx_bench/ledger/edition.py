@@ -24,8 +24,10 @@ SEMANTIC_LIMITS_NOTE = (
     "using those constructs (including Word's own compares) can fail. Parts outside "
     "word/document.xml (headers, footers, notes, comments) are not scored and may be wrong "
     "even when body-text redlines pass. Headline semantic *_ok scores collapse whitespace "
-    "(only strict comparison preserves boundary whitespace), so whitespace-only differences "
-    "at run or paragraph boundaries pass *_ok, whereas missing separators still fail."
+    "(only strict comparison preserves boundary whitespace, and even strict comparison ignores "
+    "whitespace-only paragraphs because the extractor drops them before comparison), so "
+    "whitespace-only differences at run or paragraph boundaries pass, whereas missing "
+    "separators still fail."
 )
 
 

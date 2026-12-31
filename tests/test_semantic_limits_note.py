@@ -50,8 +50,9 @@ def test_semantic_limits_note_covers_remaining_limits() -> None:
         "Parts outside word/document.xml (headers, footers, notes, comments) are not scored",
         "may be wrong even when body-text redlines pass",
         "Headline semantic *_ok scores collapse whitespace",
-        "only strict comparison preserves boundary whitespace",
-        "whitespace-only differences at run or paragraph boundaries pass *_ok, "
+        "only strict comparison preserves boundary whitespace, and even strict comparison ignores "
+        "whitespace-only paragraphs because the extractor drops them before comparison",
+        "whitespace-only differences at run or paragraph boundaries pass, "
         "whereas missing separators still fail",
     ):
         assert phrase in note
