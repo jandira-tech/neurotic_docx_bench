@@ -13,8 +13,10 @@ import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 SITE = "https://jandira-tech.github.io/neurotic_docx_bench/"
+REPO = "https://github.com/jandira-tech/neurotic_docx_bench"
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,7 @@ class Edition:
     report: dict
     awards: dict | None
     report_md: str
+    corrections: tuple[dict, ...] = ()  # corrections.json: dated, with the old and the new values
     windows: dict | None = None  # results/<edition>_winword/summary.json: the same outputs against Word for Windows
 
 
@@ -37,7 +40,7 @@ def newest(root: Path) -> Edition | None:
     m = re.fullmatch(r"edition_(\d\d)(\d\d)", folder.name)
     slug = f"20{m.group(1)}-{m.group(2)}" if m else folder.name.removeprefix("edition_")
 
-    def load(name: str) -> dict | None:
+    def load(name: str) -> Any:
         p = folder / name
         return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
 
@@ -49,6 +52,7 @@ def newest(root: Path) -> Edition | None:
         report=load("report.json") or {},
         awards=load("awards.json"),
         report_md=md.read_text(encoding="utf-8") if md.is_file() else "",
+        corrections=tuple(load("corrections.json") or ()),
         windows=json.loads(win.read_text(encoding="utf-8")) if win.is_file() else None,
     )
 
@@ -116,6 +120,13 @@ def results_md(ed: Edition, *, note: str, stamp: str, bench_version: str) -> str
     ]
     if ed.windows:
         L += [_windows_note(ed), ""]
+    for c in ed.corrections:
+        who = " and ".join(f"{r['name']} ([#{r['issue']}]({REPO}/issues/{r['issue']}))" for r in c["reported_by"])
+        L += [
+            f"Corrected on {c['date']}: {', '.join(c['columns'])}. Reported by {who}. Old and new values: "
+            f"[{SITE}edition-{ed.slug}/#corrections]({SITE}edition-{ed.slug}/#corrections).",
+            "",
+        ]
     if ed.awards:
         L += ["## Awards", "", f"Decided on the {ed.awards.get('metric', 'ITT mean')} of the tool's best eligible lane.", "",
               "| # | Award | Winner | Lane | Score | Runner-up |", "| --- | --- | --- | --- | --- | --- |"]

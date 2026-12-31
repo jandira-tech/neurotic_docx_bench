@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `functional_scores.py --force` scores a lane again when its `functional/<lane>.json` already exists.
+- The edition page and RESULTS.md show each lane's Word for Windows ITT mean beside its Word for Mac one, from
+  `results/edition_2612_winword/summary.json`.
+
+### Results
+- Edition 2026-12: semantic ok %, accept ok % and reject ok % of all 42 redline lanes rescored on 2026-12-31 with the fix
+  above, on the redlines the edition was scored from. Old and new values: `results/edition_2612/corrections.json` and the
+  edition page's Corrections section.
 
 ## 1.2.0 - 2026-12-07
 

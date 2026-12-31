@@ -2,13 +2,15 @@
 <!-- provenance: bench_version=1.2.0; docsets=edition-2026-12:convert_1000,edition-2026-12:redline_1000; scorers=v1; renderers=oracle:microsoft_word -->
 # Benchmark results: edition 2026-12
 
-Generated 2026-12-23 03:30 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
+Generated 2026-12-31 05:47 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
 
 Every tool at its newest release, every interface as its own lane, on 1000 conversions and 1000 redline pairs. Microsoft Word is the oracle. ITT: a failed document counts as 0. Calibration rows are not tools. † jubarte and jubarte-js are made by the bench's author; same rules, no awards.
 
 Edition page: [https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/](https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/) · every column: [RESULTS_DETAILED.md](RESULTS_DETAILED.md) · semantic detail: [results/edition_2612/FUNCTIONAL.md](results/edition_2612/FUNCTIONAL.md) · method and versions: [results/edition_2612/RUN.md](results/edition_2612/RUN.md) · hostile inputs: [results/bombs_2612/RESULTS.md](results/bombs_2612/RESULTS.md).
 
 Unless a column says Windows, the oracle is Word for Mac. The Windows columns score the lanes against Microsoft Word for Microsoft 365 on Windows 11 (Word 16.0.20625). Redlines are the same files on both. For the PDFs, each tool's Windows build ran where one exists, and otherwise its Linux container. The two redline pairs that Word for Windows gave no reference for are left out of its redline means. Every Windows figure: [results/edition_2612_winword/REPORT.md](results/edition_2612_winword/REPORT.md).
+
+Corrected on 2026-12-31: Semantic ok %, Accept ok %, Reject ok %. Reported by Lucas Batista Vargas (@batistalucasv) ([#232](https://github.com/jandira-tech/neurotic_docx_bench/issues/232)) and @reubgr ([#233](https://github.com/jandira-tech/neurotic_docx_bench/issues/233)). Old and new values: [https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/#corrections](https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/#corrections).
 
 ## Awards
 
@@ -35,47 +37,47 @@ Visual: the tool's redline printed by Word against Word's own compare, per page 
 
 | Lane | Redlines | Scored | ITT mean | ITT median | Colour-free ITT mean | Windows ITT mean | Semantic ok % | Accept ok % | Reject ok % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `jubarte-0.21.0-wasm-browser` † | 1000 | 994 | 75.69 | 84.22 | 85.18 | 74.52 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-wasm-node` † | 1000 | 991 | 75.51 | 84.22 | 85.04 | 74.52 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-mcp-rust` † | 1000 | 994 | 75.38 | 84.28 | 84.77 | 73.33 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-cli` † | 1000 | 994 | 75.38 | 84.28 | 84.77 | 73.33 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-python` † | 1000 | 993 | 75.23 | 84.16 | 85.06 | 74.64 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-mcp-python` † | 1000 | 994 | 75.22 | 84.15 | 85.16 | 74.64 | 77.7 | 97.4 | 78.9 |
-| `jubarte-0.21.0-inproc` † | 1000 | 994 | 75.22 | 84.15 | 85.16 | 74.64 | 77.7 | 97.4 | 78.9 |
-| `docxodus-csharp-17.1.0` | 1000 | 975 | 71.46 | 81.26 | 80.70 | 71.49 | 63.9 | 98.7 | 64.1 |
-| `docxodus-csharp-17.1.0-readme-api` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.46 | 63.9 | 98.6 | 64.3 |
-| `docxodus-17.1.0` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.41 | 63.9 | 98.6 | 64.3 |
-| `docxodus-17.1.0-browser` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.41 | 63.9 | 98.6 | 64.3 |
-| `python-redlines-3.0.0-docxodus` | 1000 | 975 | 71.42 | 81.31 | 80.72 | 70.97 | 63.9 | 98.6 | 64.3 |
-| `jubarte-js-0.2.0-mcp` † | 1000 | 985 | 68.83 | 73.50 | 78.03 | 67.84 | 84.3 | 93.8 | 89.5 |
-| `jubarte-js-0.2.0-lossless-browser` † | 1000 | 985 | 68.80 | 73.53 | 78.03 | 67.82 | 84.3 | 93.8 | 89.5 |
-| `jubarte-js-0.2.0-lossless` † | 1000 | 985 | 68.79 | 73.53 | 78.02 | 67.93 | 84.3 | 93.8 | 89.5 |
-| `docx-editor-2.42.1` | 914 | 888 | 53.86 | 51.43 | 62.37 | 55.41 | 86.2 | 90.7 | 87.0 |
-| `jubarte-js-0.2.0-ast-browser` † | 1000 | 828 | 52.96 | 53.19 | 60.99 | 54.19 | 88.4 | 93.5 | 90.8 |
-| `jubarte-js-0.2.0-ast` † | 1000 | 818 | 52.16 | 52.66 | 60.13 | 54.25 | 88.4 | 93.5 | 90.8 |
-| `genoffice-0.14.953` | 1000 | 999 | 51.24 | 47.10 | 59.96 | 51.22 | 48.9 | 95.2 | 51.0 |
-| `wordcraft-0.19.1` | 1000 | 966 | 46.13 | 42.43 | 54.06 | 46.10 | 58.4 | 92.1 | 62.1 |
-| `python-redlines-3.0.0-ooxmlpowertools` | 980 | 965 | 45.59 | 41.78 | 53.32 | 45.53 | 83.3 | 94.1 | 85.6 |
-| `folio-0.89.0-emit` | 899 | 866 | 44.05 | 42.90 | 51.38 | 44.57 | 53.2 | 76.2 | 57.3 |
-| `unoserver-3.7` | 823 | 801 | 42.56 | 44.74 | 49.75 | 42.85 | 42.4 | 71.9 | 47.0 |
-| `weavon-0.3.1` | 1000 | 996 | 41.76 | 40.17 | 49.12 | 41.81 | 54.3 | 90.8 | 56.6 |
-| `weavon-0.2.0` | 1000 | 989 | 41.18 | 40.11 | 48.45 | 41.19 | 45.7 | 78.5 | 55.2 |
+| `jubarte-0.21.0-wasm-browser` † | 1000 | 994 | 75.69 | 84.22 | 85.18 | 74.52 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-wasm-node` † | 1000 | 991 | 75.51 | 84.22 | 85.04 | 74.52 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-mcp-rust` † | 1000 | 994 | 75.38 | 84.28 | 84.77 | 73.33 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-cli` † | 1000 | 994 | 75.38 | 84.28 | 84.77 | 73.33 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-python` † | 1000 | 993 | 75.23 | 84.16 | 85.06 | 74.64 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-mcp-python` † | 1000 | 994 | 75.22 | 84.15 | 85.16 | 74.64 | 97.2 | 97.7 | 99.0 |
+| `jubarte-0.21.0-inproc` † | 1000 | 994 | 75.22 | 84.15 | 85.16 | 74.64 | 97.2 | 97.7 | 99.0 |
+| `docxodus-csharp-17.1.0` | 1000 | 975 | 71.46 | 81.26 | 80.70 | 71.49 | 98.3 | 99.3 | 98.8 |
+| `docxodus-csharp-17.1.0-readme-api` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.46 | 98.3 | 99.2 | 98.9 |
+| `docxodus-17.1.0` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.41 | 98.3 | 99.2 | 98.9 |
+| `docxodus-17.1.0-browser` | 1000 | 975 | 71.44 | 81.24 | 80.69 | 71.41 | 98.3 | 99.2 | 98.9 |
+| `python-redlines-3.0.0-docxodus` | 1000 | 975 | 71.42 | 81.31 | 80.72 | 70.97 | 98.3 | 99.2 | 98.9 |
+| `jubarte-js-0.2.0-mcp` † | 1000 | 985 | 68.83 | 73.50 | 78.03 | 67.84 | 91.4 | 94.3 | 96.9 |
+| `jubarte-js-0.2.0-lossless-browser` † | 1000 | 985 | 68.80 | 73.53 | 78.03 | 67.82 | 91.4 | 94.3 | 96.9 |
+| `jubarte-js-0.2.0-lossless` † | 1000 | 985 | 68.79 | 73.53 | 78.02 | 67.93 | 91.4 | 94.3 | 96.9 |
+| `docx-editor-2.42.1` | 914 | 888 | 53.86 | 51.43 | 62.37 | 55.41 | 89.8 | 90.7 | 90.7 |
+| `jubarte-js-0.2.0-ast-browser` † | 1000 | 828 | 52.96 | 53.19 | 60.99 | 54.19 | 88.9 | 94.0 | 91.8 |
+| `jubarte-js-0.2.0-ast` † | 1000 | 818 | 52.16 | 52.66 | 60.13 | 54.25 | 88.9 | 94.0 | 91.8 |
+| `genoffice-0.14.953` | 1000 | 999 | 51.24 | 47.10 | 59.96 | 51.22 | 86.7 | 95.2 | 90.7 |
+| `wordcraft-0.19.1` | 1000 | 966 | 46.13 | 42.43 | 54.06 | 46.10 | 85.0 | 92.6 | 90.8 |
+| `python-redlines-3.0.0-ooxmlpowertools` | 980 | 965 | 45.59 | 41.78 | 53.32 | 45.53 | 87.3 | 94.1 | 89.8 |
+| `folio-0.89.0-emit` | 899 | 866 | 44.05 | 42.90 | 51.38 | 44.57 | 72.6 | 76.2 | 82.9 |
+| `unoserver-3.7` | 823 | 801 | 42.56 | 44.74 | 49.75 | 42.85 | 53.1 | 71.9 | 59.9 |
+| `weavon-0.3.1` | 1000 | 996 | 41.76 | 40.17 | 49.12 | 41.81 | 74.9 | 90.8 | 80.4 |
+| `weavon-0.2.0` | 1000 | 989 | 41.18 | 40.11 | 48.45 | 41.19 | 62.5 | 78.5 | 76.3 |
 | `rdocx-0.18.0-best-effort` | 956 | 923 | 40.77 | 39.48 | 47.84 | 40.96 | 92.6 | 95.2 | 92.9 |
 | `redlines-0.6.2` | 986 | 986 | 39.03 | 39.24 | 45.90 | 39.16 | 33.3 | 58.0 | 49.5 |
-| `docx-redline-js-0.11.3` | 864 | 864 | 36.07 | 38.12 | 42.37 | 36.11 | 25.4 | 33.5 | 59.7 |
-| `adeu-4.2.1` | 608 | 606 | 29.14 | 33.37 | 34.22 | 29.05 | 23.9 | 27.7 | 48.2 |
-| `safe-docx-0.26.1` | 517 | 469 | 27.27 | 0.00 | 31.89 | 27.27 | 42.2 | 50.2 | 42.2 |
-| `folio-0.89.0` | 448 | 440 | 27.09 | 0.00 | 31.46 | 27.04 | 37.9 | 41.9 | 38.6 |
-| `safe-docx-0.26.1-mcp` | 457 | 416 | 24.51 | 0.00 | 28.67 | 24.49 | 37.7 | 44.2 | 37.7 |
+| `docx-redline-js-0.11.3` | 864 | 864 | 36.07 | 38.12 | 42.37 | 36.11 | 28.6 | 33.5 | 69.7 |
+| `adeu-4.2.1` | 608 | 606 | 29.14 | 33.37 | 34.22 | 29.05 | 24.4 | 27.7 | 53.8 |
+| `safe-docx-0.26.1` | 517 | 469 | 27.27 | 0.00 | 31.89 | 27.27 | 45.1 | 50.6 | 45.1 |
+| `folio-0.89.0` | 448 | 440 | 27.09 | 0.00 | 31.46 | 27.04 | 40.2 | 41.9 | 41.4 |
+| `safe-docx-0.26.1-mcp` | 457 | 416 | 24.51 | 0.00 | 28.67 | 24.49 | 39.1 | 44.5 | 39.1 |
 | `stemma-0.9.0` | 269 | 269 | 19.39 | 0.00 | 22.60 | 19.44 | 24.1 | 26.7 | 24.2 |
-| `genoffice-0.14.96` | 1000 | 290 | 18.28 | 0.00 | 21.30 | 18.48 | 23.4 | 29.0 | 27.0 |
+| `genoffice-0.14.96` | 1000 | 290 | 18.28 | 0.00 | 21.30 | 18.48 | 32.9 | 35.1 | 33.2 |
 | `rdocx-0.18.0` | 200 | 176 | 10.98 | 0.00 | 12.84 | 10.98 | 17.3 | 19.6 | 17.3 |
 | `superdoc-node-2.34.0` | 136 | 136 | 8.84 | 0.00 | 10.29 | 8.82 | 12.2 | 13.2 | 12.3 |
 | `superdoc-2.34.0` | 136 | 136 | 8.82 | 0.00 | 10.28 | 8.81 | 12.2 | 13.2 | 12.3 |
 | `superdoc-rust-2.34.0` | 136 | 136 | 8.82 | 0.00 | 10.28 | 8.81 | 12.2 | 13.2 | 12.3 |
 | `paper-docx-0.2.1` | 2 | 2 | 0.17 | 0.00 | 0.19 | 0.16 | 0.1 | 0.1 | 0.1 |
 | `betteroffice-0.6.1` | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.0 | 0.0 | 0.0 |
-| `word-identity` (calibration) | 1000 | 977 | 85.06 | 84.99 | 96.14 | 85.08 | 88.3 | 93.6 | 89.8 |
+| `word-identity` (calibration) | 1000 | 977 | 85.06 | 84.99 | 96.14 | 85.08 | 91.2 | 93.6 | 93.3 |
 | `null-baseline` (calibration) | 1000 | 1000 | 38.30 | 38.45 | 44.91 | 38.19 | 0.0 | 0.0 | 89.5 |
 
 ## Accept all / reject all, printed by Word

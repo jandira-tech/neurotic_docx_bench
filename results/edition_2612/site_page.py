@@ -3,7 +3,8 @@
     uv run python results/edition_2612/site_page.py site
 
 Reads only the edition's own records: report.json (lanes, fidelity), awards.json (awards, stars),
-results/edition_2612_winword/summary.json (the same lanes against Word for Windows) and results/bombs_2612/scores.json (hostile inputs: status, score and outcome counts per lane). Security flags are not
+corrections.json (dated corrections: old and new values), results/edition_2612_winword/summary.json (the same lanes
+against Word for Windows) and results/bombs_2612/scores.json (hostile inputs: status, score and outcome counts per lane). Security flags are not
 shown here; they go to maintainers privately first. The page reuses the site's tokens.css and arthur-law.css.
 """
 
@@ -138,6 +139,21 @@ def tracks_html(rep: dict, windows: dict) -> str:
                   for r in rows])
 
 
+def corrections_html(records: list[dict]) -> str:
+    out = []
+    for c in reversed(records):
+        who = ' and '.join(f'{esc(r["name"])} (<a href="{REPO}/issues/{r["issue"]}">#{r["issue"]}</a>)' for r in c['reported_by'])
+        out.append(f'<h3 class="mt-24">{esc(c["date"])}: {esc(", ".join(c["columns"]))}</h3>'
+                   + ''.join(f'<p class="note mt-12">{esc(t)}</p>' for t in c['text'])
+                   + f'<p class="note mt-12">Reported by {who}.</p>')
+        head = [('Lane', False), *((f'{col}: {k}', True) for col in c['columns'] for k in ('was', 'now'))]
+        lanes = sorted(c['lanes'].items(), key=lambda x: -x[1]['now'][0])
+        out.append(table(head, [[f'<span class="mono">{esc(lane)}</span>',
+                                 *(num(v[k][i], 1) for i in range(len(c['columns'])) for k in ('was', 'now'))]
+                                for lane, v in lanes]))
+    return ''.join(out)
+
+
 def bombs_html(b: dict) -> str:
     lanes = [ln for ln in b['lanes'] if ln['status'] in ('complete', 'partial', 'adapter broken')
              and ln['wall_limit'] == 300.0]
@@ -157,6 +173,7 @@ def main(site: Path) -> None:
     awards = json.loads((E / 'awards.json').read_text())
     bombs = json.loads(BOMBS.read_text())
     windows = json.loads(WINDOWS.read_text())
+    corrections = json.loads((E / 'corrections.json').read_text())
     out = site / SLUG
     if out.exists():
         shutil.rmtree(out)
@@ -185,6 +202,8 @@ def main(site: Path) -> None:
          f'<a href="{blob}/docs/bombs.md">docs/bombs.md</a> · fixtures: <a href="{HF}">Hugging Face</a> · '
          f'reproduce a lane: <span class="mono">uv run python scripts/reproduce/reproduce.py --lane &lt;lane&gt;</span>'
          '</p>'),
+        (f'<p class="note mt-12">Corrected on {esc(corrections[-1]["date"])}: '
+         f'{esc(", ".join(corrections[-1]["columns"]))}. <a href="#corrections">Old and new values</a>.</p>'),
         f'<p class="badges mt-12">{benched}</p>',
         '</header>',
         section('awards', 'Awards', 'Ten categories, decided on the ITT mean of the tool’s best eligible lane. '
@@ -217,6 +236,7 @@ def main(site: Path) -> None:
                 f'cases that name a network reference ({", ".join(json.loads(BOMBS.read_text())["embargo"]["cases"])}) '
                 f'are withheld for every lane alike until {json.loads(BOMBS.read_text())["embargo"]["until"]}, and the '
                 f'scores leave them out.', bombs_html(bombs)),
+        section('corrections', 'Corrections', 'What changed on this page after it was published.', corrections_html(corrections)),
         f'<footer class="mt-72"><p class="note"><a href="{REPO}">Repository</a> · corrections welcome as issues; we re-run the lane and credit you.</p></footer>',
     ]
     page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
