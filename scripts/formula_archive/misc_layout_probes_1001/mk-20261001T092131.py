@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import sys; sys.path.insert(0,'/tmp/conejo'); from mkp import mk
 F='<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>'

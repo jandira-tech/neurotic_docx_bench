@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """A/B harness: variants of a docx's document.xml, rendered by scripts/word_pdf.py (one batch),
 counted for Word comment balloons ("Commented [") per page."""

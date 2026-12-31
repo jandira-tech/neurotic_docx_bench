@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 FROM rust:slim-trixie AS docxide
 ARG DOCXIDE_VERSION=0.18.3
 RUN apt-get update && apt-get install -y --no-install-recommends pkg-config libfontconfig1-dev libfreetype6-dev \
@@ -44,7 +44,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libx11-6 libx11-xcb1 libxinerama1 libxext6 libnss3 libnspr4 libdbus-1-3 \
     libcairo2 libglib2.0-0t64 libcups2t64 libgssapi-krb5-2 \
     && rm -rf /var/lib/apt/lists/* && soffice --headless --version
-COPY pyproject.toml README.md LICENSE /app/
+COPY pyproject.toml README.md LICENSE NOTICE /app/
+COPY licenses /app/licenses
 COPY src/neurotic_docx_bench /app/src/neurotic_docx_bench
 COPY live-bench/backend /app/live-bench/backend
 COPY live-bench/install_jubarte.py /app/live-bench/install_jubarte.py

@@ -1,5 +1,5 @@
 -- SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
--- SPDX-License-Identifier: AGPL-3.0-only
+-- SPDX-License-Identifier: Apache-2.0
 CREATE TABLE IF NOT EXISTS bench_runs (
   id TEXT PRIMARY KEY,
   started_at TEXT NOT NULL,

@@ -1,6 +1,6 @@
 #!/bin/zsh
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # word_watchdog.sh PATH... (logs or output folders) : kill Word when none of the logs has grown for WD_SECS (default 60s) while Word runs,
 # so word_pdf.py / word_redline.py recycle it and resume (a modal dialog blocks their own timeouts).
 # Only an idle Word is frozen: a modal leaves it near 0% CPU, a long export keeps it busy (WD_CPU, default 5%).

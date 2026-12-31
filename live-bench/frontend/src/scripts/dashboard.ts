@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import type { Result, Snapshot } from '../lib/schema';
 import { mountPdf } from './pdf-preview';
 import { artifactUrl, connection, delayedResults, metricLines, operationName, pdfPair, scoreText, toolName } from '../lib/view-model';

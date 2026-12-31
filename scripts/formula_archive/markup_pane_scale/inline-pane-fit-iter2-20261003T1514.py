@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import math
 # engine page sizes (Word's PDF MediaBox): A4 595.2 x 841.92, Letter 612 x 792, custom 595 x 842, A4 landscape 841.92 x 595.2

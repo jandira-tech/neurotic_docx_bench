@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Round 4: single comment (R3_keep_4, 0 balloons). Table / reference layout vs tracked changes."""
 import re, sys

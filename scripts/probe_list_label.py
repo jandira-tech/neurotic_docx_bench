@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Does a list paragraph's label (a Symbol bullet, a big number) raise its
 first line, and does Word paint the label of a deleted list paragraph?

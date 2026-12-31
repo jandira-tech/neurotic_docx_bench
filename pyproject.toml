@@ -1,7 +1,8 @@
 [project]
 name = "neurotic-docx-bench"
 version = "1.2.0"
-license = "AGPL-3.0-only"
+license = "Apache-2.0 AND AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
 description = "A benchmark for manipulating docx files and assessing their fidelity to Microsoft Word(R), the oracle."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -11,7 +12,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: GNU Affero General Public License v3",
     "Operating System :: MacOS",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
@@ -87,7 +87,7 @@ exclude = ["src/neurotic_docx_bench/utils/**", "**/__pycache__", "**/.DS_Store"]
 
 [tool.hatch.build.targets.sdist]
 # The package and what it needs to build; the corpus, results, scripts and harnesses stay in git.
-only-include = ["src/neurotic_docx_bench", "licenses", "LICENSE", "README.md", "CHANGELOG.md", "CITATION.cff", "pyproject.toml"]
+only-include = ["src/neurotic_docx_bench", "licenses", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md", "CITATION.cff", "pyproject.toml"]
 exclude = ["src/neurotic_docx_bench/utils/**", "**/__pycache__", "**/.DS_Store"]
 
 [dependency-groups]

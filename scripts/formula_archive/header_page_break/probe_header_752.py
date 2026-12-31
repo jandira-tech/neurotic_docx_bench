@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Variants of 75252a6bb0 (its first-page header: a 75pt picture paragraph,
 an empty bold paragraph, an empty Header paragraph; Word's title baseline

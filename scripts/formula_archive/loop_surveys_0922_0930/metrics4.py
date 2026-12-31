@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """The four page-metrics values of any PDF against Word's, with the priority folder's own scorer
 (scripts/priority.py: its mutool 150 DPI `draw` and docxide-pdf `page-metrics` binary).
 

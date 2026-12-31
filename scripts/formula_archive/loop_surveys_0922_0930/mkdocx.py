@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """mkdocx.py out.docx BODYXML [styles.xml] [--png FILE] [--page "w h top right bottom left"] [--grid "lines 312"] [--compat N] [--settings XML] [--numbering FILE] [--header XML] : minimal valid docx.
 

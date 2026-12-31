@@ -11,7 +11,7 @@ authors:
     affiliation: "Jandira Technologies"
 version: "1.0.0"
 date-released: "2026-10-28"
-license: AGPL-3.0-only
+license: Apache-2.0
 repository-code: "https://github.com/jandira-tech/neurotic_docx_bench"
 url: "https://github.com/jandira-tech/neurotic_docx_bench"
 keywords:

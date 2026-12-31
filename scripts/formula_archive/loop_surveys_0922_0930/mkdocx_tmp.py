@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """mkdocx.py out.docx BODYXML [styles.xml path] : minimal valid docx (letter, 1in margins)."""
 import sys,zipfile

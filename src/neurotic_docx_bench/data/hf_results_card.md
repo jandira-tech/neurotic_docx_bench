@@ -90,7 +90,8 @@ The database (this collection, its selection and arrangement) is under the
 [ODC Attribution License 1.0](LICENSE-ODC-BY-1.0.txt). It contains information from
 [superdoc-dev/docx-corpus](https://huggingface.co/datasets/superdoc-dev/docx-corpus), also ODC-By;
 see `NOTICE`. ODC-By does not license copyright in the individual `.docx` files, which were collected
-from the public web and may have their own rights. The benchmark code is AGPL-3.0-only.
+from the public web and may have their own rights. The benchmark code is Apache-2.0,
+except the scoring files derived from SuperDoc, which are AGPL-3.0-only (listed in its `NOTICE`).
 
 ## How to cite
 

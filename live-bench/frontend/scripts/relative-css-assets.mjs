@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 // CSS lives under <public-prefix>/_astro/. Relative fonts work at every alias.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 const folder = new URL('../dist/client/_astro/', import.meta.url);

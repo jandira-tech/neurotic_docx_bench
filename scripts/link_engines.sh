@@ -1,6 +1,6 @@
 #!/bin/zsh
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # Link the engine checkouts this bench builds against into src/neurotic_docx_bench/utils/, the one
 # place code and configs look for them (the links are gitignored). Override any source with its env var.
 #

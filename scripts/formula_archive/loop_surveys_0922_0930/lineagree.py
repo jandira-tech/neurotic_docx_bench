@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """lineagree.py BIN K stems... : share of Word text lines found verbatim in ours (Latin docs only)."""
 import sys,subprocess,os,re

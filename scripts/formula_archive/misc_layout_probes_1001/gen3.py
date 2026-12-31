@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 exec(open('gen2.py').read().split("last1=auto_row")[0])
 def doc3(own_ref, floating=True):

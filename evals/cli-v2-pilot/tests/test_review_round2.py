@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """Second review round (PR #186): one test per finding, rows 30 onward.
 
 Each test names the review comment it answers. They are written to fail

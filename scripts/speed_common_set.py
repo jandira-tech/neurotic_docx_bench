@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """Per-lane speed over the pairs (or redlines) that EVERY lane converted successfully.
 
 redline_speed_bench.ts already leaves failed samples out of each lane's median/p95, but

@@ -1,0 +1,33 @@
+neurotic_docx_bench
+Copyright 2026 Jandira Technologies, LLC
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the files listed below.
+
+Files under the GNU Affero General Public License, version 3 only
+-----------------------------------------------------------------
+
+These files come from, or are derived from, SuperDoc's
+superdoc-visual-benchmarks (https://github.com/superdoc-dev/superdoc-visual-benchmarks).
+They stay under AGPL-3.0-only. The license text is in
+licenses/superdoc-visual-benchmarks-AGPL-3.0.txt.
+
+  src/neurotic_docx_bench/score.py
+  src/neurotic_docx_bench/diff.py
+  src/neurotic_docx_bench/raster.py
+  src/neurotic_docx_bench/report.py
+  src/neurotic_docx_bench/html_report.py
+  src/neurotic_docx_bench/utils.py
+  src/neurotic_docx_bench/__init__.py (the export list)
+  tests/reference/old_compare_score.py
+
+Other modules import these files, and the package depends on PyMuPDF, which is
+also AGPL-3.0 (or commercially licensed by Artifex). A copy of the package that
+includes them has to meet the AGPL's terms as a whole. The other files can be
+used on their own under Apache-2.0.
+
+Versions up to and including 1.2.0 were released under AGPL-3.0-only, and copies
+of those versions keep that license.
+
+Other third-party material keeps its own license. See "What the bench is built
+on" in README.md, corpus/NOTICE and licenses/.

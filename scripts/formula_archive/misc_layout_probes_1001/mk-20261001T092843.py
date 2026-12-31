@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import sys; sys.path.insert(0,'/tmp/conejo'); from mkp import mk
 st='''<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:customStyle="1" w:styleId="Defpara"><w:name w:val="Defpara"/><w:pPr><w:tabs><w:tab w:val="right" w:pos="1332"/><w:tab w:val="left" w:pos="1616"/></w:tabs><w:ind w:left="1616" w:hanging="1616"/></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style></w:styles>'''

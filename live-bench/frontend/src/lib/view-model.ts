@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import type { Result, Score, Snapshot } from './schema';
 
 const names: Record<string, string> = { jubarte: 'Jubarte', 'jubarte-rust': 'Jubarte', docxodus: 'Docxodus', 'superdoc-redlines': 'SuperDoc Redlines', soffice: 'LibreOffice', docxide: 'docxide' };

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import glob, fitz, re
 for stem,needles in (("62780fc256",["Call to Order","Public Comment","Texas Public F"]),("9453196efa",["Call to order"]),("1fef0faeb8",["in the case of a dispute"])):

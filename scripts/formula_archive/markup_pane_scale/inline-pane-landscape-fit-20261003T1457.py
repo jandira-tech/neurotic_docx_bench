@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import math, itertools
 D=[(595.0,842.0,72.45,223,451),(595.3,841.9,72.0,223,452),(595.3,841.9,89.85,228,422),(612.0,792.0,54.0,219,443),(612.0,792.0,70.9,224,417),(612.0,792.0,72.0,224,416),(612.0,792.0,90.0,229,388)]

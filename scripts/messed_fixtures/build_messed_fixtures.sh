@@ -1,6 +1,6 @@
 #!/bin/zsh
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # Build negative-control redline fixtures from three real pairs X, Y, Z (plus the real bad PDF R).
 # Reads corpus/word: pools/redlines_en_500_pairs.csv names each Word redline by its sources' full
 # ids (base_name, next_name); documents.csv files each source (names) with Word's PDF of it.

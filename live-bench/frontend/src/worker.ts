@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import { handle } from '@astrojs/cloudflare/handler';
 import type { ExportedHandler, HTMLRewriter as Rewriter } from '@cloudflare/workers-types';
 import { internalRequest } from './lib/paths';

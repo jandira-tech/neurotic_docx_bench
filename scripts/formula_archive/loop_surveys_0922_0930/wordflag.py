@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """wordflag.py: `--revisions word` for binaries that know it (older ones paint Word's marks by default)."""
 import subprocess,functools,os

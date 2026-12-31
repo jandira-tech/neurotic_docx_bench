@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC -->
-<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Word endpoint verification — 8 October 2026
 
 The configured HTTPS endpoint is `https://docx.rodrigues.ai`. Authentication uses the

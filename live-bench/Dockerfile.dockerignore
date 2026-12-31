@@ -2,6 +2,9 @@
 !pyproject.toml
 !README.md
 !LICENSE
+!NOTICE
+!licenses
+!licenses/**
 !src/
 !src/neurotic_docx_bench/
 !src/neurotic_docx_bench/**

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """fontpar.py WORD_DIR JUB_DIR stems... : base-font char counts, Word vs jubarte, per doc"""
 import sys,fitz,collections,re

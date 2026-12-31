@@ -36,5 +36,5 @@ def test_the_wheel_ships_the_manifest_and_no_document(dist: Path) -> None:
 def test_the_sdist_is_the_package_only(dist: Path) -> None:
     [sdist] = dist.glob("*.tar.gz")
     tops = {Path(m.name).parts[1] for m in tarfile.open(sdist).getmembers() if len(Path(m.name).parts) > 1}
-    assert tops <= {"src", "licenses", "LICENSE", "README.md", "CHANGELOG.md", "CITATION.cff", "pyproject.toml",
+    assert tops <= {"src", "licenses", "LICENSE", "NOTICE", "README.md", "CHANGELOG.md", "CITATION.cff", "pyproject.toml",
                     "PKG-INFO", ".gitignore"}

@@ -1,5 +1,5 @@
 #!/bin/zsh
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 cd .
 R=results/redlines_0929_full; L=$R/jubarte-0.11.2; WD=results/jubarte-loop/word_watchdog.sh

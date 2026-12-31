@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Word's WordPerfect justification (`w:wpJustification`, compat 14): how
 many characters a justified line may hold past its width, and how they

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import { DatabaseSync } from 'node:sqlite';
 import migration from '../migrations/0001_live_bench.sql?raw';
 import rollups from '../migrations/0002_cohort_rollups.sql?raw';
