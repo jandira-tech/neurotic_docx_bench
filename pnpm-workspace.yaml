@@ -31,11 +31,27 @@ overrides:
   "css-what@>=3 <8.1.0": ^8.1.0
   "dompurify@>=3.0.0 <3.5.0": ^3.5.0
   "fast-xml-parser@>=5.0.0 <5.12.1": ^5.12.1
-  "hono@>=4.0.0 <4.13.16": ^4.13.16
+  "hono@>=4.0.0 <4.13.26": ^4.13.26
   "undici@>=7.0.0 <7.30.1": ^7.30.1
   "valibot@>=1.0.0 <1.4.2": ^1.4.2
-  "ws@>=8.0.0 <8.23.0": ^8.23.0
+  "ws@>=8.0.0 <8.23.4": ^8.23.4
   "zod@>=4.0.0 <4.6.6": ^4.6.6
+  # pnpm audit, 2026-12-31: hono and ws above lifted to their newest fixes
+  # (GHSA-fchq-xxfc-3c5m; GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr,
+  # GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w). sanitize-html (via emdash)
+  # 2.18.2 fixes GHSA-8g6g-w2rq-xcmc.
+  "sanitize-html@<2.18.2": ^2.18.2
+  # svgo 4.1.0 asks for css-select ^6, whose domutils ^3 has the six domutils
+  # advisories fixed in 4.1.0 (high: GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr;
+  # moderate: GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp,
+  # GHSA-qx47-vpjg-465w). css-select 7 takes domutils ^4 and keeps the API svgo calls; 7.0
+  # only drops the CommonJS build, and the domutils floor then lifts 4.0.2.
+  # Drop both once svgo moves to css-select 7 and domutils 4.1.
+  "css-select@>=6 <7": ^7.0.0
+  "domutils@>=4.0.0 <4.1.0": ^4.1.2
+  # @emdash-cms/gutenberg-to-portable-text asks for parse5 ^7;
+  # GHSA-wp8c-jm64-5g84 is fixed only in 8.1.1.
+  "parse5@>=7.0.0 <8.1.1": ^8.1.1
 
 allowBuilds:
   esbuild: true
