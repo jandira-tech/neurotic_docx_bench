@@ -11,7 +11,7 @@ Word colours revisions by author per session, so revision colour in a redline is
 see RUN.md, "Revision colour is a lottery in redline scores". Conversions carry no revisions and keep one score.
 Semantic: the bench accepts (rejects) every change of the redline with its own neutral machinery and checks the
 text equals the next (base) document; "semantic ok" is the share of pairs where both hold (ITT, n = 989;
-per-lane detail in [FUNCTIONAL.md](FUNCTIONAL.md)).
+per-lane detail in [FUNCTIONAL.md](FUNCTIONAL.md)). Known limits: the neutral resolver handles w:ins and w:del in word/document.xml only; it does not resolve moves (w:moveFrom/w:moveTo), inserted or deleted table rows, merged or split paragraphs, formatting changes, or parts outside word/document.xml (headers, footers, notes, comments), and whitespace differences at run or paragraph boundaries still count, so valid redlines using those constructs (including Word's own compares) can fail.
 
 ## Redlines vs Word's compare (redline_1000)
 

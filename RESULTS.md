@@ -2,7 +2,7 @@
 <!-- provenance: bench_version=1.2.0; docsets=edition-2026-12:convert_1000,edition-2026-12:redline_1000; scorers=v1; renderers=oracle:microsoft_word -->
 # Benchmark results: edition 2026-12
 
-Generated 2026-12-23 03:30 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
+Generated 2026-12-31 10:48 UTC from `results/edition_2612/report.json`, `awards.json` and `functional_summary.json`.
 
 Every tool at its newest release, every interface as its own lane, on 1000 conversions and 1000 redline pairs. Microsoft Word is the oracle. ITT: a failed document counts as 0. Calibration rows are not tools. † jubarte and jubarte-js are made by the bench's author; same rules, no awards.
 
@@ -29,7 +29,7 @@ Decided on the ITT mean of the tool's best eligible lane.
 
 ## Redlines vs Word's compare (redline_1000)
 
-Visual: the tool's redline printed by Word against Word's own compare, per page (ITT mean and median). Semantic: the bench accepts and rejects every change with its own neutral machinery; *semantic ok* is the share of the 989 text-changing pairs where both results equal the right document.
+Visual: the tool's redline printed by Word against Word's own compare, per page (ITT mean and median). Semantic: the bench accepts and rejects every change with its own neutral machinery; *semantic ok* is the share of the 989 text-changing pairs where both results equal the right document. Known limits: the neutral resolver handles w:ins and w:del in word/document.xml only; it does not resolve moves (w:moveFrom/w:moveTo), inserted or deleted table rows, merged or split paragraphs, formatting changes, or parts outside word/document.xml (headers, footers, notes, comments), and whitespace differences at run or paragraph boundaries still count, so valid redlines using those constructs (including Word's own compares) can fail.
 
 | Lane | Redlines | Scored | ITT mean | ITT median | Colour-free ITT mean | Semantic ok % | Accept ok % | Reject ok % |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

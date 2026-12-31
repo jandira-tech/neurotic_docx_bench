@@ -15,6 +15,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from neurotic_docx_bench.ledger.edition import SEMANTIC_LIMITS_NOTE
+
 E = Path('results/edition_2612')
 BOMBS = Path('results/bombs_2612/scores.json')
 BADGES = Path('docs/badges/v2')
@@ -190,7 +192,8 @@ def main(site: Path) -> None:
                 'since Word colours revisions per author and session. Semantic: the bench accepts (rejects) every change '
                 'with its own neutral machinery and checks the text equals the revised (original) document; '
                 '<em>semantic ok</em> is the share of the 989 text-changing pairs where both hold, a missing redline '
-                f'counting as a fail (<a href="{blob}/results/edition_2612/FUNCTIONAL.md">FUNCTIONAL.md</a>).',
+                f'counting as a fail (<a href="{blob}/results/edition_2612/FUNCTIONAL.md">FUNCTIONAL.md</a>). '
+                f'{esc(SEMANTIC_LIMITS_NOTE)}',
                 redlines_html(rep)),
         section('tracks', 'Accept all / reject all', 'Word accepts or rejects every revision in the tool’s redline; '
                 'the result is scored against the document that should come out.', tracks_html(rep)),
