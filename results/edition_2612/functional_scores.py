@@ -4,7 +4,9 @@ Accept every change of the lane's redline with the bench's own neutral machinery
 the text must equal the next document; reject every change: it must equal the base document. ITT over
 set-redline_1000: a missing redline or a machinery error is a fail. Pairs whose base and next carry identical
 text (formatting-only, "blind") are excluded, as the lens defines. Writes functional/<lane>.json, FUNCTIONAL.md and functional_summary.json (read by report.py).
-Usage: .venv/bin/python results/edition_2612/functional_scores.py [--jobs 7] [lane ...]
+A lane that already has functional/<lane>.json is skipped; --force scores it again (needed after a scorer change).
+--force leaves a lane alone when a redline scored before is no longer on this machine: the score would count it as missing.
+Usage: .venv/bin/python results/edition_2612/functional_scores.py [--jobs 7] [--force] [lane ...]
 """
 import csv, json, sys, tempfile
 from dataclasses import asdict
@@ -20,12 +22,14 @@ def main():
     jobs = 7
     if '--jobs' in args:
         i = args.index('--jobs'); jobs = int(args[i + 1]); del args[i:i + 2]
+    force = '--force' in args
+    args = [a for a in args if a != '--force']
     lanes = args or [x['lane'] for x in json.load(open(E / 'report.json'))['redlines']]
     pairs = list(csv.DictReader(open(R / 'set-redline_1000_pairs.csv')))
     (E / 'functional').mkdir(exist_ok=True)
     for lane in lanes:
         out = E / 'functional' / f'{lane}.json'
-        if out.exists():
+        if out.exists() and not force:
             continue
         with tempfile.TemporaryDirectory() as tmp:
             tasks, missing = [], []
@@ -35,6 +39,10 @@ def main():
                     tasks.append((p['key'], cand, W / f"{p['base']}.docx", W / f"{p['next']}.docx", Path(tmp) / p['key']))
                 else:
                     missing.append(p['key'])
+            gone = set(missing) - set(json.loads(out.read_text())['missing']) if out.exists() else set()
+            if gone:
+                print(lane, 'NOT rescored:', len(gone), 'redlines scored before are not in', R / lane / 'docx', flush=True)
+                continue
             verdicts = {k: asdict(v) for k, v in check_folder(tasks, jobs=jobs).items()}
         out.write_text(json.dumps({'lane': lane, 'pairs': len(pairs), 'missing': missing, 'verdicts': verdicts}) + '\n')
         print(lane, len(tasks), 'checked,', len(missing), 'missing', flush=True)

@@ -1,0 +1,74 @@
+"""functional_scores.py: a lane with stored verdicts is skipped, unless --force scores it again;
+--force never replaces a score when redlines that were scored are gone from this machine."""
+
+from __future__ import annotations
+
+import csv
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import docx
+import pytest
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls
+
+SCRIPT = Path(__file__).resolve().parents[1] / "results/edition_2612/functional_scores.py"
+W = nsdecls("w")
+STALE = {"accept_ok": True, "reject_ok": False, "accept_strict": True, "reject_strict": False, "error": None, "blind": False}
+
+
+def _write(path: Path, inner: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    doc = docx.Document()
+    doc.element.body.sectPr.addprevious(parse_xml(f"<w:p {W}>{inner}</w:p>"))
+    doc.save(str(path))
+
+
+@pytest.fixture
+def edition(tmp_path: Path) -> Path:
+    e = tmp_path / "results/edition_2612"
+    (e / "functional").mkdir(parents=True)
+    shutil.copy(SCRIPT, e / SCRIPT.name)
+    lane = tmp_path / "results/redlines_0929_full/tool-1"
+    _write(tmp_path / "corpus/word/b.docx", "<w:r><w:t>old</w:t></w:r>")
+    _write(tmp_path / "corpus/word/n.docx", "<w:r><w:t>new</w:t></w:r>")
+    _write(
+        lane / "docx/k_tool-1.docx",
+        '<w:hyperlink w:anchor="x"><w:del w:id="1" w:author="A"><w:r><w:delText>old</w:delText></w:r></w:del>'
+        '<w:ins w:id="2" w:author="A"><w:r><w:t>new</w:t></w:r></w:ins></w:hyperlink>',
+    )
+    with (lane.parent / "set-redline_1000_pairs.csv").open("w", newline="") as fh:
+        csv.writer(fh).writerows([["key", "base", "next"], ["k", "b", "n"]])
+    (e / "functional/tool-1.json").write_text(
+        json.dumps({"lane": "tool-1", "pairs": 1, "missing": [], "verdicts": {"k": STALE}})
+    )
+    return e
+
+
+def _run(edition: Path, monkeypatch, *args: str) -> dict:
+    spec = importlib.util.spec_from_file_location("functional_scores_copy", edition / SCRIPT.name)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(sys, "argv", ["functional_scores.py", "--jobs", "1", *args, "tool-1"])
+    module.main()
+    return json.loads((edition / "functional_summary.json").read_text())["lanes"]["tool-1"]
+
+
+def test_stored_lane_is_skipped_by_default(edition, monkeypatch):
+    assert _run(edition, monkeypatch)["both_ok"] == 0.0
+
+
+def test_force_scores_the_lane_again(edition, monkeypatch):
+    summary = _run(edition, monkeypatch, "--force")
+    assert (summary["both_ok"], summary["reject_ok"], summary["missing"]) == (100.0, 100.0, 0)
+
+
+def test_force_keeps_the_stored_score_when_a_scored_redline_is_gone(edition, monkeypatch, capsys):
+    before = (edition / "functional/tool-1.json").read_text()
+    (edition.parent / "redlines_0929_full/tool-1/docx/k_tool-1.docx").unlink()
+    _run(edition, monkeypatch, "--force")
+    assert (edition / "functional/tool-1.json").read_text() == before
+    assert "NOT rescored: 1 redlines" in capsys.readouterr().out

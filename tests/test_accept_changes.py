@@ -1,4 +1,4 @@
-"""accept/reject tracked changes via docx-revisions."""
+"""accept/reject tracked changes (accept_changes)."""
 
 from __future__ import annotations
 

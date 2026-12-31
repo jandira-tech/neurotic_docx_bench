@@ -174,7 +174,7 @@ def _functional_stage(
     """Functional accept/reject invariant over the scored candidates (PR7).
 
     Accepts and rejects each candidate DOCX with the bench's own neutral machinery
-    (docx-revisions — never the tool's own accept) and compares extracted text
+    (``accept_changes`` — never the tool's own accept) and compares extracted text
     against the next/base sources. Verdicts merge into ``per_doc``
     (``functional_accept_ok``/``functional_reject_ok`` + ``*_strict``); a machinery
     crash on a doc becomes a stage-"functional" failure record.
@@ -3468,7 +3468,7 @@ def accept(
     ),
     out: Path = typer.Option(..., "--out", help="output folder for accepted copies"),
 ) -> None:
-    """Accept all tracked changes in every DOCX under IN_FOLDER → OUT (docx-revisions)."""
+    """Accept all tracked changes in every DOCX under IN_FOLDER → OUT."""
     from neurotic_docx_bench import accept_changes
 
     results = accept_changes.process_folder(in_folder, out, reject=False)
@@ -3487,7 +3487,7 @@ def reject(
     ),
     out: Path = typer.Option(..., "--out", help="output folder for rejected copies"),
 ) -> None:
-    """Reject all tracked changes in every DOCX under IN_FOLDER → OUT (docx-revisions)."""
+    """Reject all tracked changes in every DOCX under IN_FOLDER → OUT."""
     from neurotic_docx_bench import accept_changes
 
     results = accept_changes.process_folder(in_folder, out, reject=True)

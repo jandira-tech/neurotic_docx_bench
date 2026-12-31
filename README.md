@@ -493,7 +493,7 @@ This bench exists because these projects publish their work. Every tool is measu
 | --- | --- | --- | --- |
 | [superdoc-visual-benchmarks](https://github.com/superdoc-dev/superdoc-visual-benchmarks) | SuperDoc | AGPL-3.0 | the scoring core (`score.py`, `diff.py`, `raster.py`, reports), lifted verbatim |
 | [docxide-pdf `tests/common/`](https://github.com/sverrejb/docxide-pdf) | sverrejb | Apache-2.0 | Jaccard and text-boundary page metrics, ported to `page_metrics.py` and held to upstream's frozen numbers by `tests/test_page_metrics.py` |
-| [docx-revisions](https://github.com/balalofernandez/docx-revisions) | Alvaro Fernandez Moreno | MIT | Accept All / Reject All (`bench accept` / `reject`) |
+| [docx-revisions](https://github.com/balalofernandez/docx-revisions) | Alvaro Fernandez Moreno | MIT | Accept All / Reject All (`bench accept` / `reject`) until #232; edition 2026-12's first semantic scores were made with it |
 | [nupunkt](https://github.com/alea-institute/nupunkt) | ALEA Institute | MIT | sentence segmentation for the `redlines` lane |
 | [docx-corpus](https://huggingface.co/datasets/superdoc-dev/docx-corpus) | SuperDoc | see the dataset card | source documents for `bench try remote` and the corpus |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Artifex | AGPL-3.0 | PDF rasterisation for both scorers |

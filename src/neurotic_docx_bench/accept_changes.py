@@ -1,5 +1,8 @@
-"""Accept / reject tracked changes in DOCX files, wrapping the docx-revisions package
-(https://github.com/balalofernandez/docx-revisions — see README provenance).
+"""Accept / reject tracked changes in DOCX files, on the XML tree of ``word/document.xml``.
+
+Until #232 this wrapped docx-revisions, which resolves only ``w:ins``/``w:del`` that are direct
+children of a paragraph python-docx yields. Revisions inside a hyperlink, a content control, a
+smart tag, a simple field or a text box stayed in place, and a valid redline failed the reject check.
 
 `bench accept <in_folder> --out <out_folder>` walks a folder of tracked-change DOCX and
 writes an accepted (or rejected) copy of each, e.g. to turn the Word redline corpus into
@@ -14,8 +17,8 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from docx import Document
 from docx.oxml.ns import qn
-from docx_revisions import RevisionDocument
 
 #: Every entry in a written DOCX gets this timestamp. python-docx's ``save()`` stamps the
 #: wall clock into each zip entry, so accepting the same input twice produced byte-different
@@ -48,24 +51,30 @@ def _normalize_zip(path: Path) -> None:
     tmp.replace(path)
 
 
-def _strip_paragraph_mark_revisions(doc: RevisionDocument) -> None:
-    """Remove residual paragraph-mark revision markers that docx-revisions leaves behind.
+def _resolve_revisions(root, *, accept: bool) -> None:
+    """Accept or reject every ``w:ins``/``w:del`` under ``root``, at any depth, in place.
 
-    docx-revisions accepts/rejects run- and block-level ``<w:ins>``/``<w:del>``, but leaves
-    the paragraph-glyph revisions stored as ``<w:ins>``/``<w:del>`` children of a
-    ``<w:pPr>``'s ``<w:rPr>`` — which Word still renders as tracked changes. We strip those
-    markers so the result shows NO revisions (the "Word valid" bar).
+    The dropped side goes with its whole content (a deletion nested in a rejected insertion
+    goes with it); the kept side loses only its wrapper. Paragraph-glyph and table-row markers
+    are empty elements, so either way only the marker goes and the text stays.
 
-    LIMITATION: a *deleted* paragraph mark, fully accepted, should MERGE its paragraph with
-    the next; here we only remove the marker (content preserved, paragraphs not merged).
-    Sufficient for the bench's accepted-corpus comparison; flagged for a stricter pass.
+    LIMITATIONS, unchanged from the docx-revisions version: a *deleted* paragraph mark, fully
+    accepted, should MERGE its paragraph with the next, and an inserted (deleted) table row
+    should go on reject (accept); here only the marker is removed. Moves (``w:moveFrom``/
+    ``w:moveTo``) are not resolved.
     """
-    # Strip the residual markers in-memory on the wrapped python-docx Document
-    # (rdoc.document.element) before save() — no reopen/reparse round-trip.
-    for rpr in doc.document.element.iter(qn("w:rPr")):
-        for tag in ("w:ins", "w:del"):
-            for el in list(rpr.findall(qn(tag))):
-                rpr.remove(el)
+    drop, keep = ("w:del", "w:ins") if accept else ("w:ins", "w:del")
+    for el in list(root.iter(qn(drop))):
+        el.getparent().remove(el)
+    for el in list(root.iter(qn(keep))):
+        parent = el.getparent()
+        at = parent.index(el)
+        for offset, child in enumerate(list(el)):
+            parent.insert(at + offset, child)
+        parent.remove(el)
+    if not accept:
+        for text in list(root.iter(qn("w:delText"))):
+            text.tag = qn("w:t")
 
 
 @dataclass(frozen=True)
@@ -81,10 +90,9 @@ def accept_all(in_path: Path | str, out_path: Path | str) -> Path:
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(in_path, out)
-    rdoc = RevisionDocument(str(out))
-    rdoc.accept_all()
-    _strip_paragraph_mark_revisions(rdoc)
-    rdoc.save(str(out))
+    doc = Document(str(out))
+    _resolve_revisions(doc.element, accept=True)
+    doc.save(str(out))
     _normalize_zip(out)
     return out
 
@@ -94,10 +102,9 @@ def reject_all(in_path: Path | str, out_path: Path | str) -> Path:
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(in_path, out)
-    rdoc = RevisionDocument(str(out))
-    rdoc.reject_all()
-    _strip_paragraph_mark_revisions(rdoc)
-    rdoc.save(str(out))
+    doc = Document(str(out))
+    _resolve_revisions(doc.element, accept=False)
+    doc.save(str(out))
     _normalize_zip(out)
     return out
 
@@ -127,7 +134,7 @@ def process_folder(
 ) -> list[ChangeResult]:
     """Accept (or reject) tracked changes for every ``*.docx`` in ``in_dir`` → ``out_dir``.
 
-    Uses a process pool (``jobs`` workers) because ``docx-revisions`` / ``python-docx``
+    Uses a process pool (``jobs`` workers) because ``python-docx`` / lxml
     operations are CPU-bound and the GIL would serialize them under threads.
     """
     in_dir = Path(in_dir)

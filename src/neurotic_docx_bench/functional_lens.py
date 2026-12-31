@@ -5,7 +5,7 @@ emits final text styled red-with-strikethrough (no ``w:ins``/``w:del``) renders
 near-identically to a true redline. The functional lens closes that hole with the
 defining property of a redline: **accept(candidate) must equal the next document,
 reject(candidate) must equal the base document** — judged by the bench's own
-neutral machinery (``accept_changes`` / docx-revisions), never the tool's own
+neutral machinery (``accept_changes``), never the tool's own
 accept, which would mask the tool's own defects.
 
 Equality is two-level because ``accept_changes`` has a documented limitation
