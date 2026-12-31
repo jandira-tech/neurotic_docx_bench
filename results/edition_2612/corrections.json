@@ -18,8 +18,8 @@
   ],
   "text": [
    "The bench's own accept/reject step resolved a tracked change only when it sat directly in a paragraph. Inside a hyperlink, content control, smart tag, simple field or text box it was left in place, so valid redlines failed, nearly all of them on reject.",
-   "All 42 lanes were rescored on the redlines this edition was scored from; the old step gives every published verdict again on those files, so only the step changed. Visual scores, awards, stars, the accept all / reject all tracks and the PDF conversions do not use it and stay as they were. Moves and inserted or deleted table rows are still not resolved.",
-   "Some pairs passed before and fail now, because the old step did not read those places: 8 in each jubarte-js ast lane, where the redline holds a ☐ that the original does not, and 2 in python-redlines-3.0.0-ooxmlpowertools, where an empty text box was replaced by its fallback text. In genoffice-0.14.96, 2 pairs that already failed now fail reject too; their originals hold tracked changes of their own."
+   "All 42 lanes were rescored on the redlines this edition was scored from; the old step gives every published verdict again on those files, so only the step changed. Visual scores, awards, stars, the accept all / reject all tracks and the PDF conversions do not use it and stay as they were. Moves, inserted or deleted table rows, and joined or split paragraphs are still not resolved.",
+   "Some pairs passed before and fail now, because the old step did not read those places: 8 in each jubarte-js ast lane, where the redline holds a ☐ that the original does not, and 2 in python-redlines-3.0.0-ooxmlpowertools, where an empty text box was replaced by its fallback text. In genoffice-0.14.96, 2 pairs that failed accept and passed reject now pass accept and fail reject; their originals hold tracked changes of their own."
   ],
   "lanes": {
    "jubarte-0.21.0-cli": {

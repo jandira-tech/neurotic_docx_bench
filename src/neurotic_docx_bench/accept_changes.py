@@ -58,24 +58,25 @@ def _resolve_revisions(root, *, accept: bool) -> None:
     goes with it); the kept side loses only its wrapper. Paragraph-glyph and table-row markers
     are empty elements, so either way only the marker goes and the text stays.
 
-    LIMITATIONS, unchanged from the docx-revisions version: a *deleted* paragraph mark, fully
-    accepted, should MERGE its paragraph with the next, and an inserted (deleted) table row
-    should go on reject (accept); here only the marker is removed. Moves (``w:moveFrom``/
-    ``w:moveTo``) are not resolved.
+    LIMITATIONS: a *deleted* paragraph mark, fully accepted, should MERGE its paragraph with the
+    next, and an inserted (deleted) table row should go on reject (accept); here only the marker is
+    removed (docx-revisions left the row's marker in place; the row stayed either way). Moves
+    (``w:moveFrom``/``w:moveTo``), formatting changes (``w:rPrChange``, ``w:pPrChange``) and the
+    parts outside ``word/document.xml`` (headers, footers, notes, comments) are not resolved.
     """
     drop, keep = ("w:del", "w:ins") if accept else ("w:ins", "w:del")
     for el in list(root.iter(qn(drop))):
         el.getparent().remove(el)
     for el in list(root.iter(qn(keep))):
+        if not accept:  # only text a deletion wraps comes back; a stray w:delText is no tracked change
+            for deleted, live in (("w:delText", "w:t"), ("w:delInstrText", "w:instrText")):
+                for text in list(el.iter(qn(deleted))):
+                    text.tag = qn(live)
         parent = el.getparent()
         at = parent.index(el)
         for offset, child in enumerate(list(el)):
             parent.insert(at + offset, child)
         parent.remove(el)
-    if not accept:
-        for deleted, live in (("w:delText", "w:t"), ("w:delInstrText", "w:instrText")):
-            for text in list(root.iter(qn(deleted))):
-                text.tag = qn(live)
 
 
 @dataclass(frozen=True)

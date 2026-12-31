@@ -12,10 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   depth. Before, a tracked change inside a hyperlink, content control, smart tag, simple field or text box was left in
   place, and a valid redline could fail the reject check (#232, #233). Affected columns in edition 2026-12: semantic
   ok %, accept ok % and reject ok %. Visual scores, awards, stars, the accept/reject tracks (Word resolves those) and
-  every conversion score do not use this step. Moves (`w:moveFrom`/`w:moveTo`) are still not resolved.
+  every conversion score do not use this step in this edition. Still not resolved: moves (`w:moveFrom`/`w:moveTo`), inserted or
+  deleted table rows, joined or split paragraphs, formatting changes, and anything outside `word/document.xml`.
 
 ### Added
-- `functional_scores.py --force` scores a lane again when its `functional/<lane>.json` already exists.
+- `functional_scores.py --force` scores a lane again when its `functional/<lane>.json` already exists. It keeps the stored
+  verdicts, and exits 1, when a pair scored before is missing or unreadable. Unknown options and lanes stop the run.
 - The edition page and RESULTS.md show each lane's Word for Windows ITT mean beside its Word for Mac one, from
   `results/edition_2612_winword/summary.json`.
 

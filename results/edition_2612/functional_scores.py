@@ -5,10 +5,12 @@ the text must equal the next document; reject every change: it must equal the ba
 set-redline_1000: a missing redline or a machinery error is a fail. Pairs whose base and next carry identical
 text (formatting-only, "blind") are excluded, as the lens defines. Writes functional/<lane>.json, FUNCTIONAL.md and functional_summary.json (read by report.py).
 A lane that already has functional/<lane>.json is skipped; --force scores it again (needed after a scorer change).
---force leaves a lane alone when a redline scored before, or a base or next document, is not on this machine: the pair would count as a fail.
+--force leaves a lane alone when a pair scored before can't be scored now (its redline, base or next document is
+missing or unreadable, or the pair list no longer has it), since that pair would count as a fail. The run then exits 1
+and names the lanes, because the tables mix their old verdicts with new ones.
 Usage: .venv/bin/python results/edition_2612/functional_scores.py [--jobs 7] [--force] [lane ...]
 """
-import csv, json, sys, tempfile
+import csv, json, os, sys, tempfile
 from dataclasses import asdict
 from pathlib import Path
 from neurotic_docx_bench.functional_lens import check_folder
@@ -24,9 +26,13 @@ def main():
         i = args.index('--jobs'); jobs = int(args[i + 1]); del args[i:i + 2]
     force = '--force' in args
     args = [a for a in args if a != '--force']
+    unknown = [a for a in args if a.startswith('-') or not ((R / a).is_dir() or (E / 'functional' / f'{a}.json').exists())]
+    if unknown:
+        sys.exit(f'unknown option or lane: {", ".join(unknown)}')
     lanes = args or [x['lane'] for x in json.load(open(E / 'report.json'))['redlines']]
     pairs = list(csv.DictReader(open(R / 'set-redline_1000_pairs.csv')))
     (E / 'functional').mkdir(exist_ok=True)
+    refused = []
     for lane in lanes:
         out = E / 'functional' / f'{lane}.json'
         if out.exists() and not force:
@@ -39,16 +45,26 @@ def main():
                     tasks.append((p['key'], cand, W / f"{p['base']}.docx", W / f"{p['next']}.docx", Path(tmp) / p['key']))
                 else:
                     missing.append(p['key'])
-            gone = set(missing) - set(json.loads(out.read_text())['missing']) if out.exists() else set()
+            stored = json.loads(out.read_text()) if out.exists() else {}
+            gone = set(missing) - set(stored['missing']) if stored else set()
             if gone:
                 print(lane, 'NOT rescored:', len(gone), 'redlines scored before are not in', R / lane / 'docx', flush=True)
+                refused.append(lane)
                 continue
-            absent = [t[0] for t in tasks if not (t[2].exists() and t[3].exists())] if out.exists() else []
+            absent = [t[0] for t in tasks if not (t[2].exists() and t[3].exists())] if stored else []
             if absent:
                 print(lane, 'NOT rescored:', len(absent), 'pairs have no base or next document in', W, flush=True)
+                refused.append(lane)
                 continue
             verdicts = {k: asdict(v) for k, v in check_folder(tasks, jobs=jobs).items()}
-        out.write_text(json.dumps({'lane': lane, 'pairs': len(pairs), 'missing': missing, 'verdicts': verdicts}) + '\n')
+        broken = [k for k, v in stored.get('verdicts', {}).items() if not v['error'] and (k not in verdicts or verdicts[k]['error'])]
+        if broken:
+            print(lane, 'NOT rescored:', len(broken), 'pairs scored before cannot be scored now, e.g.', broken[0], flush=True)
+            refused.append(lane)
+            continue
+        part = out.with_suffix('.part')
+        part.write_text(json.dumps({'lane': lane, 'pairs': len(pairs), 'missing': missing, 'verdicts': verdicts}) + '\n')
+        os.replace(part, out)
         print(lane, len(tasks), 'checked,', len(missing), 'missing', flush=True)
 
     rows = []
@@ -83,6 +99,8 @@ def main():
     (E / 'FUNCTIONAL.md').write_text('\n'.join(lines) + '\n')
     (E / 'functional_summary.json').write_text(json.dumps({'excluded_blind': len(blind_all), 'lanes': summary}, indent=1, sort_keys=True) + '\n')
     print('\n'.join(lines))
+    if refused:
+        sys.exit(f'{len(refused)} lanes NOT rescored, their old verdicts stand: {", ".join(refused)}')
 
 
 if __name__ == '__main__':

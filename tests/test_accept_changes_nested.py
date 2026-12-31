@@ -100,7 +100,19 @@ def test_deleted_field_instruction_in_a_hyperlink_is_live_again_on_reject(tmp_pa
     assert "nstrText" not in _document_xml(accept_changes.accept_all(src, tmp_path / "a.docx"))
 
 
-def test_paragraph_and_row_marks_are_stripped_and_text_stays(tmp_path):
+def test_reject_leaves_deleted_text_that_no_deletion_wraps(tmp_path):
+    """``w:delText`` outside ``w:del`` is no tracked deletion, so rejecting must not bring it back."""
+    stray = '<w:r><w:delText xml:space="preserve"> old</w:delText></w:r>'
+    base = _write(tmp_path / "base.docx", f"<w:p {W}><w:r><w:t>keep old</w:t></w:r></w:p>")
+    next_ = _write(tmp_path / "next.docx", f"<w:p {W}><w:r><w:t>keep new</w:t></w:r></w:p>")
+    src = _write(tmp_path / "redline.docx", f"<w:p {W}>{KEEP}{stray}{INS}</w:p>")
+    assert extract_body_text(accept_changes.reject_all(src, tmp_path / "r.docx")) == ["keep"]
+    v = check_functional(src, base, next_, tmp_path)
+    assert (v.accept_ok, v.reject_ok) == (True, False)
+
+
+def test_known_limit_paragraph_and_row_marks_are_stripped_and_text_stays(tmp_path):
+    """Pins the documented limit: Word would join the paragraph and drop the row on reject."""
     marked = (
         f'<w:p {W}><w:pPr><w:rPr><w:ins w:id="3" w:author="A"/></w:rPr></w:pPr>{KEEP}</w:p>',
         (

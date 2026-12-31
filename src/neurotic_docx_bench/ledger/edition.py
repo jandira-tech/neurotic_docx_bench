@@ -96,7 +96,7 @@ def _windows_note(ed: Edition) -> str:
         f"{ed.windows['oracle']}. Redlines are the same files on both. For the PDFs, each tool's Windows build ran "
         "where one exists, and otherwise its Linux container. The two redline pairs that Word for Windows gave no "
         "reference for are left out of its redline means. "
-        f"Every Windows figure: [{d}/REPORT.md]({d}/REPORT.md)."
+        f"Method: [{d}/REPORT.md]({d}/REPORT.md)."
     )
 
 
