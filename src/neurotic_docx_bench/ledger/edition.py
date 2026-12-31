@@ -18,11 +18,14 @@ from typing import Any
 SITE = "https://jandira-tech.github.io/neurotic_docx_bench/"
 REPO = "https://github.com/jandira-tech/neurotic_docx_bench"
 SEMANTIC_LIMITS_NOTE = (
-    "Known limits: the neutral resolver handles w:ins and w:del in word/document.xml only; "
-    "it does not resolve moves (w:moveFrom/w:moveTo), inserted or deleted table rows, merged "
-    "or split paragraphs, formatting changes, or parts outside word/document.xml (headers, "
-    "footers, notes, comments), and whitespace differences at run or paragraph boundaries still "
-    "count, so valid redlines using those constructs (including Word's own compares) can fail."
+    "Known limits: the neutral resolver and functional lens cover w:ins and w:del in "
+    "word/document.xml only; they do not resolve moves (w:moveFrom/w:moveTo), inserted or "
+    "deleted table rows, merged or split paragraphs, or formatting changes, so valid redlines "
+    "using those constructs (including Word's own compares) can fail. Parts outside "
+    "word/document.xml (headers, footers, notes, comments) are not scored and may be wrong "
+    "even when body-text redlines pass. Headline semantic *_ok scores collapse whitespace "
+    "(only strict comparison preserves boundary whitespace), so whitespace-only differences "
+    "at run or paragraph boundaries pass *_ok, whereas missing separators still fail."
 )
 
 
