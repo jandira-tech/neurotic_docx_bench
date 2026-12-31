@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Where Word puts a table's first text under the paragraph above it, by
 the first row's top border and the cells' space before.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # Word truth = Word's own redline (word_redline.py), converted by Word (word_pdf.py).
 # Rows, same pairs, all scored against that truth:

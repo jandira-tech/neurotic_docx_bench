@@ -1,5 +1,5 @@
 #!/bin/zsh
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 until grep -q "PDF23 CHAIN DONE" /tmp/pdf-comments/chain.log; do sleep 30; done
 for b in pdf22 pdf23; do

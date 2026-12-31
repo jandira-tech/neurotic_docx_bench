@@ -1,5 +1,5 @@
 #!/bin/zsh
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # usage: run_pdf300.sh NAME BIN  -> /tmp/pdf-300/NAME.json, work dir /tmp/pdf-300/work-NAME
 set -u

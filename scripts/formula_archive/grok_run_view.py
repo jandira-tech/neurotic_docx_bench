@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """Rebuild the old working-folder layout the archived probes read, as links into corpus/.
 
     uv run python scripts/formula_archive/grok_run_view.py     # → results/grok_run_view/{grok_run,grok_run_archive}/...

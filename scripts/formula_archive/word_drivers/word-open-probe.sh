@@ -2,7 +2,7 @@
 
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 #
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 
 # Ask the real Microsoft Word (AppleScript, macOS-only) to open a .docx and
 # report the outcome — the corruption oracle for redline outputs:

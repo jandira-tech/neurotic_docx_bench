@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """en_pdf_identity.py A_DIR B_DIR REDLINE_DIR PDF_DIR : does each Word PDF <a>__vs__<b>.pdf show file A and file B?
 

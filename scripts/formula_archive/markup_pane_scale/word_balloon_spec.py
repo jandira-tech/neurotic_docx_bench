@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Harvest Word's comment-balloon geometry from the corpus Word PDFs (the
 pane, every balloon box, its label and text spans, the connector and the

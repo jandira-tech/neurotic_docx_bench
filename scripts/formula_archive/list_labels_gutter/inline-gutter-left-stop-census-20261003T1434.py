@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # how many corpus paragraphs have a LEFT (typed) stop inside a numbering hanging gutter, vs num stops
 import zipfile, glob, re, collections

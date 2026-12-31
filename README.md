@@ -502,6 +502,6 @@ This bench exists because these projects publish their work. Every tool is measu
 
 ## License
 
-Scoring core derived from [superdoc-visual-benchmarks](https://github.com/superdoc-dev/superdoc-visual-benchmarks). This repository is **AGPL-3.0-only**. See [`LICENSE`](LICENSE).
+Scoring core derived from [superdoc-visual-benchmarks](https://github.com/superdoc-dev/superdoc-visual-benchmarks). Those files stay **AGPL-3.0-only** and are listed in [`NOTICE`](NOTICE). Everything else in this repository is **Apache-2.0**. See [`LICENSE`](LICENSE). The scoring runs on the AGPL files, so a copy of the package that includes them has to meet the AGPL's terms as a whole.
 
 Published scores are measurements, not endorsements. Microsoft Word is a trademark of Microsoft.

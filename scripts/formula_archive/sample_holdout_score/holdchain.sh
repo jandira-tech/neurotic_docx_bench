@@ -1,5 +1,5 @@
 #!/bin/zsh
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # holdout gate chain: select after the pool baseline, then score each build on the holdout list
 until grep -q "PDFLIST pool-main DONE" /tmp/pdf-hold/pool-main.log 2>/dev/null; do sleep 20; done

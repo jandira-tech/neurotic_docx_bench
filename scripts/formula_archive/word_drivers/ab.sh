@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # ab.sh BIN TAG : regenerate every jubarte PDF with BIN, score fixtures_500 (+extras), docxide suite, redlines.
 set -uo pipefail
 BIN=$1; TAG=$2; L=results/jubarte-loop; G=results/grok_run_view/grok_run

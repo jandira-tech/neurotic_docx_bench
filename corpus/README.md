@@ -526,7 +526,7 @@ Microsoft Word is a trademark of Microsoft; this dataset is not affiliated with 
 | Repo | Role |
 |---|---|
 | [arthrod/neurotic_docx_bench](https://huggingface.co/datasets/arthrod/neurotic_docx_bench) | Results: run records, every tool's outputs, published pages |
-| [jandira-tech/neurotic_docx_bench](https://github.com/jandira-tech/neurotic_docx_bench) | The bench harness (AGPL-3.0) |
+| [jandira-tech/neurotic_docx_bench](https://github.com/jandira-tech/neurotic_docx_bench) | The bench harness (Apache-2.0, with AGPL-3.0 scoring files listed in its NOTICE) |
 | [jandira-tech.github.io/neurotic_docx_bench](https://jandira-tech.github.io/neurotic_docx_bench/) | Side-by-side viewer of the scores |
 | [superdoc-dev/docx-corpus](https://huggingface.co/datasets/superdoc-dev/docx-corpus) | Upstream source of the real-world DOCX |
 

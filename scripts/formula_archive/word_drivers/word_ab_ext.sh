@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # word_ab_ext.sh SHA [BASE_SHA] : Word-truth A_redline scores for a jubarte build, written ONLY under
 # jubarte-loop/wordab (the bench is read-only: sources, Word references, base PDFs, scorers).
 # Regenerates every redline, reuses the base build's Word PDF when the redline's parts are identical,

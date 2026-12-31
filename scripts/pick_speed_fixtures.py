@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """Pick representative English fixtures and plan unique redline pairs for the speed bench.
 
 Reads the ``en_pairs_500`` documents (1000 English docx with Word PDFs), confirms each is

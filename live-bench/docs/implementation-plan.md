@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC -->
-<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Jubarte Live Bench implementation plan
 
 This plan was prepared before implementation and updated as the user clarified the

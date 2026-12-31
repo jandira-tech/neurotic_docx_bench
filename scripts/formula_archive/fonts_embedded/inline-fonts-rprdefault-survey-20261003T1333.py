@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import zipfile, re, glob
 for i in ['6d510ca476','eb6c0a6b3d','715d3d2b67','a4dedaa05a','0a1badc333','43432ba9ab']:

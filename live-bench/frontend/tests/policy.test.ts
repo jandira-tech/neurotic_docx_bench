@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import { describe, expect, it } from 'vitest';
 import { aggregate, authorized, boundedBody, canonical, digest, HttpError, parseRange } from '../src/lib/policy';
 import { artifactKey, batchSchema, resultSchema, runSchema, scoreSchema, sourceSchema } from '../src/lib/schema';

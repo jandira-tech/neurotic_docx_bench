@@ -40,7 +40,7 @@ Recovered from four sources, in order:
    calls applied in order. Inline `python3 - <<EOF` blocks that were the
    only record of a fit are saved as `inline-<slug>-<timestamp>.py`.
 
-Files that lacked SPDX headers received `AGPL-3.0-only` /
+Files that lacked SPDX headers received a license line (now `Apache-2.0`) and
 `SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC` lines. Nothing here
 was executed. Rotating one-shot generators recovered version by version are
 `mk-<timestamp>.py` etc. (latest = highest timestamp).

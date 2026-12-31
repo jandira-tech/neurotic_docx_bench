@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """ceiling.py RUN : where a tip run's pixel score goes, file by file.
 
 Re-scores runs/tip_RUN/pdf against its oracle with the tip scorer and splits the

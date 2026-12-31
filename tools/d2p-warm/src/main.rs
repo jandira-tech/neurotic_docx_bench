@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 //! Warm docx->pdf worker: `d2p-warm <tool>` stays alive and converts one
 //! `src\tdst` line from stdin at a time, answering `ok <ms>` or
 //! `err <ms> <message>` on stdout. Each sample times reading the docx,

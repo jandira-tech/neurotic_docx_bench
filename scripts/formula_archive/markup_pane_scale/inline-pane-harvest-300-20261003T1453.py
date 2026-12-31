@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import fitz, glob, json, zipfile, re
 keys=[l.strip() for l in open('/tmp/pdf-300/list.txt') if l.startswith('with_comments')]

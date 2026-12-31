@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC -->
-<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
 # Jubarte Live Bench
 
 An outbound-only benchmark worker continuously downloads actual DOCX files linked by
@@ -175,7 +175,8 @@ Never publish synthetic smoke scores as corpus results.
 The dashboard follows the existing Jubarte Graphite/Night styles and whale mark from
 the Jandira-owned Jubarte site. Manrope, JetBrains Mono and Source Serif 4 font files
 retain their SIL Open Font License texts in `frontend/src/styles/fonts/`. The project
-code is AGPL-3.0-only under the repository's `LICENSE`; upstream tools keep their own
+code is Apache-2.0 under the repository's `LICENSE`, and the scoring files it imports
+are AGPL-3.0-only (see the repository's `NOTICE`); upstream tools keep their own
 licenses and provenance, pinned in the image and run metadata.
 
 PDF previews use Mozilla PDF.js; its Apache-2.0 license is included with self-hosted

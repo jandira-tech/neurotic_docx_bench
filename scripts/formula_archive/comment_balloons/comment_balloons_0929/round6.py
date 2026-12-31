@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Round 6: an empty comment range (its start and end adjacent, or with an empty run
 between) followed by its reference. Corpus 6ef6726c28 has a balloon for that shape;

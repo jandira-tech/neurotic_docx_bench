@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """DOCX->PDF mini-bench: the worst n documents of one converter run, plus n/4 spread
 over the rest of its distribution, converted by every tool and scored by both scorers.
 

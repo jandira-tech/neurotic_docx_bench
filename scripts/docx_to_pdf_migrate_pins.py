@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """One-off (2026-10-11): move the DOCX→PDF pins from the old pool names to corpus/ names.
 
     uv run python scripts/docx_to_pdf_migrate_pins.py

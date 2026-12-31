@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import zipfile, json
 X=[('xα','y','z'),('xж','y','z'),('xא','y','z'),('xก','y','z'),('x가','y','z'),('xあ','y','z'),('xア','y','z'),('xक','y','z'),('x٣','y','z'),('xé','y','z'),('xß','y','z'),('xł','y','z'),('xə','y','z'),('xﬁ','y','z'),('xℓ','y','z'),('x²','y','z'),('xª','y','z'),('xº','y','z'),('xµ','y','z'),('xÆ','y','z'),('xǅ','y','z'),('xʰ','y','z'),('xᴀ','y','z'),('xḁ','y','z'),('xⱠ','y','z'),('xꜰ','y','z'),('xＡ','y','z'),('x­','y','z'),('x‍','y','z'),('xⓐ','y','z'),

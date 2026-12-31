@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Predict each doc's balloon count: one per comment referenced in the body, unless its
 commentRangeEnd is dead (body level, or first in its paragraph before any w:t/w:delText)."""

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import { cp, mkdir } from 'node:fs/promises';
 const destination = new URL('../public/_astro/pdfjs/', import.meta.url);
 await mkdir(destination, { recursive: true });

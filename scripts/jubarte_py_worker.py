@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """Long-lived jubarte-redlines (Python binding) worker for redline_speed_bench.ts.
 
 The protocol of ``jubarte-rust-inproc`` (``jubarte-worker``), so the Python lane is

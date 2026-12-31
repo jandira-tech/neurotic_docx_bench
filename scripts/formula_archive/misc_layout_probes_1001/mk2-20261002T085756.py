@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import sys; sys.path.insert(0,'/tmp/conejo/gp')
 src=open('/tmp/conejo/gp/mk.py').read().split("G4=[")[0]

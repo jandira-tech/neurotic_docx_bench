@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """rules3.py STEM BIN_A BIN_B [page]: horizontal rule y0s (Word | A | B) on a page."""
 import pymupdf as f,glob,sys,subprocess

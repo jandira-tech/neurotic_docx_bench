@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 """docx->pdf conversion speed: ms per document, every tool on the same documents.
 
 Sequential and round-robin: each document is converted by every tool back to back

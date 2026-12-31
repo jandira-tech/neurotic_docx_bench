@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 exec(open('mk_adj2.py').read().split("A=tbl(")[0])
 A=tbl([1866,2872,2330,1994],[[(1866,'A1'),(2872,'A2'),(2330,'A3'),(1994,'A4')]])

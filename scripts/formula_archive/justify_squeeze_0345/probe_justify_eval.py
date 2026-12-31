@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Read Word's PDFs of the probe_justify.py probes: did the first line keep
 its last word (Word narrowed the spaces) or wrap it?

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 import sys, glob, os, fitz
 key=sys.argv[1]; build=sys.argv[2]; pi=int(sys.argv[3]); n=int(sys.argv[4]) if len(sys.argv)>4 else 8

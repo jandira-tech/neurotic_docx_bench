@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Score two or more jubarte binaries against Word on a stratified sample of
 the corpus's Word compares, the bench way (candidate and oracle both rendered

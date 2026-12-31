@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
-// SPDX-License-Identifier: AGPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import { d1, r2 } from '@emdash-cms/cloudflare';

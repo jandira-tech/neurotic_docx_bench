@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """docxedit.py in.docx out.docx PYEXPR [part] : rewrite a part (default word/document.xml) with a python lambda s: ... (re available)"""
 import sys,zipfile,re

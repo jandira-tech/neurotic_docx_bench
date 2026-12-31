@@ -1,5 +1,5 @@
 #!/bin/zsh
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # usage: run_pdflist.sh DIR LIST NAME BIN -> DIR/NAME.json, work dir DIR/work-NAME
 set -u

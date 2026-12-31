@@ -1,5 +1,5 @@
 -- SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
--- SPDX-License-Identifier: AGPL-3.0-only
+-- SPDX-License-Identifier: Apache-2.0
 -- Every new score updates a small cohort row, so polling cost stays bounded as history grows.
 CREATE TABLE bench_cohorts (
   run_id TEXT NOT NULL,

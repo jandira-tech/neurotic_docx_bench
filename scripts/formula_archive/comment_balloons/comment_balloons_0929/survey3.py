@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 """Rule from round 5: a comment whose commentRangeEnd has no text before it in its container
 (body level, or first in a paragraph before any w:t) gets no balloon."""

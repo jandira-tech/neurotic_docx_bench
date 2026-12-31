@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 Jandira Technologies, LLC
 # validation set: every comment doc in the corpus with a Word PDF: first-page pane top & height, page geometry from the FIRST section
 import fitz, glob, json, zipfile, re, math
