@@ -48,6 +48,14 @@ def test_edition_page_shows_old_and_new_and_credits_the_reporters(tmp_path: Path
     assert 'href="#corrections"' in page.split('id="corrections"')[0]
 
 
+def test_correction_note_does_not_claim_the_later_reject_rule_was_rescored() -> None:
+    text = " ".join(_records()[-1]["text"])
+    assert "later commit restores deleted text on reject only when a w:del wraps it" in text
+    assert "were not recomputed with that later reject rule" in text
+    changelog = (ROOT / "CHANGELOG.md").read_text()
+    assert "were not recomputed with that later reject rule" in changelog
+
+
 def test_results_md_says_what_was_corrected_and_when() -> None:
     md = edition.results_md(edition.newest(ROOT), note="", stamp="", bench_version="1.2.0")
     head = md.split("## Awards")[0]

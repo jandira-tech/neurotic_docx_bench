@@ -100,6 +100,19 @@ def test_deleted_field_instruction_in_a_hyperlink_is_live_again_on_reject(tmp_pa
     assert "nstrText" not in _document_xml(accept_changes.accept_all(src, tmp_path / "a.docx"))
 
 
+def test_reject_leaves_deleted_text_inside_a_move(tmp_path):
+    """Moves are not resolved, so ``w:delText`` inside ``w:moveFrom`` is not restored on reject."""
+    moved = (
+        '<w:moveFrom w:id="5" w:author="A"><w:r>'
+        '<w:delText xml:space="preserve"> old</w:delText></w:r></w:moveFrom>'
+    )
+    src = _write(tmp_path / "redline.docx", f"<w:p {W}>{KEEP}{moved}{INS}</w:p>")
+    rejected = accept_changes.reject_all(src, tmp_path / "r.docx")
+    xml = _document_xml(rejected)
+    assert "<w:delText" in xml
+    assert extract_body_text(rejected) == ["keep"]
+
+
 def test_reject_leaves_deleted_text_that_no_deletion_wraps(tmp_path):
     """``w:delText`` outside ``w:del`` is no tracked deletion, so rejecting must not bring it back."""
     stray = '<w:r><w:delText xml:space="preserve"> old</w:delText></w:r>'
