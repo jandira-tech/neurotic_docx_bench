@@ -1,0 +1,531 @@
+[
+ {
+  "date": "2026-12-31",
+  "columns": [
+   "Semantic ok %",
+   "Accept ok %",
+   "Reject ok %"
+  ],
+  "reported_by": [
+   {
+    "name": "Lucas Batista Vargas (@batistalucasv)",
+    "issue": 232
+   },
+   {
+    "name": "@reubgr",
+    "issue": 233
+   }
+  ],
+  "text": [
+   "The bench's own accept/reject step resolved a tracked change only when it sat directly in a paragraph. Inside a hyperlink, content control, smart tag, simple field or text box it was left in place, so valid redlines failed, nearly all of them on reject.",
+   "All 42 lanes were rescored on 2026-12-31 on the redlines this edition was scored from, with the nested-revision resolver as it stood then. The old step gives every published verdict again on those files, so only the step changed. A later commit restores deleted text on reject only when a w:del wraps it; a verdict changes only where a redline has w:delText outside any w:del. Those edition redlines are not on the public hub, so the published percentages were not recomputed with that later reject rule. Visual scores, awards, stars, the accept all / reject all tracks and the PDF conversions do not use it and stay as they were. Moves, inserted or deleted table rows, and joined or split paragraphs are still not resolved.",
+   "Some pairs passed before and fail now, because the old step did not read those places: 8 in each jubarte-js ast lane, where the redline holds a ☐ that the original does not, and 2 in python-redlines-3.0.0-ooxmlpowertools, where an empty text box was replaced by its fallback text. In genoffice-0.14.96, 2 pairs that failed accept and passed reject now pass accept and fail reject; their originals hold tracked changes of their own."
+  ],
+  "lanes": {
+   "jubarte-0.21.0-cli": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "betteroffice-0.6.1": {
+    "was": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "now": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "paper-docx-0.2.1": {
+    "was": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "now": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "docxodus-17.1.0": {
+    "was": [
+     63.9,
+     98.58,
+     64.31
+    ],
+    "now": [
+     98.28,
+     99.19,
+     98.89
+    ]
+   },
+   "docxodus-17.1.0-browser": {
+    "was": [
+     63.9,
+     98.58,
+     64.31
+    ],
+    "now": [
+     98.28,
+     99.19,
+     98.89
+    ]
+   },
+   "jubarte-0.21.0-wasm-node": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "jubarte-0.21.0-wasm-browser": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "jubarte-0.21.0-python": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "docxodus-csharp-17.1.0": {
+    "was": [
+     63.9,
+     98.69,
+     64.11
+    ],
+    "now": [
+     98.28,
+     99.29,
+     98.79
+    ]
+   },
+   "jubarte-0.21.0-mcp-python": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "wordcraft-0.19.1": {
+    "was": [
+     58.44,
+     92.11,
+     62.08
+    ],
+    "now": [
+     85.04,
+     92.62,
+     90.8
+    ]
+   },
+   "stemma-0.9.0": {
+    "was": [
+     24.06,
+     26.69,
+     24.17
+    ],
+    "now": [
+     24.06,
+     26.69,
+     24.17
+    ]
+   },
+   "redlines-0.6.2": {
+    "was": [
+     33.27,
+     58.04,
+     49.54
+    ],
+    "now": [
+     33.27,
+     58.04,
+     49.54
+    ]
+   },
+   "jubarte-js-0.2.0-ast": {
+    "was": [
+     88.37,
+     93.53,
+     90.8
+    ],
+    "now": [
+     88.88,
+     94.03,
+     91.81
+    ]
+   },
+   "jubarte-js-0.2.0-ast-browser": {
+    "was": [
+     88.37,
+     93.53,
+     90.8
+    ],
+    "now": [
+     88.88,
+     94.03,
+     91.81
+    ]
+   },
+   "jubarte-js-0.2.0-lossless-browser": {
+    "was": [
+     84.33,
+     93.83,
+     89.48
+    ],
+    "now": [
+     91.41,
+     94.34,
+     96.87
+    ]
+   },
+   "docx-redline-js-0.11.3": {
+    "was": [
+     25.38,
+     33.47,
+     59.66
+    ],
+    "now": [
+     28.61,
+     33.47,
+     69.67
+    ]
+   },
+   "jubarte-0.21.0-inproc": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "jubarte-js-0.2.0-lossless": {
+    "was": [
+     84.33,
+     93.83,
+     89.48
+    ],
+    "now": [
+     91.41,
+     94.34,
+     96.87
+    ]
+   },
+   "jubarte-js-0.2.0-mcp": {
+    "was": [
+     84.33,
+     93.83,
+     89.48
+    ],
+    "now": [
+     91.41,
+     94.34,
+     96.87
+    ]
+   },
+   "jubarte-0.21.0-mcp-rust": {
+    "was": [
+     77.65,
+     97.37,
+     78.87
+    ],
+    "now": [
+     97.17,
+     97.67,
+     98.99
+    ]
+   },
+   "folio-0.89.0": {
+    "was": [
+     37.92,
+     41.86,
+     38.62
+    ],
+    "now": [
+     40.24,
+     41.86,
+     41.35
+    ]
+   },
+   "folio-0.89.0-emit": {
+    "was": [
+     53.19,
+     76.24,
+     57.33
+    ],
+    "now": [
+     72.6,
+     76.24,
+     82.91
+    ]
+   },
+   "safe-docx-0.26.1": {
+    "was": [
+     42.16,
+     50.25,
+     42.16
+    ],
+    "now": [
+     45.1,
+     50.56,
+     45.1
+    ]
+   },
+   "safe-docx-0.26.1-mcp": {
+    "was": [
+     37.71,
+     44.19,
+     37.71
+    ],
+    "now": [
+     39.13,
+     44.49,
+     39.13
+    ]
+   },
+   "superdoc-2.34.0": {
+    "was": [
+     12.23,
+     13.25,
+     12.34
+    ],
+    "now": [
+     12.23,
+     13.25,
+     12.34
+    ]
+   },
+   "superdoc-node-2.34.0": {
+    "was": [
+     12.23,
+     13.25,
+     12.34
+    ],
+    "now": [
+     12.23,
+     13.25,
+     12.34
+    ]
+   },
+   "python-redlines-3.0.0-docxodus": {
+    "was": [
+     63.9,
+     98.58,
+     64.31
+    ],
+    "now": [
+     98.28,
+     99.19,
+     98.89
+    ]
+   },
+   "python-redlines-3.0.0-ooxmlpowertools": {
+    "was": [
+     83.32,
+     94.14,
+     85.64
+    ],
+    "now": [
+     87.26,
+     94.14,
+     89.79
+    ]
+   },
+   "superdoc-rust-2.34.0": {
+    "was": [
+     12.23,
+     13.25,
+     12.34
+    ],
+    "now": [
+     12.23,
+     13.25,
+     12.34
+    ]
+   },
+   "docx-editor-2.42.1": {
+    "was": [
+     86.15,
+     90.7,
+     86.96
+    ],
+    "now": [
+     89.79,
+     90.7,
+     90.7
+    ]
+   },
+   "null-baseline": {
+    "was": [
+     0.0,
+     0.0,
+     89.48
+    ],
+    "now": [
+     0.0,
+     0.0,
+     89.48
+    ]
+   },
+   "word-identity": {
+    "was": [
+     88.27,
+     93.63,
+     89.79
+    ],
+    "now": [
+     91.2,
+     93.63,
+     93.33
+    ]
+   },
+   "adeu-4.2.1": {
+    "was": [
+     23.86,
+     27.7,
+     48.23
+    ],
+    "now": [
+     24.37,
+     27.7,
+     53.79
+    ]
+   },
+   "unoserver-3.7": {
+    "was": [
+     42.37,
+     71.89,
+     47.02
+    ],
+    "now": [
+     53.08,
+     71.89,
+     59.86
+    ]
+   },
+   "genoffice-0.14.96": {
+    "was": [
+     23.36,
+     29.02,
+     27.0
+    ],
+    "now": [
+     32.86,
+     35.09,
+     33.16
+    ]
+   },
+   "docxodus-csharp-17.1.0-readme-api": {
+    "was": [
+     63.9,
+     98.58,
+     64.31
+    ],
+    "now": [
+     98.28,
+     99.19,
+     98.89
+    ]
+   },
+   "weavon-0.2.0": {
+    "was": [
+     45.7,
+     78.46,
+     55.21
+    ],
+    "now": [
+     62.49,
+     78.46,
+     76.34
+    ]
+   },
+   "rdocx-0.18.0": {
+    "was": [
+     17.29,
+     19.62,
+     17.29
+    ],
+    "now": [
+     17.29,
+     19.62,
+     17.29
+    ]
+   },
+   "rdocx-0.18.0-best-effort": {
+    "was": [
+     92.62,
+     95.25,
+     92.92
+    ],
+    "now": [
+     92.62,
+     95.25,
+     92.92
+    ]
+   },
+   "weavon-0.3.1": {
+    "was": [
+     54.3,
+     90.8,
+     56.62
+    ],
+    "now": [
+     74.92,
+     90.8,
+     80.38
+    ]
+   },
+   "genoffice-0.14.953": {
+    "was": [
+     48.94,
+     95.25,
+     50.96
+    ],
+    "now": [
+     86.65,
+     95.25,
+     90.7
+    ]
+   }
+  }
+ }
+]

@@ -2,8 +2,9 @@
 
     uv run python results/edition_2612/site_page.py site
 
-Reads only the edition's own records: report.json (lanes, fidelity), awards.json (awards, stars) and
-results/bombs_2612/scores.json (hostile inputs: status, score and outcome counts per lane). Security flags are not
+Reads only the edition's own records: report.json (lanes, fidelity), awards.json (awards, stars),
+corrections.json (dated corrections: old and new values), results/edition_2612_winword/summary.json (the same lanes
+against Word for Windows) and results/bombs_2612/scores.json (hostile inputs: status, score and outcome counts per lane). Security flags are not
 shown here; they go to maintainers privately first. The page reuses the site's tokens.css and arthur-law.css.
 """
 
@@ -16,6 +17,7 @@ import sys
 from pathlib import Path
 
 E = Path('results/edition_2612')
+WINDOWS = Path('results/edition_2612_winword/summary.json')
 BOMBS = Path('results/bombs_2612/scores.json')
 BADGES = Path('docs/badges/v2')
 REPO = 'https://github.com/jandira-tech/neurotic_docx_bench'
@@ -95,36 +97,61 @@ def stars_html(awards: dict) -> str:
     return ''.join(out)
 
 
-def conversions_html(rep: dict) -> str:
+def win(cell: dict | None) -> str:
+    """A stored Word for Windows ITT mean; blank when the lane was not scored there."""
+    return num((cell or {}).get('itt_mean'))
+
+
+def conversions_html(rep: dict, windows: dict) -> str:
     rows = sorted(rep['conversions'], key=lambda r: -(r['itt_mean'] or 0))
     return table([('Lane', False), ('Version', False), ('Docs', True), ('Scored', True), ('Failures', True),
-                  ('ITT mean', True), ('ITT median', True), ('Mean (scored)', True), ('=100', True)],
+                  ('ITT mean', True), ('ITT median', True), ('Mean (scored)', True), ('=100', True),
+                  ('Windows ITT mean', True)],
                  [[f'<span class="mono">{esc(r["lane"])}</span>', esc(r.get('version') or ''), str(r['n']),
                    str(r['scored']), str(r['failures']), num(r['itt_mean']), num(r['itt_median']), num(r['mean']),
-                   str(r.get('perfect') or 0)] for r in rows])
+                   str(r.get('perfect') or 0), win(windows['conversions'].get(r['lane']))] for r in rows])
 
 
-def redlines_html(rep: dict) -> str:
+def redlines_html(rep: dict, windows: dict) -> str:
     rows = sorted(rep['redlines'], key=lambda r: -(r['itt_mean'] or 0))
     return table([('Lane', False), ('Redlines', True), ('Scored', True), ('ITT mean', True), ('ITT median', True),
                   ('Mean (scored)', True), ('=100', True), ('≥90', True), ('<50', True), ('Colour-free ITT mean', True),
+                  ('Windows ITT mean', True),
                   ('Semantic ok %', True), ('Accept ok %', True), ('Reject ok %', True)],
                  [[f'<span class="mono">{esc(r["lane"])}</span>' + (' (calibration)' if r.get('calibration') else ''),
                    str(r['redlines']), str(r['scored']), num(r['itt_mean']), num(r['itt_median']), num(r['mean']),
                    str(r['exact_100']), str(r['at_least_90']), str(r['below_50']), num(r.get('nocolor_itt_mean')),
+                   win(windows['redlines'].get(r['lane'])),
                    num(r.get('semantic_both_ok'), 1), num(r.get('semantic_accept_ok'), 1), num(r.get('semantic_reject_ok'), 1)]
                   for r in rows], ['cal' if r.get('calibration') else '' for r in rows])
 
 
-def tracks_html(rep: dict) -> str:
+def tracks_html(rep: dict, windows: dict) -> str:
     rows = sorted(rep['tracks'], key=lambda r: -((r.get('accepted') or {}).get('itt_mean') or 0))
     def g(r, k, f):
         return num((r.get(k) or {}).get(f))
     return table([('Lane', False), ('Accept all: ITT mean', True), ('colour-free', True),
-                  ('Reject all: ITT mean', True), ('colour-free', True)],
+                  ('Reject all: ITT mean', True), ('colour-free', True),
+                  ('Windows accept all: ITT mean', True), ('Windows reject all: ITT mean', True)],
                  [[f'<span class="mono">{esc(r["lane"])}</span>', g(r, 'accepted', 'itt_mean'),
-                   g(r, 'accepted_nocolor', 'itt_mean'), g(r, 'rejected', 'itt_mean'), g(r, 'rejected_nocolor', 'itt_mean')]
+                   g(r, 'accepted_nocolor', 'itt_mean'), g(r, 'rejected', 'itt_mean'), g(r, 'rejected_nocolor', 'itt_mean'),
+                   *(win((windows['tracks'].get(r['lane']) or {}).get(k)) for k in ('accepted', 'rejected'))]
                   for r in rows])
+
+
+def corrections_html(records: list[dict]) -> str:
+    out = []
+    for c in reversed(records):
+        who = ' and '.join(f'{esc(r["name"])} (<a href="{REPO}/issues/{r["issue"]}">#{r["issue"]}</a>)' for r in c['reported_by'])
+        out.append(f'<h3 class="mt-24">{esc(c["date"])}: {esc(", ".join(c["columns"]))}</h3>'
+                   + ''.join(f'<p class="note mt-12">{esc(t)}</p>' for t in c['text'])
+                   + f'<p class="note mt-12">Reported by {who}.</p>')
+        head = [('Lane', False), *((f'{col}: {k}', True) for col in c['columns'] for k in ('was', 'now'))]
+        lanes = sorted(c['lanes'].items(), key=lambda x: -x[1]['now'][0])
+        out.append(table(head, [[f'<span class="mono">{esc(lane)}</span>',
+                                 *(num(v[k][i], 1) for i in range(len(c['columns'])) for k in ('was', 'now'))]
+                                for lane, v in lanes]))
+    return ''.join(out)
 
 
 def bombs_html(b: dict) -> str:
@@ -145,6 +172,8 @@ def main(site: Path) -> None:
     rep = json.loads((E / 'report.json').read_text())
     awards = json.loads((E / 'awards.json').read_text())
     bombs = json.loads(BOMBS.read_text())
+    windows = json.loads(WINDOWS.read_text())
+    corrections = json.loads((E / 'corrections.json').read_text())
     out = site / SLUG
     if out.exists():
         shutil.rmtree(out)
@@ -165,14 +194,16 @@ def main(site: Path) -> None:
          'Word’s own output: visually, page by page, and semantically, by accepting and rejecting every tracked change. CLIs, MCP servers, Node, browser, WASM, Python, Rust and .NET packages are '
          'separate lanes; a tool is ranked by its best lane. The headline figure is the ITT mean: a document a tool '
          'failed counts as 0. A new hostile-input track runs 55 malformed or malicious packages against every tool in '
-         'a disposable sandbox. Every lane is also scored against Word for Windows (Word for Microsoft 365 on '
-         'Windows 11), beside the Word for Mac scores this page shows.</p>'),
+         'a disposable sandbox. Unless a column says Windows, the scores are against Word for Mac. The Windows columns '
+         f'score the lanes against {esc(windows["oracle"])}.</p>'),
         (f'<p class="note mt-12">Method and versions: <a href="{blob}/results/edition_2612/RUN.md">RUN.md</a> · full tables: '
          f'<a href="{blob}/results/edition_2612/REPORT.md">REPORT.md</a> · against Word for Windows: '
          f'<a href="{blob}/results/edition_2612_winword/REPORT.md">edition_2612_winword/REPORT.md</a> · hostile inputs: '
          f'<a href="{blob}/docs/bombs.md">docs/bombs.md</a> · fixtures: <a href="{HF}">Hugging Face</a> · '
          f'reproduce a lane: <span class="mono">uv run python scripts/reproduce/reproduce.py --lane &lt;lane&gt;</span>'
          '</p>'),
+        (f'<p class="note mt-12">Corrected on {esc(corrections[-1]["date"])}: '
+         f'{esc(", ".join(corrections[-1]["columns"]))}. <a href="#corrections">Old and new values</a>.</p>'),
         f'<p class="badges mt-12">{benched}</p>',
         '</header>',
         section('awards', 'Awards', 'Ten categories, decided on the ITT mean of the tool’s best eligible lane. '
@@ -183,17 +214,20 @@ def main(site: Path) -> None:
         section('stars', 'Stars', 'Per track, jubarte included: the top three tools get three stars; of the rest the '
                 f'upper half gets two and the lower half one.</p><p class="badges mt-12">{star_imgs}',
                 stars_html(awards)),
-        section('conversion', 'DOCX→PDF (convert_1000)', 'Every lane’s PDF against Word’s PDF of the same document.',
-                conversions_html(rep)),
+        section('conversion', 'DOCX→PDF (convert_1000)', 'Every lane’s PDF against Word’s PDF of the same document. '
+                'In the Windows column the tool’s Windows build ran where one exists, and otherwise its Linux '
+                'container.',
+                conversions_html(rep, windows)),
         section('redline', 'Redlines vs Word’s compare (redline_1000)', 'The tool’s redline DOCX, printed by Word, '
                 'against Word’s own compare of the same pair. The colour-free column drops the revision-colour term, '
-                'since Word colours revisions per author and session. Semantic: the bench accepts (rejects) every change '
+                'since Word colours revisions per author and session. The Windows column scores the same redlines, without '
+                'the two pairs Word for Windows gave no reference for. Semantic: the bench accepts (rejects) every change '
                 'with its own neutral machinery and checks the text equals the revised (original) document; '
                 '<em>semantic ok</em> is the share of the 989 text-changing pairs where both hold, a missing redline '
                 f'counting as a fail (<a href="{blob}/results/edition_2612/FUNCTIONAL.md">FUNCTIONAL.md</a>).',
-                redlines_html(rep)),
+                redlines_html(rep, windows)),
         section('tracks', 'Accept all / reject all', 'Word accepts or rejects every revision in the tool’s redline; '
-                'the result is scored against the document that should come out.', tracks_html(rep)),
+                'the result is scored against the document that should come out.', tracks_html(rep, windows)),
         section('hostile', 'Hostile inputs', 'Each lane, 300 s and 6 GiB per case, no network but a loopback sink. '
                 'Score: a refusal that names the problem or a verified bounded output earns 1, a generic error exit '
                 '0.75, a slow verified output 0.5, a crash, hang, memory blow-up or unverified output 0. '
@@ -202,6 +236,7 @@ def main(site: Path) -> None:
                 f'cases that name a network reference ({", ".join(json.loads(BOMBS.read_text())["embargo"]["cases"])}) '
                 f'are withheld for every lane alike until {json.loads(BOMBS.read_text())["embargo"]["until"]}, and the '
                 f'scores leave them out.', bombs_html(bombs)),
+        section('corrections', 'Corrections', 'What changed on this page after it was published.', corrections_html(corrections)),
         f'<footer class="mt-72"><p class="note"><a href="{REPO}">Repository</a> · corrections welcome as issues; we re-run the lane and credit you.</p></footer>',
     ]
     page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

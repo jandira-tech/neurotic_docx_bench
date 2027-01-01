@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+- `accept_changes` (and with it the semantic score, `bench accept` and `bench reject`) resolves `w:ins`/`w:del` at any
+  depth. Before, a tracked change inside a hyperlink, content control, smart tag, simple field or text box was left in
+  place, and a valid redline could fail the reject check (#232, #233). Affected columns in edition 2026-12: semantic
+  ok %, accept ok % and reject ok %. Visual scores, awards, stars, the accept/reject tracks (Word resolves those) and
+  every conversion score do not use this step in this edition. Still not resolved: moves (`w:moveFrom`/`w:moveTo`), inserted or
+  deleted table rows, joined or split paragraphs, formatting changes, and anything outside `word/document.xml`.
+
+### Added
+- `functional_scores.py --force` scores a lane again when its `functional/<lane>.json` already exists. It keeps the stored
+  verdicts, and exits 1, when a pair scored before is missing or unreadable. Unknown options and lanes stop the run.
+- The edition page and RESULTS.md show each lane's Word for Windows ITT mean beside its Word for Mac one, from
+  `results/edition_2612_winword/summary.json`.
+
+### Results
+- Edition 2026-12: semantic ok %, accept ok % and reject ok % of all 42 redline lanes rescored on 2026-12-31 with the
+  nested-revision resolver as it stood then, on the redlines the edition was scored from. A later commit restores
+  `w:delText` on reject only inside `w:del`. The edition redlines are not on the public hub, so those published
+  percentages were not recomputed with that later reject rule. Old and new values: `results/edition_2612/corrections.json`
+  and the edition page's Corrections section.
+
 ## 1.2.0 - 2026-12-07
 
 ### Changed

@@ -4,7 +4,7 @@ like, must satisfy accept(candidate) ≡ next and reject(candidate) ≡ base.
 The pixel lens cannot tell a real tracked change from paint: a candidate that emits
 plain text styled red-with-strikethrough (no w:ins/w:del) scores near-perfect
 visually. The functional lens accepts/rejects the candidate with the bench's own
-neutral machinery (docx-revisions — NOT the tool's own accept, which masks the
+neutral machinery (accept_changes — NOT the tool's own accept, which masks the
 tool's own defects) and compares extracted text against the next/base sources.
 """
 

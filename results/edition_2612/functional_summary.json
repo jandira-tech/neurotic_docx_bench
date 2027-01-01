@@ -3,12 +3,12 @@
  "lanes": {
   "adeu-4.2.1": {
    "accept_ok": 27.7,
-   "both_ok": 23.86,
-   "both_strict": 22.95,
+   "both_ok": 24.37,
+   "both_strict": 23.26,
    "errors": 0,
    "missing": 389,
    "n": 989,
-   "reject_ok": 48.23
+   "reject_ok": 53.79
   },
   "betteroffice-0.6.1": {
    "accept_ok": 0.0,
@@ -21,201 +21,201 @@
   },
   "docx-editor-2.42.1": {
    "accept_ok": 90.7,
-   "both_ok": 86.15,
-   "both_strict": 78.77,
+   "both_ok": 89.79,
+   "both_strict": 82.2,
    "errors": 0,
    "missing": 82,
    "n": 989,
-   "reject_ok": 86.96
+   "reject_ok": 90.7
   },
   "docx-redline-js-0.11.3": {
    "accept_ok": 33.47,
-   "both_ok": 25.38,
-   "both_strict": 5.36,
+   "both_ok": 28.61,
+   "both_strict": 5.56,
    "errors": 0,
    "missing": 133,
    "n": 989,
-   "reject_ok": 59.66
+   "reject_ok": 69.67
   },
   "docxodus-17.1.0": {
-   "accept_ok": 98.58,
-   "both_ok": 63.9,
-   "both_strict": 60.97,
-   "errors": 1,
+   "accept_ok": 99.19,
+   "both_ok": 98.28,
+   "both_strict": 95.35,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 64.31
+   "reject_ok": 98.89
   },
   "docxodus-17.1.0-browser": {
-   "accept_ok": 98.58,
-   "both_ok": 63.9,
-   "both_strict": 60.97,
-   "errors": 1,
+   "accept_ok": 99.19,
+   "both_ok": 98.28,
+   "both_strict": 95.35,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 64.31
+   "reject_ok": 98.89
   },
   "docxodus-csharp-17.1.0": {
-   "accept_ok": 98.69,
-   "both_ok": 63.9,
-   "both_strict": 60.97,
-   "errors": 1,
+   "accept_ok": 99.29,
+   "both_ok": 98.28,
+   "both_strict": 95.35,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 64.11
+   "reject_ok": 98.79
   },
   "docxodus-csharp-17.1.0-readme-api": {
-   "accept_ok": 98.58,
-   "both_ok": 63.9,
-   "both_strict": 60.97,
-   "errors": 1,
+   "accept_ok": 99.19,
+   "both_ok": 98.28,
+   "both_strict": 95.35,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 64.31
+   "reject_ok": 98.89
   },
   "folio-0.89.0": {
    "accept_ok": 41.86,
-   "both_ok": 37.92,
-   "both_strict": 37.71,
+   "both_ok": 40.24,
+   "both_strict": 40.04,
    "errors": 8,
    "missing": 551,
    "n": 989,
-   "reject_ok": 38.62
+   "reject_ok": 41.35
   },
   "folio-0.89.0-emit": {
    "accept_ok": 76.24,
-   "both_ok": 53.19,
-   "both_strict": 52.48,
+   "both_ok": 72.6,
+   "both_strict": 71.18,
    "errors": 14,
    "missing": 100,
    "n": 989,
-   "reject_ok": 57.33
+   "reject_ok": 82.91
   },
   "genoffice-0.14.953": {
    "accept_ok": 95.25,
-   "both_ok": 48.94,
-   "both_strict": 48.23,
+   "both_ok": 86.65,
+   "both_strict": 85.24,
    "errors": 1,
    "missing": 0,
    "n": 989,
-   "reject_ok": 50.96
+   "reject_ok": 90.7
   },
   "genoffice-0.14.96": {
-   "accept_ok": 29.02,
-   "both_ok": 23.36,
-   "both_strict": 23.15,
+   "accept_ok": 35.09,
+   "both_ok": 32.86,
+   "both_strict": 32.56,
    "errors": 637,
    "missing": 0,
    "n": 989,
-   "reject_ok": 27.0
+   "reject_ok": 33.16
   },
   "jubarte-0.21.0-cli": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-inproc": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-mcp-python": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-mcp-rust": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-python": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-wasm-browser": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-0.21.0-wasm-node": {
-   "accept_ok": 97.37,
-   "both_ok": 77.65,
-   "both_strict": 74.62,
-   "errors": 3,
+   "accept_ok": 97.67,
+   "both_ok": 97.17,
+   "both_strict": 93.43,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 78.87
+   "reject_ok": 98.99
   },
   "jubarte-js-0.2.0-ast": {
-   "accept_ok": 93.53,
-   "both_ok": 88.37,
-   "both_strict": 84.02,
+   "accept_ok": 94.03,
+   "both_ok": 88.88,
+   "both_strict": 84.53,
    "errors": 1,
    "missing": 0,
    "n": 989,
-   "reject_ok": 90.8
+   "reject_ok": 91.81
   },
   "jubarte-js-0.2.0-ast-browser": {
-   "accept_ok": 93.53,
-   "both_ok": 88.37,
-   "both_strict": 84.02,
+   "accept_ok": 94.03,
+   "both_ok": 88.88,
+   "both_strict": 84.53,
    "errors": 1,
    "missing": 0,
    "n": 989,
-   "reject_ok": 90.8
+   "reject_ok": 91.81
   },
   "jubarte-js-0.2.0-lossless": {
-   "accept_ok": 93.83,
-   "both_ok": 84.33,
-   "both_strict": 81.19,
-   "errors": 1,
+   "accept_ok": 94.34,
+   "both_ok": 91.41,
+   "both_strict": 88.17,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 89.48
+   "reject_ok": 96.87
   },
   "jubarte-js-0.2.0-lossless-browser": {
-   "accept_ok": 93.83,
-   "both_ok": 84.33,
-   "both_strict": 81.19,
-   "errors": 1,
+   "accept_ok": 94.34,
+   "both_ok": 91.41,
+   "both_strict": 88.17,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 89.48
+   "reject_ok": 96.87
   },
   "jubarte-js-0.2.0-mcp": {
-   "accept_ok": 93.83,
-   "both_ok": 84.33,
-   "both_strict": 81.19,
-   "errors": 1,
+   "accept_ok": 94.34,
+   "both_ok": 91.41,
+   "both_strict": 88.17,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 89.48
+   "reject_ok": 96.87
   },
   "null-baseline": {
    "accept_ok": 0.0,
@@ -236,22 +236,22 @@
    "reject_ok": 0.1
   },
   "python-redlines-3.0.0-docxodus": {
-   "accept_ok": 98.58,
-   "both_ok": 63.9,
-   "both_strict": 60.97,
-   "errors": 1,
+   "accept_ok": 99.19,
+   "both_ok": 98.28,
+   "both_strict": 95.35,
+   "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 64.31
+   "reject_ok": 98.89
   },
   "python-redlines-3.0.0-ooxmlpowertools": {
    "accept_ok": 94.14,
-   "both_ok": 83.32,
-   "both_strict": 65.32,
+   "both_ok": 87.26,
+   "both_strict": 68.35,
    "errors": 0,
    "missing": 19,
    "n": 989,
-   "reject_ok": 85.64
+   "reject_ok": 89.79
   },
   "rdocx-0.18.0": {
    "accept_ok": 19.62,
@@ -281,22 +281,22 @@
    "reject_ok": 49.54
   },
   "safe-docx-0.26.1": {
-   "accept_ok": 50.25,
-   "both_ok": 42.16,
-   "both_strict": 42.06,
-   "errors": 4,
+   "accept_ok": 50.56,
+   "both_ok": 45.1,
+   "both_strict": 44.99,
+   "errors": 1,
    "missing": 482,
    "n": 989,
-   "reject_ok": 42.16
+   "reject_ok": 45.1
   },
   "safe-docx-0.26.1-mcp": {
-   "accept_ok": 44.19,
-   "both_ok": 37.71,
-   "both_strict": 37.71,
-   "errors": 4,
+   "accept_ok": 44.49,
+   "both_ok": 39.13,
+   "both_strict": 39.13,
+   "errors": 1,
    "missing": 542,
    "n": 989,
-   "reject_ok": 37.71
+   "reject_ok": 39.13
   },
   "stemma-0.9.0": {
    "accept_ok": 26.69,
@@ -336,48 +336,48 @@
   },
   "unoserver-3.7": {
    "accept_ok": 71.89,
-   "both_ok": 42.37,
-   "both_strict": 41.66,
+   "both_ok": 53.08,
+   "both_strict": 51.26,
    "errors": 10,
    "missing": 171,
    "n": 989,
-   "reject_ok": 47.02
+   "reject_ok": 59.86
   },
   "weavon-0.2.0": {
    "accept_ok": 78.46,
-   "both_ok": 45.7,
-   "both_strict": 33.37,
+   "both_ok": 62.49,
+   "both_strict": 37.21,
    "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 55.21
+   "reject_ok": 76.34
   },
   "weavon-0.3.1": {
    "accept_ok": 90.8,
-   "both_ok": 54.3,
-   "both_strict": 33.57,
+   "both_ok": 74.92,
+   "both_strict": 37.51,
    "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 56.62
+   "reject_ok": 80.38
   },
   "word-identity": {
    "accept_ok": 93.63,
-   "both_ok": 88.27,
-   "both_strict": 78.16,
+   "both_ok": 91.2,
+   "both_strict": 80.49,
    "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 89.79
+   "reject_ok": 93.33
   },
   "wordcraft-0.19.1": {
-   "accept_ok": 92.11,
-   "both_ok": 58.44,
-   "both_strict": 57.84,
+   "accept_ok": 92.62,
+   "both_ok": 85.04,
+   "both_strict": 83.52,
    "errors": 0,
    "missing": 0,
    "n": 989,
-   "reject_ok": 62.08
+   "reject_ok": 90.8
   }
  }
 }
