@@ -40,7 +40,7 @@ overrides:
   # (GHSA-fchq-xxfc-3c5m; GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr,
   # GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w). sanitize-html (via emdash)
   # 2.18.2 fixes GHSA-8g6g-w2rq-xcmc.
-  "sanitize-html@<2.18.2": ^2.18.2
+  "sanitize-html@>=2.0.0 <2.18.2": ^2.18.2
   # svgo 4.1.0 asks for css-select ^6, whose domutils ^3 has the six domutils
   # advisories fixed in 4.1.0 (high: GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr;
   # moderate: GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp,

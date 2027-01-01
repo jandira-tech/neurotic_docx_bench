@@ -36,7 +36,7 @@ def test_workspace_overrides_keep_the_advisory_floors() -> None:
     joined = "\n".join(f"{key}: {value}" for key, value in overrides.items())
     assert "hono@>=4.0.0 <4.13.26" in joined
     assert "ws@>=8.0.0 <8.23.4" in joined
-    assert "sanitize-html@<2.18.2" in joined
+    assert "sanitize-html@>=2.0.0 <2.18.2" in joined
     assert "domutils@>=4.0.0 <4.1.0" in joined
     assert "parse5@>=7.0.0 <8.1.1" in joined
     assert "css-select@>=6 <7" in joined
