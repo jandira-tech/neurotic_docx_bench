@@ -713,20 +713,13 @@ def snapshot_redlines(docx_dir: Path, ledger: Path) -> str:
     return f'{len(shas)} redlines on record before generating'
 
 
-# Some Linux filesystems stamp mtime a few milliseconds behind ``time.time_ns()``.
-# A failures file written in this run must not look older than the run start.
-# Keep the slack to tens of milliseconds: a later step must still reject the
-# previous step's failures file as stale.
-_MTIME_SLACK_NS = 20_000_000
-
-
 def fresh_failures(failures: Path, since: Path | int) -> list[dict] | None:
     """The generator's ``generate_failures.json`` when this run wrote it, else None.
 
     ``since`` is the run's start (ns) or a file the run wrote first; an
     older failures file belongs to an earlier run and proves nothing.
     """
-    start = since.stat().st_mtime_ns if isinstance(since, Path) else since - _MTIME_SLACK_NS
+    start = since.stat().st_mtime_ns if isinstance(since, Path) else since
     if not failures.is_file() or failures.stat().st_mtime_ns < start:
         return None
     return json.loads(failures.read_text())
@@ -2061,7 +2054,12 @@ def plan(rel: Release, *, binary: Path | None = None, seed: int = DEFAULT_SEED,
         rows = read_csv(root / ev / 'gen_pairs_docxodus_missing.csv')
         if not rows:
             return 'no pair lacks a docxodus Word PDF: nothing to redline'
-        started = time.time_ns()
+        # Compare mtimes of two files this process wrote. Wall-clock start can sit a
+        # few milliseconds ahead of the filesystem stamp on Linux, which made a
+        # failures file from the previous step look current.
+        started = root / ev / 'docxodus_generate' / '.run_started'
+        started.parent.mkdir(parents=True, exist_ok=True)
+        started.write_text('')
         proc = (run or release.default_runner())(list(docxodus_generate), cwd=root)
         (root / ev / 'docxodus.generate.log').write_text((proc.stdout or '') + (proc.stderr or ''))
         # it also exits 1 when Docxodus fails every pair: those score 0, like any Docxodus failure,
