@@ -14,6 +14,7 @@ import csv, json, os, sys, tempfile
 from dataclasses import asdict
 from pathlib import Path
 from neurotic_docx_bench.functional_lens import check_folder
+from neurotic_docx_bench.ledger.edition import SEMANTIC_LIMITS_NOTE
 
 
 
@@ -79,7 +80,8 @@ def main():
              'The bench accepts (rejects) every change of the lane\'s redline with its own neutral machinery and compares '
              'the body text with the next (base) document. ITT: a missing redline or a machinery error fails. '
              f'{len(blind_all)} formatting-only pairs (same text on both sides) are excluded; '
-             f'n = {len(pairs) - len(blind_all)} pairs per lane. "strict" compares paragraph lists verbatim.', '',
+             f'n = {len(pairs) - len(blind_all)} pairs per lane. "strict" compares paragraph lists verbatim. '
+             f'{SEMANTIC_LIMITS_NOTE}', '',
              '| lane | accept ok % | reject ok % | both ok % | both strict % | missing | errors |', '|---|---|---|---|---|---|---|']
     table, summary = [], {}
     for d, v, _ in rows:

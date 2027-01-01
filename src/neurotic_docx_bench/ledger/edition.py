@@ -17,6 +17,18 @@ from typing import Any
 
 SITE = "https://jandira-tech.github.io/neurotic_docx_bench/"
 REPO = "https://github.com/jandira-tech/neurotic_docx_bench"
+SEMANTIC_LIMITS_NOTE = (
+    "Known limits: the neutral resolver and functional lens cover w:ins and w:del in "
+    "word/document.xml only; they do not resolve moves (w:moveFrom/w:moveTo), inserted or "
+    "deleted table rows, merged or split paragraphs, or formatting changes, so valid redlines "
+    "using those constructs (including Word's own compares) can fail. Parts outside "
+    "word/document.xml (headers, footers, notes, comments) are not scored and may be wrong "
+    "even when body-text redlines pass. Headline semantic *_ok scores collapse whitespace "
+    "(only strict comparison preserves boundary whitespace, and even strict comparison ignores "
+    "whitespace-only paragraphs because the extractor drops them before comparison), so "
+    "whitespace-only differences at run or paragraph boundaries pass, whereas missing "
+    "separators still fail."
+)
 
 
 @dataclass(frozen=True)
@@ -140,7 +152,8 @@ def results_md(ed: Edition, *, note: str, stamp: str, bench_version: str) -> str
         "",
         "Visual: the tool's redline printed by Word against Word's own compare, per page (ITT mean and median). "
         "Semantic: the bench accepts and rejects every change with its own neutral machinery; *semantic ok* is the "
-        "share of the 989 text-changing pairs where both results equal the right document.",
+        "share of the 989 text-changing pairs where both results equal the right document. "
+        f"{SEMANTIC_LIMITS_NOTE}",
         "",
         "| Lane | Redlines | Scored | ITT mean | ITT median | Colour-free ITT mean | "
         + ("Windows ITT mean | " if ed.windows else "")

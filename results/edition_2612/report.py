@@ -19,6 +19,8 @@ import statistics
 from datetime import UTC, datetime
 from pathlib import Path
 
+from neurotic_docx_bench.ledger.edition import SEMANTIC_LIMITS_NOTE
+
 E = Path('results/edition_2612')
 R = Path('results/redlines_0929_full')
 CAL = {'null-baseline', 'word-identity'}
@@ -198,7 +200,7 @@ def main() -> None:
          'see RUN.md, "Revision colour is a lottery in redline scores". Conversions carry no revisions and keep one score.',
          'Semantic: the bench accepts (rejects) every change of the redline with its own neutral machinery and checks the',
          'text equals the next (base) document; "semantic ok" is the share of pairs where both hold (ITT, n = 989;',
-         'per-lane detail in [FUNCTIONAL.md](FUNCTIONAL.md)).', '',
+         f'per-lane detail in [FUNCTIONAL.md](FUNCTIONAL.md)). {SEMANTIC_LIMITS_NOTE}', '',
          '## Redlines vs Word\'s compare (redline_1000)', '',
          '| lane | status | redlines | gen. failures | Word PDFs (reused) | scored | mean: scored (ITT) | median: scored (ITT) | =100 | >=90 | <50 (ITT) | ink Jaccard med. | ITT mean, 600 subset | ITT mean, 400 added | gen. s (median) | colour-free ITT mean (median) | semantic ok % (accept / reject) |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
