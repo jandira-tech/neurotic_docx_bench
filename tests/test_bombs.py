@@ -54,6 +54,13 @@ def test_verify_ignores_host_zlib_but_not_package_hashes(tmp_path):
     manifest.write_text(json.dumps(rows))
     with pytest.raises(ValueError, match="fixture manifest mismatch"):
         f.verify(tmp_path)
+    f.build(tmp_path)
+    rows = json.loads(manifest.read_text())
+    hostile = next(row for row in rows if "zlib" in row)
+    hostile.pop("zlib")
+    manifest.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="fixture manifest mismatch"):
+        f.verify(tmp_path)
 
 
 def test_central_directory_and_text(tmp_path):

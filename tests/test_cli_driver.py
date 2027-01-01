@@ -171,12 +171,34 @@ def test_run_all_scopes_generate_scripts_to_named_tools(tmp_path, sample_oracle_
     assert marker.read_text().strip() == "UNSET"
 
 
+def test_identity_render_skip_is_keyed_to_the_recording_host() -> None:
+    import platform
+    import sys
+
+    recorded = sys.platform == "darwin" and platform.machine().lower() in {"arm64", "aarch64"}
+    assert _recorded_libreoffice_host() is recorded
+
+
+def _recorded_libreoffice_host() -> bool:
+    """The committed LibreOffice oracle PDFs and canary hash were rendered on macOS AARCH64."""
+    import platform
+    import sys
+
+    return sys.platform == "darwin" and platform.machine().lower() in {"arm64", "aarch64"}
+
+
 def test_generate_then_render(tmp_path):
     """A `generate` command that writes DOCX into $RUN_DIR/docx, then soffice renders it."""
     # oracle: render the same redline docx set is heavy; instead point oracle at the real
     # redline PDFs and generate by copying the matching redline DOCX.
     import pytest
     from helpers import MANIFEST, word_based_pairs
+
+    if not _recorded_libreoffice_host():
+        pytest.skip(
+            "identity render and the canary fingerprint were recorded on macOS AARCH64; "
+            "this host's LibreOffice raster is not that oracle"
+        )
 
     # A Word compare whose LibreOffice-rendered oracle PDF is filed (corpus/libreoffice).
     one = oracle_pdf = None

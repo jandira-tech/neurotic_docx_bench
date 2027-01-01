@@ -792,6 +792,7 @@ def test_recycle_escalates_gracefully_then_cleans_only_our_debris(
 
     monkeypatch.setattr(wp.subprocess, "run", fake_run)
     session = wp.WordSession(launched_by_us=True)
+    session.remember_folders(folder)
     monkeypatch.setattr(session, "warm", lambda: True)
 
     # Created after the session started: ours.
@@ -811,13 +812,35 @@ def test_recycle_escalates_gracefully_then_cleans_only_our_debris(
     assert (folder / "deal.docx").exists()  # never a real document
 
 
-def test_session_start_allows_mtime_slightly_behind_wall_clock() -> None:
-    """A file created as the session starts can have an mtime a few ms behind time.time()."""
-    before = time.time()
+def test_cleanup_keeps_a_preexisting_file_and_removes_a_lagged_new_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """mtime lag must not make a pre-existing recovery file look like this run's."""
+    recovery = tmp_path / "AutoRecovery"
+    folder = tmp_path / "work"
+    preexisting = _touch(recovery / "already-there.olk")
+    stale_lock = _touch(folder / "~$already.docx")
+    monkeypatch.setattr(wp, "AUTORECOVERY", recovery)
+
     session = wp.WordSession()
-    after = time.time()
-    assert before - 0.2 <= session.started <= after
-    assert session.started < before
+    session.remember_folders(folder)
+    # A file written just before the session, with an mtime that trails the clock.
+    lagged = time.time() - 0.05
+    os.utime(preexisting, (lagged, lagged))
+    session._recovery_before[preexisting.name] = lagged
+    os.utime(stale_lock, (lagged, lagged))
+    session._folder_before[str(folder)][stale_lock.name] = lagged
+
+    ours = _touch(recovery / "ours.olk")
+    our_lock = _touch(folder / "~$ours.docx")
+    os.utime(ours, (lagged, lagged))
+    os.utime(our_lock, (lagged, lagged))
+
+    session.clean_after_kill(folder)
+    assert preexisting.exists()
+    assert stale_lock.exists()
+    assert not ours.exists()
+    assert not our_lock.exists()
 
 
 def test_entries_since_skips_older_and_unreadable(tmp_path: Path) -> None:
@@ -1894,6 +1917,7 @@ def test_clean_after_kill_skips_autorecovery_when_a_human_doc_was_open(
     monkeypatch.setattr(wp, "osa", lambda *a, **k: (0, "", ""))
 
     session = wp.WordSession(started_clean=False)
+    session.remember_folders(folder)
 
     # Word autosaved a human's open document mid-run: newer than session.started.
     human_copy = _touch(recovery / "AutoRecovery save of Their Thesis.olk")
