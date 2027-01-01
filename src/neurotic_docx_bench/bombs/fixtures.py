@@ -203,10 +203,17 @@ def trusted_input(directory: Path, case: Case, variant: str = "minimal") -> byte
     return data
 
 
+def _without_zlib(rows: list[dict]) -> list[dict]:
+    """Drop the zlib runtime string: fixture identity is the package hash, not the host zlib."""
+    return [{k: v for k, v in row.items() if k != "zlib"} for row in rows]
+
+
 def verify(directory: Path) -> None:
     """Rebuild every case and compare the records with the pin and the corpus manifest, then the corpus bytes."""
     rows = [describe(c) for c in CASES.values()]
-    if rows != json.loads(PIN.read_text()) or rows != json.loads((directory / "manifest.json").read_text()):
+    pinned = json.loads(PIN.read_text())
+    built = json.loads((directory / "manifest.json").read_text())
+    if _without_zlib(rows) != _without_zlib(pinned) or _without_zlib(rows) != _without_zlib(built):
         raise ValueError("fixture manifest mismatch")
     filled = [describe_filled(c) for c in CASES.values()]
     if filled != json.loads(FILLED_PIN.read_text()) or filled != json.loads(

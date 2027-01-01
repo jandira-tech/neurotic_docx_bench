@@ -30,12 +30,30 @@ def test_fresh_process_determinism(tmp_path):
         subprocess.run([sys.executable, "-c", script, str(root)], check=True,
                        env=dict(os.environ, PYTHONHASHSEED=str(i)))
         f.verify(root)
-        assert (root / "manifest.json").read_bytes() == f.PIN.read_bytes()
+        assert f._without_zlib(json.loads((root / "manifest.json").read_text())) == f._without_zlib(
+            json.loads(f.PIN.read_text())
+        )
         assert (root / "filled" / "manifest.json").read_bytes() == f.FILLED_PIN.read_bytes()
     files = sorted(p.relative_to(roots[0]) for p in roots[0].rglob("*") if p.is_file())
     assert len(files) == 2 * 61  # 60 packages and a manifest, minimal and filled
     for rel in files:
         assert (roots[0] / rel).read_bytes() == (roots[1] / rel).read_bytes()
+
+
+def test_verify_ignores_host_zlib_but_not_package_hashes(tmp_path):
+    """Fixture identity is the package bytes. The host zlib runtime string is not."""
+    f.build(tmp_path)
+    manifest = tmp_path / "manifest.json"
+    rows = json.loads(manifest.read_text())
+    for row in rows:
+        if "zlib" in row:
+            row["zlib"] = "0.0-other-host"
+    manifest.write_text(json.dumps(rows))
+    f.verify(tmp_path)
+    rows[0]["sha256"] = "0" * 64
+    manifest.write_text(json.dumps(rows))
+    with pytest.raises(ValueError, match="fixture manifest mismatch"):
+        f.verify(tmp_path)
 
 
 def test_central_directory_and_text(tmp_path):

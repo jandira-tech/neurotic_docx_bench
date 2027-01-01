@@ -2031,3 +2031,22 @@ def test_scorer_jobs_default_falls_back_to_four_when_the_count_is_unknown(monkey
     monkeypatch.setattr(jri.os, 'cpu_count', lambda: None)
     monkeypatch.setattr(jri.os, 'process_cpu_count', lambda: None)
     assert jri.default_jobs() == 4
+
+
+def test_fresh_failures_accepts_mtime_a_few_milliseconds_behind_run_start(tmp_path: Path) -> None:
+    """Linux can stamp a new file a few milliseconds behind time.time_ns()."""
+    failures = tmp_path / 'generate_failures.json'
+    failures.write_text('[{"doc": "a"}]')
+    started = time.time_ns()
+    slightly_behind = started - 5_000_000  # 5 ms
+    os.utime(failures, ns=(slightly_behind, slightly_behind))
+    assert jri.fresh_failures(failures, started) == [{'doc': 'a'}]
+
+
+def test_fresh_failures_rejects_a_file_from_an_earlier_step(tmp_path: Path) -> None:
+    failures = tmp_path / 'generate_failures.json'
+    failures.write_text('[{"doc": "a"}]')
+    started = time.time_ns()
+    earlier = started - 1_000_000_000  # 1 s
+    os.utime(failures, ns=(earlier, earlier))
+    assert jri.fresh_failures(failures, started) is None

@@ -1573,9 +1573,10 @@ class WordSession:
     that held documents at startup is still ours to restart. Only
     `--do-not-close` keeps the operator's documents, and only then is a
     `quit saving no` not ours to send."""
-    started: float = field(default_factory=time.time)
+    started: float = field(default_factory=lambda: time.time() - 0.1)
     """Wall clock, because it is compared against file mtimes. Everything
-    older than this belongs to someone else and is never deleted."""
+    older than this belongs to someone else and is never deleted.
+    A tenth of a second covers filesystems whose mtime trails ``time.time()``."""
     preflighted: bool = False
     """True only once `preflight` has actually asked Word how many documents
     it holds.

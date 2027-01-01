@@ -713,13 +713,20 @@ def snapshot_redlines(docx_dir: Path, ledger: Path) -> str:
     return f'{len(shas)} redlines on record before generating'
 
 
+# Some Linux filesystems stamp mtime a few milliseconds behind ``time.time_ns()``.
+# A failures file written in this run must not look older than the run start.
+# Keep the slack to tens of milliseconds: a later step must still reject the
+# previous step's failures file as stale.
+_MTIME_SLACK_NS = 20_000_000
+
+
 def fresh_failures(failures: Path, since: Path | int) -> list[dict] | None:
     """The generator's ``generate_failures.json`` when this run wrote it, else None.
 
     ``since`` is the run's start (ns) or a file the run wrote first; an
     older failures file belongs to an earlier run and proves nothing.
     """
-    start = since.stat().st_mtime_ns if isinstance(since, Path) else since
+    start = since.stat().st_mtime_ns if isinstance(since, Path) else since - _MTIME_SLACK_NS
     if not failures.is_file() or failures.stat().st_mtime_ns < start:
         return None
     return json.loads(failures.read_text())

@@ -11,6 +11,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -808,6 +809,15 @@ def test_recycle_escalates_gracefully_then_cleans_only_our_debris(
     assert not (recovery / "ours.olk").exists()
     assert not (folder / "~$deal.docx").exists()
     assert (folder / "deal.docx").exists()  # never a real document
+
+
+def test_session_start_allows_mtime_slightly_behind_wall_clock() -> None:
+    """A file created as the session starts can have an mtime a few ms behind time.time()."""
+    before = time.time()
+    session = wp.WordSession()
+    after = time.time()
+    assert before - 0.2 <= session.started <= after
+    assert session.started < before
 
 
 def test_entries_since_skips_older_and_unreadable(tmp_path: Path) -> None:
