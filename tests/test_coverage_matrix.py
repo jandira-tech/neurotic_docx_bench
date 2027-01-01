@@ -467,9 +467,9 @@ def _cli_corpus(tmp_path: Path) -> list[str]:
 
 def test_cli_missing_jsonl_is_friendly_error(tmp_path: Path) -> None:
     args = _cli_corpus(tmp_path) + ["--jsonl", str(tmp_path / "nope.jsonl")]
-    result = runner.invoke(app, args)
+    result = runner.invoke(app, args, env={"COLUMNS": "200"})
     assert result.exit_code == 2, result.output
-    assert "nope.jsonl" in result.output
+    assert "nope.jsonl" in result.output.replace("\n", "")
     assert not isinstance(result.exception, FileNotFoundError)  # no raw traceback
 
 

@@ -2031,3 +2031,21 @@ def test_scorer_jobs_default_falls_back_to_four_when_the_count_is_unknown(monkey
     monkeypatch.setattr(jri.os, 'cpu_count', lambda: None)
     monkeypatch.setattr(jri.os, 'process_cpu_count', lambda: None)
     assert jri.default_jobs() == 4
+
+
+def test_fresh_failures_accepts_a_file_written_after_the_run_stamp(tmp_path: Path) -> None:
+    stamp = tmp_path / '.run_started'
+    stamp.write_text('')
+    failures = tmp_path / 'generate_failures.json'
+    failures.write_text('[{"doc": "a"}]')
+    assert jri.fresh_failures(failures, stamp) == [{'doc': 'a'}]
+
+
+def test_fresh_failures_rejects_a_file_from_an_earlier_step(tmp_path: Path) -> None:
+    failures = tmp_path / 'generate_failures.json'
+    failures.write_text('[{"doc": "a"}]')
+    stamp = tmp_path / '.run_started'
+    stamp.write_text('')
+    earlier = stamp.stat().st_mtime_ns - 1_000_000_000
+    os.utime(failures, ns=(earlier, earlier))
+    assert jri.fresh_failures(failures, stamp) is None

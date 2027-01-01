@@ -1574,8 +1574,14 @@ class WordSession:
     `--do-not-close` keeps the operator's documents, and only then is a
     `quit saving no` not ours to send."""
     started: float = field(default_factory=time.time)
-    """Wall clock, because it is compared against file mtimes. Everything
-    older than this belongs to someone else and is never deleted."""
+    """Wall clock, recorded for logs. Cleanup does not use it as a cutoff:
+    a filesystem mtime can trail ``time.time()``, and moving the cutoff back
+    would also claim files that already existed."""
+    _recovery_before: dict[str, float] = field(default_factory=dict, init=False, repr=False)
+    _folder_before: dict[str, dict[str, float]] = field(default_factory=dict, init=False, repr=False)
+
+    def __post_init__(self) -> None:
+        self._recovery_before = _snapshot_entries(AUTORECOVERY)
     preflighted: bool = False
     """True only once `preflight` has actually asked Word how many documents
     it holds.
@@ -1682,7 +1688,7 @@ class WordSession:
         we staged are still ours.
         """
         if self.started_clean:
-            entries = _entries_since(AUTORECOVERY, self.started)
+            entries = _entries_changed_since(AUTORECOVERY, self._recovery_before)
         else:
             entries = []
             logger.warning(
@@ -1696,9 +1702,26 @@ class WordSession:
                 else:
                     child.unlink(missing_ok=True)
         for folder in folders:
-            for lock in _entries_since(folder, self.started, pattern="~$*"):
+            before = self._folder_before.get(str(folder))
+            if before is None:
+                # No snapshot means we never saw this folder before Word ran.
+                # Fall back to the session start, without moving the cutoff back.
+                locks = _entries_since(folder, self.started, pattern="~$*")
+            else:
+                locks = [
+                    path for path in _entries_changed_since(folder, before)
+                    if path.name.startswith("~$")
+                ]
+            for lock in locks:
                 with contextlib_suppress():
                     lock.unlink(missing_ok=True)
+
+    def remember_folders(self, *folders: Path) -> None:
+        """Record each work folder before Word writes lock files into it."""
+        for folder in folders:
+            key = str(folder)
+            if key not in self._folder_before:
+                self._folder_before[key] = _snapshot_entries(folder)
 
     def recycle(self, *folders: Path, restart: bool = False, because: str = "") -> bool:
         """Close-all first; quit, SIGTERM, SIGKILL and relaunch only when that fails.
@@ -1859,6 +1882,40 @@ class WordSession:
             )
             return
         osa('tell application "Microsoft Word" to quit saving no', timeout=15)
+
+
+def _snapshot_entries(folder: Path | None) -> dict[str, float]:
+    """Name → mtime for the direct children of ``folder`` at this moment."""
+    if not folder or not folder.is_dir():
+        return {}
+    found: dict[str, float] = {}
+    for child in folder.iterdir():
+        try:
+            found[child.name] = child.stat().st_mtime
+        except OSError:
+            continue
+    return found
+
+
+def _entries_changed_since(folder: Path | None, before: dict[str, float]) -> list[Path]:
+    """Children that are new, or whose mtime moved, since ``before`` was taken.
+
+    A file that already existed is left alone even when its mtime is a few
+    milliseconds behind the wall clock. A file created during the run is ours
+    even when that lag puts its mtime before the session start.
+    """
+    if not folder or not folder.is_dir():
+        return []
+    found: list[Path] = []
+    for child in folder.iterdir():
+        try:
+            mtime = child.stat().st_mtime
+        except OSError:
+            continue
+        previous = before.get(child.name)
+        if previous is None or mtime != previous:
+            found.append(child)
+    return found
 
 
 def _entries_since(folder: Path, cutoff: float, *, pattern: str = "*") -> list[Path]:
@@ -2868,6 +2925,7 @@ def convert_folder(
     ctx = Stage(prefix="wordpdf") if owns_stage else None
     stage = stage or (ctx.__enter__() if ctx else None)
     assert stage is not None
+    session.remember_folders(stage.inbox, stage.outbox)
     labelling = _stage_label.set(label)
     try:
         run = (

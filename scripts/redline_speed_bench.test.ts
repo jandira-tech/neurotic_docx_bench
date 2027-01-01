@@ -29,7 +29,15 @@ const haveThousandFixtures =
 const csharpDist = defaultCsharpDist(process.cwd());
 const haveCsharp = existsSync(join(csharpDist, "redline"));
 const csharpInprocDist = defaultCsharpInprocDist(process.cwd());
-const haveCsharpInproc = existsSync(join(csharpInprocDist, "docxodus-inproc"));
+const csharpInprocBin = join(csharpInprocDist, "docxodus-inproc");
+const haveCsharpInproc = (() => {
+	if (!existsSync(csharpInprocBin)) return false;
+	const header = readFileSync(csharpInprocBin).subarray(0, 4);
+	if (process.platform === "linux") {
+		return header[0] === 0x7f && header[1] === 0x45 && header[2] === 0x4c && header[3] === 0x46;
+	}
+	return true;
+})();
 const rustDist = existsSync(
 	"src/neurotic_docx_bench/utils/jubarte/jubarte-rust/redline",
 )

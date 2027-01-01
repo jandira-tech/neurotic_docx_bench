@@ -203,10 +203,28 @@ def trusted_input(directory: Path, case: Case, variant: str = "minimal") -> byte
     return data
 
 
+def _without_zlib(rows: list[dict]) -> list[dict]:
+    """Drop the zlib runtime string: fixture identity is the package hash, not the host zlib."""
+    return [{k: v for k, v in row.items() if k != "zlib"} for row in rows]
+
+
+def _zlib_recorded(rows: list[dict], expected: list[dict]) -> bool:
+    """A row that recorded a zlib string must still carry the field."""
+    if len(rows) != len(expected):
+        return False
+    return all("zlib" in got or "zlib" not in want for got, want in zip(rows, expected, strict=True))
+
+
 def verify(directory: Path) -> None:
     """Rebuild every case and compare the records with the pin and the corpus manifest, then the corpus bytes."""
     rows = [describe(c) for c in CASES.values()]
-    if rows != json.loads(PIN.read_text()) or rows != json.loads((directory / "manifest.json").read_text()):
+    pinned = json.loads(PIN.read_text())
+    built = json.loads((directory / "manifest.json").read_text())
+    if (
+        not _zlib_recorded(built, pinned)
+        or _without_zlib(rows) != _without_zlib(pinned)
+        or _without_zlib(rows) != _without_zlib(built)
+    ):
         raise ValueError("fixture manifest mismatch")
     filled = [describe_filled(c) for c in CASES.values()]
     if filled != json.loads(FILLED_PIN.read_text()) or filled != json.loads(

@@ -853,6 +853,7 @@ def redline_folders(
         return [PairResult(base=a, revision=b, error=f"{busy}; not attempted") for a, b in pairs]
 
     with lock, Stage(prefix="wordredline") as stage:
+        session.remember_folders(stage.inbox, stage.outbox)
         keep_token = _keep_unmatched.set(keep_unmatched)
         try:
             run = _redline_batched if one_osascript else _redline_serial

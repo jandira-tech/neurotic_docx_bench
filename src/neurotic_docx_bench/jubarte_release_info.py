@@ -2054,7 +2054,12 @@ def plan(rel: Release, *, binary: Path | None = None, seed: int = DEFAULT_SEED,
         rows = read_csv(root / ev / 'gen_pairs_docxodus_missing.csv')
         if not rows:
             return 'no pair lacks a docxodus Word PDF: nothing to redline'
-        started = time.time_ns()
+        # Compare mtimes of two files this process wrote. Wall-clock start can sit a
+        # few milliseconds ahead of the filesystem stamp on Linux, which made a
+        # failures file from the previous step look current.
+        started = root / ev / 'docxodus_generate' / '.run_started'
+        started.parent.mkdir(parents=True, exist_ok=True)
+        started.write_text('')
         proc = (run or release.default_runner())(list(docxodus_generate), cwd=root)
         (root / ev / 'docxodus.generate.log').write_text((proc.stdout or '') + (proc.stderr or ''))
         # it also exits 1 when Docxodus fails every pair: those score 0, like any Docxodus failure,
