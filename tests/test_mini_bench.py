@@ -107,10 +107,25 @@ def test_convert_with_workers_makes_every_pdf_and_one_log_row_each(tmp_path, mon
 
     monkeypatch.setattr(d2p, "resolve_tool_binary", lambda tool, override=None: fake)
     monkeypatch.setattr(mb, "versions", lambda tools, jubarte: {t: "fake 1" for t in tools})
-    args = mb.argparse.Namespace(out=str(out), tools="docxide-pdf", jubarte=None, timeout=10, workers=4)
-    t0 = mb.time.perf_counter()
-    mb.cmd_convert(args)
-    assert mb.time.perf_counter() - t0 < 1.2  # 8 x 0.2 s one at a time is >= 1.6 s
+
+    def _convert(dest: Path, workers: int) -> float:
+        dest.mkdir(exist_ok=True)
+        (dest / "selection.csv").write_text((out / "selection.csv").read_text())
+        (dest / "selection.json").write_text("{}")
+        args = mb.argparse.Namespace(
+            out=str(dest), tools="docxide-pdf", jubarte=None, timeout=10, workers=workers,
+        )
+        t0 = mb.time.perf_counter()
+        mb.cmd_convert(args)
+        return mb.time.perf_counter() - t0
+
+    serial = _convert(tmp_path / "serial", workers=1)
+    parallel = _convert(out, workers=4)
+    # Eight 0.2 s conversions take at least 1.6 s one at a time. Four workers
+    # must finish well under that serial run; a fixed 1.2 s wall clock fails
+    # when the machine is busy even though the workers still overlap.
+    assert serial >= 1.6
+    assert parallel < serial * 0.75
     assert sorted(p.name for p in (out / "pdf" / "docxide-pdf").iterdir()) == [f"clean__d{i}.pdf" for i in range(8)]
     rows = [mb.json.loads(ln) for ln in (out / "convert.jsonl").read_text().splitlines()]
     assert sorted(r["key"] for r in rows) == [f"clean__d{i}" for i in range(8)]
