@@ -22,10 +22,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `results/edition_2612_winword/summary.json`.
 
 ### Results
-- Edition 2026-12: semantic ok %, accept ok % and reject ok % of all 42 redline lanes rescored on 2026-12-31 with the
-  nested-revision resolver as it stood then, on the redlines the edition was scored from. A later commit restores
-  `w:delText` on reject only inside `w:del`. The edition redlines are not on the public hub, so those published
-  percentages were not recomputed with that later reject rule. Old and new values: `results/edition_2612/corrections.json`
+- Edition 2026-12: semantic ok %, accept ok % and reject ok % of all 42 redline lanes rescored on 2026-12-31 on the
+  redlines the edition was scored from, with the nested-revision resolver before its last change (reject restores
+  `w:delText` only inside `w:del`). On 2027-01-02 every redline was scored again with the merged code: all 33,331 verdicts
+  are the same (`results/edition_2612/final_rule_check.json`). Old and new values: `results/edition_2612/corrections.json`
   and the edition page's Corrections section.
 
 ## 1.2.0 - 2026-12-07

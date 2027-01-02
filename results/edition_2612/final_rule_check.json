@@ -1,0 +1,310 @@
+{
+ "date": "2027-01-02",
+ "scorer_commit": "6e5257cc",
+ "what": "Every redline of edition 2026-12 scored again with the merged scorer (reject restores w:delText only inside w:del) and compared field by field with functional/<lane>.json.",
+ "fields": {
+  "redlines": "redline files scored",
+  "unreadable": "files whose document cannot be opened; an error, so a fail, under either rule",
+  "stray_deltext": "readable redlines with w:delText or w:delInstrText outside any w:del, the only ones the two rules can treat differently",
+  "verdicts_changed": "verdicts that differ from the published ones",
+  "redlines_sha256": "sha256 over the sorted \"<key> <sha256 of the file>\" lines"
+ },
+ "verdicts": 33331,
+ "verdicts_changed": 0,
+ "lanes": {
+  "adeu-4.2.1": {
+   "redlines": 608,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "bff9ad3a2e41f123a0d80786b3b99b084fb2bba755bb490544c9ee20239844f2"
+  },
+  "betteroffice-0.6.1": {
+   "redlines": 0,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "docx-editor-2.42.1": {
+   "redlines": 914,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "2c73ed47042281efda320fc1ae9d2dea12c2a8006f6b5b05cb7cf4e681cb6078"
+  },
+  "docx-redline-js-0.11.3": {
+   "redlines": 864,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "f3ea15b7efa6eec8fe34bdc062f60388b7504da8e0640036271d6b065aa12392"
+  },
+  "docxodus-17.1.0-browser": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "3f6a9a592f345991dc5befa61104bf2875541181f16c33ab9f2f5e93b94d4e8d"
+  },
+  "docxodus-17.1.0": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "3f6a9a592f345991dc5befa61104bf2875541181f16c33ab9f2f5e93b94d4e8d"
+  },
+  "docxodus-csharp-17.1.0-readme-api": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "5024baf06bd91ebaf89620d6abdd0b7e7a030bd525f10a6313228a0d0a2dd4f4"
+  },
+  "docxodus-csharp-17.1.0": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "814f4a80788cf2848d68f1eec275c8f4f1d5e9034b8ae2730d1461fa2915a9a3"
+  },
+  "folio-0.89.0-emit": {
+   "redlines": 899,
+   "unreadable": 15,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "349ebaba2fc6abf74076db7351cf90f4f302e729154cf87bce1597e7b3610d9c"
+  },
+  "folio-0.89.0": {
+   "redlines": 448,
+   "unreadable": 9,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "e8840b0ead7a721912a733f54e637e1329fd13fdbbc61694cdc89ce6d153f931"
+  },
+  "genoffice-0.14.953": {
+   "redlines": 1000,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "4e5519a4498c0b5872e976f095a9b2dc8bbc7c3c22b6e971f3069cea4a66a7ee"
+  },
+  "genoffice-0.14.96": {
+   "redlines": 1000,
+   "unreadable": 637,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "dad4e8fe17de34267688d22fd61e59b5047e779a9dd2b587cda565259982d385"
+  },
+  "jubarte-0.21.0-cli": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "4fde57bb636847963fc3e0c99e43246f6f45b6d3e09bc3cae0b52759b3f7c626"
+  },
+  "jubarte-0.21.0-inproc": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "6ce03ca3f4c6ddff2a3e137b9543d89bcf16f27565cabba86a002a1195dc20ee"
+  },
+  "jubarte-0.21.0-mcp-python": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "6ce03ca3f4c6ddff2a3e137b9543d89bcf16f27565cabba86a002a1195dc20ee"
+  },
+  "jubarte-0.21.0-mcp-rust": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "4fde57bb636847963fc3e0c99e43246f6f45b6d3e09bc3cae0b52759b3f7c626"
+  },
+  "jubarte-0.21.0-python": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "6ce03ca3f4c6ddff2a3e137b9543d89bcf16f27565cabba86a002a1195dc20ee"
+  },
+  "jubarte-0.21.0-wasm-browser": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "3a3caedc24c1c362b5f3db646717764f9d073a423ee5db41e687e09011dcf93e"
+  },
+  "jubarte-0.21.0-wasm-node": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "3a3caedc24c1c362b5f3db646717764f9d073a423ee5db41e687e09011dcf93e"
+  },
+  "jubarte-js-0.2.0-ast-browser": {
+   "redlines": 1000,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "de31702fc3a25ad0eef0c93cd73f581afb075edd1346ddb93f4466aec62698b2"
+  },
+  "jubarte-js-0.2.0-ast": {
+   "redlines": 1000,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "1e0edf2290e4ddd345c56fc3faff5b6f7b6df0a14100e495aa8d93bc98652e0b"
+  },
+  "jubarte-js-0.2.0-lossless-browser": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "762b2ea99d1c77eaa75e66bcae60d4b1dce16c440421db3a03fdadff5887d6d7"
+  },
+  "jubarte-js-0.2.0-lossless": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "4020e83d54949cb926c426d4eb71e4fc6905ed8d8d29fc8a475f08d7cfb67804"
+  },
+  "jubarte-js-0.2.0-mcp": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "a32776eb6c9a06f61c44709a2989f7be889b799ce3ac9b777e1bad164d81b36d"
+  },
+  "null-baseline": {
+   "redlines": 1000,
+   "unreadable": 6,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "65bf881637dbf3ebf31cd891e428b4196297f623c399a1a496ded6c927a3d930"
+  },
+  "paper-docx-0.2.1": {
+   "redlines": 2,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "c4061936f00c5091b5c23ce683079685b65d40f1ceba6602648c326c1acf2884"
+  },
+  "python-redlines-3.0.0-docxodus": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "6b665f875b1c6cdcb247b14cb9179e2d9fd0c2ef8a1710d6e859a0f0dc375c97"
+  },
+  "python-redlines-3.0.0-ooxmlpowertools": {
+   "redlines": 980,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "9fa71ce40539de73c58bcea54f2cf2365a620bf2b39103e599ca65fe18e919b2"
+  },
+  "rdocx-0.18.0-best-effort": {
+   "redlines": 956,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "c18bf591d82a38a50396eaedeee1603ee066e45fa0a46597b38e179302a8e38f"
+  },
+  "rdocx-0.18.0": {
+   "redlines": 200,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "186d962092fbaa44e3a811c93ca11e1e9531ae0c250addc0aa77362b3a4ab442"
+  },
+  "redlines-0.6.2": {
+   "redlines": 986,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "cd906f9cf85de53541699745d8384fa3a118e06bb7eddee820339e2bb1e21e27"
+  },
+  "safe-docx-0.26.1-mcp": {
+   "redlines": 457,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "55886f4838233d3039ea755dd66ad558e596ccbd1f8abe997242f31353950ecf"
+  },
+  "safe-docx-0.26.1": {
+   "redlines": 517,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "fa2a636d7698558915d549d65bc2b0ca79ef6ca57afc68865db5e38dabf1d391"
+  },
+  "stemma-0.9.0": {
+   "redlines": 269,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "f06eca1db4a78a5edba14884f240811bb313eaac2467860a704478a8786eb872"
+  },
+  "superdoc-2.34.0": {
+   "redlines": 136,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "a9519577bc29781b3db89a96a001ca08807cfeb2388b6d3b032e35abdf0e831c"
+  },
+  "superdoc-node-2.34.0": {
+   "redlines": 136,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "d4af862a50419a7004e8e55d0e766c3ee991b6ed911ca4e8828fabd1b0a65f70"
+  },
+  "superdoc-rust-2.34.0": {
+   "redlines": 136,
+   "unreadable": 1,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "220783c9f4a0759d9035529ded7e329587a82ef0df2b5bbdc94b19268a405818"
+  },
+  "unoserver-3.7": {
+   "redlines": 823,
+   "unreadable": 10,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "dcea970f99a0e13c389f847e7faccfe3f09e8dcee0f3fe05fbb39e84f08926d8"
+  },
+  "weavon-0.2.0": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "3324d7b7cea8e77ea85ddc5f4809dcb8f1e295e36a255892868c4d9ba65aafd1"
+  },
+  "weavon-0.3.1": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "1d1310c909b04dae025449f448916c74d4fa81c73fad8b4f56a7867919240446"
+  },
+  "word-identity": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "2d48cbb025d269ce031b111852bcb6bcff7549d0b79365f7841732b95e2100a4"
+  },
+  "wordcraft-0.19.1": {
+   "redlines": 1000,
+   "unreadable": 0,
+   "stray_deltext": 0,
+   "verdicts_changed": 0,
+   "redlines_sha256": "60c0ed65cb2468b359cfbe0973713e2149f14bef9e20417e9137d895be10ad9e"
+  }
+ }
+}
