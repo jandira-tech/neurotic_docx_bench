@@ -48,12 +48,25 @@ def test_edition_page_shows_old_and_new_and_credits_the_reporters(tmp_path: Path
     assert 'href="#corrections"' in page.split('id="corrections"')[0]
 
 
-def test_correction_note_does_not_claim_the_later_reject_rule_was_rescored() -> None:
+def test_the_merged_reject_rule_was_checked_on_every_lane() -> None:
+    """#234 merged a narrower reject rule than the one the lanes were rescored with; the check covers every redline."""
+    check = json.loads((E / "final_rule_check.json").read_text())
+    lanes = json.loads((E / "functional_summary.json").read_text())["lanes"]
+    assert set(check["lanes"]) == set(lanes)
+    for lane, c in check["lanes"].items():
+        stored = json.loads((E / "functional" / f"{lane}.json").read_text())["verdicts"]
+        assert c["redlines"] == len(stored)
+        assert c["unreadable"] == sum(1 for v in stored.values() if v["error"])
+        assert c["stray_deltext"] == c["verdicts_changed"] == 0
+    assert check["verdicts"] == sum(c["redlines"] for c in check["lanes"].values())
+
+
+def test_the_notes_say_the_merged_rule_changes_no_verdict() -> None:
     text = " ".join(_records()[-1]["text"])
-    assert "later commit restores deleted text on reject only when a w:del wraps it" in text
-    assert "were not recomputed with that later reject rule" in text
     changelog = (ROOT / "CHANGELOG.md").read_text()
-    assert "were not recomputed with that later reject rule" in changelog
+    for note in (text, " ".join(changelog.split())):
+        assert "2027-01-02" in note and "33,331 verdicts" in note
+        assert "not recomputed" not in note
 
 
 def test_results_md_says_what_was_corrected_and_when() -> None:
