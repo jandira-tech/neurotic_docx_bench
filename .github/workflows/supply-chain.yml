@@ -29,14 +29,35 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Limit publint to publishable packages
+        id: package
+        run: |
+          if [ ! -f package.json ]; then
+            echo "publishable=false" >> "$GITHUB_OUTPUT"
+            echo "publint skipped: no root package.json."
+            exit 0
+          fi
+          node <<'NODE'
+          const fs = require("fs");
+          const p = require("./package.json");
+          const publishable = Boolean(p.name) && p.private !== true;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `publishable=${publishable}\n`);
+          if (!publishable) {
+            console.log("publint skipped: package is private or has no name.");
+          }
+          NODE
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.package.outputs.publishable == 'true'
         with:
           node-version: 24
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.package.outputs.publishable == 'true'
       - name: Install dependencies
+        if: steps.package.outputs.publishable == 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Build when a published entry is missing
+        if: steps.package.outputs.publishable == 'true'
         run: |
           if node <<'NODE'
           const fs = require("fs");
@@ -62,6 +83,7 @@ jobs:
             pnpm run build
           fi
       - name: publint
+        if: steps.package.outputs.publishable == 'true'
         run: |
           if ! node -e "const p=require('./package.json'); process.exit(p.name ? 0 : 1)"; then
             echo "publint skipped: package.json has no name, so this repository is not an npm package."
