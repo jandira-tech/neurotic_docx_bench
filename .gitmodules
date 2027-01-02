@@ -1,0 +1,3 @@
+[submodule "src/neurotic_docx_bench/utils/superdoc/vendor/SuperDoc"]
+	path = src/neurotic_docx_bench/utils/superdoc/vendor/SuperDoc
+	url = https://github.com/superdoc/docx-editor.git
